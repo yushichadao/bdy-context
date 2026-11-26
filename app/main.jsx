@@ -9,7 +9,7 @@ import { ensureFamilyDetail } from './detailLoader.js'
 import { filterByProduct, getProductFilter, setProductFilter, subscribeProductFilter } from './productFilter.js'
 import { resetListPage } from './list-pager.js'
 import { installContentFace } from '../shims/contentFace.js'
-import { setActiveOrigin } from '../shims/activeTime.js'
+import { setActiveOrigin, setTimestampLocale } from '../shims/activeTime.js'
 import {
   conversationNodesOf as buildConversationNodes,
   mergedSessionOf as buildMergedSession,
@@ -601,6 +601,8 @@ function writeStored(key, value) {
 
 const localeListeners = new Set()
 let activeLocaleCode = DICTS[readStored(LOCALE_KEY, 'zh')] ? readStored(LOCALE_KEY, 'zh') : 'zh'
+// Keep absolute timestamps (hover tooltips, comms detail) in the same language.
+setTimestampLocale(activeLocaleCode)
 
 function translate(key, params) {
   const dict = DICTS[activeLocaleCode] || DICTS.zh
@@ -633,6 +635,7 @@ function setActiveLocale(code) {
   if (!DICTS[code] || code === activeLocaleCode) return
   activeLocaleCode = code
   writeStored(LOCALE_KEY, code)
+  setTimestampLocale(code)
   for (const listener of localeListeners) listener()
 }
 

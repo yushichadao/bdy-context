@@ -16,10 +16,10 @@
 // instant of any row is still available in its hover tooltip (fmtWallDateTime),
 // so nothing about wall-clock truth is lost — only the relative number changes.
 //
-// Absolute wall-clock times that must stay real (session list dates, etc.) are
-// still handled by upstream's fmtTime/fmtDateTime, which we leave intact.
-// This shim is injected at build time only into the in-session time columns
-// (commands, tool results, events, file activity, request detail, timing).
+// Absolute wall-clock times that must stay real (session list dates, hover
+// tooltips, comms detail) are formatted by this same module, using the UI
+// language's own date/time convention. Upstream's fmtTime/fmtDateTime are
+// rewired to these functions at build time; the source is never written to.
 //
 // Timezone: timestamps are UTC epoch milliseconds. Any wall-clock fallback in
 // this module honours the detected system timezone explicitly, so a machine in
@@ -94,29 +94,59 @@ export function fmtSessionTime(t) {
   return fmtWallClock(t)
 }
 
+// Absolute timestamps follow the UI language. ICU decides each locale's date
+// order, separators and 12/24-hour convention, so a hovered time reads
+// naturally for zh/en/ja/es/fr/de/ru/pt users instead of a fixed en-GB string.
+const LOCALE_TAG = {
+  zh: 'zh-CN', en: 'en-US', ja: 'ja-JP', es: 'es-ES',
+  fr: 'fr-FR', de: 'de-DE', ru: 'ru-RU', pt: 'pt-BR',
+}
+const LOCALE_KEY = 'bdy-context:locale'
+
 const zone = (() => {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined }
   catch { return undefined }
 })()
 
-const CLOCK_FMT = new Intl.DateTimeFormat('en-GB', {
-  hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit',
-  ...(zone ? { timeZone: zone } : {}),
-})
-const DATE_TIME_FMT = new Intl.DateTimeFormat('en-GB', {
-  year: 'numeric', month: '2-digit', day: '2-digit',
-  hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit',
-  ...(zone ? { timeZone: zone } : {}),
-})
+function storedLocale() {
+  try {
+    const code = globalThis.localStorage?.getItem(LOCALE_KEY)
+    return code && LOCALE_TAG[code] ? code : 'zh'
+  } catch { return 'zh' }
+}
+
+let timestampLocale = storedLocale()
+let clockFormatter
+let dateTimeFormatter
+
+function rebuildFormatters() {
+  const tag = LOCALE_TAG[timestampLocale] || 'zh-CN'
+  const tz = zone ? { timeZone: zone } : {}
+  clockFormatter = new Intl.DateTimeFormat(tag, { timeStyle: 'medium', ...tz })
+  dateTimeFormatter = new Intl.DateTimeFormat(tag, { dateStyle: 'medium', timeStyle: 'medium', ...tz })
+}
+rebuildFormatters()
+
+// The app calls this on language change. Its React re-render then recomputes
+// every tooltip/column through these shared formatter instances.
+export function setTimestampLocale(code) {
+  if (!LOCALE_TAG[code] || code === timestampLocale) return
+  timestampLocale = code
+  rebuildFormatters()
+}
+
+export function getTimestampLocale() {
+  return timestampLocale
+}
 
 export function fmtWallClock(t) {
   const d = new Date(t)
   if (isNaN(d.getTime())) return '—'
-  return CLOCK_FMT.format(d)
+  return clockFormatter.format(d)
 }
 
 export function fmtWallDateTime(t) {
   const d = new Date(t)
   if (isNaN(d.getTime())) return '—'
-  return DATE_TIME_FMT.format(d)
+  return dateTimeFormatter.format(d)
 }

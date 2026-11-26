@@ -170,6 +170,19 @@ function formatTimezoneTransform() {
         /(const DATE_TIME_FMT = new Intl\.DateTimeFormat\('en-GB', \{[\s\S]*?second: '2-digit',)(\s*\}\))/,
         (m, head, tail) => head + ' timeZone: SYS_TIME_ZONE,' + tail,
       )
+      // Delegate absolute timestamps to the shared shim so they follow the
+      // selected UI language (ICU locale) instead of a fixed en-GB string.
+      if (!out.includes('__localDateTime')) {
+        out = "import { fmtWallClock as __localClock, fmtWallDateTime as __localDateTime } from '../../shims/activeTime.js'\n" + out
+      }
+      out = out.replace(
+        "export function fmtTime(t: number): string {\n  const d = new Date(t)\n  if (isNaN(d.getTime())) return '—'\n  return TIME_FMT.format(d)\n}",
+        "export function fmtTime(t: number): string {\n  return __localClock(t)\n}",
+      )
+      out = out.replace(
+        "export function fmtDateTime(t: number): string {\n  const d = new Date(t)\n  if (isNaN(d.getTime())) return '—'\n  return DATE_TIME_FMT.format(d)\n}",
+        "export function fmtDateTime(t: number): string {\n  return __localDateTime(t)\n}",
+      )
       return out
     },
   }
