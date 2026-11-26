@@ -1582,13 +1582,22 @@ function Shell() {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
             body: JSON.stringify({ path: file }),
-          }).then((r) => r.json()).then((result) => {
-            if (result?.ok !== true) {
+          }).then(async (r) => {
+            // The loopback host may answer with the static HTML shell when its
+            // /open route has not been loaded yet. Parse defensively so a click
+            // never disappears silently — surface a clear failure instead.
+            let result = null
+            try { result = await r.json() } catch { result = null }
+            if (!r.ok || result?.ok !== true) {
               window.dispatchEvent(new CustomEvent('bdy-empty-result', {
                 detail: { text: translate('adapt.openFailed') + file },
               }))
             }
-          }).catch(() => {})
+          }).catch(() => {
+            window.dispatchEvent(new CustomEvent('bdy-empty-result', {
+              detail: { text: translate('adapt.openFailed') + file },
+            }))
+          })
           return true
         }
       }

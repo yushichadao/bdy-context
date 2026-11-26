@@ -25,6 +25,12 @@ const STOP_FILE = path.join(ROOT, '.bdy-stopped')
 // green skill may not have a usable CMD at all, so everything stays in Node.
 const GUARD_PID_FILE = path.join(ROOT, '.bdy-guard.pid')
 const DEFAULT_PORT = 4178
+// Snapshot of this file's mtime at process start. A daemon reports it on ping;
+// the guard compares with the live mtime and restarts when the code changed.
+const CLI_FILE = fileURLToPath(import.meta.url)
+const DAEMON_CODE_VERSION = (() => {
+  try { return String(fs.statSync(CLI_FILE).mtimeMs) } catch { return '0' }
+})()
 
 function arg(name, fallback) {
   const at = process.argv.indexOf('--' + name)
@@ -376,7 +382,15 @@ function makeHandler() {
     const url = decodeURIComponent(queryAt < 0 ? rawUrl : rawUrl.slice(0, queryAt))
     if (url === '/api/dsh-context/ping') {
       response.writeHead(200, { 'content-type': 'application/json; charset=utf-8' })
-        .end(JSON.stringify({ ok: true, service: 'bdy-context', pid: process.pid, watching: TRANSCRIPT_WATCHERS.length }))
+        .end(JSON.stringify({
+          ok: true, service: 'bdy-context', pid: process.pid,
+          watching: TRANSCRIPT_WATCHERS.length,
+          // Fingerprint of the code this daemon was started with. The guard
+          // compares it with the on-disk version so a code update triggers an
+          // automatic restart instead of leaving a stale daemon serving old
+          // routes forever (e.g. a newly added /open endpoint).
+          codeVersion: DAEMON_CODE_VERSION,
+        }))
       return
     }
     if (url === '/api/dsh-context/media') {

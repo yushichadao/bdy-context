@@ -107,5 +107,10 @@ export function commandOfCall({ tool, argsRaw }) {
   // executable suffixes, and returns every program in a compound command.
   const programs = commandProgramsOf(dialect, command);
   const program = programs[0] || dialect;
-  return { program, programs, tool: dialect, command };
+  // Surface the runner's own background flag. WorkBuddy/CodeBuddy record it in
+  // the tool args (run_in_background: true), never in the command text, so a
+  // text regex cannot see it. Keep it on the record so the collector can carry
+  // it through to the UI's `background` field.
+  const background = args?.run_in_background === true;
+  return { program, programs, tool: dialect, command, ...(background ? { background: true } : {}) };
 }

@@ -955,8 +955,11 @@ export function analyzeSession(file, events, options = {}) {
           const exitMatch = /Exit Code:\s*(-?\d+)/.exec(resultText);
           const error = exitMatch ? Number(exitMatch[1]) !== 0 : false;
           // Background commands never surface as a separate status in the
-          // transcript; detect them from how the command was launched.
-          const bg = /\brun_in_background\b|\bnohup\b|\bdisown\b|\bStart-Process\b|&\s*$/i.test(command.cmd || "");
+          // transcript. Prefer the runner's own flag (parsed from the tool
+          // args by commandOfCall); only fall back to a text scan for shells
+          // that express it inside the command itself (nohup / & / Start-Process).
+          const bg = command.background === true
+            || /\bnohup\b|\bdisown\b|\bStart-Process\b|&\s*$/i.test(command.cmd || "");
           stepCommands.push({
             ...command,
             callId: event.callId || "",

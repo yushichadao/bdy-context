@@ -289,6 +289,10 @@ function commandsOf(session) {
         start, end,
         status: cmd.error ? 'failed' : 'completed', err: Boolean(cmd.error),
         program: cmd.program,
+        // Carry the runner's background flag through to the UI. The command
+        // panel filters on `record.background === true`; without this the
+        // "后台" tally is always 0 even when the session launched bg jobs.
+        ...(cmd.background === true || cmd.bg === true ? { background: true } : {}),
       })
     }
   }
@@ -709,8 +713,9 @@ async function main() {
   // CodeBuddy IDE (CodeBuddy CN) conversations live in a private vscdb + message
   // store under AppData, not in ~/.workbuddy/projects/*.jsonl. Without this pass
   // the dozens of CB IDE projects were silently absent from the board. Bodies
-  // are read-only; token usage is estimated from text length because the IDE
-  // stores no provider usage, and the wire record is labelled accordingly.
+  // are read-only. Real per-step usage comes from readCodeBuddyUsage() above
+  // (IDE logs, merged into dbContextUsage); only sessions with no log match
+  // fall back to the text-length estimate, and the label tells them apart.
   const includeCb = arg('cb', 'show') !== 'hide'
   if (includeCb) {
     const cbEntries = await discoverCodeBuddySessions({
@@ -922,6 +927,7 @@ async function main() {
     for (const key of HEAVY_KEYS) delete row[key]
     row.commands = (s.commands || []).map((c) => ({
       tool: c.tool, program: c.program, time: c.time,
+      ...(c.background === true ? { background: true } : {}),
     }))
     row.fileOps = (s.fileOps || []).map((op) => ({
       tool: op.tool, skill: op.skill, time: op.time,

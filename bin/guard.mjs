@@ -38,7 +38,7 @@ function log(message) {
   } catch {}
 }
 
-function ping(port) {
+function pingInfo(port) {
   return new Promise((resolve) => {
     const req = http.get({
       host: '127.0.0.1',
@@ -49,12 +49,31 @@ function ping(port) {
       let body = ''
       res.on('data', (chunk) => { body += chunk })
       res.on('end', () => {
-        try { resolve(JSON.parse(body).service === 'bdy-context') } catch { resolve(false) }
+        try {
+          const data = JSON.parse(body)
+          resolve(data.service === 'bdy-context' ? data : null)
+        } catch { resolve(null) }
       })
     })
-    req.on('error', () => resolve(false))
-    req.on('timeout', () => { req.destroy(); resolve(false) })
+    req.on('error', () => resolve(null))
+    req.on('timeout', () => { req.destroy(); resolve(null) })
   })
+}
+
+function ping(port) {
+  return pingInfo(port).then((info) => info !== null)
+}
+
+// Code-version fingerprint of the on-disk CLI. A running daemon reports the
+// fingerprint it started with; when they differ the code changed underneath it
+// and the daemon must be restarted to load new routes (e.g. /open).
+function diskCodeVersion() {
+  try { return String(fs.statSync(SKILL_MARKER).mtimeMs) } catch { return '0' }
+}
+
+function stopDaemonPid(pid) {
+  if (!pid) return
+  try { process.kill(pid, 'SIGTERM') } catch {}
 }
 
 function isOrphaned() {
@@ -109,8 +128,30 @@ async function checkOnce(port) {
   }
   // An explicit `stop` means the user wants it down; stay passive.
   if (fs.existsSync(STOP_FILE)) return false
-  if (await ping(port)) return true
-  if (await portOccupied(port)) {
+
+  const info = await pingInfo(port)
+  let restartingForCode = false
+  if (info !== null) {
+    // Healthy daemon, but code on disk changed since it started. Restart it so
+    // new endpoints become live without any manual kill or in-session collect.
+    const liveVersion = diskCodeVersion()
+    // A daemon with no codeVersion at all is an older build started before this
+    // fingerprint existed — treat it as stale too, so the upgrade takes effect.
+    const stale = !info.codeVersion || (liveVersion && info.codeVersion !== liveVersion)
+    if (stale && liveVersion && liveVersion !== '0') {
+      log('code changed, restarting daemon pid=' + info.pid + ' old=' + (info.codeVersion || 'none') + ' new=' + liveVersion)
+      stopDaemonPid(info.pid)
+      restartingForCode = true
+      // Give the old listener a moment to release the port before respawning.
+      await new Promise((resolve) => setTimeout(resolve, 800))
+      // Fall through to the spawn path below.
+    } else {
+      return true
+    }
+  }
+  // After our own code-change restart the port may still be in TIME_WAIT; do
+  // not mistake it for a foreign listener we must leave alone.
+  if (!restartingForCode && await portOccupied(port)) {
     log('port occupied by foreign process port=' + port)
     return false
   }
