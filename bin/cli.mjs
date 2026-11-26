@@ -702,10 +702,13 @@ function openWithSystemApp(args) {
   let child
   if (platform === 'win32') {
     // explorer.exe dispatches by extension: source files open in the editor,
-    // media in the viewer, folders in Explorer. windowsHide keeps the console
-    // that CodeBuddy/WorkBuddy cannot suppress out of the picture.
+    // media in the viewer, folders in Explorer. Do NOT pass windowsHide here:
+    // explorer inherits STARTF_USESHOWWINDOW/SW_HIDE and applies it to the
+    // folder window it opens, so directories would open "invisibly". explorer
+    // is a GUI shell and never creates a console winow on its own, so there
+    // is no black window to suppress.
     child = spawn('explorer.exe', args, {
-      stdio: 'ignore', detached: true, windowsHide: true, shell: false,
+      stdio: 'ignore', detached: true, shell: false,
     })
   } else if (platform === 'darwin') {
     child = spawn('open', args, { stdio: 'ignore', detached: true })
