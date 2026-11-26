@@ -389,16 +389,7 @@ function makeHandler() {
         try { target = decodeURIComponent(id.slice(5)) } catch { target = '' }
       }
       const file = path.resolve(target)
-      const home = path.resolve(HOME)
-      const appdata = process.env.APPDATA || path.join(home, 'AppData', 'Roaming')
-      const localappdata = process.env.LOCALAPPDATA || path.join(home, 'AppData', 'Local')
-      const roots = [
-        path.resolve(path.join(home, '.workbuddy')),
-        path.resolve(path.join(home, 'WorkBuddy')),
-        path.resolve(path.join(home, 'CodeBuddy')),
-        path.resolve(path.join(appdata, 'CodeBuddy CN')),
-        path.resolve(path.join(localappdata, 'CodeBuddyExtension')),
-      ]
+      const roots = allowedWorkspaceRoots()
       const allowed = roots.some((root) => file === root || file.startsWith(root + path.sep))
       if (!allowed) {
         response.writeHead(403).end('forbidden')
@@ -421,6 +412,37 @@ function makeHandler() {
           'cache-control': 'private, max-age=3600',
         })
         fs.createReadStream(file).pipe(response)
+      })
+      return
+    }
+    if (url === '/api/dsh-context/open') {
+      // Standalone shell has no DSH sidebar to preview workspace files in.
+      // Upstream's "preview in sidebar" button is rebound here to the OS
+      // default application, so a click actually opens the file instead of
+      // dying as a no-op. Read-only: we never write back through this route.
+      let body = ''
+      request.on('data', (chunk) => { body += chunk })
+      request.on('end', () => {
+        let target = ''
+        try { target = String(JSON.parse(body || '{}').path || '') } catch {}
+        const send = (payload) => {
+          response.writeHead(200, { 'content-type': 'application/json; charset=utf-8' })
+            .end(JSON.stringify(payload))
+        }
+        if (!target) { send({ ok: false, reason: 'empty' }); return }
+        const file = path.resolve(target)
+        const roots = allowedWorkspaceRoots()
+        const allowed = roots.some((root) => file === root || file.startsWith(root + path.sep))
+        if (!allowed) { send({ ok: false, reason: 'forbidden' }); return }
+        fs.stat(file, (statError, stat) => {
+          if (statError || !stat.isFile()) { send({ ok: false, reason: 'missing' }); return }
+          try {
+            openWithSystemApp([file])
+            send({ ok: true })
+          } catch {
+            send({ ok: false, reason: 'spawn-failed' })
+          }
+        })
       })
       return
     }
@@ -647,21 +669,45 @@ async function waitForServer(port, timeoutMs = 8000) {
 }
 
 function openBrowser(url) {
+  openWithSystemApp([url])
+}
+
+// Open a path/URL with the OS default application, without going through a
+// shell builtin (some CodeBuddy/WorkBuddy sessions cannot spawn one) and
+// without ever showing a console window.
+function openWithSystemApp(args) {
   const platform = process.platform
   let child
   if (platform === 'win32') {
-    // explorer.exe opens the URL in the default browser without going through
-    // a shell builtin — some CodeBuddy/WorkBuddy sessions cannot spawn one.
-    child = spawn('explorer.exe', [url], {
+    // explorer.exe dispatches by extension: source files open in the editor,
+    // media in the viewer, folders in Explorer. windowsHide keeps the console
+    // that CodeBuddy/WorkBuddy cannot suppress out of the picture.
+    child = spawn('explorer.exe', args, {
       stdio: 'ignore', detached: true, windowsHide: true, shell: false,
     })
   } else if (platform === 'darwin') {
-    child = spawn('open', [url], { stdio: 'ignore', detached: true })
+    child = spawn('open', args, { stdio: 'ignore', detached: true })
   } else {
-    child = spawn('xdg-open', [url], { stdio: 'ignore', detached: true })
+    child = spawn('xdg-open', args, { stdio: 'ignore', detached: true })
   }
   child.on('error', () => {})
   child.unref()
+}
+
+// Roots a workspace file may legitimately live under. Same policy as the
+// media bridge — only the user's own WorkBuddy / CodeBuddy data is reachable
+// from the loopback page.
+function allowedWorkspaceRoots() {
+  const home = path.resolve(HOME)
+  const appdata = process.env.APPDATA || path.join(home, 'AppData', 'Roaming')
+  const localappdata = process.env.LOCALAPPDATA || path.join(home, 'AppData', 'Local')
+  return [
+    path.resolve(path.join(home, '.workbuddy')),
+    path.resolve(path.join(home, 'WorkBuddy')),
+    path.resolve(path.join(home, 'CodeBuddy')),
+    path.resolve(path.join(appdata, 'CodeBuddy CN')),
+    path.resolve(path.join(localappdata, 'CodeBuddyExtension')),
+  ]
 }
 
 async function openDashboard() {

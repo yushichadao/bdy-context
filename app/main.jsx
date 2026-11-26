@@ -107,6 +107,7 @@ const ADAPT_TEXT = {
     'adapt.checking': '正在检测实时服务…', 'adapt.refresh': '刷新', 'adapt.refreshing': '刷新中', 'adapt.refreshTitle': '立即刷新：重新采集所有会话', 'adapt.collectError': '刷新失败，请重试', 'adapt.synced': '已同步 ',
     'adapt.connected': '服务已连接', 'adapt.snapshotOnly': '显示最近一次采集快照（生成时间见上）',
     'adapt.workspaceFile': '工作区文件：',
+    'adapt.openFailed': '无法打开文件：',
     'adapt.tabContext': '上下文',
     'adapt.tabFleet': '编队', 'adapt.tabInsights': '洞察',
     'adapt.settingsButton': '设置', 'adapt.dismiss': '点击关闭',
@@ -165,6 +166,7 @@ const ADAPT_TEXT = {
     'adapt.checking': 'Checking live service…', 'adapt.refresh': 'Refresh', 'adapt.refreshing': 'Refreshing', 'adapt.refreshTitle': 'Refresh now: re-collect all sessions', 'adapt.collectError': 'Refresh failed, please retry', 'adapt.synced': 'Synced ',
     'adapt.connected': 'Service connected', 'adapt.snapshotOnly': 'Showing last collected snapshot (see generation time above)',
     'adapt.workspaceFile': 'Workspace file: ',
+    'adapt.openFailed': 'Could not open file: ',
     'adapt.tabContext': 'Context',
     'adapt.tabFleet': 'Fleet', 'adapt.tabInsights': 'Insights',
     'adapt.settingsButton': 'Settings', 'adapt.dismiss': 'Click to close',
@@ -223,6 +225,7 @@ const ADAPT_TEXT = {
     'adapt.checking': 'リアルタイムサービスを確認中…', 'adapt.refresh': '更新', 'adapt.refreshing': '更新中', 'adapt.refreshTitle': '今すぐ更新：すべてのセッションを再収集', 'adapt.collectError': '更新に失敗しました。再試行してください', 'adapt.synced': '同期済み ',
     'adapt.connected': 'サービス接続済み', 'adapt.snapshotOnly': '最後に収集したスナップショットを表示（生成時刻は上を参照）',
     'adapt.workspaceFile': 'ワークスペースファイル：',
+    'adapt.openFailed': 'ファイルを開けませんでした：',
     'adapt.tabContext': 'コンテキスト',
     'adapt.tabFleet': 'フリート', 'adapt.tabInsights': 'インサイト',
     'adapt.settingsButton': '設定', 'adapt.dismiss': 'クリックして閉じる',
@@ -281,6 +284,7 @@ const ADAPT_TEXT = {
     'adapt.checking': 'Comprobando el servicio en vivo…', 'adapt.refresh': 'Actualizar', 'adapt.refreshing': 'Actualizando', 'adapt.refreshTitle': 'Actualizar ahora: recopilar todas las sesiones', 'adapt.collectError': 'Error al actualizar, reintente', 'adapt.synced': 'Sincronizado ',
     'adapt.connected': 'Servicio conectado', 'adapt.snapshotOnly': 'Mostrando la última instantánea (hora de generación arriba)',
     'adapt.workspaceFile': 'Archivo del espacio de trabajo: ',
+    'adapt.openFailed': 'No se pudo abrir el archivo: ',
     'adapt.tabContext': 'Contexto',
     'adapt.tabFleet': 'Flota', 'adapt.tabInsights': 'Análisis',
     'adapt.settingsButton': 'Ajustes', 'adapt.dismiss': 'Clic para cerrar',
@@ -339,6 +343,7 @@ const ADAPT_TEXT = {
     'adapt.checking': 'Vérification du service en direct…', 'adapt.refresh': 'Actualiser', 'adapt.refreshing': 'Actualisation', 'adapt.refreshTitle': 'Actualiser maintenant : recueillir toutes les sessions', 'adapt.collectError': 'Échec de l’actualisation, réessayez', 'adapt.synced': 'Synchronisé ',
     'adapt.connected': 'Service connecté', 'adapt.snapshotOnly': 'Affichage du dernier instantané (heure de génération ci-dessus)',
     'adapt.workspaceFile': 'Fichier de l’espace de travail : ',
+    'adapt.openFailed': 'Impossible d’ouvrir le fichier : ',
     'adapt.tabContext': 'Contexte',
     'adapt.tabFleet': 'Flotte', 'adapt.tabInsights': 'Analyses',
     'adapt.settingsButton': 'Paramètres', 'adapt.dismiss': 'Clic pour fermer',
@@ -397,6 +402,7 @@ const ADAPT_TEXT = {
     'adapt.checking': 'Live-Dienst wird geprüft…', 'adapt.refresh': 'Aktualisieren', 'adapt.refreshing': 'Wird aktualisiert', 'adapt.refreshTitle': 'Jetzt aktualisieren: alle Sitzungen neu erfassen', 'adapt.collectError': 'Aktualisierung fehlgeschlagen, bitte erneut versuchen', 'adapt.synced': 'Synchronisiert ',
     'adapt.connected': 'Dienst verbunden', 'adapt.snapshotOnly': 'Letzten Snapshot anzeigen (Generierungszeit oben)',
     'adapt.workspaceFile': 'Arbeitsbereichsdatei: ',
+    'adapt.openFailed': 'Datei konnte nicht geöffnet werden: ',
     'adapt.tabContext': 'Kontext',
     'adapt.tabFleet': 'Flotte', 'adapt.tabInsights': 'Analysen',
     'adapt.settingsButton': 'Einstellungen', 'adapt.dismiss': 'Zum Schließen klicken',
@@ -455,6 +461,7 @@ const ADAPT_TEXT = {
     'adapt.checking': 'Проверка онлайн-сервиса…', 'adapt.refresh': 'Обновить', 'adapt.refreshing': 'Обновление', 'adapt.refreshTitle': 'Обновить сейчас: собрать все сеансы заново', 'adapt.collectError': 'Не удалось обновить, повторите', 'adapt.synced': 'Синхронизировано ',
     'adapt.connected': 'Сервис подключён', 'adapt.snapshotOnly': 'Показан последний снимок (время создания выше)',
     'adapt.workspaceFile': 'Файл рабочей области: ',
+    'adapt.openFailed': 'Не удалось открыть файл: ',
     'adapt.tabContext': 'Контекст',
     'adapt.tabFleet': 'Группа', 'adapt.tabInsights': 'Аналитика',
     'adapt.settingsButton': 'Настройки', 'adapt.dismiss': 'Нажмите, чтобы закрыть',
@@ -513,6 +520,7 @@ const ADAPT_TEXT = {
     'adapt.checking': 'Verificando serviço em tempo real…', 'adapt.refresh': 'Atualizar', 'adapt.refreshing': 'Atualizando', 'adapt.refreshTitle': 'Atualizar agora: recopilar todas as sessões', 'adapt.collectError': 'Falha ao atualizar, tente novamente', 'adapt.synced': 'Sincronizado ',
     'adapt.connected': 'Serviço conectado', 'adapt.snapshotOnly': 'Mostrando o último snapshot (hora de geração acima)',
     'adapt.workspaceFile': 'Arquivo do espaço de trabalho: ',
+    'adapt.openFailed': 'Não foi possível abrir o arquivo: ',
     'adapt.tabContext': 'Contexto',
     'adapt.tabFleet': 'Frota', 'adapt.tabInsights': 'Análises',
     'adapt.settingsButton': 'Configurações', 'adapt.dismiss': 'Clique para fechar',
@@ -1561,17 +1569,28 @@ function Shell() {
         return true
       }
       const decoded = decodeURIComponent(rawAddress)
-      // Attachment openers hand us a ./attachment?... address. Media files are
-      // served by the loopback bridge so a generated video can actually play.
-      if (decoded.includes('attachment?')) {
-        try {
-          const file = new URL(decoded, window.location.href).searchParams.get('path') || ''
-          if (/\.(png|jpe?g|gif|webp|bmp|svg|mp4|webm|mov|pdf)$/i.test(file)) {
-            const id = 'file:' + encodeURIComponent(file)
-            window.open(mediaUrlOf(id), '_blank')
-            return true
-          }
-        } catch {}
+      // DSH used to open these in its right sidebar; the standalone shell has
+      // no such surface. Ask the loopback host to hand the file to the OS
+      // default application instead of silently returning false.
+      if (/^[A-Za-z]:[\\/]|^\\\\|^[\\/]/.test(rawAddress) || decoded.includes('attachment?')) {
+        let file = rawAddress
+        if (decoded.includes('attachment?')) {
+          try { file = new URL(decoded, window.location.href).searchParams.get('path') || '' } catch {}
+        }
+        if (file !== '') {
+          fetch('/api/dsh-context/open', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ path: file }),
+          }).then((r) => r.json()).then((result) => {
+            if (result?.ok !== true) {
+              window.dispatchEvent(new CustomEvent('bdy-empty-result', {
+                detail: { text: translate('adapt.openFailed') + file },
+              }))
+            }
+          }).catch(() => {})
+          return true
+        }
       }
       const match = /subagentchat\/session\/([^?]+)/.exec(decoded) || /agent-[0-9a-f]{8}/i.exec(decoded)
       if (!match) return false

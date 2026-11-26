@@ -261,6 +261,33 @@ function creditsTextTransform() {
   }
 }
 
+// Build-time only: DSH's right sidebar does not exist in the standalone shell.
+// The "preview in sidebar" buttons now hand the file to the OS default app,
+// so relabel them to match what the click actually does. All eight locales.
+function sidebarPreviewLabelTransform() {
+  const LABELS = {
+    Zh: { "'files.preview': '在侧边栏预览'": "'files.preview': '在系统中打开'", "'fleet.openSidebar': '在侧边栏打开'": "'fleet.openSidebar': '在系统中打开'" },
+    En: { "'files.preview': 'Preview in the sidebar'": "'files.preview': 'Open on your system'", "'fleet.openSidebar': 'Open in sidebar'": "'fleet.openSidebar': 'Open on your system'" },
+    Ja: { "'files.preview': 'サイドバーでプレビュー'": "'files.preview': 'システムで開く'", "'fleet.openSidebar': 'サイドバーで開く'": "'fleet.openSidebar': 'システムで開く'" },
+    Es: { "'files.preview': 'Previsualizar en la barra lateral'": "'files.preview': 'Abrir en tu sistema'", "'fleet.openSidebar': 'Abrir en la barra lateral'": "'fleet.openSidebar': 'Abrir en tu sistema'" },
+    Fr: { "'files.preview': 'Aperçu dans la barre latérale'": "'files.preview': 'Ouvrir sur votre système'", "'fleet.openSidebar': 'Ouvrir dans la barre latérale'": "'fleet.openSidebar': 'Ouvrir sur votre système'" },
+    De: { "'files.preview': 'In der Seitenleiste anzeigen'": "'files.preview': 'Auf deinem System öffnen'", "'fleet.openSidebar': 'In der Seitenleiste öffnen'": "'fleet.openSidebar': 'Auf deinem System öffnen'" },
+    Ru: { "'files.preview': 'Показать на боковой панели'": "'files.preview': 'Открыть в системе'", "'fleet.openSidebar': 'Открыть на боковой панели'": "'fleet.openSidebar': 'Открыть в системе'" },
+    Pt: { "'files.preview': 'Visualizar na barra lateral'": "'files.preview': 'Abrir no seu sistema'", "'fleet.openSidebar': 'Abrir na barra lateral'": "'fleet.openSidebar': 'Abrir no seu sistema'" },
+  }
+  return {
+    name: 'native-sidebar-preview-label-transform',
+    enforce: 'pre',
+    transform(code, id) {
+      const m = /\/upstream\/client\/i18n(Zh|En|Ja|Es|Fr|De|Ru|Pt)\.ts$/.exec(String(id).replace(/\\/g, '/'))
+      if (!m) return null
+      let out = code
+      for (const [from, to] of Object.entries(LABELS[m[1]] || {})) out = out.split(from).join(to)
+      return out
+    },
+  }
+}
+
 // Build-time only: replace the upstream DeepSeek promo card with WorkBuddy.
 // The upstream recoms.ts file itself stays byte-for-byte unchanged.
 function workbuddyRecomTransform() {
@@ -955,7 +982,7 @@ function columnFillTransform() {
 }
 
 export default defineConfig({
-  plugins: [identityTransform(), nativePopoverTransform(), agentJumpTransform(), sessionTimeTransform(), timingTipTransform(), overviewTimeTipTransform(), formatTimezoneTransform(), eventIconTransform(), creditsTransform(), creditsTextTransform(), workbuddyRecomTransform(), pluginCardIdentityTransform(), promptSettingsRemovalTransform(), fleetLoadingStateTransform(), tokenSplitTransform(), timingOtherTipTransform(), wbContextBreakdownTransform(), commandPagerTransform(), listPagerTransform(), browserPagerTransform(), filePagerTransform(), noAutoOverviewTransform(), fullNodeTransform(), pagedWindowTransform(), columnFillTransform(), react(), tailwindcss()],
+  plugins: [identityTransform(), nativePopoverTransform(), agentJumpTransform(), sessionTimeTransform(), timingTipTransform(), overviewTimeTipTransform(), formatTimezoneTransform(), eventIconTransform(), sidebarPreviewLabelTransform(), creditsTransform(), creditsTextTransform(), workbuddyRecomTransform(), pluginCardIdentityTransform(), promptSettingsRemovalTransform(), fleetLoadingStateTransform(), tokenSplitTransform(), timingOtherTipTransform(), wbContextBreakdownTransform(), commandPagerTransform(), listPagerTransform(), browserPagerTransform(), filePagerTransform(), noAutoOverviewTransform(), fullNodeTransform(), pagedWindowTransform(), columnFillTransform(), react(), tailwindcss()],
   resolve: {
     alias: [
       { find: 'native-active-time', replacement: shim('activeTime.js') },

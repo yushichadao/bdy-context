@@ -178,9 +178,19 @@ export function installContentFace(ctx) {
       call: async (channel, endpoint, payload) => {
         if (endpoint === 'session/canOpenWorkspacePath') return { ok: true, value: true }
         if (endpoint === 'session/openWorkspacePath') {
-          const path = payload?.args?.request?.path
-          if (typeof path === 'string' && path !== '') {
-            window.dispatchEvent(new CustomEvent('bdy-open-path', { detail: { path } }))
+          const target = payload?.args?.request?.path
+          if (typeof target === 'string' && target !== '') {
+            void fetch('/api/dsh-context/open', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ path: target }),
+            }).then((r) => r.json()).then((result) => {
+              if (result?.ok !== true) {
+                window.dispatchEvent(new CustomEvent('bdy-open-path', { detail: { path: target } }))
+              }
+            }).catch(() => {
+              window.dispatchEvent(new CustomEvent('bdy-open-path', { detail: { path: target } }))
+            })
           }
           return { ok: true, value: true }
         }

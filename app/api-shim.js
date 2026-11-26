@@ -1230,6 +1230,12 @@ const nativeFetch = (input, init) => {
   if (url.includes('api/dsh-context/detail')) {
     return window.__nativeFetch('/api/dsh-context/detail', init)
   }
+  // Opening a workspace file must reach the loopback host, which is the only
+  // place allowed to spawn the OS default application. The in-page route
+  // registry has no handler for it and would otherwise swallow the request.
+  if (url.includes('api/dsh-context/open')) {
+    return window.__nativeFetch('/api/dsh-context/open', init)
+  }
   if (url.includes('api/dsh-context/')) {
     let body = {}
     try { body = JSON.parse(init?.body || '{}') } catch {}
