@@ -1,0 +1,916 @@
+/* 只定义宿主外壳。upstream/ 下的组件 CSS 文件保持原样，布局差异由本文件补齐。 */
+html, body, #root { margin: 0; height: 100%; }
+/* The page scrolls inside [data-conversation-scroll] (.native-body), not on the
+   window. This mirrors the source project's conversation pane and lets every
+   upstream reveal/scroll-restore/lazy-mount helper find a real scroll parent. */
+html, body { overflow: hidden; }
+body {
+  background: var(--dsw-alias-bg-base);
+  color: var(--dsw-alias-label-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+/* Selected text uses the host brand token (neutral in this host); selected
+   rows stay neutral grey with a thin brand rail, matching the source project. */
+::selection { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 24%, transparent); color: var(--dsw-alias-label-primary); }
+/* Upstream card shadows and interaction animations are kept intact. The host
+   frame only owns layout, so no !important reset is applied to visual tokens. */
+/* Slim, theme-coloured scrollbars matching the source project's native thin
+   bars. Colour-only styling (no borders/shadows) keeps the panel edge flat.
+   We deliberately do NOT set scrollbar-width: modern Chromium gives the
+   standard property priority and would then ignore these themed ::-webkit
+   rules, falling back to the fat light OS bar (very visible on the trend
+   chart's horizontal scroller in dark mode). */
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: var(--dsw-alias-scrollbar-bg-l1, var(--dsw-static-neutral-300));
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--dsw-alias-scrollbar-hover-l1, var(--dsw-static-neutral-400));
+}
+*::-webkit-scrollbar-corner { background: transparent; }
+/* Upstream component CSS sets `scrollbar-width: thin` on several scroll
+   containers (detail bodies, comms list/detail, pulse panels). Chromium gives
+   that standard property priority and then IGNORES every themed
+   ::-webkit-scrollbar rule above, exposing the fat light OS bar — the ugly
+   scrollbar。只在宿主层把这些容器重置回 `auto`，上游源码文件不动，
+   让主题色细滚动条生效。 */
+.native-shell :is(
+  .lc-ts-desc-body, .lc-ts-arg-val, .lc-ts-desc-md, .lc-ts-desc-json,
+  .lc-comms-list, .lc-comms-detail-body,
+  .lc-pulse-work-body, .lc-pulse-inspector
+) { scrollbar-width: auto !important; }
+.native-shell { height: 100vh; display: flex; flex-direction: column; overflow: hidden; --bdy-list-window: 360px; --bdy-browser-window: 305px; }
+.native-bar {
+  position: relative; z-index: 50; flex: none;
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 16px; min-height: 48px;
+  background: var(--dsw-alias-bg-layer-1);
+  border-bottom: 1px solid var(--dsw-alias-border-l2);
+}
+.native-brand { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; font-weight: 600; font-size: 13px; white-space: nowrap; }
+.native-sub {
+  padding: 2px 8px; border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-2);
+  border: 1px solid var(--dsw-alias-border-l2);
+  color: var(--dsw-alias-label-tertiary);
+  font-weight: 500; font-size: 11px; line-height: 16px;
+}
+/* Tabs are fixed-width and never shrink, so the four page switches can never
+   be clipped even when the session title is long. */
+.native-tabs { display: flex; gap: 4px; flex: 0 0 auto; min-width: 0; }
+.native-tab {
+  flex: 0 0 auto;
+  border: 0; background: transparent; color: var(--dsw-alias-label-secondary);
+  padding: 6px 13px; border-radius: 8px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap;
+}
+.native-tab:hover { background: var(--dsw-alias-interactive-bg-hover); }
+.native-tab.on { background: var(--dsw-alias-interactive-bg-active); color: var(--dsw-alias-label-primary); }
+/* Back/forward keep every view reachable — the standalone shell has no host
+   navigation, so without these a session jump from 洞察 could strand the user. */
+.native-nav-btn {
+  flex: 0 0 auto; width: 28px; height: 28px; align-self: center;
+  border: 0; border-radius: 7px; background: transparent;
+  color: var(--dsw-alias-label-secondary); font: inherit; font-size: 19px; line-height: 1; cursor: pointer;
+}
+.native-nav-btn:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+.native-nav-btn:disabled { opacity: 0.35; cursor: default; }
+/* Only the session area flexes: the menu carries the title, so the bar never
+   repeats it and the four page switches can stay on one row on panel widths. */
+.native-actions { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
+.native-select, .native-theme {
+  font: inherit; font-size: 12px; color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-bg-layer-2);
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 8px; padding: 6px 10px; max-width: 320px;
+}
+.native-select { cursor: pointer; min-width: 0; }
+.native-theme { cursor: pointer; white-space: nowrap; }
+/* Top-bar manual refresh: a quiet pill until hover, matching the other
+   native actions. The glyph spins only while a full re-collection is running. */
+.native-refresh {
+  display: inline-flex; align-items: center; gap: 5px; flex: none;
+  border: 1px solid var(--dsw-alias-border-l2); border-radius: 18px;
+  padding: 3px 10px; background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-secondary);
+  font: inherit; font-size: 11px; line-height: 16px; cursor: pointer;
+}
+.native-refresh:hover:enabled { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+.native-refresh:disabled { opacity: 0.6; cursor: default; }
+.native-refresh-icon { display: inline-block; font-size: 14px; line-height: 14px; }
+.native-refresh-icon.on { animation: bdy-spin 1s linear infinite; }
+@keyframes bdy-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .native-refresh-icon.on { animation: none; } }
+
+/* Session dropdown built from the source project's lc-dp-* classes. */
+.bdy-menu-wrap { position: relative; z-index: 420; flex: 0 1 auto; min-width: 0; }
+.bdy-menu-wrap > .lc-dp-trigger {
+  width: min(240px, 28vw); max-width: 100%; justify-content: space-between;
+}
+.bdy-menu-wrap .lc-dp-half {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left;
+}
+.bdy-menu-wrap .lc-dp-sep { flex: none; }
+/* Every dropdown is an anchored child of its trigger. No body portal, no
+   viewport-fixed coordinates: scrolling a card can never detach the menu from
+   the button that opened it. */
+.bdy-menu-panel {
+  position: absolute !important;
+  top: calc(100% + 6px) !important; bottom: auto !important;
+  left: auto !important; right: 0 !important;
+  z-index: 460; width: max-content; min-width: 150px;
+  max-width: calc(100vw - 24px); max-height: min(68vh, 520px);
+  display: flex; flex-direction: column;
+  padding: 6px; overflow-y: auto;
+  background: var(--dsw-alias-bg-layer-1);
+  border: 1px solid var(--dsw-alias-border-l2); border-radius: 10px;
+  box-shadow: var(--dsw-shadow-lv2, 0 6px 20px rgba(0, 0, 0, 0.22));
+}
+.bdy-menu-panel.bdy-menu-up { top: auto !important; bottom: calc(100% + 6px) !important; }
+.bdy-menu-panel.bdy-menu-start { left: 0 !important; right: auto !important; }
+.bdy-menu-panel.bdy-menu-panel-wide { width: min(440px, calc(100vw - 32px)) !important; }
+.lc-settings-row .bdy-menu-wrap { flex: 0 1 auto; min-width: 0; }
+.lc-settings-row .bdy-menu-wrap > .lc-settings-select { max-width: 100%; }
+/* Date picker follows the same anchored rule; its old body portal used fixed
+   viewport coordinates and floated away from the trigger after a scroll. */
+.native-shell .lc-dp-panel {
+  position: absolute !important;
+  left: auto !important; right: 0 !important;
+  top: calc(100% + 6px) !important; bottom: auto !important;
+}
+.bdy-menu-search {
+  width: 100%; box-sizing: border-box; padding: 5px 9px;
+  border: 1px solid var(--dsw-alias-border-l2); border-radius: 7px;
+  background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary);
+  font: inherit; font-size: 12px;
+}
+.bdy-menu-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 6px 0; }
+.bdy-menu-item {
+  display: flex; flex-direction: column; gap: 2px; align-items: flex-start;
+  width: 100%; padding: 6px 9px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--dsw-alias-label-primary);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.bdy-menu-item:hover { background: var(--dsw-alias-interactive-bg-hover); }
+.bdy-menu-item.on { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 14%, transparent); }
+.bdy-menu-item-title, .bdy-menu-item-meta { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bdy-menu-item-title { font-size: 12px; }
+.bdy-menu-item-meta { font-size: 11px; color: var(--dsw-alias-label-secondary); }
+.bdy-menu-panel .lc-ov-pager { margin-top: 6px; }
+.bdy-pager { flex: none; margin: 0; }
+/* Numeric jump box: same lc-ov-pager family, sized like the pager buttons. */
+.lc-ov-pager-input {
+  flex: none; width: 42px; height: 22px; box-sizing: border-box; text-align: center;
+  border: var(--lc-line-strong, 1px solid var(--dsw-alias-border-l2));
+  background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary);
+  border-radius: 6px; font: inherit; font-size: 11px; font-variant-numeric: tabular-nums;
+  padding: 0 2px; -moz-appearance: textfield;
+}
+.lc-ov-pager-input::-webkit-outer-spin-button,
+.lc-ov-pager-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.lc-ov-pager-input:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 1px; }
+/* The narrow chevron glyph has uneven side bearings; wrap it in a fixed em box
+   so ‹ / › sit visually in the centre of the source-project button. */
+.native-shell .lc-ov-pager-btn { padding: 0; }
+.native-shell .lc-ov-pager-chev {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1em; font-family: Arial, "Microsoft YaHei", sans-serif;
+  font-size: 15px; line-height: 1; transform: translateX(-0.5px);
+}
+.native-shell .lc-ov-pager-btn:last-child .lc-ov-pager-chev { transform: translateX(0.5px); }
+.native-body { flex: 1 1 auto; min-width: 0; min-height: 0; overflow-y: auto; padding: 12px 12px 28px; }
+.native-empty { padding: 60px; text-align: center; color: var(--dsw-alias-label-tertiary); }
+
+/* Contain upstream rows inside the native iframe without changing upstream CSS. */
+.native-shell .lc-card,
+.native-shell .lc-cmd-main,
+.native-shell .lc-cmd-ctl,
+.native-shell .lc-fa-ctl,
+.native-shell .lc-fa-list,
+.native-shell .lc-cmd-list { max-width: 100%; min-width: 0; box-sizing: border-box; }
+/* Source detail subpanels (system prompt, tool result, command output) are
+   plain lc-ts-card containers. Keep them inside the native panel and preserve
+   the source header rhythm: label, meta, mode switch, copy and find align on
+   one row instead of wrapping the switch in the narrow host frame. */
+.native-shell .lc-ts-card { max-width: 100%; min-width: 0; box-sizing: border-box; }
+.native-shell .lc-ts-card-head { min-width: 0; }
+.native-shell .lc-ts-card-head > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.native-shell .lc-ts-card-right { flex: 0 0 auto; flex-wrap: nowrap; }
+.native-shell .lc-ts-card-head .lc-gran { flex: none; flex-wrap: nowrap; margin-left: 0; }
+.native-shell :is(.lc-ts-desc-body, .lc-ts-desc-md, .lc-ts-desc-json) {
+  max-width: 100%; box-sizing: border-box;
+}
+.native-shell .lc-ts-desc-body.lc-ts-lines {
+  font-family: var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace);
+}
+.native-shell .lc-gran { flex-wrap: wrap; max-width: 100%; }
+.native-shell .lc-cmd-row,
+.native-shell .lc-fa-row { max-width: 100%; }
+.native-shell .lc-cmd-cmd,
+.native-shell .lc-fa-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.native-shell .lc-cmd-badges { flex: none; }
+.native-shell .lc-cmd-item-on > .lc-cmd-detail { max-width: 100%; }
+/* Inline tooltips must not be clipped by card/row ancestors. */
+.native-shell .lc-card,
+.native-shell .lc-ov-headctl,
+.native-shell .lc-ov-first,
+.native-shell .lc-ov-kpis,
+.native-shell .lc-cmd-row,
+.native-shell .lc-fa-row { overflow: visible; }
+.native-shell .lc-tip { z-index: 120; }
+/* Portal popovers (hover tip, date panel) live on body and must outrank the sticky bar. */
+body > .lc-hovertip, body > .lc-dp-panel, body > .lc-skilltip { z-index: 400 !important; }
+.native-shell .lc-recom-tooltip { right: 0; left: auto; max-width: min(420px, 90vw); }
+
+/* Keep the upstream pulse layout intact. The event label keeps its natural
+   width; the card container (not an arbitrary 132px cap) governs truncation. */
+.native-shell .lc-pulse-event-label { z-index: 8; }
+.native-shell .lc-pulse-timeline,
+.native-shell .lc-pulse-tasks,
+.native-shell .lc-pulse-events { overflow: hidden; }
+/* Upstream renders the 300px skeleton even when a real lane is already on
+   screen (pending && shownRecords === 0). Inside the 413px card the skeleton
+   is flex:none, so the 68px waterfall gets squeezed and the lane label is
+   clipped at the bottom. Only suppress the placeholder when a waterfall is
+   present; the initial no-lane loading state keeps its skeleton. */
+.native-shell .lc-pulse-waterfall + .lc-pulse-timeline-loading { display: none !important; }
+/* 详情按需加载的过渡态：上游把尚未加载的 Agent 收进一个虚线"安静 Agent"
+   框，看起来像数据缺失。弱化为普通浅色提示条；骨架配一句可见的载入说明，
+   空态直接显示文案，不再出现大片看似空白的细骨架。 */
+.native-shell .lc-pulse-quiet-lane {
+  border: 1px solid var(--dsw-alias-border-l2) !important;
+  background: var(--dsw-alias-bg-layer-2);
+}
+.native-shell .lc-pulse-quiet-lane > button { color: var(--dsw-alias-label-tertiary); }
+.native-shell .lc-pulse-loading-note {
+  display: block; padding: 10px 12px 2px;
+  color: var(--dsw-alias-label-tertiary); font-size: 11px; line-height: 16px;
+}
+.native-shell .lc-pulse-tasks-skel.lc-pulse-loading-note { padding-top: 10px; }
+.native-shell .lc-pulse-timeline-loading .lc-pulse-loading-note { display: block; }
+/* 宽屏两列编队：左右列等高，避免左图卡与右列卡片底部错位。 */
+.native-shell .lc-pulse-main-graph { align-items: stretch; }
+.native-shell .lc-pulse-main-graph > .lc-col-graph,
+.native-shell .lc-pulse-main-graph > .lc-pulse-boards { height: 100%; }
+.native-shell .lc-pulse-main-graph > .lc-pulse-boards > .lc-card { flex: 1 1 auto; }
+.native-shell .lc-root,
+.native-shell .lc-pulse { max-width: 100%; }
+/* Selection pill must never spill past the rounded header. Upstream relies on
+   a 240px container query; the native frame can land just above that, so make
+   the title row wrap and let the pill shrink to the available width. */
+.native-shell .lc-pulse-title-row { flex-wrap: wrap; }
+.native-shell .lc-pulse-title-row .lc-pulse-selection { max-width: 100%; }
+.native-shell .lc-pulse-selection-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 900px) {
+  .native-shell .lc-pulse-event-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(180px, 0.85fr) minmax(260px, 1.15fr);
+  }
+}
+
+/* Host-owned plugin settings page. The first screen intentionally mirrors the
+   upstream plugin settings page: breadcrumb, plugin identity, then the exact
+   upstream preference rows. Native-only options are folded away below. */
+.native-shell.settings-open .native-bar { display: none; }
+.native-body.is-settings { padding: 0; background: var(--dsw-alias-bg-layer-1); }
+.bdy-settings-page {
+  min-height: 100%;
+  background: var(--dsw-alias-bg-layer-1);
+}
+.bdy-settings-page-inner {
+  max-width: 820px; margin: 0 auto;
+  padding: 24px 28px 96px; box-sizing: border-box;
+}
+.bdy-settings-crumb { margin-bottom: 28px; }
+.bdy-settings-back {
+  border: 0; padding: 4px 0; background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit; font-size: 13px; cursor: pointer;
+}
+.bdy-settings-back:hover { color: var(--dsw-alias-label-primary); }
+.bdy-settings-hero { position: relative; margin-bottom: 32px; }
+.bdy-settings-hero-icon {
+  width: 44px; height: 44px; box-sizing: border-box;
+  padding: 3px; border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 12px; background: var(--dsw-alias-bg-module-platform);
+  margin-bottom: 14px;
+}
+.bdy-settings-icon { display: block; width: 100%; height: 100%; }
+.bdy-settings-hero-body { width: 100%; min-width: 0; }
+.bdy-settings-hero-title {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.bdy-settings-hero-title h1 {
+  margin: 0; font-size: 22px; font-weight: 600; line-height: 30px;
+}
+.bdy-settings-version {
+  padding: 2px 7px; border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 11px; font-weight: 500;
+}
+.bdy-settings-hero-desc,
+.bdy-settings-hero-subtitle {
+  margin: 0; max-width: 680px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 13px; line-height: 1.6;
+}
+.bdy-settings-hero-subtitle { margin-top: 2px; }
+.bdy-settings-hero-desc a,
+.bdy-settings-hero-subtitle a {
+  color: var(--dsw-alias-label-primary);
+  text-decoration: underline;
+}
+.bdy-settings-hero-actions { position: absolute; top: 0; right: 0; }
+.bdy-settings-close {
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 8px; padding: 6px 14px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  font: inherit; font-size: 12px; cursor: pointer;
+}
+.bdy-settings-close:hover { background: var(--dsw-alias-interactive-bg-hover); }
+.bdy-settings-prefs { width: 100%; }
+.bdy-settings-prefs .lc-settings-prefs { padding: 0; }
+.bdy-settings-about { margin-top: 36px; }
+.bdy-settings-about .lc-card { margin-bottom: 0; }
+
+/* Native-shell-only preferences live in one group rendered with the exact
+   upstream row/capsule classes, so they read as part of the same settings page. */
+.bdy-native-group { margin-top: 18px; padding-top: 18px; }
+.bdy-native-group .lc-settings-select { text-decoration: none; }
+/* In the standalone host there is no separate plugin settings screen to open;
+   hide the upstream "打开插件设置" row only inside our settings page. */
+.bdy-settings-about .lc-pi-row-btn { display: none; }
+
+/* WorkBuddy logo fills the recom badge as a true circle. Upstream recom.css
+   uses a rounded square plate with a 25px inset icon; override here only. */
+.lc-recom-mark {
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}
+.lc-recom-mark img, .lc-recom-mark-loaded img {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+}
+.lc-recom-fallback { display: none; }
+
+/* When the ad card is stretched to match the plugin card beside it (narrow
+   screen, side-by-side), its inner link keeps its natural height and leaves a
+   large empty band. Make the link fill the card and center its two rows as one
+   group: the brand block and promo bar stay together and the leftover space is
+   split evenly above and below, instead of forming one obvious mid-card gap.
+   In the wide stacked layout the card is already content-height, so no-op. */
+.native-shell .lc-recom-link { height: 100%; box-sizing: border-box; align-content: center; }
+
+/* ---- Context head layout ----
+   Upstream's head row is a 75/25 split (wide stat card + plugin/ad column).
+   The stat card is taller than the short plugin/ad column. Stretch the column
+   to match the stat card, but let the plugin card absorb the extra height (its
+   grid rows spread out naturally) while the ad card keeps its content height —
+   stretching the ad card leaves an empty void inside it.
+
+   Once the head container narrows, the stat card wraps its content into many
+   rows and grows tall. Below the breakpoint, let it claim the full row (its
+   content spreads out and gets shorter), and lay the plugin + ad cards side by
+   side on the next row. Their upstream bottom margins differ (plugin has 9px,
+   ad has 0), so zero them in the side-by-side row to align the two bottoms. */
+/* Both head rows stretch so the short column matches the tall stat card and
+   no empty band is left under it. The row is only the outer frame — which
+   child absorbs the spare height is decided below. HEAD0's plugin card MUST
+   stay at its content height (119px): stretching it lets its grid's
+   space-between spread the three rows from 8px to 19/20px, which the user
+   flagged as the plugin card being "broken". The ad card absorbs the spare
+   height instead; its link already uses height:100% + align-content:center,
+   so the extra space is split above/below its content with no dead band. */
+.native-shell .lc-head { align-items: stretch !important; }
+.native-shell .lc-head > .lc-col { display: flex; flex-direction: column; }
+.native-shell .lc-head > .lc-col > .lc-card:first-child { flex: 0 0 auto; }
+.native-shell .lc-head > .lc-col > .lc-card:last-child { flex: 1 1 auto; }
+/* The plugin card is content-height now, so its grid has no spare height to
+   spread. Keep the grid's row gap at upstream's compact 8px instead of
+   space-between (which only mattered when the card was stretched). */
+.native-shell .lc-pi-grid { align-content: start !important; }
+/* The plugin card absorbs the extra head height, but upstream keeps its grid
+   at a fixed 8px row gap, so the spare height piles up as one empty band under
+   the last row. Make the card a flex column and let the grid fill the rest;
+   space-between spreads the three rows evenly and removes the bottom void.
+   On narrow screens the card is content-height, so this is a no-op. */
+.native-shell .lc-head > .lc-col > .lc-card:first-child { display: flex; flex-direction: column; }
+.native-shell .lc-pi-grid { flex: 1 1 auto; align-content: space-between; }
+/* Upstream 0.87.1+ fix, mirrored in the host layer: when the agent inspector
+   stacks below the graph inside a narrow card, width:100% plus default
+   content-box pushed it past the rounded border and clipped the lead card. */
+.native-shell .lc-agents-inspector.lc-inspector { box-sizing: border-box; max-width: 100%; min-width: 0; }
+
+/* Insight KPI cards are stretched tall by the grid; centre each number inside
+   its card so no empty band sits under it. Page header and body keep the
+   upstream layout (left-aligned, full width) — do not centre them here. */
+.native-shell .lc-ov-kpi { justify-content: center; }
+/* The hosted app renders these two head pills as rounded-square buttons (small
+   corner radius), while this checkout's upstream stylesheet uses 999px and
+   turns them into tag-shaped capsules. Match the reference UI from the host. */
+.native-shell .lc-ov-settings,
+.native-shell .lc-ov-balance,
+.native-shell .lc-ov-update,
+.native-shell .lc-ov-folding { border-radius: 8px; }
+@container lc-head (max-width: 1000px) {
+  .native-shell .lc-head > .lc-card:first-child { flex: 1 1 100% !important; }
+  .native-shell .lc-head > .lc-col {
+    flex: 1 1 100% !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    /* Upstream separates the two stacked cards with margin-bottom:9px. When we
+       flip them to a side-by-side row on narrow screens that vertical margin
+       stops separating them, so restore the same 9px as a column gap. Without
+       this the plugin and ad cards sit flush (0px) while every other card pair
+       on the page keeps 9px — the "uneven gap" on narrow screens. */
+    gap: 9px !important;
+  }
+  /* flex-basis 0 (not 50%) so the 9px gap is shared without overflowing. */
+  .native-shell .lc-head > .lc-col > .lc-card { flex: 1 1 0 !important; margin-bottom: 0 !important; }
+}
+/* Help "?" in the stat chips (用户/编队/当前 Agent/子 Agent all share this one
+   class): a 14px rounded-square chip, mark centred both ways, shifted as a
+   WHOLE relative to the surrounding text. The user wants the entire box moved
+   up — not the glyph nudged inside a ::before (that variant was rejected).
+   Upstream's vertical-align:-4px pushed the box down; middle + relative top:-2px
+   puts the box centre on the text midline (-3px overshoots, -2px is exact).
+   The "?" is the native inline text, centred by the inline-flex box itself. */
+.native-shell .lc-stat-q {
+  box-sizing: border-box;
+  position: relative;
+  top: -2px;
+  display: inline-flex; flex: none;
+  align-items: center; justify-content: center;
+  width: 14px; height: 14px; min-width: 14px;
+  margin: 0 5px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 3px;
+  background: var(--dsw-alias-bg-layer-1);
+  font-size: 10px; line-height: 1; font-style: normal;
+  vertical-align: middle;
+  cursor: help;
+}
+
+/* Most card rows pair cards of nearly equal natural height, so keep them at
+   flex-start. Upstream's default `stretch` inflates the shorter card (e.g. the
+   command card with few/no rows) to the tallest sibling, which is exactly the
+   unexplained blank above/below the card bottom the user keeps seeing. Cards
+   hug their own content; bottoms then meet naturally at the row's baseline. */
+.native-shell .lc-cols:not(.lc-head) { align-items: flex-start; }
+
+/* Events + file cards hug their own content. NEVER stretch this row or give the
+   lists a fixed / flex-grown height: when a session has only a few rows, a tall
+   list leaves a dead blank band between the last row and the pager (the user
+   explicitly does not want to see that blank again). Each list is exactly as
+   tall as its rows (capped, then internally scrolling), so the pager always
+   sits right under the last row and no card carries filler whitespace. */
+.native-shell .lc-cols:has(.lc-events-card) { align-items: stretch !important; }
+.native-shell .lc-events-card,
+.native-shell .lc-fa-card { display: flex; flex-direction: column; min-height: 0; }
+.native-shell .lc-events-card .lc-events,
+.native-shell .lc-fa-card .lc-fa-list {
+  height: auto !important;
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  max-height: 560px !important;
+}
+/* Source fileCard.css reserves 69px for the file-card header at <=380px and
+   centres its wrapped rows. In this host the wrapped rows are taller than 69px,
+   so the title floats down and the card grows while the events card starts at
+   the normal title line. Let the header hug its rows, put both cards' chips on
+   the left edge, and take the saved height out of the (scrollable) file list so
+   the two cards end on the same baseline without dead filler space. */
+@container lc-card (max-width: 380px) {
+  .native-shell .lc-fa-card .lc-card-title {
+    min-height: 0 !important;
+    align-content: flex-start !important;
+  }
+  .native-shell .lc-fa-card .lc-fa-chips { margin-left: 0 !important; }
+  .native-shell .lc-fa-card .lc-fa-list { max-height: 499px !important; }
+}
+/* Empty states reuse upstream's `.lc-lane`, which forces a 320px-tall block
+   (516px for commands) regardless of content. With rows kept at flex-start,
+   that fixed lane becomes a big blank under "本会话没有执行过命令" — blank
+   inside the card, and a mismatched card bottom next to its sibling. Let the
+   empty note hug its text so the card ends right below the message. */
+.native-shell .lc-empty.lc-lane {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 34px 0 !important;
+}
+.native-shell .lc-cmd-card .lc-empty.lc-lane { padding: 60px 0 !important; }
+
+/* Context browser / timeline row: both columns hug their own cards, but the
+   browser's list viewport is a FIXED window. Expanding a category or changing
+   session can no longer grow the card and push the file card / events row out
+   of line. Long lists scroll inside the window and every dropdown list has its
+   own pager (see browserPagerTransform), so the window stays full without a
+   dead band. */
+.native-shell .lc-cols.lc-cols-main { align-items: flex-start !important; }
+.native-shell .lc-cols-main > .lc-col {
+  height: auto !important; max-height: none !important;
+  min-height: 0 !important; overflow: visible !important;
+}
+/* Keep the file list bounded so the browser + file column ends level with
+   the context + timeline column; the list scrolls inside its own cap. */
+.native-shell .lc-cols-main .lc-fa-card .lc-fa-list,
+.native-shell .lc-cols-main .lc-fa-card .lc-lane {
+  max-height: 245px !important;
+  overflow-y: auto !important;
+}
+.native-shell .lc-cols-main .lc-col-browser { max-height: none !important; overflow: visible !important; }
+.native-shell .lc-cols-main .lc-col-browser > .lc-card {
+  display: flex; flex-direction: column; min-height: 0 !important;
+  height: auto !important; max-height: none !important; overflow: visible !important;
+}
+.native-shell .lc-cols-main .lc-br-scroll {
+  flex: 0 0 auto !important;
+  height: var(--bdy-browser-window) !important;
+  min-height: var(--bdy-browser-window) !important;
+  max-height: var(--bdy-browser-window) !important;
+  display: block !important;
+  overflow-y: auto !important;
+  scrollbar-width: auto !important;
+}
+.native-shell .lc-cols-main .lc-br-cats {
+  flex: 0 0 auto !important;
+  justify-content: flex-start !important; gap: 4px !important;
+}
+/* Keep every category row on ONE line. Upstream switches .lc-br-cat-diff to a
+   two-row grid once the card is narrower than 430px (label on row 1, counts /
+   deltas / tokens on row 2) — that is the "jumped to the next line" the user
+   does not want. Force the normal single-line flex layout back at all widths,
+   drop display:contents on the groups, and let the label ellipsis absorb any
+   tight fit while the numbers/deltas stay put. */
+.native-shell .lc-br-cat-row.lc-br-cat-diff {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+}
+.native-shell .lc-br-cat-row.lc-br-cat-diff .lc-br-count-grp,
+.native-shell .lc-br-cat-row.lc-br-cat-diff .lc-br-tokens-grp {
+  display: inline-flex !important;
+}
+.native-shell .lc-br-cat-row.lc-br-cat-diff .lc-br-cat-label { flex: 0 1 auto; }
+
+@media (max-width: 900px) {
+  .native-bar { flex-wrap: wrap; gap: 8px; }
+  .native-brand { order: 1; }
+  .native-actions { order: 2; flex: 1 1 auto; }
+  .native-tabs { order: 3; flex: 1 0 100%; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .native-tabs::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 720px) {
+  /* 窄屏仍保留版本胶囊，仅收紧尺寸，避免版本号在截断态消失。 */
+  .native-sub { padding: 1px 6px; font-size: 10px; line-height: 14px; flex: 0 0 auto; }
+  .bdy-menu-wrap > .lc-dp-trigger { width: min(190px, 38vw); }
+  .native-select { max-width: 150px; }
+}
+@media (max-width: 860px) {
+  .bdy-modal-grid { grid-template-columns: 1fr; }
+}
+
+/* Long-list pagers reuse the source project's lc-ov-pager classes. Upstream
+   centres them; keep that centring inside .lc-cmd-main, and reserve the row's
+   height so the pager is never clipped by the card's height cap. */
+.native-shell .lc-cmd-card .bdy-list-pager {
+  flex: 0 0 auto !important;
+  min-height: 22px;
+  justify-content: center;
+  max-width: 100%;
+  overflow: visible !important;
+}
+.native-shell .bdy-list-pager .lc-ov-pager-n { white-space: nowrap; }
+
+/* Earlier experiments that tried content-height cards and hidden scrollbars
+   are superseded by the final geometry block at the end of this file. */
+
+/* Host dark theme makes the source semantic chip colours hard to tell apart
+   (red/orange/teal on near-black). Keep the labels and semantics, but give
+   each chip a slightly brighter foreground and a quiet tinted background. */
+.native-shell .lc-cmd-chip-failed,
+.native-shell .lc-cmd-chip-failed:hover { color: #ff9b9b; background: rgba(255, 92, 92, 0.12); }
+.native-shell .lc-cmd-chip-failed.lc-gran-on,
+.native-shell .lc-cmd-chip-failed.lc-gran-on:hover { color: #ffb4b4; background: rgba(255, 92, 92, 0.22); }
+.native-shell .lc-cmd-chip-slow,
+.native-shell .lc-cmd-chip-slow:hover { color: #ffc266; background: rgba(255, 170, 60, 0.12); }
+.native-shell .lc-cmd-chip-slow.lc-gran-on,
+.native-shell .lc-cmd-chip-slow.lc-gran-on:hover { color: #ffd79a; background: rgba(255, 170, 60, 0.22); }
+.native-shell .lc-cmd-chip-background,
+.native-shell .lc-cmd-chip-background:hover { color: #6fe0d0; background: rgba(60, 210, 190, 0.12); }
+.native-shell .lc-cmd-chip-background.lc-gran-on,
+.native-shell .lc-cmd-chip-background.lc-gran-on:hover { color: #9af0e5; background: rgba(60, 210, 190, 0.22); }
+
+/* Command card keeps upstream's capped height + inner scrolling at every
+   width. A previous narrow-screen rule removed the cap and the inner
+   scrollbars so the wheel would reach the page, but that made a single command
+   stretch the whole card into a screen-tall empty box. The user wants the
+   bounded window with its own scrollbar, so do NOT disable max-height here. */
+
+/* Keep upstream columns inside the host panel. Source rows rely on ellipsis;
+   the native iframe just needs to stop flex children from demanding a wider
+   intrinsic width than the card. */
+.native-shell .lc-root,
+.native-shell .lc-cols,
+.native-shell .lc-cols > *,
+.native-shell .lc-col,
+.native-shell .lc-card { max-width: 100%; min-width: 0; box-sizing: border-box; }
+.native-shell .lc-card-title,
+.native-shell .lc-card-title-text,
+.native-shell .lc-kinds { max-width: 100%; min-width: 0; }
+
+/* Long-list containers should keep vertical scrolling but never show the
+   native horizontal bar. Text is already truncated by the source UI. */
+.native-shell :is(.lc-events, .lc-fa-list, .lc-cmd-list, .bdy-menu-list) {
+  overflow-x: hidden !important;
+}
+.native-shell :is(.lc-fa-list, .lc-fa-slot, .lc-fa-item, .lc-fa-row, .lc-fa-ops, .lc-fa-op) {
+  max-width: 100%; min-width: 0; box-sizing: border-box;
+}
+.native-shell .lc-fa-row { flex-wrap: nowrap; }
+.native-shell .lc-fa-path { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.native-shell .lc-fa-path em { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.native-shell .lc-fa-file { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.native-shell .lc-fa-ops { overflow: hidden; }
+.native-shell .lc-fa-op { flex-wrap: nowrap; }
+.native-shell .lc-fa-op-tool {
+  flex: 0 1 auto; max-width: min(180px, 32%); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.native-shell .lc-fa-op-detail { flex: 1 1 0; }
+.native-shell .lc-fa-op-meta { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.native-shell .lc-fa-op-time { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* Upstream recom/pulse/card gradients, glow and hover shadows are kept intact
+   to match the source UI. Only the modal keeps a flat surface by design. */
+
+/* Feedback for source buttons that ask to open a workspace path; a standalone
+   page cannot launch the host file manager, so show the path inline. */
+.bdy-path-toast {
+  position: fixed; right: 20px; bottom: 20px; z-index: 500;
+  max-width: min(560px, calc(100vw - 40px)); padding: 9px 14px;
+  border: 1px solid var(--dsw-alias-border-l2); border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary);
+  font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; cursor: pointer;
+  box-shadow: none;
+}
+
+/* Current-context legend: keep Chinese category labels whole instead of
+   truncating them with an ellipsis inside upstream's 160px grid cells. */
+.native-shell .lc-legend { grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); column-gap: 18px; }
+.native-shell .lc-legend .lc-chip-label { overflow: visible; text-overflow: clip; white-space: nowrap; flex: 0 0 auto; }
+.native-shell .lc-legend .lc-chip-nums { margin-left: 4px; gap: 4px; }
+
+/* ---------------------------------------------------------------------------
+   源项目 a11y 修复（宿主层平移，upstream 保持字节不变）
+   来自 dsh-context main 2026-11-24 的孤立无障碍/交互修复。只加不改上游：
+   focus 环、触屏最小点击区、减弱动画、事件图标配色。字号 9→10 未平移，
+   因为它会改变已定稿的卡片几何，需单独评估。
+   --------------------------------------------------------------------------- */
+:is(.lc-ov-session, .lc-ov-tally, .lc-ov-chip, .lc-ov-pager-btn, .lc-fa-toggle, .lc-fa-file, .lc-fa-op, .lc-br-elem-row, .lc-cmd-toggle, .lc-cmd-time-link, .lc-cmd-attn-row, .lc-cmd-prog, .lc-brief-row-link, .lc-sl-row):focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-primary);
+  outline-offset: 1px;
+}
+@media (pointer: coarse) {
+  .lc-gran-btn { box-sizing: border-box; min-height: 24px; }
+  .lc-modal-close { box-sizing: border-box; min-height: 24px; }
+  .lc-ov-pager-btn { height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lc-cmd-st-run { animation: none; }
+}
+.lc-event-icon.lc-event-compaction { color: var(--dsw-alias-state-error-primary); }
+.lc-event-icon.lc-event-prune { color: var(--color-violet-500); }
+.lc-ledger-label .lc-pi-labelicon { color: var(--dsw-alias-label-secondary); }
+/* 5bf52d6：搜索框清除按钮补 24px 点击区（上一轮平移漏的第 4 处） */
+.lc-searchbox-x::after { content: ''; position: absolute; inset: -4.5px; border-radius: 50%; }
+/* 19bb84a：浅色主题下推荐文案加深，避免低对比度 */
+body:not([data-ds-dark-theme]) .lc-recom-promo { color: color-mix(in srgb, var(--lc-recom-accent) 78%, var(--dsw-alias-label-primary)); }
+/* 1f45d30（纯 CSS 部分）：里程碑角标锚到各自 flag，避免多个角标叠在容器角上 */
+.lc-ms-flag { position: relative; }
+.lc-ms-count { z-index: 1; }
+
+/* Shiki css-variables 主题 token 色板：upstream 命令/代码高亮 span 用
+   var(--shiki-*) 上色，DSH 宿主运行时注入这些变量；原生看板没有宿主主题包，
+   这里补一份等价标准配色（浅/深两套），让命令与代码块真实上色。 */
+body {
+  --shiki-foreground: #24292e;
+  --shiki-token-comment: #6a737d;
+  --shiki-token-constant: #005cc5;
+  --shiki-token-function: #6f42c1;
+  --shiki-token-keyword: #d73a49;
+  --shiki-token-punctuation: #24292e;
+  --shiki-token-string: #032f62;
+  --shiki-token-string-expression: #032f62;
+  --shiki-token-number: #005cc5;
+  --shiki-token-operator: #d73a49;
+  --shiki-token-variable: #e36209;
+  --shiki-token-parameter: #e36209;
+  --shiki-token-tag: #22863a;
+  --shiki-token-attribute-name: #6f42c1;
+  --shiki-token-property: #005cc5;
+}
+/* ---------------------------------------------------------------------------
+   Final card geometry (last rule wins over every experiment above).
+
+   One pager page is 50 rows, so every list keeps a fixed reserved viewport.
+   The viewport grows only to absorb height a sibling card forces on the same
+   row; it always scrolls internally with a slim theme-coloured scrollbar.
+   Pagers sit at the card bottom via margin-top:auto — no dead band under them.
+   All four pagers share the exact same markup and spacing.
+   --------------------------------------------------------------------------- */
+.native-shell {
+  --bdy-list-window: 220px;
+  --bdy-cmd-window: 220px;
+  --bdy-cmd-window-max: 300px;
+  --bdy-prog-window: 200px;
+}
+
+/* Non-head rows hug their own content: stretching a sparse events/command
+   list used to leave a dead blank band under the last row. The head rows are
+   excluded on purpose — their Token/duration cards are built on
+   `.lc-col-donut` with a flex:1 body, so stretching them makes both cards
+   share one height WITHIN their content (no blank above or below). Flipping
+   these rows between flex-end and flex-start only moved the 40px blank from
+   the top of the Token card to its bottom; stretch is the real fix. */
+.native-shell .lc-cols:not(.lc-head) { align-items: flex-start !important; }
+.native-shell .lc-cols:has(.lc-events-card) { align-items: stretch !important; }
+
+/* Events + files: hug a short page, cap a full page and scroll inside it. A
+   reserved min-height would turn a two-row page into a two-hundred-pixel blank
+   band; the cap is the only height rule that matters. */
+.native-shell .lc-events-card,
+.native-shell .lc-fa-card { display: flex !important; flex-direction: column !important; min-height: 0 !important; }
+.native-shell .lc-events-card .lc-events,
+.native-shell .lc-fa-card .lc-fa-list {
+  flex: 0 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: var(--bdy-list-window) !important;
+  overflow-y: auto !important;
+  scrollbar-width: auto !important;
+  margin-bottom: 6px !important;
+}
+
+/* The events card lacks the file card's extra control row, so an equal-height
+   row leaves a dead band between the last event and the pager. Give the event
+   list its own fixed window that fills the card and scrolls internally: the
+   pager sits directly under the rows, and both cards still end level. */
+.native-shell .lc-events-card .lc-events {
+  flex: 0 1 auto !important;
+  max-height: 256px !important;
+}
+.native-shell .lc-events-card .lc-lane {
+  flex: 0 1 auto !important;
+}
+
+/* Command card: both columns hug their own content so the pager always sits
+   directly under the last row. A full 50-row page is capped and scrolls in its
+   own viewport; no column is stretched to match an artificially tall sibling. */
+.native-shell .lc-cmd-card {
+  height: auto !important; max-height: none !important;
+  display: flex !important; flex-direction: column !important;
+}
+.native-shell .lc-cmd-card .lc-cmd-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  align-items: stretch !important;
+}
+/* Upstream gives every command row list a 120px floor even when the page has
+   fewer rows. That floor is what kept a 4-row page tall and left the pager
+   floating above a dead band. The list hugs its rows and only caps on a full
+   page; scrolling then stays inside the list. */
+.native-shell .lc-cmd-card .lc-cmd-list {
+  min-height: 0 !important;
+}
+.native-shell .lc-cmd-card .lc-cmd-main {
+  display: flex !important; flex-direction: column !important;
+  flex: 1 1 auto !important; min-height: 0 !important;
+}
+.native-shell .lc-cmd-card .lc-cmd-list {
+  flex: 1 1 auto !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  scrollbar-width: auto !important;
+  margin-bottom: 12px !important;
+}
+.native-shell .lc-cmd-card .lc-cmd-rail {
+  display: flex !important; flex-direction: column !important;
+  flex: 1 1 auto !important; min-height: 0 !important; align-self: stretch !important;
+}
+.native-shell .lc-cmd-card .lc-cmd-progs {
+  display: flex !important; flex-direction: column !important;
+  flex: 1 1 auto !important; min-height: 0 !important;
+}
+.native-shell .lc-cmd-card .lc-cmd-progs-list {
+  flex: 1 1 auto !important;
+  height: var(--bdy-prog-window) !important;
+  min-height: var(--bdy-prog-window) !important;
+  max-height: var(--bdy-prog-window) !important;
+  overflow-y: auto !important; scrollbar-width: auto !important;
+  margin-bottom: 12px !important;
+}
+/* Keep the command card TWO SIDED at any width. Upstream's
+   `@container lc-card (max-width:719px)` flips .lc-cmd-body to a single column
+   and the rail into a wrapping row, which is why the program list slid under
+   the commands. Override that breakpoint back to the source grid. */
+@container lc-card (max-width: 719px) {
+  .native-shell .lc-cmd-card .lc-cmd-body {
+    display: grid !important;
+    grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr) !important;
+  }
+  .native-shell .lc-cmd-card .lc-cmd-rail {
+    display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important;
+    gap: 12px !important;
+  }
+  .native-shell .lc-cmd-card .lc-cmd-rail-sec { flex: 0 0 auto !important; }
+  /* The source rule above stops every rail section from stretching. The
+     program section must keep stretching, otherwise its pager loses the
+     bottom pin and drifts out of line with the command pager. */
+  .native-shell .lc-cmd-card .lc-cmd-rail-sec.lc-cmd-progs { flex: 1 1 auto !important; }
+}
+/* ONE pager style for all four lists. The list keeps a 12px bottom margin so
+   the pager is never flush against the last row; the pager keeps 10px below it
+   so it never touches the card edge. margin-top:auto pins it to the bottom. */
+.native-shell .bdy-list-pager {
+  flex: 0 0 auto !important;
+  min-height: 22px !important;
+  margin: 0 0 10px !important;
+  justify-content: center !important;
+  width: 100% !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+}
+/* The command card's left rail is much narrower than the right column. Keep
+   the same pager markup on all four lists, but make it compact enough that the
+   chevrons are never pushed past the card edge and clipped. */
+.native-shell .bdy-list-pager .lc-ov-pager-btn { flex: 0 0 22px !important; width: 22px !important; }
+.native-shell .bdy-list-pager .lc-ov-pager-input { flex: 0 0 34px !important; width: 34px !important; }
+.native-shell .bdy-list-pager .lc-ov-pager-n {
+  min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important;
+}
+.native-shell :is(.lc-events-card, .lc-fa-card, .lc-cmd-card .lc-cmd-main, .lc-cmd-card .lc-cmd-progs) {
+  justify-content: flex-start !important;
+}
+.native-shell .lc-events-card > .bdy-list-pager,
+.native-shell .lc-fa-card > .bdy-list-pager,
+.native-shell .lc-cmd-card .lc-cmd-main > .bdy-list-pager,
+.native-shell .lc-cmd-card .lc-cmd-progs > .bdy-list-pager {
+  margin-top: auto !important;
+}
+
+/* NOTE: the old fixed-460px / flex-end duplicate block was removed here.
+   The single source of truth for this row is the section near the top of the
+   "final overrides" area. Keeping two blocks was the cause of the empty
+   bands that kept coming back after each fix. */
+
+/* The pager now lives INSIDE the expanded green category list (.lc-br-body),
+   one level deeper than the card root. Sticky keeps it pinned to the bottom of
+   the fixed-height scroll window while it is still a child of that list, so it
+   reads as belonging to the dropdown rather than floating below the card. */
+.native-shell .lc-br .bdy-list-pager {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 3 !important;
+  margin: 6px 0 0 !important;
+  padding: 5px 0 2px !important;
+  background: var(--dsw-alias-bg-layer-1) !important;
+  box-shadow: 0 -4px 8px -6px var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.2)) !important;
+}
+/* Flat/DNA mode has no .lc-br-body; its pager sits at the end of .lc-br-flat. */
+.native-shell .lc-br-flat > .bdy-list-pager { margin-top: 6px !important; }
+
+/* Overview session tiles: upstream gives every tile a 174px floor and pins
+   the optional last-user row with margin-top:auto. Our data has no last-user
+   row, so each tile stopped at ~133px and carried a 40px dead band at its
+   bottom. Let tiles hug their own content and stop the grid from stretching
+   shorter tiles to match a long title beside them. */
+.native-shell .lc-ov-grid { align-items: start !important; }
+.native-shell .lc-ov-grid > .lc-ov-session { min-height: 0 !important; height: auto !important; }
+.native-shell .lc-ov-session-preview { margin-top: 0 !important; }
+
+body[data-ds-dark-theme] {
+  --shiki-foreground: #e6edf3;
+  --shiki-token-comment: #8b949e;
+  --shiki-token-constant: #79c0ff;
+  --shiki-token-function: #d2a8ff;
+  --shiki-token-keyword: #ff7b72;
+  --shiki-token-punctuation: #e6edf3;
+  --shiki-token-string: #a5d6ff;
+  --shiki-token-string-expression: #a5d6ff;
+  --shiki-token-number: #79c0ff;
+  --shiki-token-operator: #ff7b72;
+  --shiki-token-variable: #ffa657;
+  --shiki-token-parameter: #ffa657;
+  --shiki-token-tag: #7ee787;
+  --shiki-token-attribute-name: #d2a8ff;
+  --shiki-token-property: #79c0ff;
+}
+

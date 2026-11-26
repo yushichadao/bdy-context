@@ -1,0 +1,19 @@
+node_modules/
+
+# 会话数据属于本机私有数据，采集时在本机生成，绝不进开源仓库。
+# sessions.js 是代码依赖的空运行时壳，保留；其余全部排除。
+app/data/live-index.json
+app/data/base-index.json
+app/data/sessions.json
+app/data/credits.json
+app/data/details/
+app/data/*.tmp-*
+
+# 构建产物：源码可构建，不提交 bundle（bundle 由本机 build 生成）。
+dist/web/assets/
+
+# 本机运行态文件：守护与服务的临时状态，不属于源码。
+.bdy-server.json
+.bdy-guard.pid
+.bdy-guard.log
+.bdy-stopped
