@@ -73,6 +73,31 @@ function sessionTimeTransform() {
   }
 }
 
+// Build-time only: the overview session list shows a relative label ("94 天前"
+// for a session that last ran 94 days ago). Across a multi-day session a bare
+// relative count hides the actual instant, so expose the real local date-time
+// as a hover tooltip without changing the visible relative label. Upstream
+// source is never written to.
+function overviewTimeTipTransform() {
+  return {
+    name: 'native-overview-time-tip-transform',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!String(id).replace(/\\/g, '/').endsWith('/upstream/client/components/overviewCard.tsx')) return null
+      let out = code
+      out = out.replace(
+        "import { fmt, fmtShare } from '../format'",
+        "import { fmt, fmtDateTime, fmtShare } from '../format'",
+      )
+      out = out.replace(
+        '<span className="lc-ov-session-time">{relativeTime(t, row.updatedAt, props.now)}</span>',
+        '<span className="lc-ov-session-time" title={fmtDateTime(row.updatedAt)}>{relativeTime(t, row.updatedAt, props.now)}</span>',
+      )
+      return out
+    },
+  }
+}
+
 // The timing strip's axis is the cumulative span duration, not wall time and
 // not the offset from the session's real first event. Upstream's tooltip used
 // fmtTime(s.start), which in this shell rendered "1d 16:55:44" against a bar
@@ -915,7 +940,7 @@ function columnFillTransform() {
 }
 
 export default defineConfig({
-  plugins: [identityTransform(), nativePopoverTransform(), agentJumpTransform(), sessionTimeTransform(), timingTipTransform(), formatTimezoneTransform(), eventIconTransform(), creditsTransform(), creditsTextTransform(), workbuddyRecomTransform(), pluginCardIdentityTransform(), promptSettingsRemovalTransform(), fleetLoadingStateTransform(), tokenSplitTransform(), timingOtherTipTransform(), wbContextBreakdownTransform(), commandPagerTransform(), listPagerTransform(), browserPagerTransform(), filePagerTransform(), noAutoOverviewTransform(), fullNodeTransform(), pagedWindowTransform(), columnFillTransform(), react(), tailwindcss()],
+  plugins: [identityTransform(), nativePopoverTransform(), agentJumpTransform(), sessionTimeTransform(), timingTipTransform(), overviewTimeTipTransform(), formatTimezoneTransform(), eventIconTransform(), creditsTransform(), creditsTextTransform(), workbuddyRecomTransform(), pluginCardIdentityTransform(), promptSettingsRemovalTransform(), fleetLoadingStateTransform(), tokenSplitTransform(), timingOtherTipTransform(), wbContextBreakdownTransform(), commandPagerTransform(), listPagerTransform(), browserPagerTransform(), filePagerTransform(), noAutoOverviewTransform(), fullNodeTransform(), pagedWindowTransform(), columnFillTransform(), react(), tailwindcss()],
   resolve: {
     alias: [
       { find: 'native-active-time', replacement: shim('activeTime.js') },
