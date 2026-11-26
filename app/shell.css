@@ -985,6 +985,25 @@ body {
 .native-shell .lc-ov-grid { align-items: stretch !important; }
 .native-shell .lc-ov-grid > * { height: auto !important; min-height: 0 !important; }
 
+/* Commands row is a single full-width card, so stretching its two inner
+   columns only inflates the short side and pins the pager far below the last
+   command with a dead band in between. Hug each column to its own rows and
+   seat the pager directly under them. A full 50-row page still caps and
+   scrolls inside the list, so no content is lost. */
+.native-shell .lc-cols:has(.lc-cmd-card) { align-items: flex-start !important; }
+.native-shell .lc-cmd-card,
+.native-shell .lc-cmd-card .lc-cmd-body { height: auto !important; max-height: none !important; }
+.native-shell .lc-cmd-card .lc-cmd-body { align-items: flex-start !important; }
+.native-shell .lc-cmd-card .lc-cmd-main,
+.native-shell .lc-cmd-card .lc-cmd-rail,
+.native-shell .lc-cmd-card .lc-cmd-progs {
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+.native-shell .lc-cmd-card .lc-cmd-main > .bdy-list-pager,
+.native-shell .lc-cmd-card .lc-cmd-progs > .bdy-list-pager { margin-top: 0 !important; }
+
 body[data-ds-dark-theme] {
   --shiki-foreground: #e6edf3;
   --shiki-token-comment: #8b949e;
