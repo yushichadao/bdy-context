@@ -314,7 +314,7 @@ function makeHandler() {
     collectState.lastError = ''
     const args = force ? [...collectArgs, '--full'] : collectArgs
     const child = spawn(process.execPath, [path.join(ROOT, 'bin/collect.mjs'), ...args], {
-      cwd: ROOT, stdio: ['ignore', 'ignore', 'pipe'], detached: false,
+      cwd: ROOT, stdio: ['ignore', 'ignore', 'pipe'], detached: false, windowsHide: true,
     })
     let timedOut = false
     // A child can be alive but wedged in one stage forever. Kill it when a
