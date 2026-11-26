@@ -102,6 +102,8 @@ function overviewTimeTipTransform() {
 // not the offset from the session's real first event. Upstream's tooltip used
 // fmtTime(s.start), which in this shell rendered "1d 16:55:44" against a bar
 // labelled 0..1h6m. Show the band's position on the SAME axis as the ticks.
+// The old "Nd" day prefix is gone everywhere; active time is one H:MM:SS clock
+// with an unbounded hour field (94 days -> "2271:29:15").
 function timingTipTransform() {
   return {
     name: 'native-timing-tip-transform',

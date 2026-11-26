@@ -8,7 +8,7 @@
 //
 //     2:56        -> 2 minutes 56 seconds into the session
 //     1:02:56     -> 1 hour 2 minutes 56 seconds in
-//     2d 3:04:05  -> a multi-day session
+//     2271:29:15  -> a 94-day session (hours keep counting, never wrap to days)
 //
 // Absolute wall-clock times that must stay real (session list dates, etc.) are
 // still handled by upstream's fmtTime/fmtDateTime, which we leave intact.
@@ -31,17 +31,18 @@ export function getActiveOrigin() {
 
 const pad = (n) => String(n).padStart(2, '0')
 
-// Active offset from the session origin, rendered as a compact stopwatch.
+// Active offset from the session origin as a single unbounded stopwatch:
+// H:MM:SS where H keeps growing across days (94 days -> "2271:29:15").
+// Days are never folded into a separate "Nd" prefix — the whole value stays
+// one time-like number so a reader can compare columns at a glance.
 export function fmtSessionTime(t) {
   if (!Number.isFinite(t) || t <= 0) return '—'
   if (activeOrigin > 0 && t >= activeOrigin) {
     const sec = Math.floor((t - activeOrigin) / 1000)
-    const days = Math.floor(sec / 86400)
-    const h = Math.floor((sec % 86400) / 3600)
+    const h = Math.floor(sec / 3600)
     const m = Math.floor((sec % 3600) / 60)
     const s = sec % 60
-    const clock = `${h}:${pad(m)}:${pad(s)}`
-    return days > 0 ? `${days}d ${clock}` : clock
+    return `${h}:${pad(m)}:${pad(s)}`
   }
   // No origin (e.g. a stray record before any request): fall back to a
   // timezone-correct wall clock rather than a bogus offset.
