@@ -45,7 +45,30 @@ function sessionTimeTransform() {
         const names = inside.split(',').map(s => s.trim()).filter(s => s && s !== 'fmtTime')
         return names.length ? `import { ${names.join(', ')} } from '../format'` : ''
       })
-      return "import { fmtSessionTime as fmtTime } from 'native-active-time'\n" + out
+      // Time columns show the session-relative offset (fmtTime shim). Expose
+      // the full real wall-clock instant as a hover tooltip so a reader can
+      // still tell the actual point in time. Apply only to standalone JSX
+      // time-column elements whose sole child is {fmtTime(expr)}; string
+      // concatenation sites are intentionally left alone.
+      const TITLE_CLASS = 'lc-event-time|lc-detail-time|lc-inspector-reply-time|lc-comms-time|lc-fa-time|lc-cmd-time'
+      const titleRe = new RegExp(
+        '<(span|time)(\\s+className="(?:' + TITLE_CLASS + ')"[^>]*?)>\\{fmtTime\\(([^}]+)\\)\\}</\\1>',
+        'g',
+      )
+      out = out.replace(titleRe, (m, tag, attrs, expr) =>
+        `<${tag}${attrs} title={fmtWallDateTime(${expr})}>{fmtTime(${expr})}</${tag}>`)
+      // Mixed-content time columns: an adjacent stamp label precedes the time.
+      // Wrap just the fmtTime(expr) call in a titled span, leaving the prefix.
+      out = out.replace(
+        /(\{\s*stamp !== null \?[^\n]*?:\s*''\s*\})\{fmtTime\(([^}]+)\)\}/g,
+        (m, prefix, expr) => `${prefix}<span title={fmtWallDateTime(${expr})}>{fmtTime(${expr})}</span>`,
+      )
+      // browser metadata time: <span>{fmtTime(...)}</span> without a named class.
+      out = out.replace(
+        /<span>\{fmtTime\(([^}]+)\)\}<\/span>/g,
+        (m, expr) => `<span title={fmtWallDateTime(${expr})}>{fmtTime(${expr})}</span>`,
+      )
+      return "import { fmtSessionTime as fmtTime, fmtWallDateTime } from 'native-active-time'\n" + out
     },
   }
 }

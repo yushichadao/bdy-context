@@ -157,7 +157,13 @@ export function makeEventList(kit: ViewKit): (props: EventListProps) => ReactEle
   const labelClass = 'lc-event-label flex-1 @max-[380px]/lc-card:basis-[calc(100%-92px)]'
   return function EventList(props: EventListProps): ReactElement {
     const rootRef = useRef<HTMLDivElement | null>(null)
-    const sorted = useMemo(() => props.events.slice().reverse(), [props.events])
+    // Newest event first. Sort by the real timestamp rather than trusting the
+    // source array order: merged sub-agent events can carry out-of-order seq.
+    const timeOf = (v: unknown): number => typeof v === 'number' && Number.isFinite(v) ? v : 0
+    const sorted = useMemo(
+      () => props.events.slice().sort((a, b) => (timeOf(b.time) - timeOf(a.time)) || ((b.seq ?? 0) - (a.seq ?? 0))),
+      [props.events],
+    )
     const getKey = useCallback((index: number): string => {
       const ev = sorted[index]
       return String(ev.seq) + ':' + String(ev.ord ?? '') + ':' + ev.kind
