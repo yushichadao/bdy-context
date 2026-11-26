@@ -1591,8 +1591,6 @@ function Shell() {
         })
         return true
       }
-      let decoded = rawAddress
-      try { decoded = decodeURIComponent(rawAddress) } catch {}
       // Upstream routes media suffixes through the in-page media URL. Resolve
       // the original path from that URL and use the same system opener.
       if (rawAddress.startsWith('/api/dsh-context/media?')) {
@@ -1604,13 +1602,22 @@ function Shell() {
       // DSH used to open these in its right sidebar; the standalone shell has
       // no such surface. Ask the loopback host to hand the path to the OS
       // default application instead of silently returning false.
-      if (/^[A-Za-z]:[\\/]|^\\\\|^[\\/]/.test(rawAddress) || decoded.includes('attachment?')) {
+      //
+      // fileAddressFor() already stores the path as encodeURIComponent(path).
+      // Let searchParams decode that ONE layer. Never decodeURIComponent the
+      // whole address first: a literal '&' in a filename (%26) would turn into
+      // a real separator and truncate the path, so .md files under folders
+      // like `a&b` silently failed to open.
+      if (rawAddress.includes('attachment?') || /^[A-Za-z]:[\\/]|^\\\\/.test(rawAddress)) {
         let file = rawAddress
-        if (decoded.includes('attachment?')) {
-          try { file = new URL(decoded, window.location.href).searchParams.get('path') || '' } catch {}
+        if (rawAddress.includes('attachment?')) {
+          try { file = new URL(rawAddress, window.location.href).searchParams.get('path') || '' } catch {}
         }
         if (file !== '') return openLocal(file)
       }
+      // Subagent/session addresses are encoded whole; decode exactly once here.
+      let decoded = rawAddress
+      try { decoded = decodeURIComponent(rawAddress) } catch {}
       const match = /subagentchat\/session\/([^?]+)/.exec(decoded) || /agent-[0-9a-f]{8}/i.exec(decoded)
       if (!match) return false
       const childId = match[1]
