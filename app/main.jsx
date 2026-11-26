@@ -887,21 +887,29 @@ const ContextView = makeContextView(ctx, kit, settings, heads)
 const FleetView = makeFleetView(ctx, kit, heads)
 const OverviewPanel = makeOverviewPanel(ctx, kit, settings)
 
-// Active-time origin: the first real event of the currently rendered session.
-// Every in-session time column renders as the offset from this instant, so a
-// session spanning days shows "2:56" instead of a meaningless wall clock.
-// The upstream real-clock formatter is left untouched for overview/list dates.
-function activeOriginOf(session) {
-  const requests = Array.isArray(session?.requests) ? session.requests : []
-  if (requests.length && Number.isFinite(requests[0].time)) return requests[0].time
-  const nodes = Array.isArray(session?.nodes) ? session.nodes : []
-  for (const n of nodes) if (Number.isFinite(n?.time) && n.time > 0) return n.time
-  if (Number.isFinite(session?.firstTime) && session.firstTime > 0) return session.firstTime
-  return 0
+// Active-time timeline: every real event timestamp of the current session.
+// The shim sums the gaps between consecutive events and skips any idle gap
+// over 30 minutes, so a session resumed days later shows only the time actually
+// spent working. The full timeline is needed here — the shim cannot infer idle
+// gaps from a single origin. The upstream real-clock formatter is left untouched.
+//
+// Some records carry a bogus 1970 epoch (a step with no real timestamp). Filter
+// those out or they would look like a multi-decade idle gap and skew the origin.
+function activeTimelineOf(session) {
+  const ts = []
+  const add = (v) => {
+    if (Number.isFinite(v) && v > 946684800000 && v < 8.64e15) ts.push(v) // 2000-01-01 floor
+  }
+  for (const r of (Array.isArray(session?.requests) ? session.requests : [])) add(r?.time)
+  for (const e of (Array.isArray(session?.events) ? session.events : [])) add(e?.time)
+  for (const n of (Array.isArray(session?.nodes) ? session.nodes : [])) add(n?.time)
+  add(session?.firstTime)
+  add(session?.lastTime)
+  return ts
 }
 
 function mergedSessionOf(session) {
-  setActiveOrigin(activeOriginOf(session))
+  setActiveOrigin(0, activeTimelineOf(session))
   return buildMergedSession(session)
 }
 

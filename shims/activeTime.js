@@ -3,12 +3,18 @@
 // Upstream fmtTime() renders a wall-clock HH:mm:ss from an absolute epoch
 // timestamp. WorkBuddy / CodeBuddy sessions commonly span days or weeks, so a
 // bare clock time ("07:35:21") is ambiguous and is not the time the user
-// actually spent in the conversation. The native shell instead shows the
-// offset from the session's first real event (active origin):
+// actually spent in the conversation. The native shell instead shows a stopwatch
+// of ACTIVE time: the sum of gaps between real events, with idle gaps dropped.
 //
-//     2:56        -> 2 minutes 56 seconds into the session
-//     1:02:56     -> 1 hour 2 minutes 56 seconds in
-//     2271:29:15  -> a 94-day session (hours keep counting, never wrap to days)
+//     0:02:56   -> 2 minutes 56 seconds of active work in the session
+//     1:02:56   -> 1 hour 2 minutes 56 seconds of active work
+//     2:05:04   -> a session that ran on 8/6 and 8/14 then resumed 11/9;
+//                  the 7.5-day and 87-day idle gaps are NOT counted
+//
+// A gap longer than IDLE_GAP_MS (30 min) is treated as "user left the desk":
+// neither the gap nor anything inside it advances the stopwatch. The real
+// instant of any row is still available in its hover tooltip (fmtWallDateTime),
+// so nothing about wall-clock truth is lost — only the relative number changes.
 //
 // Absolute wall-clock times that must stay real (session list dates, etc.) are
 // still handled by upstream's fmtTime/fmtDateTime, which we leave intact.
@@ -19,10 +25,30 @@
 // this module honours the detected system timezone explicitly, so a machine in
 // a non-UTC zone never sees a shifted clock.
 
-let activeOrigin = 0
+const IDLE_GAP_MS = 30 * 60 * 1000
+const VALID_MAX = 8.64e15
 
-export function setActiveOrigin(t) {
-  activeOrigin = Number.isFinite(t) && t > 0 && t < 8.64e15 ? t : 0
+let activeOrigin = 0
+let anchors = []      // ascending, de-duplicated event timestamps
+let prefixMs = []     // prefixMs[i] = active ms elapsed at anchors[i]
+
+// t is a hint for the session origin; timeline is the full set of real event
+// timestamps. Every gap between consecutive anchors that is <= IDLE_GAP_MS
+// counts as active time; longer gaps are skipped entirely.
+export function setActiveOrigin(t, timeline) {
+  const valid = (x) => Number.isFinite(x) && x > 0 && x < VALID_MAX
+  const src = Array.isArray(timeline) && timeline.length ? timeline : (valid(t) ? [t] : [])
+  anchors = [...new Set(src.filter(valid))].sort((a, b) => a - b)
+  prefixMs = []
+  let acc = 0
+  for (let i = 0; i < anchors.length; i++) {
+    if (i > 0) {
+      const gap = anchors[i] - anchors[i - 1]
+      if (gap <= IDLE_GAP_MS) acc += gap
+    }
+    prefixMs[i] = acc
+  }
+  activeOrigin = anchors.length ? anchors[0] : 0
 }
 
 export function getActiveOrigin() {
@@ -31,14 +57,33 @@ export function getActiveOrigin() {
 
 const pad = (n) => String(n).padStart(2, '0')
 
-// Active offset from the session origin as a single unbounded stopwatch:
-// H:MM:SS where H keeps growing across days (94 days -> "2271:29:15").
-// Days are never folded into a separate "Nd" prefix — the whole value stays
-// one time-like number so a reader can compare columns at a glance.
+// Upper bound: number of anchors <= t.
+function upperBound(t) {
+  let lo = 0
+  let hi = anchors.length
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1
+    if (anchors[mid] <= t) lo = mid + 1
+    else hi = mid
+  }
+  return lo
+}
+
+// Active offset from session origin as a single unbounded stopwatch:
+// H:MM:SS where H keeps growing across days. Idle gaps never advance it.
 export function fmtSessionTime(t) {
   if (!Number.isFinite(t) || t <= 0) return '—'
   if (activeOrigin > 0 && t >= activeOrigin) {
-    const sec = Math.floor((t - activeOrigin) / 1000)
+    let ms = 0
+    const n = upperBound(t) - 1
+    if (n >= 0) {
+      ms = prefixMs[n]
+      if (n < anchors.length - 1) {
+        const gap = anchors[n + 1] - anchors[n]
+        if (gap <= IDLE_GAP_MS) ms += t - anchors[n]
+      }
+    }
+    const sec = Math.floor(ms / 1000)
     const h = Math.floor(sec / 3600)
     const m = Math.floor((sec % 3600) / 60)
     const s = sec % 60
