@@ -105,6 +105,11 @@ body {
 
 /* Session dropdown built from the source project's lc-dp-* classes. */
 .bdy-menu-wrap { position: relative; z-index: 420; flex: 0 1 auto; min-width: 0; }
+/* A wrap creates its own stacking context (z-index:420). Without lifting the
+   open one, the next row's wrap paints over this row's panel because both sit
+   at the same level in DOM order — the language button then covers the theme
+   dropdown. Raise the whole context, not just the panel, while it is open. */
+.bdy-menu-wrap.bdy-menu-open { z-index: 620; }
 .bdy-menu-wrap > .lc-dp-trigger {
   width: min(240px, 28vw); max-width: 100%; justify-content: space-between;
 }

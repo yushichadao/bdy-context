@@ -87,7 +87,10 @@ export function NativeMenu({ open, onClose, items = [], selectedId, onSelect, al
 
   return h('div', {
     ref: wrapRef,
-    className: 'bdy-menu-wrap' + (className ? ' ' + className : ''),
+    // Lift the whole stacking context while open. Each wrap has its own
+    // z-index, so a later row's trigger would otherwise paint over this
+    // row's panel (e.g. the language button covering the theme menu).
+    className: 'bdy-menu-wrap' + (open ? ' bdy-menu-open' : '') + (className ? ' ' + className : ''),
   },
     anchor,
     open
