@@ -459,7 +459,7 @@ function makeHandler() {
           // click. Only genuinely absent paths are reported as missing.
           if (statError || !(stat.isFile() || stat.isDirectory())) { send({ ok: false, reason: 'missing' }); return }
           try {
-            openWithSystemApp([file])
+            openPathAdaptive(file, stat)
             send({ ok: true })
           } catch {
             send({ ok: false, reason: 'spawn-failed' })
@@ -717,6 +717,47 @@ function openWithSystemApp(args) {
   }
   child.on('error', () => {})
   child.unref()
+}
+
+// explorer.exe opens folders and OS-associated binaries fine, but for text
+// suffixes with no registered handler (.md/.ts/.jsx/... on a stock Windows)
+// it only shows a "choose an app" dialog that never surfaces from the service
+// process — the click looks dead. Probe the content instead: plain text goes
+// to Notepad (any suffix), real binaries keep the OS default application.
+function looksLikeText(file) {
+  let fd
+  try {
+    fd = fs.openSync(file, 'r')
+    const buf = Buffer.alloc(8192)
+    const n = fs.readSync(fd, buf, 0, buf.length, 0)
+    const slice = buf.subarray(0, n)
+    if (slice.includes(0)) return false
+    for (const b of slice) {
+      // Allow tab/CR/LF and printable bytes; reject other control bytes.
+      if (b === 9 || b === 10 || b === 13 || (b >= 32 && b !== 127)) continue
+      return false
+    }
+    return true
+  } catch {
+    return false
+  } finally {
+    if (fd !== undefined) { try { fs.closeSync(fd) } catch {} }
+  }
+}
+
+function openPathAdaptive(file, stat) {
+  if (stat.isDirectory() || !looksLikeText(file)) {
+    openWithSystemApp([file])
+    return
+  }
+  let child
+  try {
+    child = spawn('notepad.exe', [file], { stdio: 'ignore', detached: true, shell: false })
+    child.on('error', () => openWithSystemApp([file]))
+    child.unref()
+  } catch {
+    openWithSystemApp([file])
+  }
 }
 
 // Roots a workspace file may legitimately live under. Same policy as the
