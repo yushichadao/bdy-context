@@ -11,7 +11,10 @@ import { fileURLToPath } from 'node:url'
 import { spawn, spawnSync } from 'node:child_process'
 import { readContextUsage } from './lib/contextUsage.mjs'
 import { loadCredits, readLocalUsage } from './lib/credits.mjs'
-import { installAutostart, uninstallAutostart, autostartStatus, autostartPath } from './lib/autostart.mjs'
+import {
+  installAutostart, uninstallAutostart, autostartStatus, autostartPath,
+  installScheduledTask, uninstallScheduledTask, scheduledTaskStatus, scheduledTaskName,
+} from './lib/autostart.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const HOME = process.env.USERPROFILE || process.env.HOME || ''
@@ -444,12 +447,17 @@ function makeHandler() {
             .end(JSON.stringify(payload))
         }
         if (!target) { send({ ok: false, reason: 'empty' }); return }
+        // The dashboard only runs on loopback and a click is an explicit user
+        // action. Restricting to a few workspace roots made legitimate files
+        // such as C:\Windows\System32\drivers\etc\hosts silently unopenable,
+        // so allow any absolute local path and let the OS decide the app.
+        if (!path.isAbsolute(target)) { send({ ok: false, reason: 'relative' }); return }
         const file = path.resolve(target)
-        const roots = allowedWorkspaceRoots()
-        const allowed = roots.some((root) => file === root || file.startsWith(root + path.sep))
-        if (!allowed) { send({ ok: false, reason: 'forbidden' }); return }
         fs.stat(file, (statError, stat) => {
-          if (statError || !stat.isFile()) { send({ ok: false, reason: 'missing' }); return }
+          // Any extension is handed to the OS default application. Directories
+          // are valid targets too (Explorer), so a folder link is not a dead
+          // click. Only genuinely absent paths are reported as missing.
+          if (statError || !(stat.isFile() || stat.isDirectory())) { send({ ok: false, reason: 'missing' }); return }
           try {
             openWithSystemApp([file])
             send({ ok: true })
@@ -907,12 +915,14 @@ async function install() {
   }
   await deprecateLegacy()
 
-  // Keepalive is part of the skill, not a separate installer: register the
-  // logon launcher from the installed copy so restarting Windows brings the
-  // dashboard back without the user having to open it again.
-  const auto = installAutostart()
-  if (auto.ok) installed.push(auto.path)
-  else process.stdout.write('登录自启未注册（' + auto.reason + '）；看板仍可手动打开。\n')
+  // Keepalive runs as a Windows scheduled task, held by the Task Scheduler
+  // service rather than by any terminal/AI session. Retire the older Startup
+  // launcher so the two mechanisms never stack duplicate guards.
+  const task = installScheduledTask()
+  if (task.ok) installed.push(task.path)
+  else process.stdout.write('计划任务未注册（' + task.reason + '）；看板仍可手动打开。\n')
+  const legacy = autostartStatus()
+  if (legacy.installed && legacy.valid) uninstallAutostart()
 
   process.stdout.write('已安装：\n' + installed.map((p) => '  ' + p).join('\n') + '\n')
 }
@@ -932,9 +942,12 @@ async function uninstall() {
     } catch {}
   }
 
-  // Stop the live service and its detached guard first, then remove the logon
-  // launcher. No CMD, no schtasks — the skill owns everything it creates.
+  // Stop the live service and its detached guard first, then remove both the
+  // scheduled task and any legacy Startup launcher. The skill owns everything
+  // it creates and removes only its own artefacts.
   stopDaemon()
+  const task = uninstallScheduledTask()
+  if (task.ok && task.removed) removed.push(task.path)
   const auto = uninstallAutostart()
   if (auto.ok && auto.removed) removed.push(auto.path)
 
@@ -972,29 +985,35 @@ async function uninstall() {
   process.stdout.write('已清理：\n' + (removed.length ? removed.map((p) => '  ' + p).join('\n') : '  （无可清理项）') + '\n')
 }
 
-// Explicit keepalive control, independent of install/uninstall. `on` registers
-// the logon launcher and immediately starts the resident guard; `off` removes
-// the launcher and stops everything. `status` is safe for scripts to call.
+// Keepalive control. `on` registers a Windows scheduled task that Task
+// Scheduler holds (never tied to this chat session), retires the old Startup
+// launcher, and runs the guard immediately. `off` removes both and stops the
+// service. `status` is safe for scripts to call.
 async function keepalive() {
   const action = process.argv[3] || 'status'
   if (action === 'on' || action === 'enable') {
-    const result = installAutostart()
+    const result = installScheduledTask()
     if (!result.ok) {
-      process.stderr.write('登录自启注册失败：' + result.reason + '\n')
+      process.stderr.write('计划任务注册失败：' + result.reason + '\n')
       process.exitCode = 1
       return
     }
-    ensureGuard()
-    process.stdout.write('保活已开启：' + result.path + '\n')
+    const legacy = autostartStatus()
+    if (legacy.installed && legacy.valid) uninstallAutostart()
+    // Do not spawn a guard from this process: the scheduled task was already
+    // run by Task Scheduler, which owns the process beyond this session.
+    process.stdout.write('保活已开启：计划任务 ' + scheduledTaskName() + '（' + result.path + '）\n')
     return
   }
   if (action === 'off' || action === 'disable') {
     stopDaemon()
-    const result = uninstallAutostart()
-    process.stdout.write('保活已关闭：' + (result.path || '（无启动项）') + '\n')
+    const task = uninstallScheduledTask()
+    const legacy = uninstallAutostart()
+    process.stdout.write('保活已关闭：' + (task.ok ? '计划任务 ' + scheduledTaskName() : legacy.path || '（无启动项）') + '\n')
     return
   }
-  const status = autostartStatus()
+  const task = scheduledTaskStatus()
+  const legacy = autostartStatus()
   const guardFile = path.join(ROOT, '.bdy-guard.pid')
   let guardPid = 0
   try { guardPid = Number(fs.readFileSync(guardFile, 'utf8').trim()) } catch {}
@@ -1002,8 +1021,10 @@ async function keepalive() {
   const state = readState()
   const serviceAlive = state && isAlive(state.pid) ? await ping(state.port || DEFAULT_PORT) : false
   process.stdout.write(JSON.stringify({
-    autostart: status.installed ? (status.valid ? 'valid' : 'stale') : 'off',
-    autostartPath: status.path || autostartPath(),
+    scheduledTask: task.installed ? task.status : 'off',
+    scheduledTaskName: scheduledTaskName(),
+    autostart: legacy.installed ? (legacy.valid ? 'legacy' : 'stale') : 'off',
+    autostartPath: legacy.path || autostartPath(),
     guard: guardAlive ? 'running' : 'stopped',
     guardPid: guardAlive ? guardPid : 0,
     service: serviceAlive ? 'running' : 'stopped',

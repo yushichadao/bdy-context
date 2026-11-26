@@ -3,9 +3,11 @@
 // 这是本项目唯一会写到 skill 目录之外的文件，由 install / uninstall 成对
 // 管理。用户从宿主 UI 直接删除 skill 时，启动器下次登录会自删，仍在运行的
 // guard 也会清掉它；两条路径都不留残留。
-// 计划任务的每分钟检查由 guard --loop 自身承担，不依赖外部调度器。
+// 常驻保活改用 Windows 计划任务（登录触发），由系统服务拉起 guard --loop，
+// 不依附于任何 AI 会话；每分钟健康检查仍由 guard --loop 自己负责。
 import fs from 'node:fs'
 import path from 'node:path'
+import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -86,5 +88,87 @@ export function autostartStatus() {
     return { installed: true, valid: body.includes(guard) && body.includes(marker), path: file }
   } catch {
     return { installed: false, valid: false, path: file }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Windows 计划任务：登录时由 Task Scheduler 服务启动常驻 guard。
+// 由系统服务持有，不随某个终端/AI 会话退出而被回收；用 wscript 包装启动，
+// 完全不显示 node.exe 控制台窗口。
+// ---------------------------------------------------------------------------
+const TASK_NAME = 'bdy-context-keepalive'
+const VBS_PATH = path.join(ROOT, 'bin', 'keepalive.vbs')
+const WSCRIPT = path.join(process.env.WINDIR || 'C:\\Windows', 'System32', 'wscript.exe')
+
+export function scheduledTaskName() { return TASK_NAME }
+
+function writeLauncherVbs() {
+  const node = process.execPath
+  const guard = path.join(ROOT, 'bin', 'guard.mjs')
+  const q = (p) => String(p).replace(/"/g, '""')
+  const body = [
+    'option explicit',
+    'dim sh, nodePath, guardPath',
+    `nodePath = "${q(node)}"`,
+    `guardPath = "${q(guard)}"`,
+    'set sh = createobject("WScript.Shell")',
+    'sh.Run """" & nodePath & """ """ & guardPath & """ --loop", 0, false',
+    '',
+  ].join('\r\n')
+  fs.writeFileSync(VBS_PATH, body, 'utf8')
+  return VBS_PATH
+}
+
+function schtasks(args) {
+  const result = spawnSync('schtasks.exe', args, { encoding: 'utf8', windowsHide: true })
+  return {
+    ok: result.status === 0,
+    output: String(result.stdout || '') + String(result.stderr || ''),
+  }
+}
+
+export function installScheduledTask() {
+  if (process.platform !== 'win32') {
+    return { ok: false, reason: 'unsupported-platform', path: '' }
+  }
+  try {
+    const vbs = writeLauncherVbs()
+    const created = schtasks([
+      '/Create', '/TN', TASK_NAME,
+      '/TR', `"${WSCRIPT}" "${vbs}"`,
+      '/SC', 'ONLOGON', '/F',
+    ])
+    if (!created.ok) {
+      return { ok: false, reason: created.output.trim(), path: vbs }
+    }
+    // 立即运行一次：由计划任务服务持有进程，不挂在本次会话的进程树上。
+    schtasks(['/Run', '/TN', TASK_NAME])
+    return { ok: true, path: vbs, output: created.output.trim() }
+  } catch (error) {
+    return { ok: false, reason: String(error && error.message || error), path: VBS_PATH }
+  }
+}
+
+export function uninstallScheduledTask() {
+  if (process.platform !== 'win32') return { ok: true, removed: false, path: VBS_PATH }
+  const result = schtasks(['/Delete', '/TN', TASK_NAME, '/F'])
+  let vbsRemoved = false
+  try {
+    if (fs.existsSync(VBS_PATH)) { fs.unlinkSync(VBS_PATH); vbsRemoved = true }
+  } catch {}
+  return { ok: result.ok, removed: vbsRemoved, path: VBS_PATH, output: result.output.trim() }
+}
+
+export function scheduledTaskStatus() {
+  if (process.platform !== 'win32') {
+    return { installed: false, status: 'unsupported-platform', path: VBS_PATH }
+  }
+  const result = schtasks(['/Query', '/TN', TASK_NAME, '/FO', 'LIST', '/V'])
+  const text = result.output
+  const state = /(?:Status|状态)\s*:\s*(\S+)/i.exec(text)
+  return {
+    installed: result.ok,
+    status: result.ok ? (state ? state[1] : 'ready') : 'off',
+    path: VBS_PATH,
   }
 }

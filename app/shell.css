@@ -901,6 +901,90 @@ body {
 .native-shell .lc-ov-grid > .lc-ov-session { min-height: 0 !important; height: auto !important; }
 .native-shell .lc-ov-session-preview { margin-top: 0 !important; }
 
+/* ---------------------------------------------------------------------------
+   Row geometry v2 — equal-height cards, bottom-pinned pagers, pure CSS resize.
+   The earlier hug-content pass left neighbouring card bottoms a few pixels
+   apart and needed a JS measuring loop that fought ResizeObserver on resize.
+   Stretch the row, let the scrolling viewport flex-fill, and pin the pager.
+   --------------------------------------------------------------------------- */
+.native-shell .lc-cols,
+.native-shell .lc-cols:not(.lc-head),
+.native-shell .lc-cols.lc-cols-main,
+.native-shell .lc-cols:has(.lc-events-card) {
+  align-items: stretch !important;
+}
+.native-shell .lc-cols > .lc-col,
+.native-shell .lc-cols-main > .lc-col {
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+.native-shell .lc-cols > .lc-col > .lc-card,
+.native-shell .lc-cols-main .lc-col-browser > .lc-card {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+.native-shell :is(.lc-events-card, .lc-fa-card, .lc-cmd-card,
+                 .lc-cmd-card .lc-cmd-main, .lc-cmd-card .lc-cmd-rail,
+                 .lc-cmd-card .lc-cmd-progs, .lc-cols-main .lc-br) {
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+/* Fixed scroll windows: each list scrolls inside its own viewport, so a
+   full page never stretches the card. Stretch only equalises sibling cards;
+   it must not be allowed to expand the content itself. */
+.native-shell :is(.lc-events-card .lc-events, .lc-fa-card .lc-fa-list) {
+  flex: 0 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: var(--bdy-list-window) !important;
+  overflow-y: auto !important;
+}
+.native-shell .lc-cmd-card .lc-cmd-list {
+  flex: 0 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: var(--bdy-cmd-window) !important;
+  overflow-y: auto !important;
+}
+.native-shell .lc-cmd-card .lc-cmd-progs-list {
+  flex: 0 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: var(--bdy-prog-window) !important;
+  overflow-y: auto !important;
+}
+.native-shell .lc-cols-main .lc-br-scroll {
+  flex: 0 1 auto !important;
+  height: var(--bdy-browser-window) !important;
+  min-height: 0 !important;
+  max-height: var(--bdy-browser-window) !important;
+  overflow-y: auto !important;
+}
+.native-shell .bdy-list-pager { margin-top: auto !important; }
+
+/* Selecting a timeline bar expands the request detail (.lc-detail). Without a
+   cap that detail grows the timeline card, and the bottom-alignment pass then
+   drags the browser card up with it, leaving a large empty band. Keep the
+   detail in its own scroll window so both cards stay at a sane height. */
+.native-shell [data-lc-timeline] .lc-detail {
+  max-height: 168px !important;
+  overflow-y: auto !important;
+  scrollbar-width: auto !important;
+}
+
+.native-shell .lc-ov-grid { align-items: stretch !important; }
+.native-shell .lc-ov-grid > * { height: auto !important; min-height: 0 !important; }
+
 body[data-ds-dark-theme] {
   --shiki-foreground: #e6edf3;
   --shiki-token-comment: #8b949e;

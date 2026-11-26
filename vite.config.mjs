@@ -975,8 +975,24 @@ function columnFillTransform() {
             ref={browserRef}
             className="lc-col lc-col-browser flex-1 min-w-[min(360px,100%)]"
           >{browserMounted ? browserCard : <Skeletons.Browser />}</div>`
-      if (!code.includes(oldBrowser)) return null
-      return code.replace(oldBrowser, newBrowser)
+      let out = code
+      if (out.includes(oldBrowser)) out = out.replace(oldBrowser, newBrowser)
+      // The browser cap is no longer applied as an inline maxHeight: card
+      // bottoms are aligned by CSS stretch. Keep the upstream code untouched
+      // on disk, but drop the resize observer here — it only re-measured rows
+      // and re-rendered the whole browser card on every window resize.
+      const oldObserver = `    useEffect(() => {
+      const col = leftColRef.current
+      if (col === null || typeof ResizeObserver !== 'function') return
+      const observer = new ResizeObserver(syncBrowserCap)
+      observer.observe(col)
+      for (const el of col.querySelectorAll(':scope > .lc-card')) observer.observe(el)
+      return () => { observer.disconnect() }
+    }, [sidebarVisible, syncBrowserCap])`
+      const newObserver = `    // Native shell aligns the row with CSS stretch; the upstream measuring
+    // observer is removed at build time to keep window resizing immediate.`
+      if (out.includes(oldObserver)) out = out.replace(oldObserver, newObserver)
+      return out === code ? null : out
     },
   }
 }

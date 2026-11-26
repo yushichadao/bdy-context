@@ -1,8 +1,9 @@
-// bdy-context 保活巡检。完全用 Node 实现，不调用 CMD、不依赖系统计划任务。
+// bdy-context 保活巡检。巡检逻辑完全用 Node 实现，不调用 CMD。
 //   node guard.mjs --loop        常驻巡检，每分钟检查一次服务
 //   node guard.mjs [port]        单次检查，给外部调度器或启动器备用
-// 登录自启由 skill 自带的启动项拉起本文件的 --loop 模式；服务被强杀后自动
-// 拉起 detached daemon。stop 写入的 .bdy-stopped 会让巡检静默，尊重用户停止。
+// 登录触发由 Windows 计划任务（wscript 隐藏窗口）拉起本文件的 --loop 模式，
+// 进程由系统服务持有，不依附于任何终端或 AI 会话；服务被强杀后自动拉起
+// detached daemon。stop 写入的 .bdy-stopped 会让巡检静默，尊重用户停止。
 
 import fs from 'node:fs'
 import http from 'node:http'
@@ -192,7 +193,18 @@ async function main() {
     return
   }
 
-  // One guard per install. cli.mjs checks this pid before spawning another.
+  // One guard per install. Both the CLI and the scheduled task may try to
+  // start it; if a live guard already owns the pid file, stand down instead of
+  // stacking a second interval on top of it.
+  let existingPid = 0
+  try { existingPid = Number(fs.readFileSync(GUARD_PID_FILE, 'utf8').trim()) } catch {}
+  if (existingPid && existingPid !== process.pid) {
+    try {
+      process.kill(existingPid, 0)
+      log('guard already running: ' + existingPid)
+      return
+    } catch { /* stale pid: take over */ }
+  }
   try { fs.writeFileSync(GUARD_PID_FILE, String(process.pid), 'utf8') } catch {}
   const cleanup = () => { try { fs.unlinkSync(GUARD_PID_FILE) } catch {} }
   process.on('SIGINT', cleanup)

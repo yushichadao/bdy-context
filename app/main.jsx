@@ -1564,42 +1564,52 @@ function Shell() {
     window.__bdyOpenAgent = openAgentView
     hostBridge.openResource = (address) => {
       const rawAddress = String(address || '')
-      if (rawAddress.startsWith('/api/dsh-context/media?')) {
-        window.open(rawAddress, '_blank')
+      // Every suffix — and folders — go through the same loopback bridge so
+      // the OS picks the right application. There is no extension allowlist
+      // and no in-browser preview branch that can silently fail.
+      const openLocal = (file) => {
+        if (!file) return false
+        fetch('/api/dsh-context/open', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ path: file }),
+        }).then(async (r) => {
+          // The loopback host may answer with the static HTML shell when its
+          // /open route has not been loaded yet. Parse defensively so a click
+          // never disappears silently — surface a clear failure instead.
+          let result = null
+          try { result = await r.json() } catch { result = null }
+          if (!r.ok || result?.ok !== true) {
+            window.dispatchEvent(new CustomEvent('bdy-empty-result', {
+              detail: { text: translate('adapt.openFailed') + file },
+            }))
+          }
+        }).catch(() => {
+          window.dispatchEvent(new CustomEvent('bdy-empty-result', {
+            detail: { text: translate('adapt.openFailed') + file },
+          }))
+        })
         return true
       }
-      const decoded = decodeURIComponent(rawAddress)
+      let decoded = rawAddress
+      try { decoded = decodeURIComponent(rawAddress) } catch {}
+      // Upstream routes media suffixes through the in-page media URL. Resolve
+      // the original path from that URL and use the same system opener.
+      if (rawAddress.startsWith('/api/dsh-context/media?')) {
+        try {
+          const id = new URL(rawAddress, window.location.href).searchParams.get('id') || ''
+          if (id.startsWith('file:')) return openLocal(decodeURIComponent(id.slice(5)))
+        } catch {}
+      }
       // DSH used to open these in its right sidebar; the standalone shell has
-      // no such surface. Ask the loopback host to hand the file to the OS
+      // no such surface. Ask the loopback host to hand the path to the OS
       // default application instead of silently returning false.
       if (/^[A-Za-z]:[\\/]|^\\\\|^[\\/]/.test(rawAddress) || decoded.includes('attachment?')) {
         let file = rawAddress
         if (decoded.includes('attachment?')) {
           try { file = new URL(decoded, window.location.href).searchParams.get('path') || '' } catch {}
         }
-        if (file !== '') {
-          fetch('/api/dsh-context/open', {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ path: file }),
-          }).then(async (r) => {
-            // The loopback host may answer with the static HTML shell when its
-            // /open route has not been loaded yet. Parse defensively so a click
-            // never disappears silently — surface a clear failure instead.
-            let result = null
-            try { result = await r.json() } catch { result = null }
-            if (!r.ok || result?.ok !== true) {
-              window.dispatchEvent(new CustomEvent('bdy-empty-result', {
-                detail: { text: translate('adapt.openFailed') + file },
-              }))
-            }
-          }).catch(() => {
-            window.dispatchEvent(new CustomEvent('bdy-empty-result', {
-              detail: { text: translate('adapt.openFailed') + file },
-            }))
-          })
-          return true
-        }
+        if (file !== '') return openLocal(file)
       }
       const match = /subagentchat\/session\/([^?]+)/.exec(decoded) || /agent-[0-9a-f]{8}/i.exec(decoded)
       if (!match) return false
@@ -1683,43 +1693,42 @@ function Shell() {
 
   const seats = useSeats(mergedSessionOf(session))
 
-  // Keep the context browser card's bottom flush with the timeline card's
-  // bottom. The browser's viewport is a fixed-height scroll window, so the
-  // card height is driven by --bdy-browser-window. Measure the timeline card
-  // and size that window to the exact difference; a ResizeObserver re-runs it
-  // whenever the timeline grows or shrinks (session switch, live collect).
+  // Align the browser card's bottom with the timeline card above it. The
+  // previous version observed the whole row: writing --bdy-browser-window
+  // resized that row, which re-fired the observer, twice per resize — the
+  // stutter the user saw. Observe only the timeline card (whose height does
+  // not depend on the browser window) and throttle to one animation frame,
+  // so a resize is a single immediate correction with no feedback loop.
   useEffect(() => {
     if (settingsOpen || tab !== 'context') return undefined
-    let raf = 0
+    let frame = 0
     const align = () => {
+      frame = 0
       const shell = document.querySelector('.native-shell')
       const row = shell?.querySelector('.lc-cols-main')
       const tl = row?.querySelector('.lc-col:first-child > .lc-card:last-child')
       const br = row?.querySelector('.lc-col-browser > .lc-card.lc-br')
       const scroll = br?.querySelector('.lc-br-scroll')
       if (!shell || !tl || !br || !scroll) return
-      // Differential correction: nudge the scroll window by the current bottom
-      // gap and iterate to zero. Reading both live rects avoids depending on
-      // the card chrome (header/padding), which changes once the window resizes.
       const delta = tl.getBoundingClientRect().bottom - br.getBoundingClientRect().bottom
       if (Math.abs(delta) <= 1) return
-      const cur = parseFloat(getComputedStyle(shell).getPropertyValue('--bdy-browser-window'))
+      const current = parseFloat(getComputedStyle(shell).getPropertyValue('--bdy-browser-window'))
         || scroll.getBoundingClientRect().height
-      shell.style.setProperty('--bdy-browser-window', Math.max(120, Math.round(cur + delta)) + 'px')
+      shell.style.setProperty('--bdy-browser-window', Math.max(120, Math.round(current + delta)) + 'px')
     }
     const schedule = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => { align(); raf = requestAnimationFrame(align) })
+      if (frame) return
+      frame = requestAnimationFrame(align)
     }
     schedule()
-    // Observe the stable row container, not the card node: React may replace
-    // the timeline card on session/data changes, which would orphan the watcher.
-    const row = document.querySelector('.native-shell .lc-cols-main')
-    const ro = typeof ResizeObserver !== 'undefined' && row ? new ResizeObserver(schedule) : null
-    ro?.observe(row)
+    const timeline = document.querySelector('.native-shell .lc-cols-main .lc-col:first-child > .lc-card:last-child')
+    // ResizeObserver on the timeline card only. Writing the browser window
+    // never changes the timeline, so this cannot loop back into itself.
+    const ro = typeof ResizeObserver !== 'undefined' && timeline ? new ResizeObserver(schedule) : null
+    ro?.observe(timeline)
     window.addEventListener('resize', schedule)
     return () => {
-      cancelAnimationFrame(raf)
+      if (frame) cancelAnimationFrame(frame)
       ro?.disconnect()
       window.removeEventListener('resize', schedule)
     }
