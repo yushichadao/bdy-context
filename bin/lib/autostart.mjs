@@ -40,7 +40,7 @@ function launcherBody() {
     'if not exist "%BDY_NODE%" goto missing',
     'if not exist "%BDY_MARKER%" goto missing',
     'if not exist "%BDY_GUARD%" goto missing',
-    'start "" /min "%BDY_NODE%" "%BDY_GUARD%" --loop',
+    'start "" /b "%BDY_NODE%" "%BDY_GUARD%" --loop',
     'exit /b 0',
     ':missing',
     'del /f /q "%~f0" >nul 2>&1',
