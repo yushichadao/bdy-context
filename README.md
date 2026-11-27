@@ -136,6 +136,7 @@ docs/              项目、差异、运维与发布文档
 - [UPSTREAM.md](./docs/UPSTREAM.md)：上游身份、许可与署名义务。
 - [PROJECT.md](./docs/PROJECT.md)：本项目定位、能力、运行方式与许可。
 - [DIFFERENCES.md](./docs/DIFFERENCES.md)：dsh 原版与 bdy 适配版的差异与已知限制。
+- [EDGE-CASES.md](./docs/EDGE-CASES.md)：所有边界情况、触发原因、解决方案与不承诺项的总表。
 - [OPERATIONS.md](./docs/OPERATIONS.md)：启动、保活、停止、排错与凭证优先级。
 - [PUBLISHING.md](./docs/PUBLISHING.md)：GitHub 发布前的检查清单。
 - [SECURITY.md](./SECURITY.md) / [CONTRIBUTING.md](./CONTRIBUTING.md) / [COMPLIANCE.md](./COMPLIANCE.md)：安全隐私、贡献约定与合规红线。
