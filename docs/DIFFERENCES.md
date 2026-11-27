@@ -28,7 +28,7 @@
 | 提示词注入 | `promptPrefix` / `promptSuffix` 注入 DSH harness | WorkBuddy / CodeBuddy 没有对应宿主接口，设置项移除 | 相关配置不会出现，也不会假装生效 |
 | 保活 | 随 DSH 宿主进程存在 | Windows 计划任务 `bdy-context-keepalive` 加隐藏巡检进程 | 服务不挂在某个终端或 AI 会话的进程树上；注册失败时只打印原因 |
 | 构建方式 | 插件源码基本就是运行时代码 | Vite alias 和 transform 改写后写入 `dist/web` | 改上游源码不等于改页面，必须重新构建并同步产物 |
-| 分发形态 | 上游插件分发包 | 公开仓库加 Release 绿色包；仓库自带 Node 22 运行时，绿色包另带预构建 bundle | 日常使用不需要 Node、npm、Python 或 `node_modules` |
+| 分发形态 | 上游插件分发包 | 公开仓库加 Release 绿色包；仓库自带 Node 22 与精简 Python 3.14 运行时，绿色包另带预构建 bundle | 日常使用不需要另装 Node、npm、Python 或 `node_modules` |
 | 许可证署名 | Apache-2.0，Copyright 2025 bowenliang123 | Apache-2.0，Copyright 2026 yushichadao，上游署名和许可证原样保留 | 属于移植衍生版，不表示获得上游背书 |
 
 ## 宿主层差异
@@ -128,7 +128,7 @@ dsh-context 跟随宿主进程。bdy-context 用 Windows 计划任务 `bdy-conte
 5. 浏览器列与时间线底部对齐依赖 JS 写 CSS 变量，卡片结构变化后需要复查。
 6. 详情懒加载有中间态，页面现在用构建期 transform 改成明确提示。
 7. 计划任务注册依赖 Windows 权限，失败时不影响手动打开，但不保证常驻。
-8. 仓库带内置 Node 运行时，但不带 `dist/web/assets/` 和 `app/data/` 快照；绿色包才带预构建 bundle。
+8. 仓库带内置 Node 与精简 Python 运行时，但不带 `dist/web/assets/` 和 `app/data/` 快照；绿色包才带预构建 bundle。
 9. 安装技能前就已改走且产品不留痕的旧会话目录无法自动恢复，需要用户显式补配置。
 10. 积分不是货币，不能拿 DeepSeek 模型价格去解释 bdy 的费用数字。
 11. 系统打开只在本机有效，不声称网页部署也能打开本地路径。

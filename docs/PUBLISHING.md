@@ -12,7 +12,7 @@
 | 支持范围 | Windows + WorkBuddy / CodeBuddy，不宣称跨平台 |
 | 会话数据 | `app/data/` 只跟踪 `sessions.js` 空运行时壳，无 live-index、credits、details |
 | 构建产物 | `dist/web/assets/` 不入库，由 `npm run build` 生成；绿色 Release 必须带上当前 bundle |
-| 内置运行时 | `bin/runtime/node.exe` 与 `NODE-LICENSE` 已随仓库跟踪，也随 Release 提供 |
+| 内置运行时 | `bin/runtime/node.exe` 与 `NODE-LICENSE`，以及 `bin/runtime/python/` 精简 Python 运行时均已随仓库跟踪，也随 Release 提供 |
 | 上游快照 | 215 个源文件，另有 `LICENSE`；树哈希见下文 |
 | 保活 | Windows 计划任务实现，代码已完成；实际注册依赖用户权限，不承诺任意电脑绝对常驻 |
 
@@ -42,7 +42,7 @@ PY
 公开仓库要小、干净、可重建，但自带免安装所需的运行时：
 
 - 跟踪源码、`upstream/` 快照、`shims/`、`app/`、`bin/`、`adapters/`、`docs/`、`dist/web/index.html` 和静态 logo。
-- 跟踪 `bin/runtime/node.exe` 与 `bin/runtime/NODE-LICENSE`，下载源码后即可直接运行，不必另装 Node。
+- 跟踪 `bin/runtime/node.exe` 与 `bin/runtime/NODE-LICENSE`，以及 `bin/runtime/python/` 下的精简 Python 运行时（`python.exe`、核心 DLL、标准库闭包、pywin32 扩展、`python314._pth`、许可证），下载源码后即可直接运行，不必另装 Node 或 Python。
 - 跟踪五个 Windows 批处理脚本：`打开看板.bat`、`停止看板.bat`、`开启保活.bat`、`关闭保活.bat`、`安装技能.bat`。
 - 不跟踪 `node_modules/`。
 - 不跟踪 `app/data/live-index.json`、`base-index.json`、`sessions.json`、`credits.json`、`details/` 或 `*.tmp-*`。
@@ -79,6 +79,7 @@ npm run build
 - [ ] `package.json`、`SKILL.md`、界面与文档都是 v0.87.1。
 - [ ] `dist/web/index.html` 引用的 JS / CSS 在绿色包里存在。
 - [ ] 绿色包不含历次构建遗留的旧 `index-*.js` / `index-*.css`。
+- [ ] `bin/runtime/node.exe` 与 `bin/runtime/python/python.exe` 都在包内，且后者能在清空 PATH、PYTHONHOME、PYTHONPATH 的环境下导入 `win32api`、`ssl` 并执行 `live-credits.py` 输出 UTF-8。
 - [ ] 上游树哈希与本文一致。
 - [ ] `git status --short` 无会话数据、Token、Cookie、tmp 文件、`node_modules` 或本机目录配置。
 

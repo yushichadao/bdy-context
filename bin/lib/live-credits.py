@@ -9,6 +9,13 @@ Output: the raw API JSON on stdout on success; nothing on failure.
 import sys, json, re, base64, ctypes
 from ctypes import wintypes
 
+# The bundled runtime has no console locale assumptions: always emit UTF-8 so
+# the Node collector can parse Chinese package names reliably on any machine.
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+
 ENDPOINT = 'https://www.workbuddy.cn'
 SUMMARY_PATH = '/billing/meter/get-user-resource-summary'
 

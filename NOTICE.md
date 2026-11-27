@@ -40,5 +40,13 @@ WorkBuddy / CodeBuddy 本地上下文可视化。界面对外产品名是“上�
 上游鲸鱼娘形象随 Apache-2.0 上游作品一并保留，不作为本项目自有商标或
 原创形象宣称。本项目不使用腾讯 buddy 形象。
 
+绿色包内附带以下第三方运行时，仅供本机运行本看板使用：
+
+- Node.js 22 运行时：`bin/runtime/node.exe`，许可证见 `bin/runtime/NODE-LICENSE`（MIT 与各项第三方许可）。
+- Python 3.14 精简运行时：`bin/runtime/python/`，只含 `live-credits.py` 用到的标准库和扩展，许可证见 `bin/runtime/python/LICENSE.txt`（Python Software Foundation License）。
+- pywin32：`bin/runtime/python/site-packages/win32/`，用于读取桌面应用进程中的登录态；许可证见 `bin/runtime/python/site-packages/win32/License.txt`。
+
+这些运行时不修改、不嵌入用户数据，也不随包携带任何人的会话、积分快照或凭据。
+
 本适配版同样按 Apache License 2.0 发布，全文见：
 http://www.apache.org/licenses/LICENSE-2.0

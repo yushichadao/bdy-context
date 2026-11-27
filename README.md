@@ -25,7 +25,7 @@ Windows 桌面上 WorkBuddy / CodeBuddy 的本地上下文看板。它把两端�
 
 ## 快速开始
 
-绿色包免安装，目标机器不需要 Node、npm、Python 或 node_modules，这些都已经随包带齐。包内 `app/data/` 只有空桩，不带任何人的会话正文；首次运行会在本机采集。
+绿色包免安装，目标机器不需要另装 Node、Python、npm 或 node_modules。`bin/runtime/node.exe` 是内置 Node 22 运行时，`bin/runtime/python/` 是内置 Python 3.14 运行时（含 `live-credits.py` 所需的 pywin32 扩展），两者都不读系统 PATH、不写注册表。包内 `app/data/` 只有空桩，不带任何人的会话正文；首次运行会在本机采集。
 
 1. 让 AI 打开。把目录放到 WorkBuddy / CodeBuddy 的 skills 目录，然后说“打开上下文看板”。AI 按 `SKILL.md` 的入口执行 `open`。
 2. 手动打开。Windows 下双击 `打开看板.bat`。
@@ -52,7 +52,7 @@ Windows 桌面上 WorkBuddy / CodeBuddy 的本地上下文看板。它把两端�
 积分分两部分。历史消耗来自 `~/.workbuddy/workbuddy.db` 的 `session_usage.credit_json`，按 `conversationRequestId` 归属到每次请求，不依赖登录。账户余额调用 workbuddy.cn 的只读接口，`loadCredits()` 的实际优先级是：
 
 1. `WORKBUDDY_CREDITS_JSON`：直接给出积分明细。
-2. 桌面应用登录态：Windows 上由随包的 `live-credits.exe` 从正在运行的 WorkBuddy 进程读取本次账号 token，仅用于这次查询，不落盘。
+2. 桌面应用登录态：Windows 上由随包的 `bin/runtime/python/python.exe` 执行 `live-credits.py`，从正在运行的 WorkBuddy 进程读取本次账号 token，并解出账号标识用于和本机消耗做同人校验；token 仅用于这次查询，不落盘。旧版 `live-credits.exe` 仅在内置 Python 缺失时兜底，那时不提供账号标识，界面会明确标注未核对。
 3. 显式凭证：`WORKBUDDY_ACCESS_TOKEN` / `CODEBUDDY_ACCESS_TOKEN`，或 `WORKBUDDY_COOKIE` / `WORKBUDDY_COOKIE_FILE`。
 4. 已保存的真实 API 快照，仅 `api:` 来源且 `balanceKnown:true` 时采用。
 5. 本地数据库真实消耗，余额标记为不可用。
@@ -86,11 +86,11 @@ node bin/cli.mjs install --target both                      # 安装为原生技
 node bin/cli.mjs uninstall --target both                    # 卸载技能与保活
 ```
 
-绿色包里的命令都可以使用 `bin/runtime/node.exe` 运行，不必依赖系统 PATH。前端源码改动后才需要 `npm install && npm run build`；日常使用不需要 node_modules。
+绿色包里的命令都可以使用 `bin/runtime/node.exe` 运行，不必依赖系统 PATH；积分助手由 `bin/runtime/python/python.exe` 执行，同样不依赖系统 Python。前端源码改动后才需要 `npm install && npm run build`；日常使用不需要 node_modules。
 
 ## 仓库与发布包边界
 
-本仓库就是公开仓库，也是绿色包的来源。仓库内跟踪了源码、上游快照、内置 Node 22 运行时（`bin/runtime/node.exe` 与 `NODE-LICENSE`）、Windows 批处理脚本和空桩数据；不跟踪 `dist/web/assets/` 构建产物、`app/data/` 里的真实快照、`.bdy-*` 运行态文件，以及 `session-roots.txt` 和 `.bdy-roots.json` 这类本机目录配置。
+本仓库就是公开仓库，也是绿色包的来源。仓库内跟踪了源码、上游快照、内置 Node 22 运行时（`bin/runtime/node.exe` 与 `NODE-LICENSE`）、内置 Python 3.14 精简运行时（`bin/runtime/python/`，含 PSF 许可与 pywin32 扩展）、Windows 批处理脚本和空桩数据；不跟踪 `dist/web/assets/` 构建产物、`app/data/` 里的真实快照、`.bdy-*` 运行态文件，以及 `session-roots.txt` 和 `.bdy-roots.json` 这类本机目录配置。
 
 绿色 Release 附件在仓库内容之外额外带上当前 `index.html` 引用的那一份预构建 JS / CSS bundle。从源码重建前端：
 

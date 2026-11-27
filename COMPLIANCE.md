@@ -25,7 +25,7 @@ bdy-context 只读取三类数据，全部只读、全部不出本机：
 
 积分凭证有两条自动路径，属于需要用户知情的敏感实现：
 
-- 桌面应用路径：`bin/lib/live-credits.exe` 从本机正在运行的 WorkBuddy 进程内存读取当前账号 access token，只用于这一次查询。token 不落盘、不写日志、不外传、不挪作他用。
+- 桌面应用路径：随包内置的 `bin/runtime/python/python.exe` 执行 `bin/lib/live-credits.py`，从本机正在运行的 WorkBuddy 进程内存读取当前账号 access token，只用于这一次查询。token 不落盘、不写日志、不外传、不挪作他用。内置运行时缺失时才回退到 `bin/lib/live-credits.exe`，该兜底路径不提供账号标识。
 - 浏览器登录态路径：`bin/lib/browser-cookie.mjs` 只读取本机浏览器中 workbuddy.cn 域名的登录 Cookie，只读、不写回、不匹配其他站点。
 
 这两条路径读取的是用户本人、本机、已登录账号的自己数据。它们绕过常规凭证界面，属于敏感实现，因此提供保守开关：

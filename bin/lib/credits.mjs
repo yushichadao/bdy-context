@@ -3,8 +3,9 @@
 // Source of truth, in priority order:
 //   1. The signed-in billing API via the desktop app's OWN access token read
 //      from its process memory (fully automatic, per-machine, no user input).
-//      Ships as a bundled Windows exe; Python + pywin32 is only a fallback.
-//      This is the primary path whenever WorkBuddy is running and signed in.
+//      Runs on the bundled Python runtime under bin/runtime/python/ (with the
+//      pywin32 files it needs); the bundled exe is only a fallback. This is the
+//      primary path whenever WorkBuddy is running and signed in.
 //   2. Explicit WORKBUDDY_CREDITS_JSON (user-supplied override) — normalized
 //      as-is.
 //   3. The signed-in billing API with an explicitly supplied token or cookie.
@@ -74,24 +75,32 @@ function accountIdFromPayload(raw) {
 }
 
 // Fetch the REAL billing API using the signed-in desktop app's own access
-// token, read from that process's memory by a small bundled helper. Fully
-// automatic and per-machine: each user's WorkBuddy process holds its own token,
-// so no manual cookie/token pasting is needed. The bundled exe needs no Python
-// install; the .py source is kept as a transparent fallback. Returns the raw
-// API JSON, or null on any platform where this is unavailable (non-Windows,
-// locked process, signed out, API error). The token is never persisted to disk.
+// token, read from that process's memory by a small helper. Fully automatic and
+// per-machine: each user's WorkBuddy process holds its own token, so no manual
+// cookie/token pasting is needed. The Python source attaches the account id
+// needed for same-person verification; it runs on the bundled Python runtime so
+// no system Python is required. The bundled exe is a last-resort fallback and
+// lacks the id, so the UI reports an unverified balance rather than silently
+// merging two possibly different accounts. Returns the raw API JSON, or null on
+// any platform where this is unavailable (non-Windows, locked process, signed
+// out, API error). The token is never persisted to disk.
 async function fetchLiveDesktopCredits(options = {}) {
   // Compliance: opt-out switch. When set, never read tokens from process memory.
   if (process.env.WORKBUDDY_NO_AUTO_CREDENTIALS) return null
   if (process.platform !== 'win32') return null
   const script = path.join(HERE, 'live-credits.py')
   const exe = path.join(HERE, 'live-credits.exe')
+  const bundledPython = path.resolve(HERE, '..', '..', 'bin', 'runtime', 'python', 'python.exe')
   const candidates = []
-  // Prefer the Python source: it attaches the account id decoded from the
-  // token, which is required to verify the balance against local consumption.
-  // The bundled exe is a fallback for machines without Python; its response
-  // lacks the id, so the UI will honestly report an unverified balance rather
-  // than silently merging two possibly different accounts.
+  // Prefer the bundled runtime: it is self-contained and still attaches the
+  // account id. Only if that runtime is missing do we try a system Python and
+  // finally the older compiled helper.
+  try {
+    await fs.access(bundledPython)
+    candidates.push({ command: bundledPython, args: [script], env: {
+      PYTHONHOME: '', PYTHONPATH: '', PYTHONIOENCODING: 'utf-8', PYTHONDONTWRITEBYTECODE: '1',
+    } })
+  } catch {}
   candidates.push({ command: 'python', args: [script] })
   try {
     await fs.access(exe)
@@ -103,6 +112,7 @@ async function fetchLiveDesktopCredits(options = {}) {
         timeout: Number(options.creditsTimeoutMs) > 0 ? Number(options.creditsTimeoutMs) : 30000,
         maxBuffer: 4 * 1024 * 1024,
         windowsHide: true,
+        env: candidate.env ? { ...process.env, ...candidate.env } : undefined,
       })
       const text = String(stdout || '').trim()
       if (!text) continue

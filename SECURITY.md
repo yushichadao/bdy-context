@@ -18,7 +18,7 @@ bdy-context 是本地看板，解析和展示都发生在本机。它只读三�
 
 余额查询需要登录态。本项目提供两条自动路径，它们读取的是用户本人、本机、已登录账号的数据，但绕过了常规凭证输入界面：
 
-- 桌面应用路径：Windows 上的 `bin/lib/live-credits.exe` 从正在运行的 WorkBuddy 进程内存读取当前账号 access token，仅用于本次查询，不落盘、不写日志、不外传，随桌面应用刷新。
+- 桌面应用路径：Windows 上由随包内置的 `bin/runtime/python/python.exe` 执行 `bin/lib/live-credits.py`，从正在运行的 WorkBuddy 进程内存读取当前账号 access token，仅用于本次查询，不落盘、不写日志、不外传，随桌面应用刷新。内置运行时缺失时才回退到 `bin/lib/live-credits.exe`，该兜底路径不提供账号标识。
 - 浏览器登录态路径：`bin/lib/browser-cookie.mjs` 只读取本机浏览器中 workbuddy.cn 域名的登录 Cookie，只读，不写回，不匹配其他站点。
 
 不希望启用自动路径时，设置 `WORKBUDDY_NO_AUTO_CREDENTIALS=1`，改用手动提供的 `WORKBUDDY_ACCESS_TOKEN` / `WORKBUDDY_COOKIE`，或直接提供 `WORKBUDDY_CREDITS_JSON` 跳过接口。任何路径取不到数据时都显示“余额不可用”，不会编造数字。

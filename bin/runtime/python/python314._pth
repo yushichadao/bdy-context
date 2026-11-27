@@ -1,0 +1,5 @@
+Lib
+DLLs
+site-packages
+site-packages/win32
+site-packages/win32/lib

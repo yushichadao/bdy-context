@@ -95,7 +95,7 @@ Windows 保活使用计划任务 `bdy-context-keepalive`。任务由 Task Schedu
 余额来自 `POST /billing/meter/get-user-resource-summary`，实际顺序是：
 
 1. `WORKBUDDY_CREDITS_JSON`，显式明细，最高优先级。
-2. 桌面应用实时 token，Windows 上由 `live-credits.exe` 从进程内存读取，不落盘。
+2. 桌面应用实时 token，Windows 上由内置 Python 运行时（`bin/runtime/python/python.exe`）执行 `live-credits.py` 从进程内存读取，并带出账号标识供同人校验；token 不落盘。内置运行时缺失时才回退到旧版 `live-credits.exe`，该路径没有账号标识，界面按“未核对”处理。
 3. 显式凭证：`WORKBUDDY_ACCESS_TOKEN` / `CODEBUDDY_ACCESS_TOKEN`，或 `WORKBUDDY_COOKIE` / `WORKBUDDY_COOKIE_FILE`。企业账号可加 `WORKBUDDY_ENTERPRISE_ID`。
 4. 已保存的真实 API 快照，仅 `api:` 来源且 `balanceKnown:true` 才采用。
 5. 本地 `workbuddy.db` 的真实消耗，余额标记不可用。
