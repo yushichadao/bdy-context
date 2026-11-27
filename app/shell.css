@@ -1039,3 +1039,81 @@ body[data-ds-dark-theme] {
   --shiki-token-property: #79c0ff;
 }
 
+/* ---- Final pager geometry: viewport bottom directly above the pager ----
+   The list viewport is a real fixed-height window (not a hug-content box),
+   and flexes only to absorb height a stretched sibling card adds. The pager
+   follows the viewport with a 6px gap and no auto margin, so it always ends
+   at the card bottom instead of floating under a short list. */
+.native-shell .lc-cols:has(.lc-cmd-card) { align-items: stretch !important; }
+.native-shell .lc-cmd-card,
+.native-shell .lc-cmd-card .lc-cmd-body,
+.native-shell .lc-cmd-card .lc-cmd-main,
+.native-shell .lc-cmd-card .lc-cmd-rail,
+.native-shell .lc-cmd-card .lc-cmd-progs {
+  flex: 1 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  align-self: stretch !important;
+}
+.native-shell .lc-cmd-card .lc-cmd-body { align-items: stretch !important; }
+
+.native-shell :is(.lc-events-card, .lc-fa-card, .lc-cmd-card .lc-cmd-main,
+                 .lc-cmd-card .lc-cmd-progs, .lc-cols-main .lc-br) {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+}
+.native-shell :is(.lc-events-card .lc-events, .lc-fa-card .lc-fa-list) {
+  flex: 1 1 var(--bdy-list-window) !important;
+  height: var(--bdy-list-window) !important;
+  min-height: var(--bdy-list-window) !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  margin-bottom: 6px !important;
+}
+.native-shell .lc-cmd-card .lc-cmd-list {
+  flex: 1 1 var(--bdy-cmd-window) !important;
+  height: var(--bdy-cmd-window) !important;
+  min-height: var(--bdy-cmd-window) !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  margin-bottom: 6px !important;
+}
+.native-shell .lc-cmd-card .lc-cmd-progs-list {
+  flex: 1 1 var(--bdy-prog-window) !important;
+  height: var(--bdy-prog-window) !important;
+  min-height: var(--bdy-prog-window) !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  margin-bottom: 6px !important;
+}
+.native-shell .lc-cols-main .lc-br-scroll {
+  flex: 1 1 var(--bdy-browser-window) !important;
+  height: var(--bdy-browser-window) !important;
+  min-height: var(--bdy-browser-window) !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+}
+
+/* No auto gap: the fixed viewport already reserves the 6px above the pager. */
+.native-shell :is(.lc-events-card, .lc-fa-card, .lc-cmd-card .lc-cmd-main,
+                 .lc-cmd-card .lc-cmd-progs) > .bdy-list-pager,
+.native-shell .bdy-list-pager {
+  flex: 0 0 auto !important;
+  margin-top: 0 !important;
+  margin-bottom: 6px !important;
+}
+/* Browser pager stays sticky at the bottom of its scroll window. */
+.native-shell .lc-br .bdy-list-pager,
+.native-shell .lc-br-flat > .bdy-list-pager,
+.native-shell .lc-br-body > .bdy-list-pager {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 3 !important;
+  margin: 6px 0 0 !important;
+  padding: 5px 0 2px !important;
+  background: var(--dsw-alias-bg-layer-1) !important;
+  box-shadow: 0 -4px 8px -6px var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.2)) !important;
+}
+
