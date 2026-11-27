@@ -1,100 +1,143 @@
-# dsh 原版与 bdy 适配版的差异
+# dsh-context 原版与 bdy-context 适配版对照
 
-校对日期：2026-11-27。基准是当前 bdy-context 源码与构建产物，上游基准是 dsh-context v0.87.1 与 `upstream/` 源码快照。
+本文只讲两边“哪里不一样，为什么不一样，改完要去哪里复查”。上游身份和许可见 [UPSTREAM.md](./UPSTREAM.md)，运行与排错见 [OPERATIONS.md](./OPERATIONS.md)，源码仓库和绿色包的边界见 [PUBLISHING.md](./PUBLISHING.md)。
 
-一句话概括：bdy 不是把 dsh-context 原样接进来，而是带独立外壳、独立采集器、独立 API 层和构建期源码变换的衍生版。上游组件文件在磁盘上保持原样，类名、卡片结构和大部分中文文案也保留，但运行时真正执行的代码由 Vite 改写。
+校对日期：2026-11-27。基准是 dsh-context v0.87.1 的 `upstream/` 快照，以及当前 bdy-context 源码和 `dist/web` 产物。
 
-## 总览
+一句话概括：bdy-context 保留了 dsh-context 的界面骨架和类名，把宿主、数据源、费用语义、系统交互和保活链路全部换成了 Windows + WorkBuddy / CodeBuddy 本地实现。上游源码文件在磁盘上保持原样，真正运行时生效的改动来自 `app/`、`bin/`、`shims/` 和构建期 transform。
 
-| 维度 | dsh-context 原版 | bdy-context 适配版 |
+## 对照总表
+
+| 模块 | dsh-context 原版 | bdy-context 适配版 | 对使用者的影响 |
+| --- | --- | --- | --- |
+| 运行形态 | DSH 客户端内插件，随宿主加载 | 本地 Node 服务加独立网页外壳 | 必须先启动 `open` 或 `serve`，静态服务器只能看到空壳 |
+| 目标环境 | DeepSeek Harness 客户端 | Windows 桌面上的 WorkBuddy / CodeBuddy | 不支持 macOS、Linux 或纯浏览器部署 |
+| 数据来源 | DSH 宿主暴露的会话投影、事件、usage 与附件 | 本机 WorkBuddy / CodeBuddy JSONL，加 WorkBuddy 本地数据库 | 首次运行要采集本机数据，之后服务运行期间做增量刷新 |
+| 会话归属 | 宿主提供会话列表与标题 | 从 transcript 读取真实标题和真实 cwd；子 Agent 并入父会话 | 子 Agent 不单列，但在时间线、统计和编队里完整保留 |
+| 页面外壳 | 宿主提供会话选择、主题、语言、设置弹窗 | 自建 `native-shell`、SessionMenu、前进后退、整页设置 | 界面看起来接近原版，但操作入口由本项目的外壳提供 |
+| 页面入口 | 上下文、编队，轨迹等入口由宿主提供 | 上下文、编队、洞察；轨迹页删除 | 不再维护已失效的轨迹入口 |
+| 数据刷新 | 宿主事件驱动 | `/api/dsh-context/live` 先给 `tier=base` 轻量索引，后台补详情，页面每 10 秒轮询 | 首屏更快，详情逐步补齐 |
+| 费用语义 | DeepSeek 余额、模型价格估算、货币符号 | WorkBuddy 积分；余额走只读接口，历史消耗走本地数据库 | 输出是积分，不是货币；取不到余额时显示不可用 |
+| 资源打开 | 依赖宿主预览或链接行为 | 目录交给资源管理器，文本和代码交给记事本，二进制交给系统默认程序 | 任意后缀都能打开，不弹“选择程序”死框 |
+| 分页 | 上游虚拟窗口与宿主滚动为主，没有本项目的数字分页器 | 事件、文件活动、浏览器分类、命令执行两侧都有数字分页，每页 50 条 | 长列表可逐页查看，滚动窗口高度固定 |
+| 卡片几何 | 上游组件自身高度和滚动策略 | `vh` 固定视口、内部滚动、同行 stretch、翻页器贴卡片底，列表与翻页器之间留 6px | 不会为了分页器撑出大片空白，也不会把列表压成几行 |
+| 时间显示 | 上游默认格式与文案 | 时间戳按浏览器语言本地化；活跃时长用无限 `H:MM:SS`，空闲超过 30 分钟不计 | 跨日和超长会话不再出现难读的 `94d` 或 `2271:29:15` |
+| Token 口径 | 上游 toolCalls 分片 | 拆成 toolResults 与 toolCalls 两行 | agent 重会话里更能看清结果和调用各占多少 |
+| 上下文堆叠 | 上游分类口径 | 系统提示词、工具及子智能体、对话消息、连接器及 MCP、技能五类，按最大余数法缩放 | 堆叠条总量与窗口总量一致，分类更贴近当前宿主 |
+| 提示词注入 | `promptPrefix` / `promptSuffix` 注入 DSH harness | WorkBuddy / CodeBuddy 没有对应宿主接口，设置项移除 | 相关配置不会出现，也不会假装生效 |
+| 保活 | 随 DSH 宿主进程存在 | Windows 计划任务 `bdy-context-keepalive` 加隐藏巡检进程 | 服务不挂在某个终端或 AI 会话的进程树上 |
+| 构建方式 | 插件源码基本就是运行时代码 | Vite alias 和 transform 改写后写入 `dist/web` | 改上游源码不等于改页面，必须重新构建并同步产物 |
+| 分发形态 | 上游插件分发包 | 源码仓库加 Release 绿色包；绿色包内置 Node 22、预构建 bundle 和 Windows 脚本 | 日常使用不需要 Node、npm、Python 或 `node_modules` |
+| 许可证署名 | Apache-2.0，Copyright 2025 bowenliang123 | Apache-2.0，Copyright 2026 yushichadao，上游署名和许可证原样保留 | 属于移植衍生版，不表示获得上游背书 |
+
+## 宿主层差异
+
+dsh-context 依赖 DSH 宿主提供会话选择、主题、语言、设置弹窗和导航。bdy-context 没有这些宿主能力，所以在外壳层自己实现：
+
+| 能力 | bdy 的实现位置 | 说明 |
 | --- | --- | --- |
-| 运行形态 | DSH 客户端内插件 | 独立网页看板加本地 Node 服务 |
-| 数据来源 | DSH 宿主会话投影、事件、usage、附件 | WorkBuddy / CodeBuddy 本机 JSONL 加 WorkBuddy 本地数据库 |
-| 费用语义 | DeepSeek 余额与模型价格估算 | WorkBuddy 积分余额与请求积分事件 |
-| 页面外壳 | 宿主提供会话选择、主题、语言、设置弹窗 | 自建 native-shell、会话菜单、前进后退、整页设置 |
-| 主入口 | 上下文、编队；洞察与轨迹随宿主入口提供 | 上下文、编队、洞察；轨迹页已删除 |
-| 分页 | 依赖上游虚拟窗口与宿主滚动 | 数字分页器，每页 50 条，固定视口内部滚动 |
-| 构建 | 插件随宿主加载，源码即运行时 | Vite 构建期 transform 与 alias，产物写入 dist/web |
-| 系统提示词注入 | promptPrefix / promptSuffix 注入 DSH harness | 无宿主注入接口，相关设置项已从设置页移除 |
-| 保活 | 随 DSH 宿主进程 | Windows 计划任务持有隐藏巡检进程 |
-| 许可证 | Apache-2.0，bowenliang123 | Apache-2.0，yushichadao，上游许可原样保留 |
+| 顶部品牌栏 | `app/main.jsx` 与 `app/shell.css` | WorkBuddy 图标、产品名、WorkBuddy / CodeBuddy 副标题 |
+| 三个主入口 | `app/main.jsx` | 上下文、编队、洞察之间切换 |
+| 会话菜单 | `app/main.jsx` | 自行维护行高和定位 |
+| 前进后退 | `app/main.jsx` | 补回宿主原本提供的导航历史 |
+| 设置页 | `app/main.jsx` | 独立整页设置，不是 dsh 的设置弹窗 |
+| 首屏装载 | `app/main.jsx` | 先要轻量索引，再补详情，避免等待完整快照 |
 
-## 宿主与运行形态
+这一层是“能独立运行”的关键。没有本地服务时，页面只能显示空壳；所有数据请求都依赖 `/api/dsh-context/*`。
 
-dsh-context 是 DSH 客户端里的插件，会话投影、systemPrompt 注入、工作区路径和设置持久化都由宿主提供，本身不需要独立 HTTP 服务。
+## 数据层差异
 
-bdy 自己实现了一整套外壳和运行链路：
+采集器读取两端本机 JSONL，解析事件、请求、工具调用、文件操作和时间区间，再映射到上游 Timeline 数据格式。父会话和子 Agent 使用连续且不相交的 seq 空间，避免时间线锚点重复。
 
-- native-bar 显示 WorkBuddy 图标、产品名与 WorkBuddy / CodeBuddy 副标题。
-- native-tabs 在上下文、编队、洞察之间切换。
-- SessionMenu 自行维护会话下拉的行高和定位。
-- useNavHistory 补回宿主原本提供的前进后退。
-- SettingsPage 是独立整页设置，不是 dsh 的设置弹窗。
-- 本地服务必须经 `open` 或 `serve` 启动。直接用静态文件服务器只能得到空壳，因为 `/api` 不存在。
-- 首屏先取 `/live` 的 `tier=base` 轻量索引，后台补齐详情，之后每 10 秒轮询。
+详情按 session 懒加载。`shims/contentFace.js` 把本地节点映射成上游期望的历史事件形状，上下文浏览器才能展开全文、工具参数、工具结果与请求头。
 
-## 数据源与语义
+解析缓存落在 `~/.workbuddy/cache/bdy-context-analysis-v2`，按字节偏移追加尾部。未变会话直接命中缓存；手动强制刷新才走全量重扫，自动路径才是增量。
 
-采集器读取 WorkBuddy / CodeBuddy 的 JSONL，解析事件、请求、工具调用、文件操作与时间区间，并映射到上游 Timeline 数据格式。子 Agent 请求并入父会话，项目列表不把子 Agent 单列；父会话与子 Agent 使用连续且不相交的 seq 空间，避免重复锚点。
+| 数据项 | dsh 原版 | bdy 适配版 |
+| --- | --- | --- |
+| 会话正文 | DSH 宿主投影 | WorkBuddy / CodeBuddy transcript |
+| 请求数值 | 宿主 usage | transcript 重建值与服务商报告值分开显示 |
+| 时间线 | 宿主事件 | 本地 JSONL 解析后映射 |
+| 增量更新 | 宿主事件流 | transcript 变化触发增量刷新 |
+| 详情加载 | 宿主直接给出 | 按 session 懒加载 |
+| delta | 宿主增量源 | 固定返回 null，让上游退回本地快照差分 |
 
-详情按 session 懒加载。`shims/contentFace.js` 把本地 JSONL 节点映射成上游期望的历史事件形状，上下文浏览器因此能展开全文、工具参数和结果、系统提示词与请求头。
+常规使用不需要在 AI 会话里手动调用 `collect`。首次由 `open` 触发采集，之后由服务和保活链路维护。
 
-解析缓存落在 `~/.workbuddy/cache/bdy-context-analysis-v2`，按字节偏移追加尾部。未变会话直接命中缓存，手动强制刷新才走全量重扫。
+## 界面层差异
 
-## 页面与导航
+上游界面骨架保留：统计头、Token 与耗时统计同一行、`lc-cols-main` 左时间线右浏览器、belowFold 的事件与文件活动、命令执行独立一行。改动集中在以下几处：
 
-上游界面骨架保留：统计头、Token 与耗时统计同一行、`lc-cols-main` 左时间线右浏览器、belowFold 的事件与文件活动、命令执行独立一行。
+| 位置 | 差异 |
+| --- | --- |
+| 轨迹页 | 整体删除，bundle 中不保留入口残留 |
+| 设置页 | 改为独立整页，加入 WorkBuddy logo、上游 PluginConfigCard 和自有偏好组 |
+| 文件活动 | 回到上游 belowFold 同一行，不再搬到浏览器列 |
+| 日历弹层 | 从 body portal 改为锚定触发器旁边的 inline panel，避免滚动漂移 |
+| 详情中间态 | 构建期 transform 改成明确的载入提示 |
+| 文案与 tooltip | 时间 tooltip、时区、侧栏预览文案、其他开销说明按本地语义改写 |
 
-bdy 的改动包括：
+卡片几何是单独一层。事件、文件、命令、程序、浏览器各有固定视口高度，列表自身内部滚动；同行卡片用 flex stretch 等高，多出的高度由列表视口吸收。翻页器固定在卡片底部，列表底和翻页器之间只留 6px。浏览器列与时间线的底部对齐仍靠前端读取两者 bottom 差值写入 CSS 变量，卡片结构大改时要重新检查。
 
-- 轨迹页整体删除，当前 bundle 检索不到相关残留。
-- 设置页改为独立整页，加入 WorkBuddy logo、上游 PluginConfigCard 和自有偏好组。
-- 文件活动回到上游 belowFold 同一行，不再被搬到浏览器列。
-- 日历弹层从 body portal 改为锚定触发器旁边的 inline panel，避免滚动漂移。
-- 时间戳按浏览器语言本地化，活跃时长用无限小时加分秒表示。
+## 系统交互差异
 
-## 分页与卡片几何
+bdy-context 把“点开一个文件或目录”当作本机能力，而不是前端预览能力：
 
-dsh 原版没有数字分页器，主要依赖上游虚拟窗口和宿主滚动。bdy 为事件、文件活动、上下文浏览器分类和命令执行两侧都注入了分页器，沿用上游 `lc-ov-pager` 样式家族，每页 50 条。
+| 目标 | 处理方式 |
+| --- | --- |
+| 目录 | `explorer.exe` 打开资源管理器窗口 |
+| 文本和代码文件 | `notepad.exe` 打开，包含 `.md` 等可能没有关联程序的文件 |
+| 无关联后缀 | 读取前 8KB 嗅探内容，纯文本走记事本，二进制交给系统默认程序 |
+| 图片、音频等媒体 | 交给系统默认程序 |
+| 路径不存在 | 明确返回失败，不静默跳转 |
+| 附件地址 | 单层 `searchParams` 解码，避免 `&`、`%`、`+` 路径被截断 |
 
-列表窗口使用视口高度变量：事件和文件约 64vh，命令与程序约 66vh，浏览器约 58vh，均设上限。每个列表固定高度并在内部滚动，窗口不会撑高整张卡片。翻页器固定在卡片底部，列表底和翻页器之间只留 6px。同行卡片由 flex stretch 等高，多出的高度由列表视口吸收，不产生空白带。
+这一层是 dsh-context 没有的本地宿主能力。实现放在 `bin/cli.mjs` 的 `/api/dsh-context/open` 和 `app/main.jsx` 的 `hostBridge.openResource`。
 
-浏览器列与时间线的底部对齐仍由前端读取两者 bottom 差值写入 CSS 变量。这是一处耦合，卡片结构大改时需要重新检查。
+## 保活与进程差异
 
-## 统计口径与文案
+dsh-context 跟随宿主进程。bdy-context 用 Windows 计划任务 `bdy-context-keepalive` 承担保活：登录时触发，通过 `wscript` 隐藏启动巡检进程，每分钟检查服务，服务被强杀或崩溃后自动重启，并带代码版本自愈与单实例锁。旧的启动文件夹启动项会自动退役，避免重复巡检。
 
-- Token 环图把上游一个 toolCalls 分片拆成 toolResults 与 toolCalls 两行，便于读 agent 重会话。
-- 其他开销增加 tooltip，说明它是活跃时长里未归入等待、思考、回复、工具参数与执行的剩余时间。
-- 当前上下文采用系统提示词、工具及子智能体、对话消息、连接器及 MCP、技能五类，权重按最大余数法缩放到窗口总量。
-- 活跃时间从绝对墙钟改为会话起始偏移，总览与会话列表仍用真实本地时间。
-- 品牌由 DeepSeek / DSH 语义改为 WorkBuddy / CodeBuddy，仓库链接指向 yushichadao/bdy-context，去掉失真宣传与极限词。原作者署名与 Apache-2.0 仍在 NOTICE、上游许可证、设置页和相关链接中。
+`stop` 只停当前服务，保留计划任务；`keepalive off` 才彻底关闭。计划任务注册依赖当前用户权限，注册失败时 CLI 会打印原因，看板仍可手动打开。
 
-## 费用与积分
+## 构建与发布差异
 
-dsh 的余额和费用是 DeepSeek 语义，带货币符号和模型价格估算。bdy 改为 WorkBuddy 积分：
+上游源码快照放在 `upstream/`，不直接编辑。适配改动放在宿主层、shims、CLI 和构建期 transform：
 
-- 历史消耗来自 `workbuddy.db` 的 `session_usage.credit_json`，按 `conversationRequestId` 归属到每次请求。
-- 余额来自官方只读接口。凭证优先级是桌面进程 token、浏览器登录 Cookie、显式 token / Cookie、真实 API 快照、本地消耗降级。
-- 输出格式是积分，不是货币。取不到数据时标明来源并提示不可用，不编造数字。
-- `WORKBUDDY_NO_AUTO_CREDENTIALS=1` 可关闭自动凭证读取。
+| 路径 | 是否直接改 | 作用 |
+| --- | --- | --- |
+| `upstream/` | 否 | 保持与官方 v0.87.1 快照逐字节一致，用于校验和升级比对 |
+| `app/` | 是 | 外壳、数据注入、页面内路由应答、主题变量 |
+| `shims/` | 是 | 私有包最小替身和数据形状映射 |
+| `bin/` | 是 | 采集器、CLI、巡检、系统打开 |
+| `vite.config.mjs` | 是 | alias 与构建期 transform |
+| `dist/web/` | 构建生成 | 页面真正加载的产物，绿色包随附 |
+| `adapters/` 与 `SKILL.md` | 谨慎 | 插件信息和技能说明不随普通 UI 改动调整 |
+| `app/data/` | 不入库 | 只放本机快照，仓库和绿色发布包不得带真实会话 |
 
-## API 路由
+当前快照有 215 个上游源文件，按“相对路径 + 文件内容”计算的树哈希是 `b4ced60c24144a77efa177c398ca5a892eb4cfe69b0844a2e195dc0f2f892b20`。升级上游前先记录这个值，升级后重新计算。
 
-`app/api-shim.js` 在页面内应答上游路由，空结果规范化为可解码的空数组或对象。新增的本地路由包括：
+## 已知不等价项
 
-- `/api/dsh-context/live`：快照与采集状态，支持 `tier=base`。
-- `/api/dsh-context/collect`：`force=true` 走全量重扫。
-- `/api/dsh-context/ping`：服务健康与代码版本。
-- `/api/dsh-context/media`、`detail`、`open`：媒体、详情和本地文件打开。
+1. 系统提示词前后缀不生效。设置项已从 8 个语种中移除，构建期 transform 会清理对应 key，上游源文件未改。
+2. `delta` 固定为 null，这是为了退回本地快照差分，不是服务端增量。
+3. 手动强制刷新走全量扫描，不适合频繁点击；自动路径才是增量。
+4. 构建期 transform 依赖字符串或正则匹配，上游升级后可能静默失效，不一定报错。
+5. 浏览器列与时间线底部对齐依赖 JS 写 CSS 变量，卡片结构变化后需要复查。
+6. 详情懒加载有中间态，页面现在用构建期 transform 改成明确提示。
+7. 计划任务注册依赖 Windows 权限，失败时不影响手动打开。
+8. 源码仓库不带 `dist/web/assets/` 和 `app/data/` 快照，只有 Release 绿色包带预构建 bundle。
+9. 积分不是货币，不能拿 DeepSeek 模型价格去解释 bdy 的费用数字。
+10. 系统打开只在本机有效，不声称网页部署也能打开本地路径。
 
-`delta` 固定返回 null，让上游退回本地快照差分，因为 bdy 没有对应的服务端增量源。
+## 升级上游时的复查清单
 
-## 已知限制与维护风险
+1. 备份并记录 `upstream/` 树哈希。
+2. 构建后确认三个主入口、设置页、轨迹页已删除。
+3. 确认事件、文件、命令、程序、浏览器五处分页器存在，每页 50 条，翻页器贴底，列表保持内部滚动。
+4. 确认时间戳本地化、活跃时长格式、tooltip 和侧栏预览文案没有被上游覆盖。
+5. 确认目录、Markdown、无关联后缀、媒体文件和不存在路径的打开行为。
+6. 确认计划任务状态和代码版本自愈仍然有效。
+7. 更新 `NOTICE.md`、`docs/UPSTREAM.md`、本文和哈希记录，再发布绿色包。
 
-1. 系统提示词前后缀不生效。相关设置项已从设置页移除，构建期 transform 会清理 8 个语种的对应 key，上游源文件未改。
-2. 手动刷新是全量，自动路径才是增量，不适合频繁使用。
-3. 构建期 transform 依赖字符串或正则匹配，上游升级后可能静默失效，需逐项校验。
-4. 浏览器列与时间线底部对齐依赖 JS 写 CSS 变量，卡片结构变化后需要复查。
-5. 详情懒加载有中间态，已用构建期 transform 改为明确的载入提示。
-6. 计划任务注册依赖 Windows 权限，失败时 CLI 会打印原因，看板仍可手动打开。
-7. 源码仓库排除构建产物与会话数据，只有 Release 绿色包带预构建 bundle。
+结论：这个分支不是“换了数据源的 dsh-context”，而是“借用上游界面资产的 Windows 本地看板”。判断一个改动是否放错位置，只需看它有没有写回 `upstream/`、有没有动插件说明、有没有把本机数据带进仓库。
