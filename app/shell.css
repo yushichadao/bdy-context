@@ -1117,3 +1117,15 @@ body[data-ds-dark-theme] {
   box-shadow: 0 -4px 8px -6px var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.2)) !important;
 }
 
+/* 页面滚动到底部后往上滚却反复被拉回底部：虚拟列表渲染和 10 秒实时刷新
+   会频繁改变滚动容器的内容高度，Chromium 默认的滚动锚定会据此自动改写
+   scrollTop。宿主层把所有滚动容器关掉锚定，滚动位置只由用户意志决定。 */
+.native-body,
+.native-shell :is(
+  .lc-events, .lc-fa-list, .lc-lane, .lc-cmd-list, .lc-cmd-progs-list,
+  .lc-br-scroll, .lc-br-flat, .lc-br-body, .lc-br-pick-list,
+  .lc-ts-desc-body, .lc-comms-list, .lc-comms-detail-body,
+  .lc-pulse-work-body, .lc-pulse-inspector, .bdy-menu-list
+) {
+  overflow-anchor: none !important;
+}
