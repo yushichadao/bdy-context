@@ -21,13 +21,15 @@ description: dsh-context移植版的 CodeBuddy Code 上下文看板。把当前�
 
 这是默认方式。命令自动采集本机最新数据、在后台启动本地服务、打开系统默认浏览器，然后立即返回地址。内置 Node 运行时，无需任何外部环境。
 
+AI 只需执行这一条命令。首次采集已包含在内，不要在会话里单独跑 `collect`，不要自行拼命令，也不要改动插件信息或插件说明；停服务、保活、排错都按下面的固定子命令执行。
+
 技能根目录记为 `$CODEBUDDY_SKILL_DIR`（本 SKILL.md 所在目录）。若该变量未替换，用本 SKILL.md 所在目录的绝对路径。执行：
 
 ```bash
 "$CODEBUDDY_SKILL_DIR/bin/runtime/node.exe" "$CODEBUDDY_SKILL_DIR/bin/cli.mjs" open --days 365 --limit 600
 ```
 
-非 Windows 平台把 `node.exe` 换成系统 `node`。命令输出里的 `http://127.0.0.1:<端口>/` 即看板地址；默认端口 4178 被占用时会自动换空闲端口，上一次的服务还活着时会直接复用。停服务用 `stop` 子命令。用户提到“开机自启”“保活”“重启后自动恢复”时用 `keepalive on/off/status`：Windows 登录时拉起常驻巡检，每分钟检查服务、挂了自动重启，启动项由技能自管，`install` 自动注册、`uninstall` 自动清除；`stop` 只停当前服务，`keepalive off` 才彻底关闭。
+本项目只适配 Windows，始终用内置 `bin/runtime/node.exe`，不要换成系统 `node`。命令输出里的 `http://127.0.0.1:<端口>/` 即看板地址；默认端口 4178 被占用时会自动换空闲端口，上一次的服务还活着时会直接复用。停服务用 `stop` 子命令。用户提到“开机自启”“保活”“重启后自动恢复”时用 `keepalive on/off/status`：Windows 登录时由计划任务 `bdy-context-keepalive` 拉起隐藏巡检，每分钟检查服务、挂了自动重启并做代码版本自愈；`stop` 只停当前服务，`keepalive off` 才彻底关闭。计划任务注册依赖当前用户权限，失败时 CLI 打印原因，手动 `open` 不受影响。
 
 ## 可选：前台服务 / 静态构建
 
@@ -61,7 +63,7 @@ description: dsh-context移植版的 CodeBuddy Code 上下文看板。把当前�
 - 首次采集：随包数据是空桩；第一次 `open` 会自动采集对方本机会话与积分，写入技能目录后即时显示，不上传。
 - 可移植：所有路径相对技能自身计算，不依赖当前工作目录。
 - 服务以 detached 后台进程运行，`open` 会立即返回；状态写在技能根目录的 `.bdy-server.json`，`stop` 用于清理。
-- `open` 会静默拉起一个 detached Node 守护进程，每分钟检查服务，被强杀后自动恢复；不调用 CMD、不依赖计划任务或管理员权限，用户无需手动配置。`stop` 表示主动停止，守护会保持静默直到下次 `open`。采集带 byteOffset 断点续传，中断后只补读新增内容。
+- `open` 会启动 detached 本地服务并立即返回；保活由 Windows 计划任务 `bdy-context-keepalive` 承担，登录时隐藏拉起巡检，每分钟检查服务，挂了自动重启并按代码版本自愈。`stop` 只停当前服务，保留计划任务；`keepalive off` 才彻底关闭。计划任务注册依赖当前用户权限，失败时 CLI 会打印原因，手动 `open` 不受影响。采集带 byteOffset 断点续传，中断后只补读新增内容。
 - 卸载用 `uninstall`：停服务与守护进程、清状态文件、采集临时文件、已安装副本与命令，不留残留；分析缓存刻意保留。
 - 分析缓存放在技能目录外的 `~/.workbuddy/cache/bdy-context-analysis-v2`，删除或卸载技能都不会删它；重建很贵，留着是为了重装或反悔时直接复用，不用重新解析每个会话。若确实要清空缓存，手动删除该目录即可。
 - 用户直接从界面删除技能也不会留后台垃圾：守护进程每轮检测技能主体是否还在，一旦被删就自行杀掉服务、清掉技能目录外的命令与链接并退出；缓存不受影响。

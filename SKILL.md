@@ -25,13 +25,15 @@ agent_created: true
 
 这是默认方式。命令会自动采集本机最新数据、在后台启动本地服务、打开系统默认浏览器，然后立即返回地址。内置 Node 运行时，无需任何外部环境。
 
+AI 只需执行这一条命令。首次采集已包含在内，不要在会话里单独跑 `collect`，不要自行拼命令，也不要改动插件信息或插件说明；停服务、保活、排错都按下面的固定子命令执行。
+
 技能根目录记为 `SKILL_DIR`（本 SKILL.md 所在目录）。执行：
 
 ```bash
 "$SKILL_DIR/bin/runtime/node.exe" "$SKILL_DIR/bin/cli.mjs" open --days 365 --limit 600
 ```
 
-非 Windows 平台把 `node.exe` 换成同目录约定位置的系统 `node`；Windows 下始终用内置 `bin/runtime/node.exe`，这样不依赖对方机器的 PATH。
+本项目只适配 Windows。始终用内置 `bin/runtime/node.exe`，不要换成系统 `node`，这样不依赖对方机器的 PATH。
 
 如果 AI 无法确定 SKILL_DIR，用本 SKILL.md 的绝对路径向上取它的父目录。命令输出里的 `http://127.0.0.1:<端口>/` 就是看板地址。默认端口 4178 被占用时自动换可用端口；上一次的服务还活着就直接复用，不会重复启动。
 
@@ -48,7 +50,7 @@ Windows 用户也可以直接双击技能根目录的 `打开看板.bat`；它�
 "$SKILL_DIR/bin/runtime/node.exe" "$SKILL_DIR/bin/cli.mjs" keepalive off     # 彻底关闭保活
 ```
 
-保活随技能走：Windows 登录时拉起巡检，每分钟检查服务，挂了自动重启。启动项写在当前用户“启动”文件夹，由 `install` 自动注册、`uninstall` 自动清除，技能被宿主 UI 删除时巡检也会自清。`stop` 只停当前服务、保留保活；`keepalive off` 才彻底关掉。Windows 下也可双击 `开启保活.bat` / `关闭保活.bat`。非 Windows 平台不支持登录自启，但巡检本身跨平台。
+保活随技能走：Windows 登录时由计划任务 `bdy-context-keepalive` 拉起隐藏巡检，不挂在终端或 AI 会话的进程树上；每分钟检查服务，挂了自动重启，并按代码版本自愈。旧的“启动”文件夹启动项会被自动退役。计划任务注册依赖当前用户权限；注册失败时 CLI 会打印原因，看板仍可手动打开。`stop` 只停当前服务、保留计划任务；`keepalive off` 才彻底关掉。Windows 下也可双击 `开启保活.bat` / `关闭保活.bat`。非 Windows 平台不支持登录自启。
 
 ## 可选：前台服务 / 静态构建
 
