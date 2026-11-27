@@ -634,6 +634,27 @@ function pagedWindowTransform() {
   }
 }
 
+// Build-time only: stop the virtual row window from writing scrollTop while
+// the user is scrolling. Upstream's anchor compensation re-adds a delta when a
+// newly rendered row is measured; at the bottom of a page that delta pulls the
+// scroll position back down, so wheel-up looks like it keeps snapping back.
+// Keep the compensation for forced layout/data updates (force === true), where
+// it is needed to preserve the visual anchor. Upstream source is never edited.
+function noScrollSnapBackTransform() {
+  return {
+    name: 'native-no-scroll-snap-back-transform',
+    enforce: 'pre',
+    transform(code, id) {
+      const file = String(id).replace(/\\/g, '/')
+      if (!file.endsWith('/upstream/client/components/useRowWindow.ts')) return null
+      const before = 'if (previous !== null && previous.keys === keys && previous.leadingEl === leadingEl) {'
+      const after = 'if (force && previous !== null && previous.keys === keys && previous.leadingEl === leadingEl) {'
+      if (!code.includes(before)) return null
+      return code.replace(before, after)
+    },
+  }
+}
+
 // Build-time only: split the upstream "toolCalls" token slice into two rows —
 // "toolResults" (tool outputs replayed in the prompt) and "toolCalls" (call
 // names/arguments). Upstream merges both into one Donut slice, which on
@@ -998,7 +1019,7 @@ function columnFillTransform() {
 }
 
 export default defineConfig({
-  plugins: [identityTransform(), nativePopoverTransform(), agentJumpTransform(), sessionTimeTransform(), timingTipTransform(), overviewTimeTipTransform(), formatTimezoneTransform(), eventIconTransform(), sidebarPreviewLabelTransform(), creditsTransform(), creditsTextTransform(), workbuddyRecomTransform(), pluginCardIdentityTransform(), promptSettingsRemovalTransform(), fleetLoadingStateTransform(), tokenSplitTransform(), timingOtherTipTransform(), wbContextBreakdownTransform(), commandPagerTransform(), listPagerTransform(), browserPagerTransform(), filePagerTransform(), noAutoOverviewTransform(), fullNodeTransform(), pagedWindowTransform(), columnFillTransform(), react(), tailwindcss()],
+  plugins: [identityTransform(), nativePopoverTransform(), agentJumpTransform(), sessionTimeTransform(), timingTipTransform(), overviewTimeTipTransform(), formatTimezoneTransform(), eventIconTransform(), sidebarPreviewLabelTransform(), creditsTransform(), creditsTextTransform(), workbuddyRecomTransform(), pluginCardIdentityTransform(), promptSettingsRemovalTransform(), fleetLoadingStateTransform(), tokenSplitTransform(), timingOtherTipTransform(), wbContextBreakdownTransform(), commandPagerTransform(), listPagerTransform(), browserPagerTransform(), filePagerTransform(), noAutoOverviewTransform(), fullNodeTransform(), pagedWindowTransform(), noScrollSnapBackTransform(), columnFillTransform(), react(), tailwindcss()],
   resolve: {
     alias: [
       { find: 'native-active-time', replacement: shim('activeTime.js') },
