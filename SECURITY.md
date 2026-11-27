@@ -2,13 +2,13 @@
 
 ## 支持范围
 
-当前 dsh-context 移植版 v0.87.1 为受支持版本。更早的适配版本不再接收安全修复。
+当前 dsh-context 移植版 v0.87.1 为受支持版本。更早的适配版本不再接收安全修复。本项目只适配 Windows 桌面上的 WorkBuddy / CodeBuddy。
 
 ## 读取范围
 
 bdy-context 是本地看板，解析和展示都发生在本机。它只读三类数据：
 
-1. WorkBuddy / CodeBuddy 在本机生成的 JSONL 会话文件，只读，不修改原文。
+1. WorkBuddy / CodeBuddy 在本机生成的 JSONL 会话文件，只读，不修改原文。扫描根目录由程序从产品配置和会话库解析，不猜目录、不全盘搜索；本机历史根目录记在 `.bdy-roots.json`，本机显式配置写在 `session-roots.txt`，两者都可能包含私人路径，已被 `.gitignore` 排除。
 2. `~/.workbuddy/workbuddy.db` 中 `session_usage` 表的积分消耗，只读打开。
 3. workbuddy.cn 官方积分接口中当前登录账号本人的余额，只读查询。
 
@@ -23,11 +23,11 @@ bdy-context 是本地看板，解析和展示都发生在本机。它只读三�
 
 不希望启用自动路径时，设置 `WORKBUDDY_NO_AUTO_CREDENTIALS=1`，改用手动提供的 `WORKBUDDY_ACCESS_TOKEN` / `WORKBUDDY_COOKIE`，或直接提供 `WORKBUDDY_CREDITS_JSON` 跳过接口。任何路径取不到数据时都显示“余额不可用”，不会编造数字。
 
-## 保活与本地服务
+## 本地服务与保活
 
-保活使用 Windows 计划任务 `bdy-context-keepalive`，由 Task Scheduler 服务持有，登录时触发。它只启动本技能的巡检和服务，不安装系统服务、不伪装系统组件、不做隐蔽驻留。`keepalive off` 会删除任务并停止服务。
+本地服务只监听回环地址，不对外网开放。系统文件打开入口只处理用户点击的本机路径，不把路径内容发到任何服务器，路径不存在会明确失败。
 
-本地服务只监听回环地址，不对外网开放。系统文件打开入口只处理用户点击的本机路径，不把路径内容发到任何服务器。
+保活使用 Windows 计划任务 `bdy-context-keepalive`，由 Task Scheduler 服务持有，登录时触发，通过 `wscript` 隐藏启动巡检进程。它只启动本技能的巡检和服务，不安装系统服务、不伪装系统组件、不做隐蔽驻留。`keepalive off` 会删除任务并停止服务。计划任务注册依赖当前用户权限，注册失败时 CLI 会打印原因；公司策略禁用 `schtasks.exe` 或 `wscript.exe`、任务计划程序服务被禁、用户未登录等情况都会让保活失效，本项目不承诺任意电脑绝对常驻。
 
 ## 报告安全问题
 
@@ -39,7 +39,7 @@ bdy-context 是本地看板，解析和展示都发生在本机。它只读三�
 
 - 设置 `WORKBUDDY_NO_AUTO_CREDENTIALS=1`，关闭自动凭证读取。
 - 不运行看板时执行 `node bin/cli.mjs stop`，彻底关闭常驻巡检时执行 `node bin/cli.mjs keepalive off`。
-- 分享目录前确认 `app/data/` 下没有真实会话数据，仓库已通过 `.gitignore` 排除这些文件。
+- 分享目录前确认 `app/data/` 下没有真实会话数据，仓库已通过 `.gitignore` 排除这些数据。
 - 从源码构建时检查 `upstream/` 树哈希未被改写，避免引入非预期代码。
 
-完整边界见 `COMPLIANCE.md`。
+完整边界见 [COMPLIANCE.md](./COMPLIANCE.md)。

@@ -1,6 +1,6 @@
 # dsh-context 原版与 bdy-context 适配版对照
 
-本文只讲两边“哪里不一样，为什么不一样，改完要去哪里复查”。上游身份和许可见 [UPSTREAM.md](./UPSTREAM.md)，运行与排错见 [OPERATIONS.md](./OPERATIONS.md)，源码仓库和绿色包的边界见 [PUBLISHING.md](./PUBLISHING.md)。
+本文只讲两边“哪里不一样，为什么不一样，改完要去哪里复查”。上游身份和许可见 [UPSTREAM.md](./UPSTREAM.md)，运行与排错见 [OPERATIONS.md](./OPERATIONS.md)，仓库与绿色包的边界见 [PUBLISHING.md](./PUBLISHING.md)。
 
 校对日期：2026-11-27。基准是 dsh-context v0.87.1 的 `upstream/` 快照，以及当前 bdy-context 源码和 `dist/web` 产物。
 
@@ -13,9 +13,10 @@
 | 运行形态 | DSH 客户端内插件，随宿主加载 | 本地 Node 服务加独立网页外壳 | 必须先启动 `open` 或 `serve`，静态服务器只能看到空壳 |
 | 目标环境 | DeepSeek Harness 客户端 | Windows 桌面上的 WorkBuddy / CodeBuddy | 不支持 macOS、Linux 或纯浏览器部署 |
 | 数据来源 | DSH 宿主暴露的会话投影、事件、usage 与附件 | 本机 WorkBuddy / CodeBuddy JSONL，加 WorkBuddy 本地数据库 | 首次运行要采集本机数据，之后服务运行期间做增量刷新 |
+| 会话根目录 | 宿主提供会话定位 | 程序跟随产品配置目录、配置工作空间、会话库 cwd、本机历史记忆和显式配置 | 不靠 AI 猜目录、不全盘搜索；改过配置后旧位置仍可被扫描 |
 | 会话归属 | 宿主提供会话列表与标题 | 从 transcript 读取真实标题和真实 cwd；子 Agent 并入父会话 | 子 Agent 不单列，但在时间线、统计和编队里完整保留 |
 | 页面外壳 | 宿主提供会话选择、主题、语言、设置弹窗 | 自建 `native-shell`、SessionMenu、前进后退、整页设置 | 界面看起来接近原版，但操作入口由本项目的外壳提供 |
-| 页面入口 | 上下文、编队，轨迹等入口由宿主提供 | 上下文、编队、洞察；轨迹页删除 | 不再维护已失效的轨迹入口 |
+| 页面入口 | 上下文、编队、轨迹等入口由宿主提供 | 上下文、编队、洞察；轨迹页删除 | 不再维护已失效的轨迹入口 |
 | 数据刷新 | 宿主事件驱动 | `/api/dsh-context/live` 先给 `tier=base` 轻量索引，后台补详情，页面每 10 秒轮询 | 首屏更快，详情逐步补齐 |
 | 费用语义 | DeepSeek 余额、模型价格估算、货币符号 | WorkBuddy 积分；余额走只读接口，历史消耗走本地数据库 | 输出是积分，不是货币；取不到余额时显示不可用 |
 | 资源打开 | 依赖宿主预览或链接行为 | 目录交给资源管理器，文本和代码交给记事本，二进制交给系统默认程序 | 任意后缀都能打开，不弹“选择程序”死框 |
@@ -25,9 +26,9 @@
 | Token 口径 | 上游 toolCalls 分片 | 拆成 toolResults 与 toolCalls 两行 | agent 重会话里更能看清结果和调用各占多少 |
 | 上下文堆叠 | 上游分类口径 | 系统提示词、工具及子智能体、对话消息、连接器及 MCP、技能五类，按最大余数法缩放 | 堆叠条总量与窗口总量一致，分类更贴近当前宿主 |
 | 提示词注入 | `promptPrefix` / `promptSuffix` 注入 DSH harness | WorkBuddy / CodeBuddy 没有对应宿主接口，设置项移除 | 相关配置不会出现，也不会假装生效 |
-| 保活 | 随 DSH 宿主进程存在 | Windows 计划任务 `bdy-context-keepalive` 加隐藏巡检进程 | 服务不挂在某个终端或 AI 会话的进程树上 |
+| 保活 | 随 DSH 宿主进程存在 | Windows 计划任务 `bdy-context-keepalive` 加隐藏巡检进程 | 服务不挂在某个终端或 AI 会话的进程树上；注册失败时只打印原因 |
 | 构建方式 | 插件源码基本就是运行时代码 | Vite alias 和 transform 改写后写入 `dist/web` | 改上游源码不等于改页面，必须重新构建并同步产物 |
-| 分发形态 | 上游插件分发包 | 源码仓库加 Release 绿色包；绿色包内置 Node 22、预构建 bundle 和 Windows 脚本 | 日常使用不需要 Node、npm、Python 或 `node_modules` |
+| 分发形态 | 上游插件分发包 | 公开仓库加 Release 绿色包；仓库自带 Node 22 运行时，绿色包另带预构建 bundle | 日常使用不需要 Node、npm、Python 或 `node_modules` |
 | 许可证署名 | Apache-2.0，Copyright 2025 bowenliang123 | Apache-2.0，Copyright 2026 yushichadao，上游署名和许可证原样保留 | 属于移植衍生版，不表示获得上游背书 |
 
 ## 宿主层差异
@@ -56,13 +57,14 @@ dsh-context 依赖 DSH 宿主提供会话选择、主题、语言、设置弹窗
 | 数据项 | dsh 原版 | bdy 适配版 |
 | --- | --- | --- |
 | 会话正文 | DSH 宿主投影 | WorkBuddy / CodeBuddy transcript |
+| 会话定位 | 宿主给出 | 五类本机来源统一发现，历史根目录记在 `.bdy-roots.json` |
 | 请求数值 | 宿主 usage | transcript 重建值与服务商报告值分开显示 |
 | 时间线 | 宿主事件 | 本地 JSONL 解析后映射 |
 | 增量更新 | 宿主事件流 | transcript 变化触发增量刷新 |
 | 详情加载 | 宿主直接给出 | 按 session 懒加载 |
 | delta | 宿主增量源 | 固定返回 null，让上游退回本地快照差分 |
 
-常规使用不需要在 AI 会话里手动调用 `collect`。首次由 `open` 触发采集，之后由服务和保活链路维护。
+根目录发现的同步入口给 watcher 用，异步入口给采集用，两者共用 `bin/lib/transcript.mjs` 里的规范化和去重。不要在两处各写一份。常规使用不需要在 AI 会话里手动调用 `collect`：首次由 `open` 触发采集，之后由服务和保活链路维护。
 
 ## 界面层差异
 
@@ -85,7 +87,7 @@ bdy-context 把“点开一个文件或目录”当作本机能力，而不是�
 
 | 目标 | 处理方式 |
 | --- | --- |
-| 目录 | `explorer.exe` 打开资源管理器窗口 |
+| 目录 | `explorer.exe` 打开资源管理器窗口，不传隐藏窗口参数 |
 | 文本和代码文件 | `notepad.exe` 打开，包含 `.md` 等可能没有关联程序的文件 |
 | 无关联后缀 | 读取前 8KB 嗅探内容，纯文本走记事本，二进制交给系统默认程序 |
 | 图片、音频等媒体 | 交给系统默认程序 |
@@ -98,7 +100,7 @@ bdy-context 把“点开一个文件或目录”当作本机能力，而不是�
 
 dsh-context 跟随宿主进程。bdy-context 用 Windows 计划任务 `bdy-context-keepalive` 承担保活：登录时触发，通过 `wscript` 隐藏启动巡检进程，每分钟检查服务，服务被强杀或崩溃后自动重启，并带代码版本自愈与单实例锁。旧的启动文件夹启动项会自动退役，避免重复巡检。
 
-`stop` 只停当前服务，保留计划任务；`keepalive off` 才彻底关闭。计划任务注册依赖当前用户权限，注册失败时 CLI 会打印原因，看板仍可手动打开。
+`stop` 只停当前服务，保留计划任务；`keepalive off` 才彻底关闭。计划任务注册依赖当前用户权限，注册失败时 CLI 会打印原因，看板仍可手动打开。公司策略禁用 `schtasks.exe` 或 `wscript.exe`、任务计划程序服务被禁、用户未登录、安全软件拦截都会让保活失效，本项目不承诺任意电脑绝对常驻。
 
 ## 构建与发布差异
 
@@ -109,9 +111,9 @@ dsh-context 跟随宿主进程。bdy-context 用 Windows 计划任务 `bdy-conte
 | `upstream/` | 否 | 保持与官方 v0.87.1 快照逐字节一致，用于校验和升级比对 |
 | `app/` | 是 | 外壳、数据注入、页面内路由应答、主题变量 |
 | `shims/` | 是 | 私有包最小替身和数据形状映射 |
-| `bin/` | 是 | 采集器、CLI、巡检、系统打开 |
+| `bin/` | 是 | 采集器、CLI、巡检、系统打开、计划任务 |
 | `vite.config.mjs` | 是 | alias 与构建期 transform |
-| `dist/web/` | 构建生成 | 页面真正加载的产物，绿色包随附 |
+| `dist/web/` | 构建生成 | 页面真正加载的产物；`index.html` 入库，assets 随绿色包提供 |
 | `adapters/` 与 `SKILL.md` | 谨慎 | 插件信息和技能说明不随普通 UI 改动调整 |
 | `app/data/` | 不入库 | 只放本机快照，仓库和绿色发布包不得带真实会话 |
 
@@ -125,10 +127,11 @@ dsh-context 跟随宿主进程。bdy-context 用 Windows 计划任务 `bdy-conte
 4. 构建期 transform 依赖字符串或正则匹配，上游升级后可能静默失效，不一定报错。
 5. 浏览器列与时间线底部对齐依赖 JS 写 CSS 变量，卡片结构变化后需要复查。
 6. 详情懒加载有中间态，页面现在用构建期 transform 改成明确提示。
-7. 计划任务注册依赖 Windows 权限，失败时不影响手动打开。
-8. 源码仓库不带 `dist/web/assets/` 和 `app/data/` 快照，只有 Release 绿色包带预构建 bundle。
-9. 积分不是货币，不能拿 DeepSeek 模型价格去解释 bdy 的费用数字。
-10. 系统打开只在本机有效，不声称网页部署也能打开本地路径。
+7. 计划任务注册依赖 Windows 权限，失败时不影响手动打开，但不保证常驻。
+8. 仓库带内置 Node 运行时，但不带 `dist/web/assets/` 和 `app/data/` 快照；绿色包才带预构建 bundle。
+9. 安装技能前就已改走且产品不留痕的旧会话目录无法自动恢复，需要用户显式补配置。
+10. 积分不是货币，不能拿 DeepSeek 模型价格去解释 bdy 的费用数字。
+11. 系统打开只在本机有效，不声称网页部署也能打开本地路径。
 
 ## 升级上游时的复查清单
 
@@ -137,7 +140,8 @@ dsh-context 跟随宿主进程。bdy-context 用 Windows 计划任务 `bdy-conte
 3. 确认事件、文件、命令、程序、浏览器五处分页器存在，每页 50 条，翻页器贴底，列表保持内部滚动。
 4. 确认时间戳本地化、活跃时长格式、tooltip 和侧栏预览文案没有被上游覆盖。
 5. 确认目录、Markdown、无关联后缀、媒体文件和不存在路径的打开行为。
-6. 确认计划任务状态和代码版本自愈仍然有效。
-7. 更新 `NOTICE.md`、`docs/UPSTREAM.md`、本文和哈希记录，再发布绿色包。
+6. 确认五类会话根目录来源仍然生效，历史根目录继续参与扫描。
+7. 确认计划任务状态和代码版本自愈仍然有效。
+8. 更新 [NOTICE.md](../NOTICE.md)、[UPSTREAM.md](./UPSTREAM.md)、本文和哈希记录，再发布绿色包。
 
 结论：这个分支不是“换了数据源的 dsh-context”，而是“借用上游界面资产的 Windows 本地看板”。判断一个改动是否放错位置，只需看它有没有写回 `upstream/`、有没有动插件说明、有没有把本机数据带进仓库。

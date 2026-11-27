@@ -1,6 +1,6 @@
 # 上游项目：dsh-context
 
-本文说明 bdy-context 所基于的上游项目身份、许可、在本仓库中的存在形式和分发时的署名义务。与当前实现的差异见 [DIFFERENCES.md](./DIFFERENCES.md)。
+本文说明 bdy-context 所基于的上游项目身份、许可、在本仓库中的存在形式和分发时的署名义务。与当前实现的差异见 [DIFFERENCES.md](./DIFFERENCES.md)，发布检查见 [PUBLISHING.md](./PUBLISHING.md)。
 
 ## 身份
 
@@ -28,7 +28,7 @@ dsh-context 运行在 DeepSeek Harness 客户端内部，以插件形式挂载�
 - 源文件规模为 215 个，按“相对路径 + 文件内容”计算的树哈希是 `b4ced60c24144a77efa177c398ca5a892eb4cfe69b0844a2e195dc0f2f892b20`。核验方法见 [PUBLISHING.md](./PUBLISHING.md)。
 - 上游私有包边界由 `vite.config.mjs` 的 alias 指到 `shims/` 下的最小替身。
 - 界面与文案差异由构建期 transform 注入 `dist/web`，不写回 `upstream/`。因此源码层面的上游文件可与官方仓库逐字节比对。
-- 插件信息卡、设置页 hero 与 `NOTICE.md` 保留原作者署名、上游仓库链接和许可证说明。
+- 插件信息卡、设置页 hero 与 [NOTICE.md](../NOTICE.md) 保留原作者署名、上游仓库链接和许可证说明；frontmatter 里的展示字段不随普通改动调整。
 
 ## 许可与署名义务
 
@@ -37,9 +37,9 @@ Apache License 2.0 允许修改与再分发，但对衍生作品有几项硬性�
 | 条款 | 要求 | 本仓库落实 |
 | --- | --- | --- |
 | 4(a) | 随作品分发许可证副本 | 根目录 `LICENSE` 与 `upstream/LICENSE` |
-| 4(b) | 修改过的文件须有显著变更说明 | `NOTICE.md` 逐条列出适配层改动 |
+| 4(b) | 修改过的文件须有显著变更说明 | [NOTICE.md](../NOTICE.md) 逐条列出适配层改动 |
 | 4(c) | 保留源码中的版权、专利、商标与归属声明 | `upstream/` 原样保留 |
-| 4(d) | 若上游含 NOTICE，衍生作品须保留归属通知 | `NOTICE.md` 转述并保留上游署名与项目地址 |
+| 4(d) | 若上游含 NOTICE，衍生作品须保留归属通知 | [NOTICE.md](../NOTICE.md) 转述并保留上游署名与项目地址 |
 | 6 | 不得利用许可暗示上游背书 | 统一表述为“dsh-context移植版” |
 | 7 / 8 | 按“as is”提供，无担保、责任有限 | 两份许可证全文均已包含 |
 
@@ -53,7 +53,8 @@ Apache License 2.0 允许修改与再分发，但对衍生作品有几项硬性�
 
 1. 先备份当前 `upstream/` 树哈希。
 2. 为每条 transform 增加匹配命中数断言，构建时校验。
-3. 构建后逐页比对 Context、Fleet、洞察、设置页与四个分页器。
-4. 更新 `NOTICE.md` 和 `docs/DIFFERENCES.md`，再更新哈希记录。
+3. 构建后逐页比对 Context、Fleet、洞察、设置页与五处分页器，确认翻页器贴底、列表内部滚动。
+4. 确认会话根目录的五类来源和历史根目录记忆没有因升级回退。
+5. 更新 [NOTICE.md](../NOTICE.md)、[DIFFERENCES.md](./DIFFERENCES.md) 和哈希记录，再发布绿色包。
 
 不要直接编辑 `upstream/` 源码来适配宿主，所有改动都放在宿主层、shims 或构建期 transform。

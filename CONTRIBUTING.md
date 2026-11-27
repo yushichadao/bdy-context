@@ -1,14 +1,15 @@
 # 贡献指南
 
-欢迎提交问题、文档修正和代码改进。参与本项目即表示你同意贡献内容按 Apache License 2.0 提供。
+欢迎提交问题、文档修正和代码改进。参与本项目即表示你同意贡献内容按 Apache License 2.0 提供。提交前请先读合规边界 [COMPLIANCE.md](./COMPLIANCE.md) 和发布检查 [PUBLISHING.md](./docs/PUBLISHING.md)。
 
 ## 开发红线
 
-- 不要直接编辑 `upstream/` 下的任何文件。上游源码快照按 Apache-2.0 原样保留，是署名与许可义务的一部分。需要改变界面行为或文案时，通过 `vite.config.mjs` 的构建期 transform、`shims/` 替身或 `app/` 宿主适配层实现，并同步更新 `docs/DIFFERENCES.md`。
-- 不要改写上游许可证或 `NOTICE.md` 中的署名，也不要把 bowenliang123 的上游作品宣称为本项目原创。
-- 新增数据访问前先过 `COMPLIANCE.md` 的功能红线：不访问他人数据、不破解授权、不外传隐私、无后门遥测。
-- 移植第三方插件前先过 `COMPLIANCE.md` 的一票否决清单，并保留对方许可证与署名。强传染性协议需单独评估并隔离。
+- 不直接编辑 `upstream/` 下的任何文件。上游快照按 Apache-2.0 原样保留，是署名与许可义务的一部分。要改变界面行为或文案，走 `vite.config.mjs` 的构建期 transform、`shims/` 替身或 `app/` 宿主适配层，并同步更新 [DIFFERENCES.md](./docs/DIFFERENCES.md)。
+- 不改写上游许可证或 [NOTICE.md](./NOTICE.md) 中的署名，不把 bowenliang123 的上游作品宣称为本项目原创。
+- 新增数据访问前先过 [COMPLIANCE.md](./COMPLIANCE.md) 的负面红线：不访问他人数据、不破解授权、不外传隐私、无后门遥测。
+- 移植第三方插件前先过合规文档的一票否决清单，保留对方许可证与署名。强传染性协议需单独评估并隔离。
 - 文案按 WorkBuddy / CodeBuddy 的真实身份表述，不用广告法极限词，不沿用上游失真宣传。
+- 不在 AI 会话里代跑采集。采集是 CLI 和巡检的职责，避免把本机会话处理挂到会话进程树上。
 
 ## 本地开发
 
@@ -19,20 +20,21 @@ node bin/cli.mjs collect --days 365 --limit 600
 node bin/cli.mjs serve --port 4178
 ```
 
-`bin/runtime/node.exe` 是绿色包内置的 Node 22 运行时，开发时也可用系统 Node 22 或更高版本。`dist/web/assets/` 不进源码仓库；发布 Release 时再带上当前构建产物。
+`bin/runtime/node.exe` 是随包内置的 Node 22 运行时，开发时也可用系统 Node 22 或更高版本。绿色包日常运行不需要 `node_modules`；`dist/web/assets/` 构建产物不进版本控制，发布 Release 时由构建生成并随包提供。
 
-不要在 AI 会话里代跑采集命令。采集是 CLI 和巡检的职责，避免把本机会话处理挂到会话进程树上。
+涉及会话根目录的改动集中在 `bin/lib/transcript.mjs`：产品配置目录、配置工作空间、会话库 cwd、本机历史记忆和用户显式配置共用一套规范化和去重，同步出口给 watcher，异步出口给采集。不要把根目录逻辑拆到多个文件里各写一份。
 
 ## 提交前检查
 
 - [ ] 未改动 `upstream/` 文件，`docs/PUBLISHING.md` 里的树哈希仍匹配。
-- [ ] 新增或修改的 transform 有明确用途注释，不会因为上游结构变化而静默失效，最好带匹配命中数断言。
+- [ ] 新增或修改的构建期 transform 有明确用途注释，上游结构变化时会显式暴露，而不是静默失效。
 - [ ] 版本口径统一为 v0.87.1。
-- [ ] 未把真实会话、积分明细、Cookie、Token、tmp 文件或 node_modules 加入版本控制。
-- [ ] 涉及用户可见行为的改动同步更新 README、SKILL 元信息和 docs。
-- [ ] 涉及安全或数据边界的改动同步更新 SECURITY.md 与 COMPLIANCE.md。
-- [ ] 前端改动已重新构建，且 Release 包里的 bundle 与 `dist/web/index.html` 引用一致。
+- [ ] 未把真实会话、积分明细、Cookie、Token、tmp 文件或 `node_modules` 加入版本控制。
+- [ ] 涉及用户可见行为的改动同步更新 README、三处 SKILL 入口正文和 docs；frontmatter 里的插件展示信息不动。
+- [ ] 涉及安全或数据边界的改动同步更新 [SECURITY.md](./SECURITY.md) 与 [COMPLIANCE.md](./COMPLIANCE.md)。
+- [ ] 前端改动已重新构建，`dist/web/index.html` 引用的 bundle 在绿色包里存在。
+- [ ] 所有文档相对链接可解析，旧版入口、旧版列表高度和旧版发布边界的说法都已清干净。
 
 ## 文档
 
-发布检查见 `docs/PUBLISHING.md`，上游信息见 `docs/UPSTREAM.md`，本项目说明见 `docs/PROJECT.md`，与原版的差异见 `docs/DIFFERENCES.md`，运行机制见 `docs/OPERATIONS.md`。
+发布检查见 [PUBLISHING.md](./docs/PUBLISHING.md)，上游信息见 [UPSTREAM.md](./docs/UPSTREAM.md)，本项目说明见 [PROJECT.md](./docs/PROJECT.md)，与原版的差异见 [DIFFERENCES.md](./docs/DIFFERENCES.md)，运行机制见 [OPERATIONS.md](./docs/OPERATIONS.md)。

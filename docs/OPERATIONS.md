@@ -37,13 +37,13 @@ Windows 可直接双击 `打开看板.bat`。`open` 按顺序完成：
 
 ## 保活
 
-Windows 保活使用计划任务 `bdy-context-keepalive`。任务由 Task Scheduler 服务持有，登录时触发，通过 `wscript` 启动隐藏的巡检进程，不挂在终端或 AI 会话的进程树上。`keepalive on` 会注册任务、立即运行一次、退役旧的“启动”文件夹启动项；`keepalive off` 会删除任务并停服务。
+Windows 保活使用计划任务 `bdy-context-keepalive`。任务由 Task Scheduler 服务持有，登录时触发，通过 `wscript` 启动隐藏的巡检进程，不挂在终端或 AI 会话的进程树上。`install` 会注册任务，`keepalive on` 会重新注册、立即运行一次并退役旧的“启动”文件夹启动项；`keepalive off` 会删除任务并停服务。
 
 巡检进程每 60 秒执行一次检查：孤儿检测、停止意图、ping 健康检查、外来端口占用判定、必要时重建服务并等待 8 秒确认。它带单实例锁，并用 `codeVersion` 指纹检测磁盘代码变化，旧服务会在下一轮自动重建，不需要手动重启。
 
-如果计划任务注册失败，CLI 会打印原因。常见原因是当前用户权限不足或组织策略禁止 `schtasks.exe`。这时看板仍可通过 `open` 手动打开，只是没有登录自启。
+如果计划任务注册失败，CLI 会打印原因。常见原因是当前用户权限不足或组织策略禁止 `schtasks.exe` / `wscript.exe`。这时看板仍可通过 `open` 手动打开，只是没有登录自启。任务计划程序服务被禁、用户未登录、安全软件拦截同样会让保活失效，本项目不承诺任意电脑绝对常驻。
 
-`keepalive status` 输出 JSON，字段包括 `scheduledTask`、`scheduledTaskName`、`autostart`、`guard`、`guardPid`、`service` 和 `port`。`bin/keepalive.vbs` 是安装时生成的启动包装，不进入仓库。
+`keepalive status` 输出 JSON，字段包括 `scheduledTask`、`scheduledTaskName`、`autostart`、`autostartPath`、`guard`、`guardPid`、`service` 和 `port`。`bin/keepalive.vbs` 是安装时生成的启动包装，不属于源码。
 
 ## 运行态文件
 
@@ -53,20 +53,20 @@ Windows 保活使用计划任务 `bdy-context-keepalive`。任务由 Task Schedu
 | `.bdy-stopped` | `stop` 写入时间戳，`open` 删除；守护读到后本轮静默。 |
 | `.bdy-guard.pid` | 巡检写自身 pid，退出时清理。 |
 | `.bdy-guard.log` | 追加重启成功、失败与端口占用记录。 |
+| `.bdy-roots.json` | 采集时写入的历史根目录，上限 400 条；一次性 `--roots` 不落盘。 |
+| `session-roots.txt` | 用户显式补充的额外会话目录，每行一个，`#` 开头为注释。 |
 
-这些文件都被 `.gitignore` 排除，不进公开仓库。`uninstall` 会清理它们，但保留技能外的分析缓存 `~/.workbuddy/cache/bdy-context-analysis-v2`，避免重装后重新全量解析。
+这些文件都被 `.gitignore` 排除，不进公开仓库。`uninstall` 会清理服务运行态文件，但保留技能外的分析缓存 `~/.workbuddy/cache/bdy-context-analysis-v2`，避免重装后重新全量解析。
 
 ## 数据采集
 
 采集器在同一进程内顺序跑 WorkBuddy JSONL 与 CodeBuddy 会话，结果原子写入临时文件后 rename。单条 transcript 解析失败只跳过，不中断整体采集。
 
-根目录发现收敛在 `bin/lib/transcript.mjs`，五类来源共用一套规范化和去重：产品配置目录、配置里的工作空间、会话库 cwd、本机历史记忆、用户显式配置。环境变量优先于默认目录；会话库只读并限制 cwd 数量，只补入 `.workbuddy/sessions`、`.codebuddy/sessions`、`.codebuddy/logs`，不做全盘搜索。每次采集把自动解析出的根目录写入 `.bdy-roots.json`（上限 400 条），一次性 `--roots` 不落盘。产品不记录旧缓存目录，若用户在安装技能前就改过配置且产品不留痕，旧目录无法自动恢复。用户显式配置写在 `session-roots.txt`，每行一个目录，`#` 开头为注释，支持 `~`；`BDY_CONTEXT_ROOTS` 与 `--roots` 按 `path.delimiter` 分隔。CLI 的 `open`、`serve`、`collect` 和后台巡检读同一套根目录。输出文件由 transcript 的绝对路径定位，不设输出目录。
+根目录发现收敛在 `bin/lib/transcript.mjs`，五类来源共用一套规范化和去重：产品配置目录、配置里的工作空间、会话库 cwd、本机历史记忆、用户显式配置。环境变量优先于默认目录；会话库只读并限制 cwd 数量，只补入 `.workbuddy/sessions`、`.codebuddy/sessions`、`.codebuddy/logs`，不做全盘搜索。每次采集把自动解析出的根目录写入 `.bdy-roots.json`，改过配置后旧位置仍会被扫描。产品不记录旧缓存目录，若用户在安装技能前就改过配置且产品不留痕，旧目录无法自动恢复。显式配置写在 `session-roots.txt`，每行一个目录，支持 `~`；`BDY_CONTEXT_ROOTS` 与 `--roots` 按 `path.delimiter` 分隔。CLI 的 `open`、`serve`、`collect` 和后台巡检读同一套根目录。输出文件由 transcript 的绝对路径定位，不设输出目录。
 
 解析缓存按会话文件字节偏移追加尾部，未变会话直接命中。服务按 dirty 标记与 15 秒节流增量采集，文件监听有 1.5 秒防抖。采集子进程有 180 秒超时与 stage 停滞检测。手动刷新按钮走 `--full` 全量重扫，不适合当作常规刷新手段。
 
-页面首屏先取 `/live` 的 `tier=base` 轻量索引挂载，再后台补齐详情。常规轮询每 10 秒一次。无本机服务时保持空壳，不显示假数据。
-
-详情按 session 从 `app/data/details/` 懒加载。切到子 Agent 较多的会话时，详情到达前会显示明确的载入提示。
+页面首屏先取 `/live` 的 `tier=base` 轻量索引挂载，再后台补齐详情。常规轮询每 10 秒一次。无本机服务时保持空壳，不显示假数据。详情按 session 从 `app/data/details/` 懒加载；切到子 Agent 较多的会话时，详情到达前会显示明确的载入提示。
 
 ## 停止
 
@@ -83,8 +83,8 @@ Windows 保活使用计划任务 `bdy-context-keepalive`。任务由 Task Schedu
 
 点击看板中的文件或目录会请求本地 `/api/dsh-context/open`：
 
-- 目录交给 `explorer.exe`，不使用隐藏窗口参数。
-- 前 8KB  sniff 为文本的文件交给 `notepad.exe`，覆盖 `.md`、`.ts`、`.jsx`、`.json`、`.css` 等无关联后缀。
+- 目录交给 `explorer.exe`，不使用隐藏窗口参数，否则资源管理器窗口不可见。
+- 前 8KB 嗅探为文本的文件交给 `notepad.exe`，覆盖 `.md`、`.ts`、`.jsx`、`.json`、`.css` 等可能没有关联程序的文件。
 - 二进制或媒体文件交给系统默认程序。
 - 路径不存在返回明确失败，前端提示用户，不做静默跳转。
 
@@ -110,7 +110,8 @@ Windows 保活使用计划任务 `bdy-context-keepalive`。任务由 Task Schedu
 | 端口被占用 | `open` 会自动换端口；用 `keepalive status` 查实际端口，看 `.bdy-guard.log` 有无外来占用记录。 |
 | 服务起不来 | 终端执行 `serve --port 4178` 直接看错误。 |
 | 页面空壳或无会话 | 确认通过 `open` 或 `serve` 打开，而不是静态文件服务器；首次需等待采集完成。 |
+| 会话漏了旧目录 | 看 `.bdy-roots.json` 是否包含该目录；装技能前就改走的产品配置不会被记录，需写 `session-roots.txt` 或给 `--roots`。 |
 | 余额不可用 | 未登录或自动凭证被关闭时的预期降级；可用环境变量手动提供，历史消耗不受影响。 |
-| 计划任务未注册 | 查看 CLI 打印的原因；当前权限不足时只能手动打开。 |
+| 计划任务未注册 | 查看 CLI 打印的原因；当前权限不足或策略禁用时只能手动打开。 |
 | 文件点击无反应 | 确认路径存在；纯文本应走记事本，二进制应走系统默认程序。 |
 | 不想常驻 | `stop` 停服务，`keepalive off` 删除计划任务。 |
