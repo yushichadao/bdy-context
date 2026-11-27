@@ -8,11 +8,53 @@ import fsp from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import readline from "node:readline";
+import { fileURLToPath } from "node:url";
 import { emptyBreakdown } from "./categories.mjs";
 import { commandOfCall, opOfCall } from "./fileOps.mjs";
 import { estimateJsonTokens, estimateTextTokens, usageOf } from "./tokens.mjs";
 
 const HOME = os.homedir();
+const SKILL_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const ROOTS_FILE = path.join(SKILL_ROOT, 'session-roots.txt');
+
+// Users do not always keep AI transcripts in the default product folders.
+// Extra roots come from a plain text file beside SKILL.md (one path per line,
+// `#` comments allowed, `~` expanded) so discovery stays deterministic and
+// never depends on an AI guessing where a conversation was stored.
+function readExtraRoots() {
+  const roots = [];
+  const fromEnv = process.env.BDY_CONTEXT_ROOTS || '';
+  for (const item of fromEnv.split(path.delimiter)) {
+    const value = item.trim();
+    if (value) roots.push(path.resolve(SKILL_ROOT, expandHome(value)));
+  }
+  try {
+    for (const raw of fs.readFileSync(ROOTS_FILE, 'utf8').split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line || line.startsWith('#')) continue;
+      const expanded = expandHome(line);
+      if (expanded) roots.push(path.resolve(SKILL_ROOT, expanded));
+    }
+  } catch { /* no config yet: default roots only */ }
+  return roots;
+}
+
+export function configuredRoots() {
+  return readExtraRoots();
+}
+
+export function allTranscriptRoots(cwd = process.cwd(), extra = []) {
+  const seen = new Set();
+  const roots = [];
+  for (const root of [...defaultRoots(cwd), ...readExtraRoots(), ...extra.map(expandHome)]) {
+    const normalized = path.resolve(root);
+    const key = process.platform === 'win32' ? normalized.toLowerCase() : normalized;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    roots.push(normalized);
+  }
+  return roots;
+}
 
 export function expandHome(input) {
   if (typeof input !== "string" || input === "") return input;
@@ -52,7 +94,7 @@ async function walk(root, files, depth = 0) {
 
 export async function discoverTranscripts(options = {}) {
   const cwd = options.cwd || process.cwd();
-  const roots = (options.roots || defaultRoots(cwd)).map(expandHome);
+  const roots = (options.roots || allTranscriptRoots(cwd)).map(expandHome);
   const cutoff = options.days ? Date.now() - Number(options.days) * 86400000 : 0;
   const found = [];
   for (const root of roots) await walk(root, found);

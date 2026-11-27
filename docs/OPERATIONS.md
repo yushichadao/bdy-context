@@ -60,6 +60,8 @@ Windows 保活使用计划任务 `bdy-context-keepalive`。任务由 Task Schedu
 
 采集器在同一进程内顺序跑 WorkBuddy JSONL 与 CodeBuddy 会话，结果原子写入临时文件后 rename。单条 transcript 解析失败只跳过，不中断整体采集。
 
+默认扫描根目录是 `~/.workbuddy/projects`、`~/.codebuddy/projects`、`~/.codebuddy/sessions`，以及启动目录下的 `~/.workbuddy/sessions`、`~/.codebuddy/logs`。用户把会话挪到别处时，在技能根目录建 `session-roots.txt`，每行一个额外目录，支持 `~` 与 Windows 绝对路径；`#` 开头的行是注释。该文件只放目录，不放会话正文，并已被 `.gitignore` 排除。一次性覆盖可用 `BDY_CONTEXT_ROOTS`（同样按 `path.delimiter` 分隔），命令参数用 `--roots "D:\AI\会话;C:\Users\me\Documents\Agent logs"`。CLI 的 `open`、`serve`、`collect` 和后台巡检都会读同一套根目录，避免只看默认位置而漏采。不要把 transcript 正文目录当成输出目录；生成文件由 transcript 记录的绝对路径打开，输出文件放哪都不影响采集。
+
 解析缓存按会话文件字节偏移追加尾部，未变会话直接命中。服务按 dirty 标记与 15 秒节流增量采集，文件监听有 1.5 秒防抖。采集子进程有 180 秒超时与 stage 停滞检测。手动刷新按钮走 `--full` 全量重扫，不适合当作常规刷新手段。
 
 页面首屏先取 `/live` 的 `tier=base` 轻量索引挂载，再后台补齐详情。常规轮询每 10 秒一次。无本机服务时保持空壳，不显示假数据。

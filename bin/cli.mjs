@@ -9,6 +9,7 @@ import net from 'node:net'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawn, spawnSync } from 'node:child_process'
+import { allTranscriptRoots } from './lib/transcript.mjs'
 import { readContextUsage } from './lib/contextUsage.mjs'
 import { loadCredits, readLocalUsage } from './lib/credits.mjs'
 import {
@@ -66,6 +67,7 @@ async function collect() {
     '--max-steps', arg('max-steps', '400'),
     ...(arg('session', '') ? ['--session', arg('session', '')] : []),
     ...(arg('project', '') ? ['--project', arg('project', '')] : []),
+    ...(arg('roots', '') ? ['--roots', arg('roots', '')] : []),
   ])
 }
 
@@ -124,11 +126,8 @@ function kickServerCollect(port, force = false) {
 // bin/lib/transcript.mjs defaultRoots (the three global WorkBuddy/CodeBuddy
 // trees; the two cwd-relative ones only matter inside another project).
 function transcriptRoots() {
-  return [
-    path.join(HOME, '.workbuddy', 'projects'),
-    path.join(HOME, '.codebuddy', 'projects'),
-    path.join(HOME, '.codebuddy', 'sessions'),
-  ]
+  const rootsArg = arg('roots', '')
+  return allTranscriptRoots(ROOT, rootsArg ? rootsArg.split(path.delimiter) : [])
 }
 
 // Overlay the desktop app's *live* context usage onto the snapshot served by
@@ -285,6 +284,7 @@ function makeHandler() {
     '--days', arg('days', '365'),
     '--limit', arg('limit', '600'),
     '--max-steps', arg('max-steps', '400'),
+    ...(arg('roots', '') ? ['--roots', arg('roots', '')] : []),
   ]
   // Session-driven collection: watch the transcript roots so a new request
   // appended by the WorkBuddy/CodeBuddy process is reflected without waiting
@@ -807,7 +807,9 @@ async function openDashboard() {
   // Spawn a detached daemon so `open` returns immediately and the server
   // survives after the CLI (and the agent turn) exits.
   const worker = path.join(ROOT, 'bin', 'cli.mjs')
-  const child = spawn(process.execPath, [worker, '_serve-daemon', '--port', String(port)], {
+  const daemonArgs = [worker, '_serve-daemon', '--port', String(port)]
+  if (arg('roots', '')) daemonArgs.push('--roots', arg('roots', ''))
+  const child = spawn(process.execPath, daemonArgs, {
     cwd: ROOT,
     detached: true,
     stdio: 'ignore',
