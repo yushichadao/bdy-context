@@ -1,11 +1,95 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 const shim = (name) => path.join(root, 'shims', name)
+
+// 全部适配都发生在构建期字符串替换上。上游一旦改结构，某条替换静默失效时
+// 构建照样成功、页面悄悄回退到 DeepSeek 原文或无分页状态。这里统一统计每条
+// transform 是否真的命中过源文件，构建结束时核对；命中数为 0 直接抛错，
+// 不让回退版本进入绿色包。upstream/ 下的文件依旧从不被磁盘写入。
+const TRANSFORM_HITS = new Map()
+const REQUIRED_HITS = [
+  // 由一次真实构建校验后填入：每条都必须在上游源文件中命中过。
+  'native-agent-jump-transform', 'native-browser-pager-transform',
+  'native-column-fill-transform', 'native-command-pager-transform',
+  'native-credits-text-transform', 'native-credits-transform',
+  'native-event-icon-transform', 'native-file-pager-transform',
+  'native-fleet-loading-state-transform', 'native-format-timezone-transform',
+  'native-full-node-transform', 'native-identity-transform',
+  'native-list-pager-transform', 'native-no-auto-overview-transform',
+  'native-no-scroll-snap-back-transform', 'native-overview-time-tip-transform',
+  'native-paged-window-transform', 'native-plugin-card-identity-transform',
+  'native-popover-transform', 'native-prompt-settings-removal-transform',
+  'native-session-time-transform', 'native-sidebar-preview-label-transform',
+  'native-timing-other-tip-transform', 'native-timing-tip-transform',
+  'native-token-split-transform', 'native-wb-context-breakdown-transform',
+  'native-workbuddy-recom-transform',
+]
+function tracked(plugin) {
+  const original = plugin.transform
+  if (typeof original !== 'function') return plugin
+  return {
+    ...plugin,
+    transform(code, id) {
+      const out = original.call(this, code, id)
+      if (out !== null && out !== undefined && out !== code) {
+        TRANSFORM_HITS.set(plugin.name, (TRANSFORM_HITS.get(plugin.name) || 0) + 1)
+      }
+      return out
+    },
+  }
+}
+function transformAudit() {
+  return {
+    name: 'native-transform-audit',
+    apply: 'build',
+    buildEnd() {
+      const missed = REQUIRED_HITS.filter((name) => !(TRANSFORM_HITS.get(name) > 0))
+      const lines = [...TRANSFORM_HITS.entries()]
+        .sort((a, b) => a[0].localeCompare(b[0]))
+        .map(([name, n]) => '  ' + name + ': ' + n)
+      process.stdout.write('[transform-audit] transform 命中统计\n' + lines.join('\n') + '\n')
+      if (missed.length) {
+        throw new Error('[transform-audit] 构建期改写未命中，上游结构可能已变化：' + missed.join(', '))
+      }
+    },
+  }
+}
+
+// 只清理旧 hash 产物，不整目录删除：主 bundle 会动态 import Shiki 语言包，
+// 那些文件不在 index.html 里，必须跟着主 bundle 一起保留。
+function staleAssetCleanup() {
+  return {
+    name: 'native-stale-asset-cleanup',
+    apply: 'build',
+    closeBundle() {
+      const web = path.join(root, 'dist', 'web')
+      const assets = path.join(web, 'assets')
+      let html
+      try { html = fs.readFileSync(path.join(web, 'index.html'), 'utf8') } catch { return }
+      const refRe = /assets\/([A-Za-z0-9_.@-]+\.(?:js|css))/g
+      const keep = new Set()
+      for (const m of html.matchAll(refRe)) keep.add(m[1])
+      // 主 bundle 里动态引用的语言包同样属于当前产物。
+      for (const name of [...keep]) {
+        let js
+        try { js = fs.readFileSync(path.join(assets, name), 'utf8') } catch { continue }
+        for (const m of js.matchAll(refRe)) keep.add(m[1])
+      }
+      let removed = 0
+      for (const name of fs.readdirSync(assets)) {
+        if (keep.has(name)) continue
+        try { fs.unlinkSync(path.join(assets, name)); removed += 1 } catch {}
+      }
+      process.stdout.write('[asset-cleanup] 保留 ' + keep.size + ' 个当前资源，清理 ' + removed + ' 个旧产物\n')
+    },
+  }
+}
 
 // Build-time only: the upstream in-session time columns render an absolute
 // wall clock (HH:mm:ss) via fmtTime(). WorkBuddy / CodeBuddy sessions commonly
@@ -1018,8 +1102,10 @@ function columnFillTransform() {
   }
 }
 
+const PLUGINS = [identityTransform(), nativePopoverTransform(), agentJumpTransform(), sessionTimeTransform(), timingTipTransform(), overviewTimeTipTransform(), formatTimezoneTransform(), eventIconTransform(), sidebarPreviewLabelTransform(), creditsTransform(), creditsTextTransform(), workbuddyRecomTransform(), pluginCardIdentityTransform(), promptSettingsRemovalTransform(), fleetLoadingStateTransform(), tokenSplitTransform(), timingOtherTipTransform(), wbContextBreakdownTransform(), commandPagerTransform(), listPagerTransform(), browserPagerTransform(), filePagerTransform(), noAutoOverviewTransform(), fullNodeTransform(), pagedWindowTransform(), noScrollSnapBackTransform(), columnFillTransform(), react(), tailwindcss()]
+
 export default defineConfig({
-  plugins: [identityTransform(), nativePopoverTransform(), agentJumpTransform(), sessionTimeTransform(), timingTipTransform(), overviewTimeTipTransform(), formatTimezoneTransform(), eventIconTransform(), sidebarPreviewLabelTransform(), creditsTransform(), creditsTextTransform(), workbuddyRecomTransform(), pluginCardIdentityTransform(), promptSettingsRemovalTransform(), fleetLoadingStateTransform(), tokenSplitTransform(), timingOtherTipTransform(), wbContextBreakdownTransform(), commandPagerTransform(), listPagerTransform(), browserPagerTransform(), filePagerTransform(), noAutoOverviewTransform(), fullNodeTransform(), pagedWindowTransform(), noScrollSnapBackTransform(), columnFillTransform(), react(), tailwindcss()],
+  plugins: PLUGINS.map(tracked).concat([transformAudit(), staleAssetCleanup()]),
   resolve: {
     alias: [
       { find: 'native-active-time', replacement: shim('activeTime.js') },
@@ -1040,6 +1126,8 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist/web',
+    // 不用 emptyOutDir：那样会连当前产物一起删。构建结束后由
+    // staleAssetCleanup() 按白名单逐个清理旧 hash 文件，Shiki 语言包保留。
     emptyOutDir: false,
     chunkSizeWarningLimit: 4000,
   },

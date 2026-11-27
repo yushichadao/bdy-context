@@ -26,6 +26,7 @@ Windows 可直接双击 `打开看板.bat`。`open` 按顺序完成：
 | 命令 | 行为 |
 | --- | --- |
 | `serve --port 4178` | 前台服务，阻塞运行；适合 IDE 预览与排错。 |
+| `status` | 只读检查服务、端口、保活、快照时间与积分核对状态；不采集、不构建、不启动服务、不写文件。 |
 | `collect` | 只采集数据，不启动服务、不构建。 |
 | `build` | 只重新构建前端到 `dist/web`。 |
 | `all` | 采集加构建，输出静态入口路径。 |
@@ -34,6 +35,8 @@ Windows 可直接双击 `打开看板.bat`。`open` 按顺序完成：
 | `keepalive on\|off\|status` | 管理 Windows 计划任务保活。 |
 
 公共参数：`--days 365`、`--limit 600`、`--max-steps 400`、`--session ID`、`--project PATH`、`--port 4178`。
+
+未知命令不再落到 `all` 分支，而是打印合法命令列表并以退出码 2 结束。只有显式执行 `all` 或 `collect` 才会采集，排错时优先用 `status`。
 
 ## 保活
 
@@ -107,7 +110,7 @@ Windows 保活使用计划任务 `bdy-context-keepalive`。任务由 Task Schedu
 
 | 现象 | 处理 |
 | --- | --- |
-| 端口被占用 | `open` 会自动换端口；用 `keepalive status` 查实际端口，看 `.bdy-guard.log` 有无外来占用记录。 |
+| 端口被占用 | `open` 会自动换端口；用 `status` 查实际端口，看 `.bdy-guard.log` 有无外来占用记录。 |
 | 服务起不来 | 终端执行 `serve --port 4178` 直接看错误。 |
 | 页面空壳或无会话 | 确认通过 `open` 或 `serve` 打开，而不是静态文件服务器；首次需等待采集完成。 |
 | 会话漏了旧目录 | 看 `.bdy-roots.json` 是否包含该目录；装技能前就改走的产品配置不会被记录，需写 `session-roots.txt` 或给 `--roots`。 |

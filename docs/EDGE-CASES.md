@@ -15,8 +15,8 @@
 | 运行几次后包体积从 31MB 涨到 34MB | Python 写入 `__pycache__` | 调用时设 `PYTHONDONTWRITEBYTECODE=1`，并在 `.gitignore` 排除缓存 | `credits.mjs`、`.gitignore` |
 | 内置运行时缺失 | 用户拿到了残缺目录 | 回退系统 Python，再回退旧版 `live-credits.exe`；exe 不带账号标识，界面按“未核对”处理 | `credits.mjs` |
 | 保活包装脚本带本机绝对路径，换电脑就指错 | 脚本内容写死了安装目录 | `writeLauncherVbs()` 在注册计划任务时按当前 `process.execPath` 和 ROOT 动态生成，不入包 | `bin/lib/autostart.mjs` |
-| 多次构建后绿色包残留旧 hash 的 JS/CSS | 构建不清目录 | `index.html` 只引用当前那一份；发布清单要求旧 bundle 不留在包里 | PUBLISHING 检查清单 |
-| 上游升级后构建期 transform 静默失效 | transform 靠字符串和正则匹配 | 升级前记录 `upstream/` 树哈希，升级后按复查清单逐页比对 | DIFFERENCES、PUBLISHING |
+| 多次构建后绿色包残留旧 hash 的 JS/CSS | 构建不清目录 | 构建结束按 `index.html` 与主 bundle 的动态 import 建白名单，逐个清掉名单外的旧产物；Shiki 语言包按引用保留 | `vite.config.mjs`、PUBLISHING 检查清单 |
+| 上游升级后构建期 transform 静默失效 | transform 靠字符串和正则匹配 | 27 条 transform 统一记录命中数，构建结束核对必需清单，命中为 0 直接报错；`upstream/` 仍逐字节不动 | `vite.config.mjs`、UPSTREAM |
 | macOS、Linux、纯浏览器部署 | 代码路径依赖 Windows 进程、注册表式目录和系统程序 | 明确不支持，不假装跨平台 | README 支持范围 |
 
 ## 二、启动、服务与保活
@@ -105,7 +105,7 @@
 | 云端无桌面进程也无本地库 | 只能靠显式配置 | 拿不到就明确写无可用积分数据 | `credits.mjs` |
 | 自动凭证属于敏感实现 | 绕过常规凭证输入界面 | 两条路径都写进 SECURITY/COMPLIANCE，提供 `WORKBUDDY_NO_AUTO_CREDENTIALS=1` 一键关闭 | SECURITY、COMPLIANCE |
 | 积分被当成货币 | 单位含义不同 | 明确是积分，不用 DeepSeek 模型价格解释 bdy 费用数字 | README、DIFFERENCES |
-| 验证时误用 `cli status` 触发采集 | `status` 内部会初始化 | 会话内只用只读接口检查，不手动跑采集 | 工作日志教训 |
+| 排错时误敲命令触发采集 | 未知参数曾落到 `all` 分支 | 新增只读 `status`，未知参数直接报错退出，不再隐式采集 | `bin/cli.mjs` |
 
 ## 七、合规、署名与发布
 
@@ -130,7 +130,7 @@
 1. 系统提示词前后缀不生效，设置项已移除。
 2. `delta` 固定为 null，不是服务端增量。
 3. 手动强制刷新是全量扫描，不适合频繁点击。
-4. 构建期 transform 依赖字符串匹配，上游升级可能静默失效。
+4. 内置 Python 是固定版本的标准库快照，升级 Python 小版本需重新核对依赖闭包。
 5. 浏览器列与时间线底部对齐依赖 JS 写 CSS 变量，卡片结构变化需复查。
 6. 计划任务注册依赖 Windows 权限，不保证任意电脑绝对常驻。
 7. 安装技能前就已改走且产品不留痕的旧会话目录无法自动恢复。

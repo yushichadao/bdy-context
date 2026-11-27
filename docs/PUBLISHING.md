@@ -77,8 +77,10 @@ npm run build
 ### 版本与产物
 
 - [ ] `package.json`、`SKILL.md`、界面与文档都是 v0.87.1。
-- [ ] `dist/web/index.html` 引用的 JS / CSS 在绿色包里存在。
-- [ ] 绿色包不含历次构建遗留的旧 `index-*.js` / `index-*.css`。
+- [ ] `dist/web/index.html` 引用的 JS / CSS 在绿色包里存在，主 bundle 动态 import 的 Shiki 语言包也齐全。
+- [ ] 绿色包 `dist/web/assets/` 只留当前产物：名单外的旧 `index-*.js` / `index-*.css` 已清理。
+- [ ] `npm run build` 的 transform 命中统计全部为非零，必需清单无缺失、构建无报错。
+- [ ] `bin/cli.mjs status` 只读返回，索引文件 mtime 不变；未知命令报错退出且不触发采集。
 - [ ] `bin/runtime/node.exe` 与 `bin/runtime/python/python.exe` 都在包内，且后者能在清空 PATH、PYTHONHOME、PYTHONPATH 的环境下导入 `win32api`、`ssl` 并执行 `live-credits.py` 输出 UTF-8。
 - [ ] 上游树哈希与本文一致。
 - [ ] `git status --short` 无会话数据、Token、Cookie、tmp 文件、`node_modules` 或本机目录配置。

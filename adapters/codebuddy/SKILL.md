@@ -57,7 +57,7 @@ AI 只需执行这一条命令。首次采集已包含在内，不要在会话�
 - `--project PATH`：只看指定项目。
 - `--max-steps N`：每个会话最多请求数，默认 400。
 - `--port N`：服务端口，默认 4178（被占用时 `open` 自动改用空闲端口）。
-- 子命令：`open`（一键打开，默认）、`stop`（停止后台服务）、`keepalive`（开机保活 on/off/status）、`serve`（前台服务）、`collect`（采集）、`install`（安装为原生技能）、`uninstall`（卸载并清理全部残留）。
+- 子命令：`open`（一键打开，默认）、`status`（只读检查，不采集、不写文件）、`stop`（停止后台服务）、`keepalive`（开机保活 on/off/status）、`serve`（前台服务）、`collect`（采集）、`install`（安装为原生技能）、`uninstall`（卸载并清理全部残留）。未知命令会报错退出，不会隐式触发采集。
 
 ## 绿色与边界
 

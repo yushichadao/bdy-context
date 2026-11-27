@@ -1077,19 +1077,74 @@ async function keepalive() {
   }, null, 2) + '\n')
 }
 
+// 只读状态检查：不采集、不构建、不启动服务、不写任何文件。
+// 脚本和排错可以用它确认服务、保活、数据与积分核对状态；AI 入口仍只执行 open。
+async function status() {
+  const state = readState()
+  const port = state && state.port || DEFAULT_PORT
+  const pid = state && state.pid || 0
+  const alive = pid ? isAlive(pid) : false
+  const service = alive ? await ping(port) : false
+  const task = scheduledTaskStatus()
+  const legacy = autostartStatus()
+  let guardPid = 0
+  try { guardPid = Number(fs.readFileSync(path.join(ROOT, '.bdy-guard.pid'), 'utf8').trim()) } catch {}
+  const guardAlive = guardPid ? isAlive(guardPid) : false
+  let data = null
+  try {
+    const idx = JSON.parse(fs.readFileSync(path.join(ROOT, 'app', 'data', 'live-index.json'), 'utf8'))
+    const c = idx.credits || {}
+    data = {
+      generatedAt: idx.meta && idx.meta.generatedAt || null,
+      sessions: Array.isArray(idx.sessions) ? idx.sessions.length : 0,
+      creditsOrigin: c.origin || 'unavailable',
+      creditsIdentity: c.identity && c.identity.status || 'unverified',
+      creditsUpdatedAt: c.updatedAt || null,
+    }
+  } catch {}
+  process.stdout.write(JSON.stringify({
+    command: 'status',
+    readOnly: true,
+    service: service ? 'running' : 'stopped',
+    port,
+    pid: alive ? pid : 0,
+    dashboard: fs.existsSync(path.join(ROOT, 'dist', 'web', 'index.html')),
+    keepalive: {
+      scheduledTask: task.installed ? task.status : 'off',
+      autostart: legacy.installed ? (legacy.valid ? 'legacy' : 'stale') : 'off',
+      guard: guardAlive ? 'running' : 'stopped',
+      guardPid: guardAlive ? guardPid : 0,
+    },
+    data,
+  }, null, 2) + '\n')
+}
+
+const COMMANDS = new Set([
+  'collect', 'build', 'serve', 'open', 'stop', 'status', 'keepalive',
+  '_serve-daemon', 'install', 'uninstall', 'all',
+])
+
 async function main() {
-  switch (command()) {
+  const cmd = process.argv[2]
+  // An unknown argument used to fall through to `all`, which silently ran a
+  // collection. Never do that: a typo must not turn into a data scan.
+  if (cmd && !COMMANDS.has(cmd)) {
+    process.stderr.write('bdy-context: 未知命令 ' + cmd + '。只读检查用 status，完整初始化用 all。\n')
+    process.exitCode = 2
+    return
+  }
+  switch (cmd || 'all') {
     case 'collect': await collect(); break
     case 'build': build(); break
     case 'serve': await serve(); break
     case 'open': await openDashboard(); break
     case 'stop': stopDaemon(); break
+    case 'status': await status(); break
     case 'keepalive': await keepalive(); break
     case '_serve-daemon': await serveDaemon(); break
     case 'install': await install(); break
     case 'uninstall': await uninstall(); break
     case 'all':
-    default:
       await collect()
       build()
       process.stdout.write('看板：' + path.join(ROOT, 'dist', 'web', 'index.html') + '\n')
