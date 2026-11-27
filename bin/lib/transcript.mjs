@@ -141,9 +141,11 @@ export async function appSessionWorkspaceRoots(limit = 160) {
     let db;
     try {
       db = new DatabaseSync(wbDb, { readOnly: true });
-      for (const row of db.prepare(
-        "SELECT cwd FROM sessions UNION SELECT path AS cwd FROM workspaces"
-      ).all()) pushCwd(row.cwd);
+      for (const sql of ["SELECT cwd FROM sessions", "SELECT path AS cwd FROM workspaces"]) {
+        try {
+          for (const row of db.prepare(sql).all()) pushCwd(row.cwd);
+        } catch { /* older/newer schema may not have this table */ }
+      }
     } catch { /* schema may differ across product versions */ }
     finally { try { db?.close(); } catch { /* already closed */ } }
   }
