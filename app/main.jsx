@@ -69,6 +69,19 @@ const hostBridge = {
 // 按原设计跨语言共用。
 const CREDIT_SOURCE = CREDITS.sourceText || '套餐基础 0 · 套餐赠送 0 · 平台奖励 0'
 const CREDIT_PURCHASED = CREDITS.purchasedText || '购买积分 0'
+// Human-readable label for where the displayed numbers came from. Kept next to
+// the credit constants so both the tooltip and the settings note agree.
+function creditOriginLabel(origin) {
+  switch (origin) {
+    case 'api:desktop-live': return '桌面应用登录态实时接口'
+    case 'api:token': return '访问令牌积分接口'
+    case 'api:cookie': return '浏览器登录态积分接口'
+    case 'env-json': return '手动提供的积分明细'
+    case 'local-db': return '本机数据库（未登录，仅消耗记录）'
+    case 'unavailable': return '无可用积分数据'
+    default: return origin ? String(origin) : '未知来源'
+  }
+}
 
 const ADAPT_TEXT = {
   zh: {
@@ -93,7 +106,7 @@ const ADAPT_TEXT = {
     'balance.tip.toppedUp': CREDIT_PURCHASED,
     'adapt.theme': '主题', 'adapt.light': '浅色', 'adapt.dark': '深色',
     'adapt.language': '语言', 'adapt.credits': 'WorkBuddy 积分',
-    'adapt.creditDetail': '查看积分明细', 'adapt.creditSpent': '全时段累计消耗 ',
+    'adapt.creditDetail': '查看积分明细', 'adapt.creditSpent': '本机累计消耗 ', 'adapt.creditSource': '数据来源', 'adapt.localOnly': '（仅本机，未与余额账号核对为同一人）', 'adapt.creditUpdated': '更新时间',
     'adapt.viewDetail': '查看明细', 'adapt.closeSettings': '关闭设置', 'adapt.close': '关闭',
     'adapt.prevPage': '上一页', 'adapt.nextPage': '下一页', 'adapt.page': '第',
     'adapt.ofPages': '/ 共 {n} 页', 'adapt.jumpPage': '跳转到页码',
@@ -152,7 +165,7 @@ const ADAPT_TEXT = {
     'balance.tip.toppedUp': CREDIT_PURCHASED,
     'adapt.theme': 'Theme', 'adapt.light': 'Light', 'adapt.dark': 'Dark',
     'adapt.language': 'Language', 'adapt.credits': 'WorkBuddy Credits',
-    'adapt.creditDetail': 'View credit details', 'adapt.creditSpent': 'All-time spent ',
+    'adapt.creditDetail': 'View credit details', 'adapt.creditSpent': 'Spent on this device ', 'adapt.creditSource': 'Source', 'adapt.localOnly': ' (local only, not matched to the balance account)', 'adapt.creditUpdated': 'Updated',
     'adapt.viewDetail': 'View details', 'adapt.closeSettings': 'Close settings', 'adapt.close': 'Close',
     'adapt.prevPage': 'Previous page', 'adapt.nextPage': 'Next page', 'adapt.page': 'Page',
     'adapt.ofPages': '/ {n} pages', 'adapt.jumpPage': 'Jump to page',
@@ -211,7 +224,7 @@ const ADAPT_TEXT = {
     'balance.tip.toppedUp': CREDIT_PURCHASED,
     'adapt.theme': 'テーマ', 'adapt.light': 'ライト', 'adapt.dark': 'ダーク',
     'adapt.language': '言語', 'adapt.credits': 'WorkBuddy クレジット',
-    'adapt.creditDetail': 'クレジット明細を見る', 'adapt.creditSpent': '全期間の累計消費 ',
+    'adapt.creditDetail': 'クレジット明細を見る', 'adapt.creditSpent': 'この端末の累計消費 ', 'adapt.creditSource': 'データ元', 'adapt.localOnly': '（ローカルのみ、残高アカウントと未照合）', 'adapt.creditUpdated': '更新時刻',
     'adapt.viewDetail': '明細を見る', 'adapt.closeSettings': '設定を閉じる', 'adapt.close': '閉じる',
     'adapt.prevPage': '前のページ', 'adapt.nextPage': '次のページ', 'adapt.page': 'ページ',
     'adapt.ofPages': '/ 全 {n} ページ', 'adapt.jumpPage': 'ページへ移動',
@@ -270,7 +283,7 @@ const ADAPT_TEXT = {
     'balance.tip.toppedUp': CREDIT_PURCHASED,
     'adapt.theme': 'Tema', 'adapt.light': 'Claro', 'adapt.dark': 'Oscuro',
     'adapt.language': 'Idioma', 'adapt.credits': 'Créditos de WorkBuddy',
-    'adapt.creditDetail': 'Ver detalle de créditos', 'adapt.creditSpent': 'Total consumido ',
+    'adapt.creditDetail': 'Ver detalle de créditos', 'adapt.creditSpent': 'Consumido en este dispositivo ', 'adapt.creditSource': 'Origen', 'adapt.localOnly': ' (solo local, no verificado con la cuenta del saldo)', 'adapt.creditUpdated': 'Actualizado',
     'adapt.viewDetail': 'Ver detalle', 'adapt.closeSettings': 'Cerrar ajustes', 'adapt.close': 'Cerrar',
     'adapt.prevPage': 'Página anterior', 'adapt.nextPage': 'Página siguiente', 'adapt.page': 'Página',
     'adapt.ofPages': '/ {n} páginas', 'adapt.jumpPage': 'Ir a página',
@@ -329,7 +342,7 @@ const ADAPT_TEXT = {
     'balance.tip.toppedUp': CREDIT_PURCHASED,
     'adapt.theme': 'Thème', 'adapt.light': 'Clair', 'adapt.dark': 'Sombre',
     'adapt.language': 'Langue', 'adapt.credits': 'Crédits WorkBuddy',
-    'adapt.creditDetail': 'Voir le détail des crédits', 'adapt.creditSpent': 'Total consommé ',
+    'adapt.creditDetail': 'Voir le détail des crédits', 'adapt.creditSpent': 'Dépensé sur cet appareil ', 'adapt.creditSource': 'Source', 'adapt.localOnly': ' (local uniquement, non vérifié avec le compte du solde)', 'adapt.creditUpdated': 'Mis à jour',
     'adapt.viewDetail': 'Voir détail', 'adapt.closeSettings': 'Fermer les paramètres', 'adapt.close': 'Fermer',
     'adapt.prevPage': 'Page précédente', 'adapt.nextPage': 'Page suivante', 'adapt.page': 'Page',
     'adapt.ofPages': '/ {n} pages', 'adapt.jumpPage': 'Aller à la page',
@@ -388,7 +401,7 @@ const ADAPT_TEXT = {
     'balance.tip.toppedUp': CREDIT_PURCHASED,
     'adapt.theme': 'Design', 'adapt.light': 'Hell', 'adapt.dark': 'Dunkel',
     'adapt.language': 'Sprache', 'adapt.credits': 'WorkBuddy Credits',
-    'adapt.creditDetail': 'Credit-Details anzeigen', 'adapt.creditSpent': 'Gesamtverbrauch ',
+    'adapt.creditDetail': 'Credit-Details anzeigen', 'adapt.creditSpent': 'Auf diesem Gerät verbraucht ', 'adapt.creditSource': 'Quelle', 'adapt.localOnly': ' (nur lokal, nicht mit dem Guthaben-Konto abgeglichen)', 'adapt.creditUpdated': 'Aktualisiert',
     'adapt.viewDetail': 'Details anzeigen', 'adapt.closeSettings': 'Einstellungen schließen', 'adapt.close': 'Schließen',
     'adapt.prevPage': 'Vorherige Seite', 'adapt.nextPage': 'Nächste Seite', 'adapt.page': 'Seite',
     'adapt.ofPages': '/ {n} Seiten', 'adapt.jumpPage': 'Zur Seite springen',
@@ -447,7 +460,7 @@ const ADAPT_TEXT = {
     'balance.tip.toppedUp': CREDIT_PURCHASED,
     'adapt.theme': 'Тема', 'adapt.light': 'Светлая', 'adapt.dark': 'Тёмная',
     'adapt.language': 'Язык', 'adapt.credits': 'Кредиты WorkBuddy',
-    'adapt.creditDetail': 'Показать детали кредитов', 'adapt.creditSpent': 'Всего потрачено ',
+    'adapt.creditDetail': 'Показать детали кредитов', 'adapt.creditSpent': 'Потрачено на этом устройстве ', 'adapt.creditSource': 'Источник', 'adapt.localOnly': ' (только локально, не сверено с аккаунтом баланса)', 'adapt.creditUpdated': 'Обновлено',
     'adapt.viewDetail': 'Подробнее', 'adapt.closeSettings': 'Закрыть настройки', 'adapt.close': 'Закрыть',
     'adapt.prevPage': 'Предыдущая', 'adapt.nextPage': 'Следующая', 'adapt.page': 'Страница',
     'adapt.ofPages': '/ {n} стр.', 'adapt.jumpPage': 'Перейти к странице',
@@ -506,7 +519,7 @@ const ADAPT_TEXT = {
     'balance.tip.toppedUp': CREDIT_PURCHASED,
     'adapt.theme': 'Tema', 'adapt.light': 'Claro', 'adapt.dark': 'Escuro',
     'adapt.language': 'Idioma', 'adapt.credits': 'Créditos do WorkBuddy',
-    'adapt.creditDetail': 'Ver detalhes dos créditos', 'adapt.creditSpent': 'Total gasto ',
+    'adapt.creditDetail': 'Ver detalhes dos créditos', 'adapt.creditSpent': 'Gasto neste dispositivo ', 'adapt.creditSource': 'Origem', 'adapt.localOnly': ' (apenas local, não verificado com a conta do saldo)', 'adapt.creditUpdated': 'Atualizado',
     'adapt.viewDetail': 'Ver detalhes', 'adapt.closeSettings': 'Fechar configurações', 'adapt.close': 'Fechar',
     'adapt.prevPage': 'Página anterior', 'adapt.nextPage': 'Próxima página', 'adapt.page': 'Página',
     'adapt.ofPages': '/ {n} páginas', 'adapt.jumpPage': 'Ir para página',
@@ -619,7 +632,8 @@ function translate(key, params) {
   // Credit detail is live API data. The dictionaries are built once at module
   // load, so read these three strings from the current snapshot at render time
   // instead of freezing the first frame's balance breakdown.
-  if (key === 'balance.tip.granted') text = DATA.credits?.sourceText || CREDIT_SOURCE
+  if (key === 'adapt.creditSource') text = creditOriginLabel(DATA.credits?.origin)
+  else if (key === 'balance.tip.granted') text = DATA.credits?.sourceText || CREDIT_SOURCE
   else if (key === 'balance.tip.toppedUp') text = DATA.credits?.purchasedText || CREDIT_PURCHASED
   else if (key === 'stats.costTipCny') text = String(text).split(CREDIT_SOURCE).join(DATA.credits?.sourceText || CREDIT_SOURCE)
   if (params) {
@@ -1285,11 +1299,24 @@ function SettingsPage({ open, onClose, dark, onDark, localeCode, onLocale }) {
   const c = DATA.credits || {}
   const creditLeft = numOf(c.remaining).toLocaleString('zh-CN')
   const creditTotal = numOf(c.total).toLocaleString('zh-CN')
-  // Two separate truths: the API balance (authoritative, refreshed only by a
-  // manual calibration) and the cumulative spend recorded by the local DB
-  // (live on every poll). Never subtract one from the other to fake a balance.
-  const creditSpent = c.history && Number.isFinite(Number(c.history.totalSpent))
+  // Two separate truths. The API balance and the local cumulative spend are
+  // shown side by side ONLY when the collector proved they belong to the same
+  // account. Otherwise the local figure is reported on its own, labelled as
+  // local-only, so a signed-out user or a second account can never be mistaken
+  // for the signed-in balance.
+  const matched = c.identity?.matched === true
+  // An older snapshot has a `history` array but no identity proof. Never show
+  // that number beside the balance: treat it as unverified until a fresh
+  // collect writes the account check result.
+  const creditSpent = matched && c.history && Number.isFinite(Number(c.history.totalSpent))
     ? numOf(c.history.totalSpent).toLocaleString('zh-CN') : null
+  const unverifiedSpent = !c.identity && c.history && Number.isFinite(Number(c.history.totalSpent))
+    ? numOf(c.history.totalSpent).toLocaleString('zh-CN') : null
+  const localSpent = c.localOnly && Number.isFinite(Number(c.localOnly.totalSpent))
+    ? numOf(c.localOnly.totalSpent).toLocaleString('zh-CN') : unverifiedSpent
+  const creditOrigin = creditOriginLabel(c.origin)
+  const creditReason = c.identity?.reason
+    || (!c.identity ? '该积分为旧快照，尚未记录账号核对结果；本机消耗未与余额并列。重新采集后将显示核对状态。' : (c.note || ''))
 
   // 先放上游设置行，再放一组沿用相同行与胶囊样式的 WorkBuddy 适配项，
   // 最后是插件信息卡。调试用的路由自检、实时状态和快照数字面板已移除。
@@ -1360,12 +1387,18 @@ function SettingsPage({ open, onClose, dark, onDark, localeCode, onLocale }) {
               className: 'lc-settings-select',
               href: 'https://www.workbuddy.cn/profile/plans-usage',
               target: '_blank', rel: 'noreferrer',
-              title: c.sourceText || translate('adapt.creditDetail'),
+              title: [c.sourceText, creditReason].filter(Boolean).join('\n'),
             }, c.balanceKnown === false
-              ? (creditSpent ? translate('adapt.creditSpent') + creditSpent : translate('adapt.viewDetail'))
-              : (activeLocaleCode === 'zh'
-                ? creditLeft + ' / ' + creditTotal + (creditSpent ? translate('adapt.spent') + creditSpent : '')
-                : creditLeft + ' / ' + creditTotal + (creditSpent ? translate('adapt.spent') + creditSpent : ''))),
+              ? (localSpent ? translate('adapt.creditSpent') + localSpent : translate('adapt.viewDetail'))
+              : (creditLeft + ' / ' + creditTotal + (creditSpent ? translate('adapt.spent') + creditSpent : ''))),
+          ),
+          h('div', { className: 'bdy-credit-note', role: 'note' },
+            h('div', null, translate('adapt.creditSource') + '：' + creditOrigin),
+            creditReason ? h('div', null, creditReason) : null,
+            localSpent && !matched
+              ? h('div', null, translate('adapt.creditSpent') + localSpent + translate('adapt.localOnly'))
+              : null,
+            c.updatedAt ? h('div', null, translate('adapt.creditUpdated') + '：' + c.updatedAt) : null,
           ),
         ),
       ),

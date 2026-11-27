@@ -117,6 +117,12 @@ def main():
             uid = ''
         try:
             data = _call_api(token, uid)
+            # Attach the account id decoded from this token so the collector can
+            # verify the billing balance belongs to the same person as the local
+            # session_usage rows. Never write the raw token itself to stdout.
+            if isinstance(data, dict):
+                data = dict(data)
+                data['_bdyAccount'] = {'id': uid} if uid else {}
             sys.stdout.write(json.dumps(data, ensure_ascii=False))
             return 0
         except Exception:

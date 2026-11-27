@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { spawn, spawnSync } from 'node:child_process'
 import { allTranscriptRoots } from './lib/transcript.mjs'
 import { readContextUsage } from './lib/contextUsage.mjs'
-import { loadCredits, readLocalUsage } from './lib/credits.mjs'
+import { loadCredits, readLocalUsage, attachIdentity } from './lib/credits.mjs'
 import {
   installAutostart, uninstallAutostart, autostartStatus, autostartPath,
   installScheduledTask, uninstallScheduledTask, scheduledTaskStatus, scheduledTaskName,
@@ -180,19 +180,19 @@ function overlayLiveSpend(payload) {
     if (!credits) return
     const local = readLocalUsage({})
     if (!local || !Number.isFinite(Number(local.totalSpent))) return
-    payload.credits = {
-      ...credits,
-      history: {
-        ...(credits.history || {}),
-        totalSpent: Number(local.totalSpent),
-        requestCount: Number.isFinite(local.requestCount) ? local.requestCount : 0,
-        sessionCount: Number.isFinite(local.sessionCount) ? local.sessionCount : 0,
-        source: 'local-db:session_usage.credit_json',
-        live: true,
-        observedAt: new Date().toISOString(),
-      },
+    // Re-run the same-account check on every live overlay. A changed local DB
+    // (new account on this machine, signed out, cloud-only rows) must never be
+    // merged into the signed-in balance just because it was once verified.
+    const checked = attachIdentity({ ...credits }, '', local, String(credits.account?.key || ''))
+    const now = new Date().toISOString()
+    if (checked.history) {
+      checked.history = { ...checked.history, live: true, observedAt: now }
     }
-  } catch { /* best-effort: snapshot history stays usable */ }
+    if (checked.localOnly) {
+      checked.localOnly = { ...checked.localOnly, live: true, observedAt: now }
+    }
+    payload.credits = checked
+  } catch { /* best-effort: snapshot identity stays usable */ }
 }
 
 // The HTTP layer is shared by the foreground `serve` command and the detached

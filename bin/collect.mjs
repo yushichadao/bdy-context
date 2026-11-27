@@ -1070,15 +1070,17 @@ async function loadCreditsCached(options = {}) {
     // or a "balance unknown" result.
     if (Number.isFinite(age) && age >= 0 && age < CREDITS_TTL_MS
         && cached.balanceKnown && typeof cached.origin === 'string' && cached.origin.startsWith('api:')) {
-      // History comes from the local DB, so keep it fresh even on a cache hit.
+      // The local DB can change between refreshes — including which account
+      // owns the rows — so re-run the same-account check on every cache hit.
+      // Never inherit the previous run's history without checking it again.
       try {
-        const { readLocalUsage } = await import(pathToFileURL(path.join(ROOT, 'bin', 'lib', 'credits.mjs')).href)
+        const { readLocalUsage, attachIdentity } = await import(pathToFileURL(path.join(ROOT, 'bin', 'lib', 'credits.mjs')).href)
         const local = readLocalUsage(options)
-        if (local) cached.history = {
-          totalSpent: local.totalSpent, requestCount: local.requestCount,
-          sessionCount: local.sessionCount, source: 'local-db:session_usage.credit_json',
+        if (local) {
+          attachIdentity(cached, '', local, String(cached.account?.key || ''))
+          delete cached.localOnly
         }
-      } catch { /* keep cached history */ }
+      } catch { /* keep cached identity */ }
       return cached
     }
   } catch { /* no usable cache — fetch live below */ }

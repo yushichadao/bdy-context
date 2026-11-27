@@ -137,6 +137,20 @@ body {
 .bdy-menu-panel.bdy-menu-panel-wide { width: min(440px, calc(100vw - 32px)) !important; }
 .lc-settings-row .bdy-menu-wrap { flex: 0 1 auto; min-width: 0; }
 .lc-settings-row .bdy-menu-wrap > .lc-settings-select { max-width: 100%; }
+/* Credit provenance note: always visible, not hidden behind a hover tooltip.
+   It states the data source, whether the two figures were verified as one
+   account, and when the snapshot was taken. */
+.bdy-credit-note {
+  display: flex; flex-direction: column; gap: 3px;
+  margin: -4px 0 10px; padding: 8px 10px;
+  font-size: 11px; line-height: 1.5;
+  color: var(--dsw-alias-fg-muted, #888);
+  background: var(--dsw-alias-bg-layer-1, rgba(128,128,128,0.06));
+  border: 1px solid var(--dsw-alias-border-l2, rgba(128,128,128,0.2));
+  border-radius: 8px;
+  word-break: break-word;
+}
+.bdy-credit-note > div:first-child { color: var(--dsw-alias-fg-default, inherit); }
 /* Date picker follows the same anchored rule; its old body portal used fixed
    viewport coordinates and floated away from the trigger after a scroll. */
 .native-shell .lc-dp-panel {

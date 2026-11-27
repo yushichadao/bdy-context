@@ -21,6 +21,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import os from 'node:os'
+import crypto from 'node:crypto'
 import { createRequire } from 'node:module'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
@@ -29,6 +30,48 @@ import { readWorkbuddyCookie } from './browser-cookie.mjs'
 
 const execFileAsync = promisify(execFile)
 const HERE = path.dirname(fileURLToPath(import.meta.url))
+
+// Account identity is checked without ever writing a raw user id into the
+// dashboard. Both sides (billing API token and local session_usage) are reduced
+// to the same salt-free one-way key; only the last four characters are kept for
+// human display. A key match is the ONLY condition under which the API balance
+// and the local cumulative spend may be shown together.
+function accountKey(id) {
+  const value = String(id || '').trim()
+  if (!value) return ''
+  return crypto.createHash('sha256').update(value).digest('hex').slice(0, 16)
+}
+function accountTail(id) {
+  const value = String(id || '').trim()
+  return value ? value.slice(-4) : ''
+}
+function accountDescriptor(id) {
+  const key = accountKey(id)
+  return key ? { key, tail: accountTail(id) } : null
+}
+function jwtAccountId(token) {
+  try {
+    const payload = String(token || '').split('.')[1]
+    if (!payload) return ''
+    const obj = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'))
+    return String(obj.sub || obj.user_id || obj.userId || '')
+  } catch {
+    return ''
+  }
+}
+function accountIdFromPayload(raw) {
+  if (!raw || typeof raw !== 'object') return ''
+  // live-credits.py attaches the id it decoded from the desktop app's token.
+  const attached = raw._bdyAccount?.id
+  if (attached) return String(attached)
+  // The billing response may echo a user id; accept the common spellings only
+  // when they are explicit, never guess from credits or package names.
+  const value = unwrap(raw)
+  for (const key of ['UserId', 'userId', 'user_id', 'uid', 'sub', 'AccountId', 'accountId']) {
+    if (value?.[key]) return String(value[key])
+  }
+  return ''
+}
 
 // Fetch the REAL billing API using the signed-in desktop app's own access
 // token, read from that process's memory by a small bundled helper. Fully
@@ -44,11 +87,16 @@ async function fetchLiveDesktopCredits(options = {}) {
   const script = path.join(HERE, 'live-credits.py')
   const exe = path.join(HERE, 'live-credits.exe')
   const candidates = []
+  // Prefer the Python source: it attaches the account id decoded from the
+  // token, which is required to verify the balance against local consumption.
+  // The bundled exe is a fallback for machines without Python; its response
+  // lacks the id, so the UI will honestly report an unverified balance rather
+  // than silently merging two possibly different accounts.
+  candidates.push({ command: 'python', args: [script] })
   try {
     await fs.access(exe)
     candidates.push({ command: exe, args: [] })
   } catch {}
-  candidates.push({ command: 'python', args: [script] })
   for (const candidate of candidates) {
     try {
       const { stdout } = await execFileAsync(candidate.command, candidate.args, {
@@ -114,7 +162,10 @@ function unwrap(raw) {
 }
 
 // Read real per-request consumption from the desktop app's local DB.
-// Returns { totalSpent, requestCount, sessionCount } or null when unavailable.
+// Returns totals plus a per-account breakdown. `byUser` is keyed by the same
+// one-way account key used for the billing identity, so the caller can prove
+// whether the balance and the local spend belong to the same person.
+// Returns null when unavailable.
 export function readLocalUsage(options = {}) {
   const home = options.home || os.homedir()
   const dbPath = path.join(home, '.workbuddy', 'workbuddy.db')
@@ -131,13 +182,21 @@ export function readLocalUsage(options = {}) {
     return null
   }
   try {
-    const rows = db.prepare('SELECT session_id, credit_json FROM session_usage WHERE credit_json IS NOT NULL').all()
+    const hasUserId = db.prepare("SELECT 1 FROM pragma_table_info('sessions') WHERE name='user_id'").get()
+    const rows = hasUserId
+      ? db.prepare(`SELECT su.session_id AS session_id, su.credit_json AS credit_json,
+                           se.user_id AS user_id
+                    FROM session_usage su LEFT JOIN sessions se ON se.id = su.session_id
+                    WHERE su.credit_json IS NOT NULL`).all()
+      : db.prepare('SELECT session_id, credit_json, NULL AS user_id FROM session_usage WHERE credit_json IS NOT NULL').all()
     let totalSpent = 0
     let requestCount = 0
     let sessionCount = 0
     // sessionId -> (conversationRequestId -> real credit). Used by collect.mjs
     // to attribute the exact credit of every model call.
     const bySession = new Map()
+    // accountKey -> { key, tail, totalSpent, requestCount, sessionCount }
+    const byUser = new Map()
     for (const row of rows) {
       let map
       try {
@@ -158,10 +217,21 @@ export function readLocalUsage(options = {}) {
       if (sessionSpent > 0) {
         sessionCount += 1
         bySession.set(String(row.session_id), requestMap)
+        const userId = row.user_id ? String(row.user_id) : ''
+        const key = accountKey(userId) || 'unknown'
+        const bucket = byUser.get(key) || {
+          key, tail: accountTail(userId), totalSpent: 0, requestCount: 0, sessionCount: 0,
+        }
+        let counted = 0
+        for (const value of requestMap.values()) counted += value
+        bucket.totalSpent += counted
+        bucket.requestCount += requestMap.size
+        bucket.sessionCount += 1
+        byUser.set(key, bucket)
       }
     }
     if (requestCount === 0) return null
-    return { totalSpent, requestCount, sessionCount, dbPath, bySession }
+    return { totalSpent, requestCount, sessionCount, dbPath, bySession, byUser }
   } catch {
     return null
   } finally {
@@ -264,6 +334,11 @@ function normalize(raw, origin, note) {
 // "5,378 / 9,471" as if it were the account balance.
 function fromLocalUsage(usage) {
   const total = finite(usage.totalSpent)
+  // Signed out: the only truth available is this machine's own consumption.
+  // Even when one account is present locally, there is no API account to match
+  // it against, so it must stay labelled as local-only, never as a balance.
+  const users = usage.byUser ? [...usage.byUser.values()] : []
+  const tails = users.map((u) => u.tail).filter(Boolean)
   return {
     remaining: 0,
     total: 0,
@@ -271,16 +346,24 @@ function fromLocalUsage(usage) {
     granted: 0,
     purchased: 0,
     sources: [],
-    sourceText: '本地记录全时段累计消耗 ' + fmt(total) + ' 积分（' + usage.requestCount + ' 次请求 / ' + usage.sessionCount + ' 个会话）；账户余额需在已登录的积分页查看',
+    sourceText: '本机累计消耗 ' + fmt(total) + ' 积分（' + usage.requestCount + ' 次请求 / ' + usage.sessionCount + ' 个会话）；未登录，账户余额需在已登录的积分页查看',
     purchasedText: '',
     origin: 'local-db',
-    note: '真实历史消耗来自 WorkBuddy 本地数据库 session_usage.credit_json；' + SOURCE_URL,
+    note: '真实历史消耗来自 WorkBuddy 本地数据库 session_usage.credit_json（仅本机，不含云端和其它设备）；' + SOURCE_URL,
     sourceUrl: SOURCE_URL,
-    history: {
+    identity: {
+      status: 'unknown',
+      apiTail: '',
+      localTails: tails,
+      reason: '未登录，无法取得账户标识；以下仅为本机消耗，不代表账户余额',
+      matched: false,
+    },
+    localOnly: {
       totalSpent: total,
       requestCount: usage.requestCount,
       sessionCount: usage.sessionCount,
       source: 'local-db:session_usage.credit_json',
+      scope: 'local-only',
     },
     balanceKnown: false,
     updatedAt: new Date().toISOString(),
@@ -327,15 +410,81 @@ function hasCreditData(raw) {
     || Array.isArray(value.CreditGroups) || Boolean(value.sources)
 }
 
-function signedInResult(raw, origin, note, usage) {
+// Verify that the signed-in billing account and the local consumption rows
+// are the same person. Only a matching one-way key passes. When the API gives
+// no account id, or the DB holds a different account (one machine, many
+// accounts), the histories are kept separate and the UI is told why.
+function identityFor(apiId, usage, savedKey = '') {
+  const api = accountDescriptor(apiId) || (savedKey ? { key: String(savedKey), tail: '' } : null)
+  const users = usage?.byUser ? [...usage.byUser.values()] : []
+  const tails = users.map((u) => u.tail).filter(Boolean)
+  if (!api) {
+    return {
+      status: 'unknown',
+      apiTail: '',
+      localTails: tails,
+      reason: '未取得账户标识（未登录或凭证不可读），余额与本机消耗无法核对为同一人',
+      matched: false,
+    }
+  }
+  const exact = users.find((u) => u.key === api.key)
+  if (!exact) {
+    const hint = tails.length ? '；本机记录账号尾号 ' + tails.join('、') : '；本机没有可核对的消耗记录'
+    const label = api.tail ? '余额账号尾号 ' + api.tail : '余额快照账号'
+    return {
+      status: 'mismatch',
+      apiTail: api.tail,
+      localTails: tails,
+      reason: label + ' 与本机消耗账号不一致' + hint + '；未核对为同一人，本机消耗不并入余额',
+      matched: false,
+    }
+  }
+  const others = users.filter((u) => u.key !== api.key)
+  const label = api.tail ? '尾号 ' + api.tail : '快照账号'
+  return {
+    status: 'same',
+    apiTail: api.tail,
+    localTails: tails,
+    reason: '余额与本机消耗属于同一账号（' + label + '）'
+      + (others.length ? '；本机另有其它账号消耗，未计入' : ''),
+    matched: true,
+    spend: exact.totalSpent,
+    requestCount: exact.requestCount,
+    sessionCount: exact.sessionCount,
+  }
+}
+
+export function attachIdentity(result, apiId, usage, savedKey = '') {
+  const identity = identityFor(apiId, usage, savedKey)
+  result.identity = identity
+  if (usage && identity.matched) {
+    result.history = {
+      totalSpent: identity.spend,
+      requestCount: identity.requestCount,
+      sessionCount: identity.sessionCount,
+      source: 'local-db:session_usage.credit_json',
+      scope: 'same-account',
+    }
+    delete result.localOnly
+  } else {
+    delete result.history
+    if (usage) {
+      result.localOnly = {
+        totalSpent: usage.totalSpent,
+        requestCount: usage.requestCount,
+        sessionCount: usage.sessionCount,
+        source: 'local-db:session_usage.credit_json',
+        scope: 'local-only',
+      }
+    }
+  }
+  return result
+}
+
+function signedInResult(raw, origin, note, usage, apiId) {
   const result = normalize(raw, origin, note)
   result.balanceKnown = true
-  if (usage) result.history = {
-    totalSpent: usage.totalSpent,
-    requestCount: usage.requestCount,
-    sessionCount: usage.sessionCount,
-    source: 'local-db:session_usage.credit_json',
-  }
+  attachIdentity(result, apiId, usage)
   return result
 }
 
@@ -346,16 +495,14 @@ export async function loadCredits(options = {}) {
   const enterpriseId = process.env.WORKBUDDY_ENTERPRISE_ID || ''
   const localUsage = readLocalUsage(options)
 
-  // 1. Explicit pasted detail JSON always wins.
+  // 1. Explicit pasted detail JSON always wins. It carries no verifiable
+  // account id, so its balance is never merged with local consumption.
   const inline = process.env.WORKBUDDY_CREDITS_JSON
   if (inline) {
     try {
       const result = normalize(JSON.parse(inline), 'env-json', '来自 WORKBUDDY_CREDITS_JSON（积分明细）')
       result.balanceKnown = true
-      if (localUsage) result.history = {
-        totalSpent: localUsage.totalSpent, requestCount: localUsage.requestCount,
-        sessionCount: localUsage.sessionCount, source: 'local-db:session_usage.credit_json',
-      }
+      attachIdentity(result, '', localUsage)
       return result
     } catch (error) {
       console.warn('[credits] WORKBUDDY_CREDITS_JSON 无法解析：' + error.message)
@@ -372,7 +519,9 @@ export async function loadCredits(options = {}) {
     const liveRaw = await fetchLiveDesktopCredits(options)
     if (liveRaw) {
       const note = '来自 workbuddy.cn 真实积分接口 /billing/meter/get-user-resource-summary（自动读取桌面应用当前登录态调用，实时数据）'
-      const result = signedInResult(liveRaw, 'api:desktop-live', note, localUsage)
+      const apiId = accountIdFromPayload(liveRaw)
+      const result = signedInResult(liveRaw, 'api:desktop-live', note, localUsage, apiId)
+      result.account = accountDescriptor(apiId)
       return result
     }
   }
@@ -401,7 +550,10 @@ export async function loadCredits(options = {}) {
       const note = attempt.kind === 'token'
         ? '来自 WorkBuddy 积分明细接口（访问令牌）'
         : '来自 WorkBuddy 积分明细接口（浏览器登录态）'
-      return signedInResult(raw, 'api:' + attempt.kind, note, localUsage)
+      const apiId = attempt.kind === 'token' ? jwtAccountId(token) : accountIdFromPayload(raw)
+      const result = signedInResult(raw, 'api:' + attempt.kind, note, localUsage, apiId)
+      result.account = accountDescriptor(apiId)
+      return result
     } catch (error) {
       console.warn('[credits] ' + attempt.kind + ' 凭证调用积分接口失败：' + error.message)
     }
@@ -423,11 +575,11 @@ export async function loadCredits(options = {}) {
       if (isRealApiSnapshot) {
         const result = normalize(parsed, parsed.origin, parsed.note || '来自 workbuddy.cn 积分接口快照')
         result.balanceKnown = true
-        // Keep the real per-request consumption attribution as history only.
-        if (localUsage) result.history = {
-          totalSpent: localUsage.totalSpent, requestCount: localUsage.requestCount,
-          sessionCount: localUsage.sessionCount, source: 'local-db:session_usage.credit_json',
-        }
+        // A snapshot carries only a one-way account key, never a raw user id.
+        // Re-check it against today's local DB before merging any consumption.
+        const savedKey = String(parsed.account?.key || '')
+        attachIdentity(result, '', localUsage, savedKey)
+        result.account = parsed.account || null
         return result
       }
     } catch {}
@@ -441,9 +593,14 @@ export async function loadCredits(options = {}) {
   return {
     remaining: 0, total: 0, used: 0, granted: 0, purchased: 0,
     sources: [],
-    sourceText: '未登录，账户余额需在已登录的积分页查看 ' + SOURCE_URL,
+    sourceText: '未登录，本机暂无可核对的消耗记录；账户余额需在已登录的积分页查看 ' + SOURCE_URL,
     purchasedText: '', origin: 'unavailable', note: '',
     sourceUrl: SOURCE_URL, balanceKnown: false,
+    identity: {
+      status: 'unknown', apiTail: '', localTails: [],
+      reason: '未登录且本机无消耗记录，无可显示的积分数据',
+      matched: false,
+    },
     updatedAt: new Date().toISOString(),
   }
 }
