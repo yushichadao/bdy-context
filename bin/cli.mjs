@@ -123,8 +123,8 @@ function kickServerCollect(port, force = false) {
 }
 
 // Transcript roots watched for session-process changes. Kept in sync with
-// bin/lib/transcript.mjs defaultRoots (the three global WorkBuddy/CodeBuddy
-// trees; the two cwd-relative ones only matter inside another project).
+// bin/lib/transcript.mjs defaultRoots (product config dirs, the workspace root
+// stored in app-config.json, and the two cwd-relative project folders).
 function transcriptRoots() {
   const rootsArg = arg('roots', '')
   return allTranscriptRoots(ROOT, rootsArg ? rootsArg.split(path.delimiter) : [])

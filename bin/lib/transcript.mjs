@@ -17,6 +17,51 @@ const HOME = os.homedir();
 const SKILL_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ROOTS_FILE = path.join(SKILL_ROOT, 'session-roots.txt');
 
+// The desktop products resolve their own cache/config location at launch and
+// export it to child processes. Reading those variables (instead of assuming
+// ~/.workbuddy) is what lets this collector follow a user who moved the
+// “系统缓存目录” in WorkBuddy settings.
+const envDir = (...names) => {
+  for (const name of names) {
+    const value = String(process.env[name] || '').trim();
+    if (value) return path.resolve(expandHome(value));
+  }
+  return null;
+};
+const WB_HOME = envDir('WORKBUDDY_CONFIG_DIR') || path.join(HOME, '.workbuddy');
+const CB_HOME = envDir('CODEBUDDY_CONFIG_DIR') || path.join(HOME, '.codebuddy');
+const APPDATA = process.env.APPDATA || path.join(HOME, 'AppData', 'Roaming');
+
+function readJsonObject(file) {
+  try {
+    const value = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+  } catch {
+    return {};
+  }
+}
+
+// WorkBuddy stores “默认工作空间存储路径” as `defaultWorkspacePath` in
+// <userDataDir>/app-config.json (AppConfigService). CodeBuddy CN uses the same
+// key in its user data directory. A missing key means the product default.
+export function productWorkspaceRoots() {
+  const roots = [];
+  const files = [
+    path.join(WB_HOME, 'app', 'app-config.json'),
+    path.join(WB_HOME, 'app-config.json'),
+    path.join(CB_HOME, 'app', 'app-config.json'),
+    path.join(CB_HOME, 'app-config.json'),
+    path.join(APPDATA, 'CodeBuddy CN', 'app-config.json'),
+  ];
+  for (const file of files) {
+    const configured = readJsonObject(file).defaultWorkspacePath;
+    if (typeof configured === 'string' && configured.trim()) {
+      roots.push(path.resolve(expandHome(configured.trim())));
+    }
+  }
+  return roots;
+}
+
 // Users do not always keep AI transcripts in the default product folders.
 // Extra roots come from a plain text file beside SKILL.md (one path per line,
 // `#` comments allowed, `~` expanded) so discovery stays deterministic and
@@ -65,12 +110,87 @@ export function expandHome(input) {
 
 export function defaultRoots(cwd = process.cwd()) {
   return [
-    path.join(HOME, ".workbuddy", "projects"),
-    path.join(HOME, ".codebuddy", "projects"),
-    path.join(HOME, ".codebuddy", "sessions"),
+    path.join(WB_HOME, "projects"),
+    path.join(WB_HOME, "sessions"),
+    path.join(CB_HOME, "projects"),
+    path.join(CB_HOME, "sessions"),
     path.join(cwd, ".workbuddy", "sessions"),
     path.join(cwd, ".codebuddy", "logs"),
+    ...productWorkspaceRoots(),
   ];
+}
+
+// Both products persist every conversation's real working directory. Walking
+// those directories only for their hidden session folders (not a full-drive
+// hunt) catches transcripts placed outside the standard trees without ever
+// guessing or copying user content. Everything is read-only and bounded.
+export async function appSessionWorkspaceRoots(limit = 160) {
+  let DatabaseSync;
+  try {
+    ({ DatabaseSync } = await import("node:sqlite"));
+  } catch {
+    return [];
+  }
+  const cwds = [];
+  const pushCwd = (value) => {
+    if (typeof value !== "string" || !value.trim()) return;
+    cwds.push(path.resolve(expandHome(value.trim())));
+  };
+  const wbDb = path.join(WB_HOME, "workbuddy.db");
+  if (fs.existsSync(wbDb)) {
+    let db;
+    try {
+      db = new DatabaseSync(wbDb, { readOnly: true });
+      for (const row of db.prepare(
+        "SELECT cwd FROM sessions UNION SELECT path AS cwd FROM workspaces"
+      ).all()) pushCwd(row.cwd);
+    } catch { /* schema may differ across product versions */ }
+    finally { try { db?.close(); } catch { /* already closed */ } }
+  }
+  const cbDb = path.join(APPDATA, "CodeBuddy CN", "codebuddy-sessions.vscdb");
+  if (fs.existsSync(cbDb)) {
+    let db;
+    try {
+      db = new DatabaseSync(cbDb, { readOnly: true });
+      for (const row of db.prepare("SELECT value FROM ItemTable WHERE key LIKE 'session:%'").all()) {
+        try {
+          const value = typeof row.value === "string" ? JSON.parse(row.value) : row.value;
+          pushCwd(value?.cwd);
+        } catch { /* skip malformed row */ }
+      }
+    } catch { /* schema may differ across product versions */ }
+    finally { try { db?.close(); } catch { /* already closed */ } }
+  }
+  const roots = [];
+  for (const cwd of cwds.slice(0, limit)) {
+    roots.push(
+      path.join(cwd, ".workbuddy", "sessions"),
+      path.join(cwd, ".codebuddy", "sessions"),
+      path.join(cwd, ".codebuddy", "logs")
+    );
+  }
+  return roots;
+}
+
+// The full set used by collection: product config + product session history +
+// explicit user config. The sync variant stays for watchers, which only need
+// the stable roots and must not spawn SQLite reads on every restart.
+export async function allTranscriptRootsDetailed(cwd = process.cwd(), extra = []) {
+  const seen = new Set();
+  const roots = [];
+  for (const root of [
+    ...defaultRoots(cwd),
+    ...readExtraRoots(),
+    ...extra.map(expandHome),
+    ...await appSessionWorkspaceRoots(),
+  ]) {
+    const normalized = path.resolve(root);
+    const key = process.platform === "win32" ? normalized.toLowerCase() : normalized;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    roots.push(normalized);
+  }
+  return roots;
 }
 
 async function walk(root, files, depth = 0) {
@@ -94,7 +214,7 @@ async function walk(root, files, depth = 0) {
 
 export async function discoverTranscripts(options = {}) {
   const cwd = options.cwd || process.cwd();
-  const roots = (options.roots || allTranscriptRoots(cwd)).map(expandHome);
+  const roots = (options.roots || await allTranscriptRootsDetailed(cwd)).map(expandHome);
   const cutoff = options.days ? Date.now() - Number(options.days) * 86400000 : 0;
   const found = [];
   for (const root of roots) await walk(root, found);

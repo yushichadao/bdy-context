@@ -7,7 +7,7 @@ import path from 'node:path'
 import os from 'node:os'
 import crypto from 'node:crypto'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { discoverCloudSessions, discoverTranscripts, analyzeSession, readEventsFrom, allTranscriptRoots, expandHome } from './lib/transcript.mjs'
+import { discoverCloudSessions, discoverTranscripts, analyzeSession, readEventsFrom, allTranscriptRootsDetailed, expandHome } from './lib/transcript.mjs'
 import { discoverCodeBuddySessions, readCodeBuddyEvents, codeBuddyVirtualFile } from './lib/codebuddySessions.mjs'
 import { loadCredits, readLocalUsage } from './lib/credits.mjs'
 import { readContextUsage } from './lib/contextUsage.mjs'
@@ -676,7 +676,7 @@ async function main() {
   const maxSteps = Number(arg('max-steps', '400'))
   const rootsOption = arg('roots', '')
   const commandLineRoots = rootsOption ? rootsOption.split(path.delimiter) : []
-  const roots = allTranscriptRoots(cwd, commandLineRoots)
+  const roots = await allTranscriptRootsDetailed(cwd, commandLineRoots)
 
   const discovered = await discoverTranscripts({
     cwd, roots, days, session: arg('session', undefined), project: arg('project', undefined), maxFiles: limit,
