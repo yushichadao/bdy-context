@@ -1004,6 +1004,23 @@ body {
 .native-shell .lc-cmd-card .lc-cmd-main > .bdy-list-pager,
 .native-shell .lc-cmd-card .lc-cmd-progs > .bdy-list-pager { margin-top: 0 !important; }
 
+/* ---------------------------------------------------------------------------
+   Final list sizing (last rule wins). Each pager page holds 50 rows, but the
+   earlier 220px windows showed only ~6 of them. Give every list a tall vh-based
+   viewport so a screenful of rows is visible at once and the window grows with
+   the browser. Pure CSS: no JS measure loop, so dragging the window stays
+   smooth. Rows beyond the viewport still scroll inside their own list.
+   --------------------------------------------------------------------------- */
+.native-shell {
+  --bdy-list-window: min(64vh, 720px);
+  --bdy-cmd-window: min(66vh, 740px);
+  --bdy-prog-window: min(66vh, 740px);
+  /* Browser shares a row with the timeline chart; keep it from towering over. */
+  --bdy-browser-window: min(58vh, 640px);
+}
+/* An older fixed 256px cap on the events list would bypass the shared window. */
+.native-shell .lc-events-card .lc-events { max-height: var(--bdy-list-window) !important; }
+
 body[data-ds-dark-theme] {
   --shiki-foreground: #e6edf3;
   --shiki-token-comment: #8b949e;
