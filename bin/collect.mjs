@@ -7,7 +7,7 @@ import path from 'node:path'
 import os from 'node:os'
 import crypto from 'node:crypto'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { discoverCloudSessions, discoverTranscripts, analyzeSession, readEventsFrom, allTranscriptRootsDetailed, expandHome } from './lib/transcript.mjs'
+import { discoverCloudSessions, discoverTranscripts, analyzeSession, readEventsFrom, allTranscriptRootsDetailed, expandHome, rememberRoots } from './lib/transcript.mjs'
 import { discoverCodeBuddySessions, readCodeBuddyEvents, codeBuddyVirtualFile } from './lib/codebuddySessions.mjs'
 import { loadCredits, readLocalUsage } from './lib/credits.mjs'
 import { readContextUsage } from './lib/contextUsage.mjs'
@@ -676,6 +676,11 @@ async function main() {
   const maxSteps = Number(arg('max-steps', '400'))
   const rootsOption = arg('roots', '')
   const commandLineRoots = rootsOption ? rootsOption.split(path.delimiter) : []
+  // Keep product-derived roots across config changes: once a cache directory
+  // moves, the product no longer tells us where the old one was. One-off
+  // --roots values are deliberately not persisted here.
+  const autoRoots = await allTranscriptRootsDetailed(cwd)
+  rememberRoots(autoRoots)
   const roots = await allTranscriptRootsDetailed(cwd, commandLineRoots)
 
   const discovered = await discoverTranscripts({

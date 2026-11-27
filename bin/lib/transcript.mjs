@@ -16,6 +16,8 @@ import { estimateJsonTokens, estimateTextTokens, usageOf } from "./tokens.mjs";
 const HOME = os.homedir();
 const SKILL_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ROOTS_FILE = path.join(SKILL_ROOT, 'session-roots.txt');
+const ROOTS_HISTORY_FILE = path.join(SKILL_ROOT, '.bdy-roots.json');
+const ROOTS_HISTORY_LIMIT = 400;
 
 // The desktop products resolve their own cache/config location at launch and
 // export it to child processes. Reading those variables (instead of assuming
@@ -88,10 +90,44 @@ export function configuredRoots() {
   return readExtraRoots();
 }
 
+// The products do not persist where a *previous* cache directory was. Once a
+// user changes it, the old transcripts become an orphan unless we remember
+// them ourselves. This file is local-only state (gitignored), refreshed on
+// every collect with the roots we actually saw; it never stores transcripts.
+function readRootHistory() {
+  try {
+    const doc = JSON.parse(fs.readFileSync(ROOTS_HISTORY_FILE, 'utf8'));
+    const list = Array.isArray(doc?.roots) ? doc.roots : [];
+    return list
+      .filter((item) => typeof item === 'string' && item.trim())
+      .slice(-ROOTS_HISTORY_LIMIT)
+      .map((item) => path.resolve(expandHome(item)));
+  } catch {
+    return [];
+  }
+}
+
+export function rememberRoots(roots) {
+  const seen = new Set();
+  const keep = [];
+  for (const root of [...readRootHistory(), ...roots]) {
+    const normalized = path.resolve(root);
+    const key = process.platform === 'win32' ? normalized.toLowerCase() : normalized;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    keep.push(normalized);
+  }
+  const output = keep.slice(-ROOTS_HISTORY_LIMIT);
+  try {
+    fs.writeFileSync(ROOTS_HISTORY_FILE, JSON.stringify({ roots: output }, null, 2), 'utf8');
+  } catch { /* read-only install: history is best-effort */ }
+  return output;
+}
+
 export function allTranscriptRoots(cwd = process.cwd(), extra = []) {
   const seen = new Set();
   const roots = [];
-  for (const root of [...defaultRoots(cwd), ...readExtraRoots(), ...extra.map(expandHome)]) {
+  for (const root of [...defaultRoots(cwd), ...readExtraRoots(), ...readRootHistory(), ...extra.map(expandHome)]) {
     const normalized = path.resolve(root);
     const key = process.platform === 'win32' ? normalized.toLowerCase() : normalized;
     if (seen.has(key)) continue;
@@ -183,6 +219,7 @@ export async function allTranscriptRootsDetailed(cwd = process.cwd(), extra = []
   for (const root of [
     ...defaultRoots(cwd),
     ...readExtraRoots(),
+    ...readRootHistory(),
     ...extra.map(expandHome),
     ...await appSessionWorkspaceRoots(),
   ]) {

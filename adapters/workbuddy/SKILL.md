@@ -21,7 +21,7 @@ description: dsh-context移植版的 WorkBuddy 上下文看板。把 WorkBuddy �
 
 AI 只需执行这一条命令。首次采集已包含在内，不要在会话里单独跑 `collect`，不要自行拼命令，也不要改动插件信息或插件说明；停服务、保活、排错都按下面的固定子命令执行。
 
-程序自动跟随产品保存的目录：运行时环境变量 `WORKBUDDY_CONFIG_DIR` / `CODEBUDDY_CONFIG_DIR`、应用配置里的 `defaultWorkspacePath`，以及会话库记录的 cwd；不要在会话里手工推算这些路径。只有用户明确说会话放在产品配置之外时，才让用户把目录写进 `session-roots.txt`（示例见 `session-roots.example.txt`），或按用户给出的路径追加 `--roots "D:\AI\会话;..."`；不要让 AI 猜目录、不要全盘搜索、不要复制会话正文。输出文件放在哪里都由 transcript 里的绝对路径定位，不需要配置输出目录。
+程序自动跟随产品保存的目录：运行时环境变量 `WORKBUDDY_CONFIG_DIR` / `CODEBUDDY_CONFIG_DIR`、应用配置里的 `defaultWorkspacePath`，以及会话库记录的 cwd；看板会把扫过的根目录记在本机 `.bdy-roots.json`，改过配置后旧位置仍会继续扫描。不要在会话里手工推算这些路径。只有用户明确说会话放在产品配置之外时，才让用户把目录写进 `session-roots.txt`（示例见 `session-roots.example.txt`），或按用户给出的路径追加 `--roots "D:\AI\会话;..."`；不要让 AI 猜目录、不要全盘搜索、不要复制会话正文。输出文件放在哪里都由 transcript 里的绝对路径定位，不需要配置输出目录。
 
 技能根目录记为 `SKILL_DIR`（本 SKILL.md 所在目录）。执行：
 

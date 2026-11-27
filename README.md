@@ -41,7 +41,7 @@ Windows 上 WorkBuddy / CodeBuddy 的本地上下文看板。它把两端的 JSO
 
 ## 会话与积分
 
-会话标题使用 transcript 的真实标题，路径使用真实 cwd，Windows 反斜杠保持完整。默认扫描 WorkBuddy / CodeBuddy 的标准 transcript 目录，收集最近 365 天、最多 600 个会话。程序会读取产品运行时导出的 `WORKBUDDY_CONFIG_DIR` / `CODEBUDDY_CONFIG_DIR`（对应设置里的“系统缓存目录”），读取 `app-config.json` 里的 `defaultWorkspacePath`（对应“默认工作空间存储路径”），并从 WorkBuddy / CodeBuddy 会话库记录的 cwd 推导隐藏会话目录，不需要用户再手工指路。如果会话仍放在产品配置之外，把目录逐行写入技能根目录的 `session-roots.txt`（可从 `session-roots.example.txt` 复制），或一次性传入 `--roots "D:\AI\会话;C:\Users\me\Documents\Agent logs"`。多个目录用分号分隔，支持 `~`，配置只影响扫描范围，不会复制或上传会话。子 Agent 不单独列为会话，但在父会话的时间线、统计和编队视图里完整保留。
+会话标题使用 transcript 的真实标题，路径使用真实 cwd，Windows 反斜杠保持完整。默认扫描 WorkBuddy / CodeBuddy 的标准 transcript 目录，收集最近 365 天、最多 600 个会话。程序会读取产品运行时导出的 `WORKBUDDY_CONFIG_DIR` / `CODEBUDDY_CONFIG_DIR`（对应设置里的“系统缓存目录”），读取 `app-config.json` 里的 `defaultWorkspacePath`（对应“默认工作空间存储路径”），并从 WorkBuddy / CodeBuddy 会话库记录的 cwd 推导隐藏会话目录，不需要用户再手工指路。产品不保存“旧缓存目录”在哪，所以看板每次采集还会把实际扫过的根目录记在本机 `.bdy-roots.json`；用户改过配置后，旧位置的会话仍会被继续扫描。该文件只存目录，已加入 `.gitignore`，不会进公开仓库。如果会话仍放在产品配置之外，把目录逐行写入技能根目录的 `session-roots.txt`（可从 `session-roots.example.txt` 复制），或一次性传入 `--roots "D:\AI\会话;C:\Users\me\Documents\Agent logs"`。多个目录用分号分隔，支持 `~`，配置只影响扫描范围，不会复制或上传会话。子 Agent 不单独列为会话，但在父会话的时间线、统计和编队视图里完整保留。
 
 服务商报告的 prompt / output 数值作为实际值单独显示；组成项是从 transcript 重建的估算值，两者不混用。
 
