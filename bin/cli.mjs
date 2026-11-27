@@ -122,9 +122,8 @@ function kickServerCollect(port, force = false) {
   })
 }
 
-// Transcript roots watched for session-process changes. Kept in sync with
-// bin/lib/transcript.mjs defaultRoots (product config dirs, the workspace root
-// stored in app-config.json, and the two cwd-relative project folders).
+// watcher 只看稳定的本机根目录：产品配置目录、显式配置和历史记忆。
+// 会话库 cwd 的推导只在采集时做，避免每次服务重启都读 SQLite。
 function transcriptRoots() {
   const rootsArg = arg('roots', '')
   return allTranscriptRoots(ROOT, rootsArg ? rootsArg.split(path.delimiter) : [])

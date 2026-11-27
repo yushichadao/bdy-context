@@ -60,7 +60,7 @@ Windows 保活使用计划任务 `bdy-context-keepalive`。任务由 Task Schedu
 
 采集器在同一进程内顺序跑 WorkBuddy JSONL 与 CodeBuddy 会话，结果原子写入临时文件后 rename。单条 transcript 解析失败只跳过，不中断整体采集。
 
-默认扫描根目录是产品配置目录下的 `projects` / `sessions`、当前工作目录下的 `.workbuddy/sessions` 与 `.codebuddy/logs`。产品配置目录优先取运行时环境变量 `WORKBUDDY_CONFIG_DIR` / `CODEBUDDY_CONFIG_DIR`（对应设置里的“系统缓存目录”），未设置时才是 `~/.workbuddy` / `~/.codebuddy`；`app-config.json` 的 `defaultWorkspacePath` 对应“默认工作空间存储路径”，显式配置过就一并扫描；WorkBuddy 的 `workbuddy.db` 与 CodeBuddy 的 `codebuddy-sessions.vscdb` 还提供会话 cwd，采集时只补入这些 cwd 下的 `.workbuddy/sessions`、`.codebuddy/sessions`、`.codebuddy/logs`，有数量上限，不做全盘搜索。产品不持久化“旧缓存目录”的位置，因此每次采集会把实际解析出的根目录合并写入技能根目录的 `.bdy-roots.json`（上限 400 条），下次继续扫描；一次性 `--roots` 不会写进历史。该文件是本机状态，已加入 `.gitignore`，删除后只是失去跨配置变更的记忆力，不影响当前扫描。用户把会话挪到产品配置之外时，在技能根目录建 `session-roots.txt`，每行一个额外目录，支持 `~` 与 Windows 绝对路径；`#` 开头的行是注释。该文件只放目录，不放会话正文，并已被 `.gitignore` 排除。一次性覆盖可用 `BDY_CONTEXT_ROOTS`（同样按 `path.delimiter` 分隔），命令参数用 `--roots "D:\AI\会话;C:\Users\me\Documents\Agent logs"`。CLI 的 `open`、`serve`、`collect` 和后台巡检都会读同一套根目录，避免只看默认位置而漏采。不要把 transcript 正文目录当成输出目录；生成文件由 transcript 记录的绝对路径打开，输出文件放哪都不影响采集。
+根目录发现收敛在 `bin/lib/transcript.mjs`，五类来源共用一套规范化和去重：产品配置目录、配置里的工作空间、会话库 cwd、本机历史记忆、用户显式配置。环境变量优先于默认目录；会话库只读并限制 cwd 数量，只补入 `.workbuddy/sessions`、`.codebuddy/sessions`、`.codebuddy/logs`，不做全盘搜索。每次采集把自动解析出的根目录写入 `.bdy-roots.json`（上限 400 条），一次性 `--roots` 不落盘。产品不记录旧缓存目录，若用户在安装技能前就改过配置且产品不留痕，旧目录无法自动恢复。用户显式配置写在 `session-roots.txt`，每行一个目录，`#` 开头为注释，支持 `~`；`BDY_CONTEXT_ROOTS` 与 `--roots` 按 `path.delimiter` 分隔。CLI 的 `open`、`serve`、`collect` 和后台巡检读同一套根目录。输出文件由 transcript 的绝对路径定位，不设输出目录。
 
 解析缓存按会话文件字节偏移追加尾部，未变会话直接命中。服务按 dirty 标记与 15 秒节流增量采集，文件监听有 1.5 秒防抖。采集子进程有 180 秒超时与 stage 停滞检测。手动刷新按钮走 `--full` 全量重扫，不适合当作常规刷新手段。
 

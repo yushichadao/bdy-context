@@ -19,123 +19,15 @@ const ROOTS_FILE = path.join(SKILL_ROOT, 'session-roots.txt');
 const ROOTS_HISTORY_FILE = path.join(SKILL_ROOT, '.bdy-roots.json');
 const ROOTS_HISTORY_LIMIT = 400;
 
-// The desktop products resolve their own cache/config location at launch and
-// export it to child processes. Reading those variables (instead of assuming
-// ~/.workbuddy) is what lets this collector follow a user who moved the
-// “系统缓存目录” in WorkBuddy settings.
-const envDir = (...names) => {
-  for (const name of names) {
-    const value = String(process.env[name] || '').trim();
-    if (value) return path.resolve(expandHome(value));
-  }
-  return null;
-};
-const WB_HOME = envDir('WORKBUDDY_CONFIG_DIR') || path.join(HOME, '.workbuddy');
-const CB_HOME = envDir('CODEBUDDY_CONFIG_DIR') || path.join(HOME, '.codebuddy');
-const APPDATA = process.env.APPDATA || path.join(HOME, 'AppData', 'Roaming');
-
-function readJsonObject(file) {
-  try {
-    const value = JSON.parse(fs.readFileSync(file, 'utf8'));
-    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
-  } catch {
-    return {};
-  }
-}
-
-// WorkBuddy stores “默认工作空间存储路径” as `defaultWorkspacePath` in
-// <userDataDir>/app-config.json (AppConfigService). CodeBuddy CN uses the same
-// key in its user data directory. A missing key means the product default.
-export function productWorkspaceRoots() {
-  const roots = [];
-  const files = [
-    path.join(WB_HOME, 'app', 'app-config.json'),
-    path.join(WB_HOME, 'app-config.json'),
-    path.join(CB_HOME, 'app', 'app-config.json'),
-    path.join(CB_HOME, 'app-config.json'),
-    path.join(APPDATA, 'CodeBuddy CN', 'app-config.json'),
-  ];
-  for (const file of files) {
-    const configured = readJsonObject(file).defaultWorkspacePath;
-    if (typeof configured === 'string' && configured.trim()) {
-      roots.push(path.resolve(expandHome(configured.trim())));
-    }
-  }
-  return roots;
-}
-
-// Users do not always keep AI transcripts in the default product folders.
-// Extra roots come from a plain text file beside SKILL.md (one path per line,
-// `#` comments allowed, `~` expanded) so discovery stays deterministic and
-// never depends on an AI guessing where a conversation was stored.
-function readExtraRoots() {
-  const roots = [];
-  const fromEnv = process.env.BDY_CONTEXT_ROOTS || '';
-  for (const item of fromEnv.split(path.delimiter)) {
-    const value = item.trim();
-    if (value) roots.push(path.resolve(SKILL_ROOT, expandHome(value)));
-  }
-  try {
-    for (const raw of fs.readFileSync(ROOTS_FILE, 'utf8').split(/\r?\n/)) {
-      const line = raw.trim();
-      if (!line || line.startsWith('#')) continue;
-      const expanded = expandHome(line);
-      if (expanded) roots.push(path.resolve(SKILL_ROOT, expanded));
-    }
-  } catch { /* no config yet: default roots only */ }
-  return roots;
-}
-
-export function configuredRoots() {
-  return readExtraRoots();
-}
-
-// The products do not persist where a *previous* cache directory was. Once a
-// user changes it, the old transcripts become an orphan unless we remember
-// them ourselves. This file is local-only state (gitignored), refreshed on
-// every collect with the roots we actually saw; it never stores transcripts.
-function readRootHistory() {
-  try {
-    const doc = JSON.parse(fs.readFileSync(ROOTS_HISTORY_FILE, 'utf8'));
-    const list = Array.isArray(doc?.roots) ? doc.roots : [];
-    return list
-      .filter((item) => typeof item === 'string' && item.trim())
-      .slice(-ROOTS_HISTORY_LIMIT)
-      .map((item) => path.resolve(expandHome(item)));
-  } catch {
-    return [];
-  }
-}
-
-export function rememberRoots(roots) {
-  const seen = new Set();
-  const keep = [];
-  for (const root of [...readRootHistory(), ...roots]) {
-    const normalized = path.resolve(root);
-    const key = process.platform === 'win32' ? normalized.toLowerCase() : normalized;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    keep.push(normalized);
-  }
-  const output = keep.slice(-ROOTS_HISTORY_LIMIT);
-  try {
-    fs.writeFileSync(ROOTS_HISTORY_FILE, JSON.stringify({ roots: output }, null, 2), 'utf8');
-  } catch { /* read-only install: history is best-effort */ }
-  return output;
-}
-
-export function allTranscriptRoots(cwd = process.cwd(), extra = []) {
-  const seen = new Set();
-  const roots = [];
-  for (const root of [...defaultRoots(cwd), ...readExtraRoots(), ...readRootHistory(), ...extra.map(expandHome)]) {
-    const normalized = path.resolve(root);
-    const key = process.platform === 'win32' ? normalized.toLowerCase() : normalized;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    roots.push(normalized);
-  }
-  return roots;
-}
+// ── 会话根目录发现 ──────────────────────────────────────────────
+// 这一块只回答一个问题：去哪些目录找 transcript。
+// 来源固定五类，全部在本机解析，不上传、不猜、不全盘扫描：
+//   1. 产品当前配置目录（环境变量优先，回退到默认目录）
+//   2. 产品配置里显式写下的默认工作空间
+//   3. WorkBuddy / CodeBuddy 会话库记录的 cwd
+//   4. 本机历史记忆（改过配置后仍保留旧目录）
+//   5. 用户显式配置（session-roots.txt / 环境变量 / --roots）
+// 同步入口给 watcher 用，异步入口给采集用；两者共用下面的规范化和去重。
 
 export function expandHome(input) {
   if (typeof input !== "string" || input === "") return input;
@@ -144,6 +36,51 @@ export function expandHome(input) {
   return input;
 }
 
+function normalizeRoot(value, base = SKILL_ROOT) {
+  if (typeof value !== "string") return null;
+  const expanded = expandHome(value.trim());
+  if (!expanded) return null;
+  return path.resolve(base, expanded);
+}
+
+function uniqueRoots(values) {
+  const seen = new Set();
+  const roots = [];
+  for (const value of values) {
+    const root = normalizeRoot(value);
+    if (!root) continue;
+    const key = process.platform === "win32" ? root.toLowerCase() : root;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    roots.push(root);
+  }
+  return roots;
+}
+
+// 宿主在启动时把自己的缓存目录导出给子进程。读环境变量而不是写死
+// ~/.workbuddy，才能跟上用户在设置里改过“系统缓存目录”的情况。
+function envDir(...names) {
+  for (const name of names) {
+    const value = normalizeRoot(process.env[name]);
+    if (value) return value;
+  }
+  return null;
+}
+
+const WB_HOME = envDir("WORKBUDDY_CONFIG_DIR") || path.join(HOME, ".workbuddy");
+const CB_HOME = envDir("CODEBUDDY_CONFIG_DIR") || path.join(HOME, ".codebuddy");
+const APPDATA = process.env.APPDATA || path.join(HOME, "AppData", "Roaming");
+
+function readJsonObject(file) {
+  try {
+    const value = JSON.parse(fs.readFileSync(file, "utf8"));
+    return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  } catch {
+    return {};
+  }
+}
+
+// 来源 1：产品当前配置目录，加上启动目录下的两个常见隐藏目录。
 export function defaultRoots(cwd = process.cwd()) {
   return [
     path.join(WB_HOME, "projects"),
@@ -156,80 +93,138 @@ export function defaultRoots(cwd = process.cwd()) {
   ];
 }
 
-// Both products persist every conversation's real working directory. Walking
-// those directories only for their hidden session folders (not a full-drive
-// hunt) catches transcripts placed outside the standard trees without ever
-// guessing or copying user content. Everything is read-only and bounded.
-export async function appSessionWorkspaceRoots(limit = 160) {
+// 来源 2：用户在产品设置里写下的“默认工作空间存储路径”。
+// 键名是 defaultWorkspacePath，位置是各自的 userDataDir/app-config.json。
+// 没写这个键表示用产品默认值，不需要额外扫描。
+export function productWorkspaceRoots() {
+  const files = [
+    path.join(WB_HOME, "app", "app-config.json"),
+    path.join(WB_HOME, "app-config.json"),
+    path.join(CB_HOME, "app", "app-config.json"),
+    path.join(CB_HOME, "app-config.json"),
+    path.join(APPDATA, "CodeBuddy CN", "app-config.json"),
+  ];
+  const roots = [];
+  for (const file of files) {
+    const configured = readJsonObject(file).defaultWorkspacePath;
+    if (typeof configured === "string" && configured.trim()) roots.push(configured);
+  }
+  return uniqueRoots(roots);
+}
+
+// 只读执行一段 SQLite 查询；产品版本不同缺表时返回空，不让采集中断。
+async function withReadOnlyDb(file, query) {
   let DatabaseSync;
   try {
     ({ DatabaseSync } = await import("node:sqlite"));
   } catch {
     return [];
   }
-  const cwds = [];
-  const pushCwd = (value) => {
-    if (typeof value !== "string" || !value.trim()) return;
-    cwds.push(path.resolve(expandHome(value.trim())));
-  };
-  const wbDb = path.join(WB_HOME, "workbuddy.db");
-  if (fs.existsSync(wbDb)) {
-    let db;
-    try {
-      db = new DatabaseSync(wbDb, { readOnly: true });
-      for (const sql of ["SELECT cwd FROM sessions", "SELECT path AS cwd FROM workspaces"]) {
-        try {
-          for (const row of db.prepare(sql).all()) pushCwd(row.cwd);
-        } catch { /* older/newer schema may not have this table */ }
-      }
-    } catch { /* schema may differ across product versions */ }
-    finally { try { db?.close(); } catch { /* already closed */ } }
+  if (!fs.existsSync(file)) return [];
+  let db;
+  try {
+    db = new DatabaseSync(file, { readOnly: true });
+  } catch {
+    return [];
   }
-  const cbDb = path.join(APPDATA, "CodeBuddy CN", "codebuddy-sessions.vscdb");
-  if (fs.existsSync(cbDb)) {
-    let db;
-    try {
-      db = new DatabaseSync(cbDb, { readOnly: true });
+  try {
+    return query(db);
+  } catch {
+    return [];
+  } finally {
+    try { db.close(); } catch { /* 句柄已关闭 */ }
+  }
+}
+
+// 来源 3：会话库里记录的工作目录。只取 cwd，再补入这些目录下的隐藏
+// session 文件夹；不扫描工作目录里的普通文件，也不复制会话正文。
+export async function appSessionWorkspaceRoots(limit = 160) {
+  const wbCwds = await withReadOnlyDb(path.join(WB_HOME, "workbuddy.db"), (db) => {
+    const out = [];
+    for (const sql of ["SELECT cwd FROM sessions", "SELECT path AS cwd FROM workspaces"]) {
+      try {
+        for (const row of db.prepare(sql).all()) out.push(row.cwd);
+      } catch { /* 旧版会话库可能没有 workspaces 表 */ }
+    }
+    return out;
+  });
+  const cbCwds = await withReadOnlyDb(
+    path.join(APPDATA, "CodeBuddy CN", "codebuddy-sessions.vscdb"),
+    (db) => {
+      const out = [];
       for (const row of db.prepare("SELECT value FROM ItemTable WHERE key LIKE 'session:%'").all()) {
         try {
           const value = typeof row.value === "string" ? JSON.parse(row.value) : row.value;
-          pushCwd(value?.cwd);
-        } catch { /* skip malformed row */ }
+          out.push(value?.cwd);
+        } catch { /* 跳过坏行 */ }
       }
-    } catch { /* schema may differ across product versions */ }
-    finally { try { db?.close(); } catch { /* already closed */ } }
-  }
-  const roots = [];
-  for (const cwd of cwds.slice(0, limit)) {
-    roots.push(
-      path.join(cwd, ".workbuddy", "sessions"),
-      path.join(cwd, ".codebuddy", "sessions"),
-      path.join(cwd, ".codebuddy", "logs")
-    );
-  }
-  return roots;
+      return out;
+    }
+  );
+  const cwds = uniqueRoots([...wbCwds, ...cbCwds]).slice(0, limit);
+  return uniqueRoots(cwds.flatMap((cwd) => [
+    path.join(cwd, ".workbuddy", "sessions"),
+    path.join(cwd, ".codebuddy", "sessions"),
+    path.join(cwd, ".codebuddy", "logs"),
+  ]));
 }
 
-// The full set used by collection: product config + product session history +
-// explicit user config. The sync variant stays for watchers, which only need
-// the stable roots and must not spawn SQLite reads on every restart.
-export async function allTranscriptRootsDetailed(cwd = process.cwd(), extra = []) {
-  const seen = new Set();
-  const roots = [];
-  for (const root of [
-    ...defaultRoots(cwd),
-    ...readExtraRoots(),
-    ...readRootHistory(),
-    ...extra.map(expandHome),
-    ...await appSessionWorkspaceRoots(),
-  ]) {
-    const normalized = path.resolve(root);
-    const key = process.platform === "win32" ? normalized.toLowerCase() : normalized;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    roots.push(normalized);
+// 来源 4：用户显式配置。环境变量用于一次性覆盖，文件用于长期配置，
+// extra 是 --roots 传入的目录。相对路径按技能根目录解析。
+function explicitRoots(extra = []) {
+  const values = (process.env.BDY_CONTEXT_ROOTS || "").split(path.delimiter);
+  try {
+    for (const line of fs.readFileSync(ROOTS_FILE, "utf8").split(/\r?\n/)) {
+      const value = line.trim();
+      if (value && !value.startsWith("#")) values.push(value);
+    }
+  } catch { /* 没有配置文件：只用其他来源 */ }
+  values.push(...extra);
+  return uniqueRoots(values);
+}
+
+export function configuredRoots() {
+  return explicitRoots();
+}
+
+// 来源 5：本机历史记忆。产品不保存“旧缓存目录”，改过配置后旧 transcript
+// 会变成孤儿。每次采集把实际解析出的根目录写回这里，只读、只存路径。
+function readRootHistory() {
+  try {
+    const doc = JSON.parse(fs.readFileSync(ROOTS_HISTORY_FILE, "utf8"));
+    const list = Array.isArray(doc?.roots) ? doc.roots : [];
+    return uniqueRoots(list.slice(-ROOTS_HISTORY_LIMIT));
+  } catch {
+    return [];
   }
-  return roots;
+}
+
+export function rememberRoots(roots) {
+  const output = uniqueRoots([...readRootHistory(), ...roots]).slice(-ROOTS_HISTORY_LIMIT);
+  try {
+    fs.writeFileSync(ROOTS_HISTORY_FILE, JSON.stringify({ roots: output }, null, 2), "utf8");
+  } catch { /* 只读安装：历史记忆尽力而为 */ }
+  return output;
+}
+
+// watcher 用的同步出口：产品目录 + 显式配置 + 历史记忆。
+// 不读 SQLite，避免每次重启都查会话库。
+export function allTranscriptRoots(cwd = process.cwd(), extra = []) {
+  return uniqueRoots([
+    ...defaultRoots(cwd),
+    ...explicitRoots(extra),
+    ...readRootHistory(),
+  ]);
+}
+
+// 采集用的完整出口：在上面基础上补入会话库 cwd 推导的隐藏目录。
+export async function allTranscriptRootsDetailed(cwd = process.cwd(), extra = []) {
+  return uniqueRoots([
+    ...defaultRoots(cwd),
+    ...explicitRoots(extra),
+    ...readRootHistory(),
+    ...await appSessionWorkspaceRoots(),
+  ]);
 }
 
 async function walk(root, files, depth = 0) {

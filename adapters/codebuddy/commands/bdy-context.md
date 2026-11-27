@@ -14,7 +14,7 @@ description: 打开由 yushichadao 维护的 dsh-context移植版“上下文”
    "$CODEBUDDY_SKILL_DIR/bin/runtime/node.exe" "$CODEBUDDY_SKILL_DIR/bin/cli.mjs" open --days 365 --limit 600
    ```
 
-   用户说会话目录不在默认位置时，让用户写入 `session-roots.txt` 或明确给出 `--roots` 路径；不要让 AI 猜目录、不要全盘搜索。输出文件放哪里都由 transcript 里的绝对路径定位，不需要配置输出目录。
+用户说会话不在默认位置时，先说明程序已自动跟随产品目录；只有产品配置之外、或装技能前已改走且不留痕的目录，才让用户写 `session-roots.txt` 或明确给出 `--roots`。不要让 AI 猜目录、不要全盘搜索。输出文件走 transcript 里的绝对路径，不需要配置输出目录。
 
    本项目只适配 Windows，始终用技能自带的 `bin/runtime/node.exe`，不要换成系统 `node`。命令会自动采集本机最新数据、启动后台本地服务、打开系统默认浏览器，然后立即返回 `http://127.0.0.1:<端口>/`。端口被占用时自动换空闲端口，已有服务会复用。若 `$CODEBUDDY_SKILL_DIR` 未替换，改用本技能所在目录的绝对路径。不要在会话里单独跑 `collect`，也不要自行拼命令或改动插件信息。
 

@@ -676,9 +676,8 @@ async function main() {
   const maxSteps = Number(arg('max-steps', '400'))
   const rootsOption = arg('roots', '')
   const commandLineRoots = rootsOption ? rootsOption.split(path.delimiter) : []
-  // Keep product-derived roots across config changes: once a cache directory
-  // moves, the product no longer tells us where the old one was. One-off
-  // --roots values are deliberately not persisted here.
+  // 采集根目录 = 产品目录 + 会话库 cwd + 历史记忆 + --roots。
+  // 记忆只写自动解析出的根目录；一次性 --roots 不落盘，避免临时路径变成永久负担。
   const autoRoots = await allTranscriptRootsDetailed(cwd)
   rememberRoots(autoRoots)
   const roots = await allTranscriptRootsDetailed(cwd, commandLineRoots)

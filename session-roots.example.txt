@@ -1,12 +1,15 @@
 # 会话目录配置示例
 # 复制为 session-roots.txt 后，每行填一个额外会话目录。
+#
+# 程序会自动跟随产品设置里的缓存目录与默认工作空间路径、会话库记录的 cwd，
+# 并把扫过的根目录记在本机 .bdy-roots.json。这里只补充产品配置之外的位置，
+# 尤其是装技能前就已经改走、产品又不留痕的旧目录。
+#
 # 支持 ~ 开头的用户目录，例如：
 #   ~\Documents\AI conversations
 #   C:\Users\me\WorkBuddy\projects
 #   D:\CodeBuddy\sessions
 #
-# 程序会自动跟随产品设置里的缓存目录与默认工作空间路径，以及会话库记录的 cwd；
-# 这里只补充产品配置之外的位置。
 # 也可以用命令行临时指定，多个目录用分号分隔：
 #   node bin/cli.mjs open --roots "D:\AI\会话;C:\Users\me\Documents\Agent logs"
 #

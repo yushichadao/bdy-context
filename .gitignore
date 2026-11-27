@@ -18,6 +18,7 @@ dist/web/assets/
 .bdy-guard.log
 .bdy-stopped
 
-# 本机额外会话目录配置与历史根目录记录，可能包含私人路径，不进公开仓库。
+# 本机目录配置：用户显式补充的会话目录，以及程序记忆的历史根目录。
+# 两者都可能包含私人路径，不进公开仓库。
 session-roots.txt
 .bdy-roots.json
