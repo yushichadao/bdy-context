@@ -28,6 +28,8 @@ Windows 桌面上 WorkBuddy / CodeBuddy 的本地上下文看板。它把两端�
 
 绿色包免安装，目标机器不需要另装 Node、Python、npm 或 node_modules。`bin/runtime/node.exe` 是内置 Node 22，`bin/runtime/python/` 是内置 Python 3.14，都不读系统 PATH、不写注册表。包内 `app/data/` 只有空桩，不带任何人的会话正文；首次运行会在本机采集。
 
+最新版本 v0.88.0：[下载绿色包](https://github.com/yushichadao/bdy-context/releases/download/v0.88.0/bdy-context-v0.88.0.zip)，或从 [Releases 页面](https://github.com/yushichadao/bdy-context/releases) 查看历史版本。
+
 1. 让 AI 打开：把目录放到 WorkBuddy / CodeBuddy 的 skills 目录，说一句“打开上下文看板”。AI 按 `SKILL.md` 执行。
 2. 手动打开：Windows 下双击 `打开看板.bat`。
 

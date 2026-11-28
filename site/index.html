@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>上下文 · WorkBuddy / CodeBuddy 本地上下文看板</title>
+<meta name="description" content="Windows 桌面上 WorkBuddy / CodeBuddy 的本地上下文看板。移植自 dsh-context 项目，数据不出本机。" />
+<style>
+  :root{
+    --ink:#1f2438; --ink-2:#48506b; --muted:#6f7790; --line:#e7e9f2; --line-2:#d8dcea;
+    --bg:#f7f8fc; --paper:#ffffff;
+    --purple:#4a5699; --pink:#c45fa0; --blue:#6277ba; --red:#e5594f; --yellow:#f0d043; --orange:#f39a2b;
+    --soft-purple:#eef0fa; --soft-pink:#fbecf5; --soft-blue:#eef2fb; --soft-red:#fdeeee; --soft-yellow:#fdf7dd; --soft-orange:#fdf1e6;
+    --radius:16px; --shadow:0 10px 34px rgba(38,48,92,.08); --shadow-sm:0 4px 16px rgba(38,48,92,.06);
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:72px}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased}
+  a{color:inherit; text-decoration:none}
+  img,svg{display:block; max-width:100%}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 clamp(26px,6vw,64px)}
+
+  /* nav */
+  nav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.86); backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--line)}
+  .nav-in{max-width:var(--max); margin:0 auto; padding:11px clamp(26px,6vw,64px); display:flex; align-items:center; gap:16px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px}
+  .brand svg{width:26px; height:26px}
+  .brand small{font-weight:500; color:var(--muted); font-size:12px; margin-left:2px}
+  .nav-links{margin-left:auto; display:flex; gap:22px; font-size:14px; color:var(--ink-2)}
+  .nav-links a:hover{color:var(--purple)}
+  .nav-cta{border:1px solid var(--line-2); padding:6px 13px; border-radius:9px; font-size:13px; font-weight:600; color:var(--purple)}
+  .nav-cta:hover{background:var(--soft-purple)}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* hero — mirrors the upstream social preview banner */
+  .hero{position:relative; overflow:hidden; color:#eaf0ff; background:
+     radial-gradient(900px 480px at 82% -20%, rgba(98,119,186,.34), transparent 62%),
+     radial-gradient(760px 460px at 4% 8%, rgba(74,86,153,.34), transparent 64%),
+     linear-gradient(135deg,#0c1729 0%,#12233d 55%,#0d1a2e 100%)}
+  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}
+  .hero-in{position:relative; z-index:1; display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; padding-top:64px; padding-bottom:70px}
+  @media(max-width:900px){.hero-in{grid-template-columns:1fr; gap:36px; padding-top:48px; padding-bottom:54px}}
+  .hero-eyebrow{font-size:12px; font-weight:700; letter-spacing:2.4px; color:#6f9bff; text-transform:uppercase; margin-bottom:18px}
+  .badges{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:18px}
+  .badge{font-size:11.5px; font-weight:600; padding:4px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:#b9c6e8}
+  .badge.v{border-color:transparent; background:#2f6fed; color:#fff}
+  .badge.apache{border-color:transparent; background:#c45fa0; color:#fff}
+  h1.hero-title{font-size:clamp(42px,6vw,70px); line-height:1.04; margin:0 0 8px; letter-spacing:-2px; color:#fff; font-weight:800}
+  h1.hero-title .grad{background:linear-gradient(96deg,#8fb4ff,#c98fd6 62%,#f6c26b); -webkit-background-clip:text; background-clip:text; color:transparent; white-space:nowrap}
+  .hero-title small{display:block; font-size:clamp(14px,1.8vw,20px); letter-spacing:.4px; font-weight:600; color:#8fa4cf; margin-top:8px}
+  .hero-sub{font-size:18px; font-weight:600; color:#dbe5ff; margin:18px 0 6px; line-height:1.5}
+  .hero-lead{font-size:15px; color:#9fb0d4; max-width:540px; margin:0 0 20px}
+  .hero-stack{display:flex; height:9px; width:100%; max-width:540px; border-radius:5px; overflow:hidden; margin:20px 0 9px}
+  .hero-stack i{display:block; height:100%}
+  .hero-legend{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:11px; color:#93a5cc; margin:0 0 24px; max-width:560px}
+  .hero-legend span{display:inline-flex; align-items:center; gap:5px}
+  .hero-legend i{width:8px; height:8px; border-radius:2px; display:inline-block}
+  .cta{display:flex; gap:11px; flex-wrap:wrap; margin-bottom:12px}
+  .cta.secondary .btn{padding:8px 15px; font-size:12.5px; border-radius:9px}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:11px; font-weight:600; font-size:15px; transition:.18s}
+  .btn-primary{background:#2f6fed; color:#fff; box-shadow:0 8px 22px rgba(47,111,237,.34)}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 26px rgba(47,111,237,.46)}
+  .btn-ghost{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.24); color:#dbe5ff}
+  .btn-ghost:hover{border-color:#6f9bff; color:#fff}
+
+  /* hero mock */
+  .mock{background:var(--paper); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:14px; transform:rotate(.6deg)}
+  .mock-bar{display:flex; gap:6px; align-items:center; padding:2px 2px 12px}
+  .dot{width:10px; height:10px; border-radius:50%}
+  .mock-tabs{display:flex; gap:14px; font-size:11px; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:12px}
+  .mock-tabs b{color:var(--purple); border-bottom:2px solid var(--purple); padding-bottom:10px}
+  .mock-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .mini{border:1px solid var(--line); border-radius:11px; padding:11px}
+  .mini h5{margin:0 0 9px; font-size:11px; color:var(--ink-2)}
+  .ring{width:78px; height:78px; border-radius:50%; margin:2px auto;
+    background:conic-gradient(var(--purple) 0 34%, var(--pink) 34% 55%, var(--blue) 55% 72%, var(--yellow) 72% 84%, var(--orange) 84% 93%, var(--red) 93% 100%);
+    box-shadow:inset 0 0 0 14px #fff}
+  .bar-row{height:9px; border-radius:5px; margin:6px 0; opacity:.92}
+  .tl{display:flex; align-items:flex-end; gap:4px; height:56px}
+  .tl i{flex:1; border-radius:3px 3px 0 0; display:block}
+  .mock-note{font-size:10.5px; color:var(--muted); text-align:center; margin-top:10px}
+
+  /* language + badge strip */
+  .strip{display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; justify-content:space-between;
+    padding:15px 0; border-bottom:1px solid var(--line); font-size:13px; color:var(--muted)}
+  .langs{display:flex; flex-wrap:wrap; gap:4px 9px}
+  .langs a:hover{color:var(--purple)}
+  .pill-row{display:flex; flex-wrap:wrap; gap:7px}
+  .chip{font-size:11.5px; font-weight:600; padding:4px 10px; border-radius:999px; border:1px solid var(--line-2); background:#fff; color:var(--ink-2)}
+  .chip b{color:var(--purple)}
+
+  /* generic sections */
+  section{padding:62px 0}
+  .sec-head{max-width:760px; margin-bottom:30px}
+  .eyebrow{font-size:12px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:var(--pink); margin-bottom:10px}
+  h2{font-size:clamp(27px,3.6vw,38px); line-height:1.22; margin:0 0 12px; letter-spacing:-.6px}
+  h2 .u{color:var(--purple)}
+  .sec-lead{color:var(--muted); font-size:15.5px; margin:0; max-width:700px}
+
+  /* slogan + feature list */
+  .slogan{padding:50px 0 4px}
+  .slogan h2{max-width:840px}
+  .slogan p{max-width:760px; color:var(--muted); font-size:15px; margin:0}
+  .endorse{display:inline-flex; align-items:center; gap:9px; margin-top:14px; font-size:13px; color:var(--ink-2);
+    background:var(--soft-purple); border:1px solid #dbe0f3; border-radius:10px; padding:8px 13px}
+  .feature-list{display:grid; gap:9px; margin-top:20px}
+  .feature-list div{background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 16px; font-size:14px; color:var(--muted)}
+  .feature-list b{color:var(--ink)}
+
+  /* doc table */
+  .table-scroll{overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:var(--shadow-sm)}
+  table.doc{border-collapse:collapse; width:100%; min-width:620px; font-size:13.5px}
+  table.doc th,table.doc td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:top}
+  table.doc th{background:#fafbfe; color:var(--ink-2); font-size:12px; letter-spacing:.4px; text-transform:uppercase; white-space:nowrap}
+  table.doc td:first-child{font-weight:600; color:var(--ink); width:26%; white-space:nowrap}
+  table.doc td{color:var(--muted)}
+  table.doc tr:last-child td{border-bottom:none}
+  table.doc tr:hover td{background:#fcfdff}
+
+  /* chapters — question-driven like upstream README */
+  .chapters{display:grid; gap:14px}
+  .chapter{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:21px 23px; box-shadow:var(--shadow-sm)}
+  .chapter h3{margin:0 0 9px; font-size:18px}
+  .chapter h3 em{font-style:normal; margin-right:8px}
+  .chapter p{margin:0; font-size:14px; color:var(--muted)}
+  .chapter .q{padding:8px 0; border-top:1px dashed var(--line); font-size:13.5px; color:var(--muted)}
+  .chapter .q:first-of-type{border-top:none; margin-top:12px}
+  .chapter .q b{color:var(--ink)}
+
+  /* capability cards */
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media(max-width:860px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 18px; box-shadow:var(--shadow-sm); transition:.2s}
+  .card:hover{transform:translateY(-3px); box-shadow:var(--shadow); border-color:var(--line-2)}
+  .card .ico{width:38px; height:38px; border-radius:10px; display:grid; place-items:center; font-size:19px; margin-bottom:13px}
+  .card h3{margin:0 0 6px; font-size:16px}
+  .card p{margin:0; font-size:13.5px; color:var(--muted)}
+  .i-purple{background:var(--soft-purple)} .i-pink{background:var(--soft-pink)} .i-blue{background:var(--soft-blue)}
+  .i-red{background:var(--soft-red)} .i-yellow{background:var(--soft-yellow)} .i-orange{background:var(--soft-orange)}
+
+  /* diff */
+  .diff-wrap{background:linear-gradient(180deg,#fff,#f4f6fc); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .diff-group{margin-bottom:30px}
+  .diff-group:last-child{margin-bottom:0}
+  .g-label{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--ink);
+    background:#fff; border:1px solid var(--line-2); border-radius:999px; padding:5px 13px; margin-bottom:14px}
+  .g-label em{font-style:normal; width:8px; height:8px; border-radius:50%}
+  .rows{display:grid; gap:10px}
+  .row{display:grid; grid-template-columns:1fr 40px 1.25fr; gap:12px; align-items:stretch}
+  @media(max-width:720px){.row{grid-template-columns:1fr; gap:6px}}
+  .side{border-radius:12px; padding:14px 16px; border:1px solid var(--line)}
+  .side.old{background:#fafbfe}
+  .side.new{background:#fff; border-color:#cfd5ec; box-shadow:var(--shadow-sm)}
+  .side .tag{font-size:10.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; display:block; margin-bottom:5px}
+  .side.old .tag{color:var(--muted)}
+  .side.new .tag{color:var(--purple)}
+  .side p{margin:0; font-size:14px; color:var(--ink-2)}
+  .side.new p{color:var(--ink); font-weight:600}
+  .arrow{display:grid; place-items:center; color:var(--pink); font-size:20px; font-weight:700}
+  @media(max-width:720px){.arrow{transform:rotate(90deg); height:22px}}
+
+  /* highlights */
+  .hl{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+  @media(max-width:760px){.hl{grid-template-columns:1fr}}
+  .hl-card{position:relative; overflow:hidden; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow-sm)}
+  .hl-card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px}
+  .hl-card.c1::before{background:var(--purple)} .hl-card.c2::before{background:var(--pink)}
+  .hl-card.c3::before{background:var(--orange)} .hl-card.c4::before{background:var(--blue)}
+  .hl-card.c5::before{background:var(--red)} .hl-card.c6::before{background:var(--yellow)}
+  .hl-card .no{font-size:12px; font-weight:700; color:var(--muted); letter-spacing:1px}
+  .hl-card h3{margin:6px 0 9px; font-size:18px}
+  .hl-card p{margin:0; font-size:14px; color:var(--muted)}
+  .hl-card .kicker{display:inline-block; margin-top:13px; font-size:12px; font-weight:600; color:var(--purple); background:var(--soft-purple); padding:4px 10px; border-radius:7px}
+
+  /* token explainer */
+  .token{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:26px; display:grid; grid-template-columns:1fr 1fr; gap:26px}
+  @media(max-width:760px){.token{grid-template-columns:1fr; gap:18px; padding:20px}}
+  .token h3{margin:0 0 10px; font-size:17px}
+  .token p{font-size:14px; color:var(--muted); margin:0 0 10px}
+  .stack{display:flex; height:30px; border-radius:8px; overflow:hidden; margin:14px 0 6px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+  .stack i{display:block; height:100%}
+  .legend{display:flex; flex-wrap:wrap; gap:8px 14px; font-size:11.5px; color:var(--muted)}
+  .legend span{display:inline-flex; align-items:center; gap:5px}
+  .legend i{width:9px; height:9px; border-radius:3px; display:inline-block}
+  .pill{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:5px 10px; border-radius:8px}
+  .pill.est{background:var(--soft-yellow); color:#8a6a00}
+  .pill.act{background:var(--soft-blue); color:var(--blue)}
+
+  /* quickstart */
+  .qs{background:#111524; color:#e8ebf6; border-radius:20px; padding:32px; box-shadow:var(--shadow)}
+  .qs h3{margin:0 0 6px; color:#fff; font-size:19px}
+  .qs .qs-sub{color:#9aa3c4; font-size:14px; margin:0 0 20px}
+  .qs-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:20px}
+  @media(max-width:760px){.qs-grid{grid-template-columns:1fr}}
+  .qs-step{background:#1b2136; border:1px solid #2c3350; border-radius:12px; padding:15px}
+  .qs-step b{font-size:13px; color:var(--yellow)}
+  .qs-step p{margin:6px 0 0; font-size:12.5px; color:#aeb6d4}
+  pre{background:#0a0e1a; border:1px solid #242b44; border-radius:12px; padding:16px 18px; overflow:auto; margin:0}
+  code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace; font-size:13px; color:#cdd4f0}
+  .cmd-prompt{color:var(--pink)}
+
+  /* notes / license */
+  .note{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  @media(max-width:760px){.note{grid-template-columns:1fr}}
+  .note-box{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow-sm)}
+  .note-box h3{margin:0 0 10px; font-size:16px}
+  .note-box p,.note-box li{font-size:13.5px; color:var(--muted)}
+  .note-box ul{margin:0; padding-left:18px}
+  .note-box li{margin:5px 0}
+  .attr{background:var(--soft-purple); border:1px solid #dbe0f3; border-radius:var(--radius); padding:26px}
+  .attr h3{margin:0 0 12px; font-size:17px}
+  .attr p{margin:0 0 9px; font-size:14px; color:var(--ink-2)}
+  .attr .fine{font-size:12.5px; color:var(--muted)}
+  .like{background:linear-gradient(135deg,#4a5699,#c45fa0); color:#fff; border-radius:var(--radius); padding:28px; text-align:center; box-shadow:var(--shadow)}
+  .like h3{margin:0 0 8px; font-size:21px}
+  .like p{margin:0 0 16px; color:rgba(255,255,255,.86); font-size:14px}
+  .like .cta{justify-content:center}
+  .like .btn-ghost{background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.5); color:#fff}
+
+  footer{border-top:1px solid var(--line); background:#fff; padding:30px 0; margin-top:10px}
+  .foot-in{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between}
+  .foot-in .brand small{display:block; margin:2px 0 0}
+  .foot-links{display:flex; gap:18px; font-size:13px; color:var(--muted)}
+  .foot-links a:hover{color:var(--purple)}
+  .foot-copy{font-size:12px; color:var(--muted); width:100%; border-top:1px solid var(--line); padding-top:14px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="上下文首页">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true">
+        <path d="M899.984 19.873h-3.452c-26.123 0-47.296 21.172-47.296 47.296v888.508c0 26.127 21.173 47.298 47.296 47.298h3.452c26.119 0 47.297-21.171 47.297-47.298V67.169c0-26.124-21.177-47.296-47.297-47.296z" fill="#4A5699"/>
+        <path d="M132.643 19.873h-3.449c-26.12 0-47.296 21.172-47.296 47.296v888.508c0 26.127 21.177 47.298 47.298 47.298h3.449c26.123 0 47.299-21.171 47.299-47.298V67.169c0-26.124-21.176-47.296-47.299-47.296z" fill="#C45FA0"/>
+        <path d="M899.463 19.873H129.194c-26.12 0-47.296 21.172-47.296 47.296v3.377c0 26.12 21.177 47.299 47.296 47.299h770.269c26.123 0 47.296-21.179 47.296-47.299v-3.377c0-26.124-21.173-47.296-47.296-47.296z" fill="#6277BA"/>
+        <path d="M899.463 905.006H129.194c-26.12 0-47.296 21.17-47.296 47.29v3.381c0 26.127 21.177 47.298 47.296 47.298h770.269c26.123 0 47.296-21.171 47.296-47.298v-3.381c0-26.12-21.173-47.29-47.296-47.29z" fill="#C45FA0"/>
+        <path d="M717.962 543.153H542.047c-26.121 0-47.298 21.175-47.298 47.297v3.724c0 26.123 21.177 47.293 47.298 47.293h175.915c26.121 0 47.297-21.17 47.297-47.293v-3.724c0-26.122-21.176-47.297-47.297-47.297z" fill="#E5594F"/>
+        <path d="M689.268 198.849H513.355c-26.122 0-47.298 21.175-47.298 47.297v3.722c0 26.12 21.176 47.297 47.298 47.297h175.912c26.122 0 47.298-21.177 47.298-47.297v-3.722c0-26.122-21.175-47.297-47.297-47.297z" fill="#F0D043"/>
+        <path d="M757.789 353.081H261.17c-26.121 0-47.297 21.172-47.297 47.296v3.377c0 26.121 21.177 47.299 47.297 47.299h496.619c26.121 0 47.296-21.178 47.296-47.299v-3.377c0-26.125-21.173-47.296-47.296-47.296z" fill="#E5594F"/>
+        <path d="M762.638 726.225h-496.62c-26.12 0-47.294 21.18-47.294 47.301v3.377c0 26.12 21.174 47.3 47.294 47.3h496.62c26.122 0 47.296-21.18 47.296-47.3v-3.377c0-26.122-21.174-47.301-47.296-47.301z" fill="#6277BA"/>
+        <path d="M355.734 543.328H281.41c-26.122 0-47.297 21.17-47.297 47.293v3.378c0 26.118 21.175 47.297 47.297 47.297h74.324c26.123 0 47.296-21.179 47.296-47.297v-3.378c0-26.123-21.174-47.293-47.296-47.293z" fill="#F39A2B"/>
+        <path d="M334.85 248.006m-48.986 0a48.986 48.986 0 1 0 97.972 0 48.986 48.986 0 1 0-97.972 0Z" fill="#F39A2B"/>
+      </svg>
+      <span>上下文 <small>bdy-context</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#usage">使用方法</a>
+      <a href="#capability">看板能力</a>
+      <a href="#diff">移植改了什么</a>
+      <a href="#unique">独特设计</a>
+      <a href="#start">快速开始</a>
+    </div>
+    <a class="nav-cta" href="#start">打开看板 →</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <div class="hero-eyebrow">WorkBuddy / CodeBuddy 本地技能</div>
+      <h1 class="hero-title">上下文 <span class="grad">bdy-context</span></h1>
+      <p class="hero-sub">上下文看板。看清 Agent 的上下文窗口<br />由什么构成，又如何演变。</p>
+      <p class="hero-lead">跨会话的上下文洞察、逐请求的组成浏览器、上下文时间线与编队视图，全部读自本机 WorkBuddy / CodeBuddy 会话。移植自 dsh-context 项目，数据不出本机。</p>
+      <div class="hero-stack" aria-hidden="true">
+        <i style="width:26%;background:#4a5699"></i><i style="width:18%;background:#c45fa0"></i>
+        <i style="width:18%;background:#6277ba"></i><i style="width:14%;background:#f0d043"></i>
+        <i style="width:12%;background:#f39a2b"></i><i style="width:12%;background:#e5594f"></i>
+      </div>
+      <div class="hero-legend">
+        <span><i style="background:#4a5699"></i>系统提示词</span><span><i style="background:#c45fa0"></i>工具及子智能体</span>
+        <span><i style="background:#6277ba"></i>对话消息</span><span><i style="background:#f0d043"></i>连接器与 MCP</span>
+        <span><i style="background:#f39a2b"></i>技能</span><span><i style="background:#e5594f"></i>预留</span>
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary" href="#start">▤ 打开看板</a>
+        <a class="btn btn-primary" href="#diff">↗ 看看移植改了什么</a>
+      </div>
+      <div class="cta secondary">
+        <a class="btn btn-ghost" href="#capability">上下文构成</a>
+        <a class="btn btn-ghost" href="#capability">上下文时间线</a>
+        <a class="btn btn-ghost" href="#capability">上下文浏览器</a>
+        <a class="btn btn-ghost" href="#capability">上下文事件</a>
+      </div>
+    </div>
+    <div class="mock" aria-label="看板界面示意">
+      <div class="mock-bar"><i class="dot" style="background:#e5594f"></i><i class="dot" style="background:#f0d043"></i><i class="dot" style="background:#6277ba"></i></div>
+      <div class="mock-tabs"><b>上下文</b><span>编队</span><span>洞察</span><span style="margin-left:auto">会话 ▾</span></div>
+      <div class="mock-grid">
+        <div class="mini">
+          <h5>Token 组成</h5>
+          <div class="ring"></div>
+        </div>
+        <div class="mini">
+          <h5>当前上下文窗口</h5>
+          <div class="stack" style="height:14px">
+            <i style="width:26%;background:#4a5699"></i><i style="width:18%;background:#c45fa0"></i>
+            <i style="width:18%;background:#6277ba"></i><i style="width:14%;background:#f0d043"></i>
+            <i style="width:12%;background:#f39a2b"></i><i style="width:12%;background:#e5594f"></i>
+          </div>
+          <h5 style="margin-top:16px">上下文时间线</h5>
+          <div class="tl">
+            <i style="height:30%;background:#4a5699"></i><i style="height:48%;background:#c45fa0"></i>
+            <i style="height:42%;background:#6277ba"></i><i style="height:66%;background:#f0d043"></i>
+            <i style="height:58%;background:#f39a2b"></i><i style="height:82%;background:#e5594f"></i>
+            <i style="height:70%;background:#4a5699"></i><i style="height:92%;background:#c45fa0"></i>
+          </div>
+        </div>
+      </div>
+      <div class="mock-note">界面示意 · 实际卡片取自上游设计</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="strip">
+    <div class="langs">简体中文 · English · 日本語 · Español · Français · Deutsch · Русский · Português</div>
+    <div class="pill-row">
+      <span class="chip">版本 <b>v0.88.0</b></span>
+      <span class="chip">★ <b>GitHub</b></span>
+      <span class="chip">Apache-2.0</span>
+      <span class="chip">Windows 桌面</span>
+    </div>
+  </div>
+</div>
+
+<section class="slogan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">One job</div>
+      <h2>面向 WorkBuddy / CodeBuddy 的本地上下文洞察与管理看板</h2>
+      <p>看板复用 dsh-context 的界面骨架，数据源换成两端在本机生成的 JSONL 会话与本地数据库。它不是一个新产品，而是把原项目那套上下文视图搬到 Windows 桌面。</p>
+      <span class="endorse">★ 界面资产源自 bowenliang123 的 dsh-context，按 Apache-2.0 移植；不表示获得上游背书</span>
+    </div>
+    <div class="feature-list">
+      <div><b>上下文洞察页面</b> — 跨会话总览：使用量、积分、活动热力图、技能加载、工具与命令调用，会话卡片可筛选并一键跳转。</div>
+      <div><b>Context 标签页</b> — 单个会话的完整仪表板：统计、组成、逐请求时间线、事件、文件活动与命令执行。</div>
+      <div><b>Fleet 标签页</b> — Agent 家族：当前 Agent、父级与每个子 Agent 各自一张实时卡片，含协作关系。</div>
+      <div><b>打开看板</b> — 在 WorkBuddy / CodeBuddy 里说一句“打开上下文看板”，或双击 bat，本机采集后自动打开服务。</div>
+    </div>
+  </div>
+</section>
+
+<section id="usage">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">How to use it</div>
+      <h2>四种入口，<span class="u">讲述同一件事</span></h2>
+      <p class="sec-lead">你的 Agent 正在携带什么、这些内容从哪里来、它们如何被使用。</p>
+    </div>
+    <div class="table-scroll">
+      <table class="doc">
+        <thead><tr><th>入口</th><th>功能</th></tr></thead>
+        <tbody>
+          <tr><td>上下文洞察页面</td><td>一览所有会话：用量、积分、活跃时长、每日活动与上下文概况；可按时间范围、分组或搜索筛选，点击卡片打开会话。</td></tr>
+          <tr><td>Context 标签页</td><td>完整仪表板：统计、组成、逐请求时间线、事件、文件活动和命令执行；任意一步都能展开原文。</td></tr>
+          <tr><td>Fleet 标签页</td><td>Agent 家族：当前 Agent、它的父级与所有子 Agent，实时呈现上下文占用与协作。</td></tr>
+          <tr><td>打开看板</td><td>三种打开方式殊途同归：让 AI 打开、双击 bat、或用包内运行时执行命令，首次运行先在本机采集。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="capability">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What you can see</div>
+      <h2>每张卡片，<span class="u">回答一个问题</span></h2>
+      <p class="sec-lead">沿用原项目的提问式说明。数据来自本机会话，不向供应商请求。</p>
+    </div>
+    <div class="chapters">
+      <div class="chapter">
+        <h3><em>🗂</em>上下文洞察页面</h3>
+        <p>跨会话的一级视图，打开后是完整的中央栏面板。</p>
+        <div class="q"><b>我的使用量如何？</b> 所选时间范围内活跃会话的计费 Token、积分与轮次；工具执行与活跃时长统计这些会话及其子 Agent 的完整生命周期。</div>
+        <div class="q"><b>我实际在什么时候工作？</b> 最近数周的每日活动热力图，点击某天即可筛选当天活跃的会话。</div>
+        <div class="q"><b>加载了哪些技能、跑了哪些工具和程序？</b> 按技能、工具、程序分别汇总次数与最近时间，点击可筛选相关会话。</div>
+        <div class="q"><b>每个会话的上下文概况如何？</b> 组成环形图、Token、轮次、积分与工作区路径，可按最近活动、Token 数或上下文大小排序。</div>
+      </div>
+      <div class="chapter">
+        <h3><em>🧱</em>当前上下文</h3>
+        <p>此刻模型窗口中的内容，按六色堆叠条展示，以完整窗口为基准，末尾预留段为自动压缩空间。</p>
+        <div class="q"><b>是哪部分把窗口撑大了？</b> 系统提示词、工具及子智能体、对话消息、连接器与 MCP、技能各自显示约略 Token 和占比；移植版按五类重新归类，并按最大余数法缩放，使堆叠总量与窗口总量一致。</div>
+      </div>
+      <div class="chapter">
+        <h3><em>📈</em>上下文时间线</h3>
+        <p>每个模型请求一根堆叠柱，比按消息划分更细，可逐轮观察窗口增长。</p>
+        <div class="q"><b>压缩和注入发生在哪一步？</b> 压缩、剪枝、技能注入、子 Agent 创建等事件以旗标落在对应步骤，悬停读数、点击跳到该步。</div>
+        <div class="q"><b>想看累计还是单次变化？</b> 可切换 Total 与 Delta；Delta 中增长堆在基线上方、压缩向下延伸，并可横向滚动或开总览把整个会话压进面板宽度。</div>
+        <div class="q"><b>移植版额外做了什么？</b> 滚轮缩放和总览开关随上游时间线交互受控移植进来；点击柱子可在浏览器里预览该步组装的上下文。</div>
+      </div>
+      <div class="chapter">
+        <h3><em>🧭</em>上下文浏览器</h3>
+        <p>选择当前或任一步骤，浏览该请求由哪些内容组成。</p>
+        <div class="q"><b>每一步的原文是什么？</b> 可折叠分类展开为逐项列表，每项还能继续展开，查看系统提示词、工具 schema、消息文本、工具参数与结果。</div>
+        <div class="q"><b>和上一轮比变了什么？</b> 各类别带正负差异徽标，一眼看出新增与回收；压缩前的旧步骤从已移除消息存档中重建。</div>
+      </div>
+      <div class="chapter">
+        <h3><em>⚡</em>事件 · 文件活动 · 命令执行</h3>
+        <p>上下文窗口为何变化，以及 Agent 对文件和系统做了什么。</p>
+        <div class="q"><b>上下文为何改变？</b> 注入、压缩、清理与模型切换都记录在案，标注来源与 Token 净变化。</div>
+        <div class="q"><b>Agent 动过哪些文件？</b> 读取、写入、搜索逐行列出，行数变化与命中次数一并统计，点击可跳到对应工具结果。</div>
+        <div class="q"><b>跑过哪些程序？</b> 每次 Shell 与代码执行的状态、耗时与程序分布都可见，搜索与状态筛选收窄列表。</div>
+      </div>
+      <div class="chapter">
+        <h3><em>🚢</em>编队 Tab</h3>
+        <p>在一个独立页面查看 Agent 家族：摘要条、Agent 网络、跨 Agent 协作、协作任务与事件检查。</p>
+        <div class="q"><b>谁在跟谁协作？</b> 选中某个 Agent，协作视图收窄到该成员；协作任务按状态筛选，并点亮前置依赖链。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="diff-wrap" id="diff">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">The port, not just a reskin</div>
+      <h2>移植，改的<span class="u">不只是数据源</span></h2>
+      <p class="sec-lead">保留 dsh-context 的界面骨架和类名，把宿主、数据源、费用语义、系统交互和保活链路换成 Windows + WorkBuddy / CodeBuddy 的本地实现。上游源码文件在磁盘上保持原样。</p>
+    </div>
+
+    <div class="diff-group">
+      <span class="g-label"><em style="background:var(--purple)"></em>运行形态与来源</span>
+      <div class="rows">
+        <div class="row">
+          <div class="side old"><span class="tag">原版 dsh-context</span><p>DSH 客户端内插件，随宿主加载；数据来自宿主暴露的会话投影。</p></div>
+          <div class="arrow">→</div>
+          <div class="side new"><span class="tag">移植版</span><p>本地 Node 服务 + 独立网页外壳；数据来自本机 WorkBuddy / CodeBuddy 的 JSONL 与本地数据库。</p></div>
+        </div>
+        <div class="row">
+          <div class="side old"><span class="tag">原版</span><p>会话列表和标题由宿主提供。</p></div>
+          <div class="arrow">→</div>
+          <div class="side new"><span class="tag">移植版</span><p>从 transcript 读真实标题和真实 cwd，五类本机来源自动发现，不靠 AI 猜目录、不全盘搜索；子 Agent 并入父会话。</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="diff-group">
+      <span class="g-label"><em style="background:var(--pink)"></em>费用与积分语义</span>
+      <div class="rows">
+        <div class="row">
+          <div class="side old"><span class="tag">原版</span><p>DeepSeek 余额、按模型价格估算成本，显示货币符号。</p></div>
+          <div class="arrow">→</div>
+          <div class="side new"><span class="tag">移植版</span><p>输出是 WorkBuddy 积分，不是货币；余额走只读接口，历史消耗走本地数据库，不拿模型价格解释积分。</p></div>
+        </div>
+        <div class="row">
+          <div class="side old"><span class="tag">原版</span><p>服务商上报数值与估算组成并列显示。</p></div>
+          <div class="arrow">→</div>
+          <div class="side new"><span class="tag">移植版</span><p>会话里已落盘的模型用量作实际值单独读取，不向供应商请求；估算组成从本地 transcript 重建，两者不混用。</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="diff-group">
+      <span class="g-label"><em style="background:var(--orange)"></em>系统交互与保活</span>
+      <div class="rows">
+        <div class="row">
+          <div class="side old"><span class="tag">原版</span><p>文件和附件依赖宿主预览或链接行为。</p></div>
+          <div class="arrow">→</div>
+          <div class="side new"><span class="tag">移植版</span><p>目录交给资源管理器，文本和代码交给记事本，二进制交给系统默认程序；任意后缀都能打开，不弹“选择程序”死框。</p></div>
+        </div>
+        <div class="row">
+          <div class="side old"><span class="tag">原版</span><p>随 DSH 宿主进程存在，宿主退出即结束。</p></div>
+          <div class="arrow">→</div>
+          <div class="side new"><span class="tag">移植版</span><p>Windows 计划任务 + 隐藏巡检进程，每分钟检查、崩溃自动重启，带代码版本自愈与单实例锁。</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="diff-group">
+      <span class="g-label"><em style="background:var(--blue)"></em>阅读体验与分发</span>
+      <div class="rows">
+        <div class="row">
+          <div class="side old"><span class="tag">原版</span><p>以滚动窗口为主，没有数字分页器。</p></div>
+          <div class="arrow">→</div>
+          <div class="side new"><span class="tag">移植版</span><p>五处长列表都有数字分页，每页 50 条；卡片按视口高度固定、内部滚动，翻页器贴底不留大片空白。</p></div>
+        </div>
+        <div class="row">
+          <div class="side old"><span class="tag">原版</span><p>作为 npm 插件安装进宿主，依赖宿主运行时。</p></div>
+          <div class="arrow">→</div>
+          <div class="side new"><span class="tag">移植版</span><p>绿色包自带 Node 22 与精简 Python 3.14 运行时，解压即用；目标机不用装 Node、npm、Python 或 node_modules。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="unique">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Made for the local desktop</div>
+      <h2>六个真正<span class="u">独特的地方</span></h2>
+      <p class="sec-lead">这些不是上游功能的汉化，而是只有“本地桌面看板”这个形态才能做到的事。</p>
+    </div>
+    <div class="hl">
+      <div class="hl-card c1"><span class="no">01 / 免安装</span><h3>绿色包，解压即用</h3><p>自带 Node 与 Python 运行时，不读系统 PATH、不写注册表。换一台机器拷过去就能打开，包内不带任何人的会话正文。</p><span class="kicker">零依赖部署</span></div>
+      <div class="hl-card c2"><span class="no">02 / 隐私</span><h3>数据不出本机</h3><p>会话、文件、命令和凭据只在本机解析与展示。唯一出站请求是积分余额的只读查询，仓库与发布包不得带真实会话。</p><span class="kicker">本地优先</span></div>
+      <div class="hl-card c3"><span class="no">03 / 积分</span><h3>同人校验 + 跨机同号实时余额</h3><p>账户余额从当前登录用户读取，并与本机消耗做同人校验；按账号绑定而非机器 ID，同一账号换机器也能拿到实时值，别人的余额不会串进来。</p><span class="kicker">准确且隔离</span></div>
+      <div class="hl-card c4"><span class="no">04 / 交互</span><h3>点开就用系统程序</h3><p>目录用资源管理器、文本用记事本、媒体交给系统默认程序；无关联后缀先嗅探前 8KB，含特殊字符的附件路径也能正确还原。</p><span class="kicker">Windows 原生体验</span></div>
+      <div class="hl-card c5"><span class="no">05 / 保活</span><h3>不挂在终端上的常驻服务</h3><p>计划任务登录触发，隐藏巡检每分钟检查；服务被强杀或崩溃会自行拉起，并带版本自愈。手动停止只停服务，关保活才彻底退出。</p><span class="kicker">开机自启</span></div>
+      <div class="hl-card c6"><span class="no">06 / 体验</span><h3>把长会话读明白</h3><p>时间戳按浏览器语言本地化，活跃时长用无限 H:MM:SS、空闲超 30 分钟不计；Token 拆成结果与调用两行，堆叠条按五类缩放。</p><span class="kicker">细节打磨</span></div>
+    </div>
+
+    <div class="token" style="margin-top:26px">
+      <div>
+        <h3>两种 Token 口径，清清楚楚</h3>
+        <p>组成项由本地按约 4 字符 ≈ 1 token 加消息与文本块固定开销重建，标为<span class="pill est">估算</span>；会话里已落盘的模型用量直接读取，标为<span class="pill act">实际</span>。看板不向供应商请求用量。</p>
+        <div class="stack">
+          <i style="width:26%;background:#4a5699"></i><i style="width:18%;background:#c45fa0"></i>
+          <i style="width:18%;background:#6277ba"></i><i style="width:14%;background:#f0d043"></i>
+          <i style="width:12%;background:#f39a2b"></i><i style="width:12%;background:#e5594f"></i>
+        </div>
+        <div class="legend">
+          <span><i style="background:#4a5699"></i>系统提示词</span><span><i style="background:#c45fa0"></i>工具及子智能体</span>
+          <span><i style="background:#6277ba"></i>对话消息</span><span><i style="background:#f0d043"></i>连接器与 MCP</span>
+          <span><i style="background:#f39a2b"></i>技能</span><span><i style="background:#e5594f"></i>预留</span>
+        </div>
+      </div>
+      <div>
+        <h3>看板内可切换两种宿主</h3>
+        <p>同一面板能切 WorkBuddy、CodeBuddy 或两者合看。会话标题和路径取自 transcript 的真实值，Windows 反斜杠保持完整；子 Agent 不单列为会话，但在时间线、统计和编队里完整保留。</p>
+        <div class="card" style="margin-top:14px; box-shadow:none; background:#fafbfe">
+          <h3 style="font-size:14px">默认收集范围</h3>
+          <p>最近 365 天、最多 600 个会话。目录来源有五类：产品配置目录、默认工作空间、会话库 cwd、历史记忆与显式配置；改过缓存目录后旧位置仍会被扫描。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start" style="padding-top:20px">
+  <div class="wrap">
+    <div class="qs">
+      <h3>安装与打开</h3>
+      <p class="qs-sub">拿到绿色包解压即用；目标机不需要另装 Node、npm、Python 或 node_modules。首次运行先在本机采集，之后服务运行期间按 transcript 变化做增量刷新。</p>
+      <div class="qs-grid">
+        <div class="qs-step"><b>① 让 AI 打开</b><p>把目录放进 WorkBuddy / CodeBuddy 的 skills 目录，说一句“打开上下文看板”。</p></div>
+        <div class="qs-step"><b>② 双击打开</b><p>Windows 下双击“打开看板.bat”，无需命令行。</p></div>
+        <div class="qs-step"><b>③ 等价命令</b><p>用包内自带的运行时执行，等价于双击操作。</p></div>
+      </div>
+      <pre><code><span class="cmd-prompt">$</span> "$SKILL_DIR/bin/runtime/node.exe" "$SKILL_DIR/bin/cli.mjs" open --days 365 --limit 600
+<span style="color:#8fe3a6"># 上下文看板已就绪：http://127.0.0.1:4178/</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Good to know</div>
+      <h2>注意事项</h2>
+    </div>
+    <div class="note">
+      <div class="note-box">
+        <h3>🗄 缓存占用</h3>
+        <p>只把每个会话的精简摘要写入本地分析缓存；体量较大的逐事件明细在面板需要时从持久日志重新汇总。未变会话直接命中缓存，手动强制刷新才走全量扫描。</p>
+      </div>
+      <div class="note-box">
+        <h3>🔢 估算值与实际值</h3>
+        <p>组成项用本地固定密度启发式估算，不调用模型的官方计量器；固定在时间线某一步后，明细直接读取会话里已落盘的模型用量。前者标估算、后者标实际，两者不混用。</p>
+      </div>
+      <div class="note-box">
+        <h3>💻 兼容性</h3>
+        <p>只适配 Windows 桌面上的 WorkBuddy / CodeBuddy，不支持 macOS、Linux 或纯浏览器部署。系统提示词前后缀没有对应宿主接口，相关设置项已移除，不会假装生效。</p>
+      </div>
+      <div class="note-box">
+        <h3>🌐 国际化</h3>
+        <p>看板界面沿用上游的八种语言：简体中文、英语、日语、西班牙语、法语、德语、俄语和葡萄牙语。Token 页脚文案按本地语义改写，不再照搬上游的供应商口径。</p>
+      </div>
+      <div class="note-box">
+        <h3>🔒 隐私与安全</h3>
+        <ul>
+          <li>会话、文件、命令与凭据只在本机解析展示，不上传。</li>
+          <li>token 仅用于本次余额查询，不落盘。</li>
+          <li>唯一出站请求是积分余额的只读查询。</li>
+          <li>仓库与绿色包排除真实会话、Cookie、Token 与浏览器数据库。</li>
+          <li>积分不是货币，取不到余额时显示不可用，不编造数字。</li>
+        </ul>
+      </div>
+      <div class="note-box">
+        <h3>🧩 已知边界</h3>
+        <ul>
+          <li>系统打开只在本机有效，网页部署不声称能打开本地路径。</li>
+          <li>手动强制刷新走全量扫描，自动路径才是增量。</li>
+          <li>保活依赖 Windows 权限，注册失败不影响手动打开，但不承诺任意机器绝对常驻。</li>
+          <li>安装技能前就已改走且产品不留痕的旧会话目录无法自动恢复，需要显式补配置。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="like" style="margin-top:20px">
+      <h3>喜欢它吗？</h3>
+      <p>如果这块看板帮你搞清了 Agent 正在携带哪些内容，欢迎去仓库点亮 Star，也欢迎提交 issue 与 PR。</p>
+      <div class="cta">
+        <a class="btn btn-ghost" href="https://github.com/yushichadao/bdy-context">★ GitHub Star</a>
+        <a class="btn btn-ghost" href="https://github.com/yushichadao/bdy-context/issues">提交 issue</a>
+      </div>
+    </div>
+
+    <div class="attr" style="margin-top:20px">
+      <h3>上游与许可</h3>
+      <p>本项目移植的是 dsh-context 项目本身，不是某一个上游版本的完整快照；当前版本 v0.88.0，版本号随上游发布同步。看板复用上游的 Context、Fleet 与洞察界面，时间线交互为受控移植。</p>
+      <p>上游 dsh-context 版权归 bowenliang123，采用 Apache-2.0；本适配版同样采用 Apache-2.0，版权归 yushichadao（2026），改动与署名见 NOTICE.md。</p>
+      <p class="fine">本项目不是 dsh-context 的官方版本，也不表示获得上游背书。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true" style="width:24px;height:24px">
+        <path d="M899.984 19.873h-3.452c-26.123 0-47.296 21.172-47.296 47.296v888.508c0 26.127 21.173 47.298 47.296 47.298h3.452c26.119 0 47.297-21.171 47.297-47.298V67.169c0-26.124-21.177-47.296-47.297-47.296z" fill="#4A5699"/>
+        <path d="M132.643 19.873h-3.449c-26.12 0-47.296 21.172-47.296 47.296v888.508c0 26.127 21.177 47.298 47.298 47.298h3.449c26.123 0 47.299-21.171 47.299-47.298V67.169c0-26.124-21.176-47.296-47.299-47.296z" fill="#C45FA0"/>
+        <path d="M899.463 19.873H129.194c-26.12 0-47.296 21.172-47.296 47.296v3.377c0 26.12 21.177 47.299 47.296 47.299h770.269c26.123 0 47.296-21.179 47.296-47.299v-3.377c0-26.124-21.173-47.296-47.296-47.296z" fill="#6277BA"/>
+        <path d="M762.638 726.225h-496.62c-26.12 0-47.294 21.18-47.294 47.301v3.377c0 26.12 21.174 47.3 47.294 47.3h496.62c26.122 0 47.296-21.18 47.296-47.3v-3.377c0-26.122-21.174-47.301-47.296-47.301z" fill="#6277BA"/>
+        <path d="M757.789 353.081H261.17c-26.121 0-47.297 21.172-47.297 47.296v3.377c0 26.121 21.177 47.299 47.297 47.299h496.619c26.121 0 47.296-21.178 47.296-47.299v-3.377c0-26.125-21.173-47.296-47.296-47.296z" fill="#E5594F"/>
+      </svg>
+      <span>上下文 <small>WorkBuddy / CodeBuddy 本地上下文看板</small></span>
+    </a>
+    <div class="foot-links">
+      <a href="#usage">使用方法</a><a href="#capability">看板能力</a><a href="#diff">移植差异</a><a href="#unique">独特设计</a><a href="https://github.com/yushichadao/bdy-context">GitHub</a>
+    </div>
+    <div class="foot-copy">bdy-context · 移植自 dsh-context 项目 · v0.88.0 · Apache-2.0 · 上游 © bowenliang123 · 移植版 © 2026 yushichadao</div>
+  </div>
+</footer>
+
+</body>
+</html>
