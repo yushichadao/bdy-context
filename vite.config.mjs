@@ -598,6 +598,26 @@ function pluginCardIdentityTransform() {
   }
 }
 
+// 构建期让插件信息卡的「产品名」跟随界面语言：中文显示“上下文看板”，
+// 其他语言读取 app/main.jsx 注入的 adapt.productName。代号 bdy-context 是技术
+// 标识，任何语言下都不翻译，仍以 yushichadao/bdy-context 出现在 GitHub 行。
+// upstream/ 源文件不改。
+function pluginCardProductNameTransform() {
+  return {
+    name: 'native-plugin-card-product-name-transform',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!String(id).replace(/\\/g, '/').endsWith('/upstream/client/components/pluginInfo.tsx')) return null
+      const from = "const nameText = PLUGIN_NAME + ' (v' + PLUGIN_VERSION + ')'"
+      const to = "const nameText = t('adapt.productName') + ' (bdy-context v' + PLUGIN_VERSION + ')'"
+      if (!code.includes(from)) {
+        throw new Error('[native-plugin-card-product-name] nameText line not found; check upstream version')
+      }
+      return code.split(from).join(to)
+    },
+  }
+}
+
 // 构建期移除设置页的「系统提示词前缀 / 后缀」整块设置项：上游会把
 // promptPrefix / promptSuffix 注入 DSH harness，但本看板没有 WorkBuddy /
 // CodeBuddy 宿主注入接口，留着输入框只会让用户以为修改已经生效。整块 Group
@@ -630,11 +650,13 @@ function promptSettingsRemovalTransform() {
   }
 }
 
-// 仅构建期改写显示身份：产品名保持“上下文”，版本号随上游 dsh-context 发布同步，
-// 当前 v0.88.0，让用户一眼看出这是 dsh-context 项目移植版。插件信息卡的 GitHub 行指向本仓库
-// yushichadao/bdy-context，便于上线后用户找到源码；原作者署名与移植说明仍在
-// 设置页、NOTICE.md 和 LICENSE 中保留。bdy-context 只作为内部技能名、目录名和
-// 命令名保留，不对外当作产品名展示。upstream/ 下的文件从不在磁盘上被修改。
+// 仅构建期改写显示身份：中文产品名设为“上下文看板”，其他界面语言由
+// pluginCardProductNameTransform 读取各自翻译。代号 bdy-context 是技术标识，
+// 任何语言下都不翻译，作为技能名、目录名和命令名保留。版本号随上游 dsh-context
+// 发布同步，当前 v0.88.0。插件信息卡 GitHub 行指向本仓库 yushichadao/bdy-context，
+// 便于上线后用户找到源码；原作者署名与移植说明仍在设置页、NOTICE.md 和 LICENSE
+// 中保留。本项目不是 dsh-context 官方版本，也不表示获得上游背书。upstream/ 下的
+// 文件从不在磁盘上被修改。
 function identityTransform() {
   return {
     name: 'native-identity-transform',
@@ -643,7 +665,7 @@ function identityTransform() {
       const file = String(id).replace(/\\/g, '/')
       if (file.endsWith('/upstream/client/meta.ts')) {
         let out = code
-        out = out.replace("export const PLUGIN_NAME = 'dsh-context'", "export const PLUGIN_NAME = '上下文'")
+        out = out.replace("export const PLUGIN_NAME = 'dsh-context'", "export const PLUGIN_NAME = '上下文看板'")
         out = out.replace(
           "typeof __DSH_CTX_VERSION__ === 'string' ? __DSH_CTX_VERSION__ : '0.0.0-dev'",
           "typeof __DSH_CTX_VERSION__ === 'string' ? __DSH_CTX_VERSION__ : '0.88.0'",
@@ -1259,7 +1281,7 @@ function columnFillTransform() {
   }
 }
 
-const PLUGINS = [identityTransform(), nativePopoverTransform(), agentJumpTransform(), sessionTimeTransform(), timingTipTransform(), overviewTimeTipTransform(), formatTimezoneTransform(), eventIconTransform(), sidebarPreviewLabelTransform(), tokenFooterTransform(), creditsTransform(), creditsTextTransform(), updateNoticeTransform(), workbuddyRecomTransform(), pluginCardIdentityTransform(), promptSettingsRemovalTransform(), fleetLoadingStateTransform(), tokenSplitTransform(), timingOtherTipTransform(), wbContextBreakdownTransform(), commandPagerTransform(), listPagerTransform(), browserPagerTransform(), filePagerTransform(), noAutoOverviewTransform(), fullNodeTransform(), pagedWindowTransform(), noScrollSnapBackTransform(), columnFillTransform(), react(), tailwindcss()]
+const PLUGINS = [identityTransform(), nativePopoverTransform(), agentJumpTransform(), sessionTimeTransform(), timingTipTransform(), overviewTimeTipTransform(), formatTimezoneTransform(), eventIconTransform(), sidebarPreviewLabelTransform(), tokenFooterTransform(), creditsTransform(), creditsTextTransform(), updateNoticeTransform(), workbuddyRecomTransform(), pluginCardIdentityTransform(), pluginCardProductNameTransform(), promptSettingsRemovalTransform(), fleetLoadingStateTransform(), tokenSplitTransform(), timingOtherTipTransform(), wbContextBreakdownTransform(), commandPagerTransform(), listPagerTransform(), browserPagerTransform(), filePagerTransform(), noAutoOverviewTransform(), fullNodeTransform(), pagedWindowTransform(), noScrollSnapBackTransform(), columnFillTransform(), react(), tailwindcss()]
 
 export default defineConfig({
   plugins: PLUGINS.map(tracked).concat([transformAudit(), staleAssetCleanup()]),

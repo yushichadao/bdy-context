@@ -143,6 +143,7 @@ const ADAPT_TEXT = {
     'collect.assemble': '汇总快照',
     'collect.finalize': '写入索引',
     'collect.done': '采集完成',
+    'adapt.productName': '上下文看板',
   },
   en: {
     'stats.cost': 'Credits Used',
@@ -202,6 +203,7 @@ const ADAPT_TEXT = {
     'collect.assemble': 'Assembling snapshot',
     'collect.finalize': 'Writing index',
     'collect.done': 'Done',
+    'adapt.productName': 'Context Dashboard',
   },
   ja: {
     'stats.cost': 'クレジット消費',
@@ -261,6 +263,7 @@ const ADAPT_TEXT = {
     'collect.assemble': 'スナップショットをまとめ中',
     'collect.finalize': 'インデックスを書き込み中',
     'collect.done': '完了',
+    'adapt.productName': 'コンテキストダッシュボード',
   },
   es: {
     'stats.cost': 'Créditos consumidos',
@@ -320,6 +323,7 @@ const ADAPT_TEXT = {
     'collect.assemble': 'Ensamblando instantánea',
     'collect.finalize': 'Escribiendo índice',
     'collect.done': 'Listo',
+    'adapt.productName': 'Panel de Contexto',
   },
   fr: {
     'stats.cost': 'Crédits consommés',
@@ -379,6 +383,7 @@ const ADAPT_TEXT = {
     'collect.assemble': 'Assemblage de l’instantané',
     'collect.finalize': 'Écriture de l’index',
     'collect.done': 'Terminé',
+    'adapt.productName': 'Tableau de bord du contexte',
   },
   de: {
     'stats.cost': 'Verbrauchte Credits',
@@ -438,6 +443,7 @@ const ADAPT_TEXT = {
     'collect.assemble': 'Snapshot wird erstellt',
     'collect.finalize': 'Index wird geschrieben',
     'collect.done': 'Fertig',
+    'adapt.productName': 'Kontext-Dashboard',
   },
   ru: {
     'stats.cost': 'Потрачено кредитов',
@@ -497,6 +503,7 @@ const ADAPT_TEXT = {
     'collect.assemble': 'Сборка снимка',
     'collect.finalize': 'Запись индекса',
     'collect.done': 'Готово',
+    'adapt.productName': 'Панель контекста',
   },
   pt: {
     'stats.cost': 'Créditos consumidos',
@@ -556,6 +563,7 @@ const ADAPT_TEXT = {
     'collect.assemble': 'Montando snapshot',
     'collect.finalize': 'Escrevendo índice',
     'collect.done': 'Concluído',
+    'adapt.productName': 'Painel de Contexto',
   },
 }
 

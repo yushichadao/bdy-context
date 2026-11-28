@@ -79,6 +79,6 @@ node bin/cli.mjs serve --port 4178
 | [SECURITY.md](./SECURITY.md) / [COMPLIANCE.md](./COMPLIANCE.md) / [CONTRIBUTING.md](./CONTRIBUTING.md) | 安全隐私、合规红线与贡献约定 |
 | [NOTICE.md](./NOTICE.md) | 上游署名、适配改动与第三方运行时许可 |
 
-对外产品名是“上下文”，`bdy-context` 只作为内部技能名、目录名和命令名保留。上游 dsh-context 版权归 bowenliang123，采用 Apache-2.0；本适配版同样采用 Apache-2.0，版权归 yushichadao（2026），改动与署名见 [NOTICE.md](./NOTICE.md)。本项目不是 dsh-context 的官方版本，也不表示获得上游背书。
+对外产品名是“上下文看板”，界面按八种语言显示对应翻译；`bdy-context` 是代号，任何语言下都保留英文，用作技能名、目录名和命令名。上游 dsh-context 版权归 bowenliang123，采用 Apache-2.0；本适配版同样采用 Apache-2.0，版权归 yushichadao（2026），改动与署名见 [NOTICE.md](./NOTICE.md)。本项目不是 dsh-context 的官方版本，也不表示获得上游背书。
 
 欢迎提交 issue 和 pull request：https://github.com/yushichadao/bdy-context
