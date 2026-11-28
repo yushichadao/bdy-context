@@ -1,0 +1,79 @@
+name: 缺陷报告
+description: 反馈 bdy-context 在 WorkBuddy / CodeBuddy 上的问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先确认使用的是最新版本。安全问题不要在这里公开提交，改用[私有漏洞报告](https://github.com/yushichadao/bdy-context/security/advisories/new)。
+  - type: dropdown
+    id: host
+    attributes:
+      label: 宿主
+      description: 问题出现在哪个宿主？
+      options:
+        - WorkBuddy
+        - CodeBuddy
+        - 两者都有
+    validations:
+      required: true
+  - type: input
+    id: skill-version
+    attributes:
+      label: 技能版本
+      description: 看板插件信息卡显示的版本号。
+      placeholder: 例如 0.88.0
+    validations:
+      required: true
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows 版本
+      placeholder: 例如 Windows 11 24H2
+    validations:
+      required: false
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题概述
+      description: 简洁说明发生了什么。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤
+      description: 能稳定触发问题的最小步骤。
+      placeholder: |
+        1. 打开 ...
+        2. 点击 ...
+        3. 观察到 ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 错误日志（请脱敏）
+      description: 不要粘贴真实 Token、Cookie、会话正文或本机路径。
+      render: shell
+    validations:
+      required: false
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图或录屏
+    validations:
+      required: false
