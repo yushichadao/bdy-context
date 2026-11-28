@@ -20,6 +20,7 @@
 // No upstream dsh-context file is modified.
 
 import fs from 'node:fs/promises'
+import fsSync from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
 import crypto from 'node:crypto'
@@ -49,6 +50,88 @@ function accountTail(id) {
 function accountDescriptor(id) {
   const key = accountKey(id)
   return key ? { key, tail: accountTail(id) } : null
+}
+
+// Snapshot identity is the signed-in ACCOUNT, not the machine. Machine binding
+// had two failure modes: the same account on a new VM was rejected, while a
+// different account on the same machine inherited the balance. The account uid
+// is stable across machines for one person and differs between accounts on the
+// same host. machineKey() is kept only as a diagnostic field; it never gates
+// snapshot reuse again.
+const MACHINE_ID_FILE = path.join(os.homedir(), '.workbuddy', '.bdy-machine-id')
+let _machineKey = null
+function machineKey() {
+  if (_machineKey) return _machineKey
+  try {
+    const existing = fsSync.readFileSync(MACHINE_ID_FILE, 'utf8').trim()
+    if (existing) { _machineKey = existing; return _machineKey }
+  } catch {}
+  const fresh = crypto.randomBytes(12).toString('hex')
+  try {
+    fsSync.mkdirSync(path.dirname(MACHINE_ID_FILE), { recursive: true })
+    fsSync.writeFileSync(MACHINE_ID_FILE, fresh + '\n', { encoding: 'utf8', mode: 0o600 })
+  } catch { /* read-only profile: fall back to an in-memory id for this run */ }
+  _machineKey = fresh
+  return fresh
+}
+
+// Determine which account is currently signed in on this machine. The local
+// DB is authoritative: sessions.user_id is written by the desktop app itself.
+// Prefer the session id from the environment (the exact current conversation),
+// then the most recently active session, then ~/.workbuddy/storage/user-<uid>.
+// Tests can inject currentAccountId through options; '' means "no account".
+export function currentAccountId(options = {}) {
+  if (Object.prototype.hasOwnProperty.call(options, 'currentAccountId')) {
+    return String(options.currentAccountId || '').trim()
+  }
+  const home = options.home || os.homedir()
+  const sessionId = String(options.sessionId || process.env.CODEBUDDY_SESSION_ID
+    || process.env.WORKBUDDY_SESSION_ID || '').trim()
+  let DatabaseSync = null
+  try { ({ DatabaseSync } = require('node:sqlite')) } catch {}
+  if (DatabaseSync) {
+    let db = null
+    try { db = new DatabaseSync(path.join(home, '.workbuddy', 'workbuddy.db'), { readOnly: true }) } catch {}
+    if (db) {
+      try {
+        const hasUserId = db.prepare("SELECT 1 FROM pragma_table_info('sessions') WHERE name='user_id'").get()
+        if (hasUserId) {
+          if (sessionId) {
+            const exact = db.prepare('SELECT user_id FROM sessions WHERE id = ? LIMIT 1').get(sessionId)
+            if (exact?.user_id) return String(exact.user_id)
+          }
+          const recent = db.prepare("SELECT user_id FROM sessions WHERE user_id IS NOT NULL AND user_id != '' ORDER BY updated_at DESC LIMIT 1").get()
+          if (recent?.user_id) return String(recent.user_id)
+        }
+      } catch {} finally { try { db.close() } catch {} }
+    }
+  }
+  // Fallback for a machine with no usable DB but a known login directory.
+  try {
+    const dir = path.join(home, '.workbuddy', 'storage')
+    const entries = fsSync.readdirSync(dir, { withFileTypes: true })
+      .map((entry) => {
+        const match = /^user-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:-.*)?$/i.exec(entry.name)
+        if (!match || !entry.isDirectory()) return null
+        let mtime = 0
+        try { mtime = fsSync.statSync(path.join(dir, entry.name)).mtimeMs } catch {}
+        return { id: match[1], mtime }
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.mtime - a.mtime)
+    if (entries.length) return entries[0].id
+  } catch {}
+  return ''
+}
+
+// Legacy snapshots without account.key carry no usable identity; reject them.
+// A match means the same signed-in account, regardless of which machine wrote
+// the file. Nothing here writes or compares a raw uid into the dashboard.
+function snapshotBelongsHere(parsed, options = {}) {
+  const savedKey = String(parsed?.account?.key || '').trim()
+  if (!savedKey) return false
+  const current = accountKey(currentAccountId(options))
+  return Boolean(current && current === savedKey)
 }
 function jwtAccountId(token) {
   try {
@@ -86,8 +169,8 @@ function accountIdFromPayload(raw) {
 // out, API error). The token is never persisted to disk.
 async function fetchLiveDesktopCredits(options = {}) {
   // Compliance: opt-out switch. When set, never read tokens from process memory.
-  if (process.env.WORKBUDDY_NO_AUTO_CREDENTIALS) return null
-  if (process.platform !== 'win32') return null
+  if (process.env.WORKBUDDY_NO_AUTO_CREDENTIALS) return {}
+  if (process.platform !== 'win32') return {}
   const script = path.join(HERE, 'live-credits.py')
   const exe = path.join(HERE, 'live-credits.exe')
   const bundledPython = path.resolve(HERE, '..', '..', 'bin', 'runtime', 'python', 'python.exe')
@@ -106,10 +189,11 @@ async function fetchLiveDesktopCredits(options = {}) {
     await fs.access(exe)
     candidates.push({ command: exe, args: [] })
   } catch {}
+  let structuredError = null
   for (const candidate of candidates) {
     try {
       const { stdout } = await execFileAsync(candidate.command, candidate.args, {
-        timeout: Number(options.creditsTimeoutMs) > 0 ? Number(options.creditsTimeoutMs) : 30000,
+        timeout: Number(options.creditsTimeoutMs) > 0 ? Number(options.creditsTimeoutMs) : 38000,
         maxBuffer: 4 * 1024 * 1024,
         windowsHide: true,
         env: candidate.env ? { ...process.env, ...candidate.env } : undefined,
@@ -117,10 +201,15 @@ async function fetchLiveDesktopCredits(options = {}) {
       const text = String(stdout || '').trim()
       if (!text) continue
       const raw = JSON.parse(text)
-      if (hasCreditData(raw)) return raw
+      if (hasCreditData(raw)) return { raw }
+      // The helper reports a concrete HTTP/auth failure as a small JSON object.
+      // Keep it so the final degraded result can show 401 instead of a timeout.
+      if (raw && raw._bdyError && typeof raw._bdyError.message === 'string' && !structuredError) {
+        structuredError = raw._bdyError
+      }
     } catch {}
   }
-  return null
+  return structuredError ? { error: structuredError } : {}
 }
 
 const require = createRequire(import.meta.url)
@@ -356,7 +445,7 @@ function fromLocalUsage(usage) {
     granted: 0,
     purchased: 0,
     sources: [],
-    sourceText: '本机累计消耗 ' + fmt(total) + ' 积分（' + usage.requestCount + ' 次请求 / ' + usage.sessionCount + ' 个会话）；未登录，账户余额需在已登录的积分页查看',
+    sourceText: '本机累计消耗 ' + fmt(total) + ' 积分（' + usage.requestCount + ' 次请求 / ' + usage.sessionCount + ' 个会话）；账户余额暂不可用，需在积分页查看',
     purchasedText: '',
     origin: 'local-db',
     note: '真实历史消耗来自 WorkBuddy 本地数据库 session_usage.credit_json（仅本机，不含云端和其它设备）；' + SOURCE_URL,
@@ -365,7 +454,7 @@ function fromLocalUsage(usage) {
       status: 'unknown',
       apiTail: '',
       localTails: tails,
-      reason: '未登录，无法取得账户标识；以下仅为本机消耗，不代表账户余额',
+      reason: '本次未能取得账户余额（可能凭证不可读或接口拒绝），以下仅为本机消耗，不代表账户余额',
       matched: false,
     },
     localOnly: {
@@ -378,6 +467,19 @@ function fromLocalUsage(usage) {
     balanceKnown: false,
     updatedAt: new Date().toISOString(),
   }
+}
+
+// Attach the last concrete API failure to a degraded result. Keep it out of
+// `sourceText` (which stays a factual description of the numbers) and put it
+// in the fields users actually read: the settings-page reason and the log.
+function withFailure(result, reason) {
+  if (!reason || !result) return result
+  result.failureReason = reason
+  result.note = [result.note, reason].filter(Boolean).join('；')
+  if (result.identity) {
+    result.identity.reason = [result.identity.reason, reason].filter(Boolean).join('；')
+  }
+  return result
 }
 
 async function postJson(url, body, { token, cookie, enterpriseId, fetchImpl, timeoutMs = 10000 } = {}) {
@@ -424,8 +526,11 @@ function hasCreditData(raw) {
 // are the same person. Only a matching one-way key passes. When the API gives
 // no account id, or the DB holds a different account (one machine, many
 // accounts), the histories are kept separate and the UI is told why.
-function identityFor(apiId, usage, savedKey = '') {
-  const api = accountDescriptor(apiId) || (savedKey ? { key: String(savedKey), tail: '' } : null)
+function identityFor(apiId, usage, savedKey = '', savedTail = '') {
+  // A snapshot has no raw user id, only a one-way key. Keep its tail too, so a
+  // cache-hit recheck does not silently drop the readable account identity.
+  const api = accountDescriptor(apiId)
+    || (savedKey ? { key: String(savedKey), tail: String(savedTail || '') } : null)
   const users = usage?.byUser ? [...usage.byUser.values()] : []
   const tails = users.map((u) => u.tail).filter(Boolean)
   if (!api) {
@@ -433,7 +538,7 @@ function identityFor(apiId, usage, savedKey = '') {
       status: 'unknown',
       apiTail: '',
       localTails: tails,
-      reason: '未取得账户标识（未登录或凭证不可读），余额与本机消耗无法核对为同一人',
+      reason: '未取得账户标识（凭证不可读或接口未返回），余额与本机消耗无法核对为同一人',
       matched: false,
     }
   }
@@ -444,16 +549,20 @@ function identityFor(apiId, usage, savedKey = '') {
     return {
       status: 'mismatch',
       apiTail: api.tail,
+      savedTail: String(savedTail || ''),
       localTails: tails,
       reason: label + ' 与本机消耗账号不一致' + hint + '；未核对为同一人，本机消耗不并入余额',
       matched: false,
     }
   }
   const others = users.filter((u) => u.key !== api.key)
-  const label = api.tail ? '尾号 ' + api.tail : '快照账号'
+  // Key matched, so the local bucket's tail is a safe fallback for old
+  // snapshots that had a key but no readable tail saved with it.
+  const displayTail = api.tail || exact.tail || ''
+  const label = displayTail ? '尾号 ' + displayTail : '快照账号'
   return {
     status: 'same',
-    apiTail: api.tail,
+    apiTail: displayTail,
     localTails: tails,
     reason: '余额与本机消耗属于同一账号（' + label + '）'
       + (others.length ? '；本机另有其它账号消耗，未计入' : ''),
@@ -464,8 +573,8 @@ function identityFor(apiId, usage, savedKey = '') {
   }
 }
 
-export function attachIdentity(result, apiId, usage, savedKey = '') {
-  const identity = identityFor(apiId, usage, savedKey)
+export function attachIdentity(result, apiId, usage, savedKey = '', savedTail = '') {
+  const identity = identityFor(apiId, usage, savedKey, savedTail)
   result.identity = identity
   if (usage && identity.matched) {
     result.history = {
@@ -494,7 +603,34 @@ export function attachIdentity(result, apiId, usage, savedKey = '') {
 function signedInResult(raw, origin, note, usage, apiId) {
   const result = normalize(raw, origin, note)
   result.balanceKnown = true
+  result.machineKey = machineKey()
   attachIdentity(result, apiId, usage)
+  return result
+}
+
+// Only a snapshot belonging to the CURRENT signed-in account may be reused.
+// The account key is re-derived from this machine's login on every hit, so a
+// copied package is fine for the same account but a different account on the
+// same machine cannot inherit its balance. `options.currentAccountId` lets
+// tests simulate both sides without touching the real DB.
+export function reuseSnapshot(parsed, localUsage, options = {}) {
+  if (!snapshotBelongsHere(parsed, options)) return null
+  if (parsed.balanceKnown !== true) return null
+  if (typeof parsed.origin !== 'string' || !parsed.origin.startsWith('api:')) return null
+  if (!Array.isArray(parsed.sources) && parsed.remaining === undefined) return null
+  const result = normalize(parsed, 'api:snapshot',
+    '本机上次成功获取的积分快照（' + (parsed.updatedAt || '时间未知') + '），非实时；本次未能连接积分接口')
+  result.balanceKnown = true
+  // Diagnostic only. Identity was already proved by account.key above.
+  result.machineKey = machineKey()
+  result.snapshotAt = parsed.updatedAt || parsed.snapshotAt || ''
+  // A reused snapshot is never presented as a live reading. Keep the old
+  // updatedAt so the UI can show how stale it is.
+  result.updatedAt = parsed.updatedAt || result.updatedAt
+  const savedKey = String(parsed.account?.key || '')
+  const savedTail = String(parsed.account?.tail || '')
+  attachIdentity(result, '', localUsage, savedKey, savedTail)
+  result.account = parsed.account || null
   return result
 }
 
@@ -504,6 +640,7 @@ export async function loadCredits(options = {}) {
   const token = process.env.WORKBUDDY_ACCESS_TOKEN || process.env.CODEBUDDY_ACCESS_TOKEN || ''
   const enterpriseId = process.env.WORKBUDDY_ENTERPRISE_ID || ''
   const localUsage = readLocalUsage(options)
+  let lastFailure = ''
 
   // 1. Explicit pasted detail JSON always wins. It carries no verifiable
   // account id, so its balance is never merged with local consumption.
@@ -512,6 +649,7 @@ export async function loadCredits(options = {}) {
     try {
       const result = normalize(JSON.parse(inline), 'env-json', '来自 WORKBUDDY_CREDITS_JSON（积分明细）')
       result.balanceKnown = true
+      result.machineKey = machineKey()
       attachIdentity(result, '', localUsage)
       return result
     } catch (error) {
@@ -526,13 +664,37 @@ export async function loadCredits(options = {}) {
   // snapshot. This is the preferred source whenever the desktop app is running
   // and signed in.
   if (!options.skipLive) {
-    const liveRaw = await fetchLiveDesktopCredits(options)
-    if (liveRaw) {
+    const live = await fetchLiveDesktopCredits(options)
+    if (live.raw) {
       const note = '来自 workbuddy.cn 真实积分接口 /billing/meter/get-user-resource-summary（自动读取桌面应用当前登录态调用，实时数据）'
-      const apiId = accountIdFromPayload(liveRaw)
-      const result = signedInResult(liveRaw, 'api:desktop-live', note, localUsage, apiId)
+      const apiId = accountIdFromPayload(live.raw)
+      const result = signedInResult(live.raw, 'api:desktop-live', note, localUsage, apiId)
       result.account = accountDescriptor(apiId)
       return result
+    }
+    if (live.error && live.error.message) {
+      lastFailure = live.error.message
+      // Surface which credential audiences were actually found and tried, so a
+      // WorkBuddy-only machine can tell "wrong token type" apart from "no token".
+      const profiles = Array.isArray(live.error.triedProfiles) ? live.error.triedProfiles : []
+      if (profiles.length) {
+        const describe = profiles.map((p) =>
+          'aud=' + (p.aud || '(空)') + (p.app_type ? '/app_type=' + p.app_type : ''),
+        )
+        lastFailure += '；已尝试凭证类型：' + [...new Set(describe)].join('、')
+      }
+      // Per-stage timings let a slow VM see where the time went without a second
+      // round of guesswork. Scan cost is the usual fixed chunk; a budget-exhausted
+      // flag distinguishes "gateway slow" from "too many candidates".
+      const stages = []
+      if (Number.isFinite(live.error.scanSeconds)) {
+        stages.push('内存扫描 ' + live.error.scanSeconds + 's')
+        if (live.error.scanExhausted) stages.push('扫描已达上限')
+      }
+      if (Number.isFinite(live.error.requestSeconds)) stages.push('请求 ' + live.error.requestSeconds + 's')
+      if (Number.isFinite(live.error.elapsedSeconds)) stages.push('总耗时 ' + live.error.elapsedSeconds + 's')
+      if (stages.length) lastFailure += '；' + stages.join('、')
+      if (live.error.budgetExhausted) lastFailure += '（请求预算耗尽，提前停止重试）'
     }
   }
 
@@ -565,52 +727,43 @@ export async function loadCredits(options = {}) {
       result.account = accountDescriptor(apiId)
       return result
     } catch (error) {
-      console.warn('[credits] ' + attempt.kind + ' 凭证调用积分接口失败：' + error.message)
+      const reason = /^HTTP /.test(error.message)
+        ? attempt.kind + ' 凭证 ' + error.message
+        : attempt.kind + ' 凭证调用失败：' + error.message
+      lastFailure = reason
+      console.warn('[credits] ' + reason)
     }
   }
 
-  // 4. A previously captured REAL API snapshot. This is data that was already
-  // obtained from the signed-in workbuddy.cn billing API (browser login state
-  // sent to the server). It must outrank the local-DB degradation below, or a
-  // re-collect would overwrite genuine API numbers with a fabricated balance.
-  // Only `api:` origins (real signed-in API responses) qualify — never the
-  // removed SNAPSHOT and never a local-db/unavailable fabrication.
+  // 4. A snapshot captured for the CURRENT account by the signed-in API. It
+  // outranks the local-DB degradation so one failed refresh cannot turn a known
+  // balance into 0. It is labelled `api:snapshot`, never as live data, and is
+  // only reused when its account key matches this machine's signed-in user.
   const file = path.join(cwd, 'app', 'data', 'credits.json')
   if (!options.skipFile) {
     try {
       const parsed = JSON.parse(await fs.readFile(file, 'utf8'))
-      const isRealApiSnapshot = parsed && typeof parsed.origin === 'string'
-        && parsed.origin.startsWith('api:') && parsed.balanceKnown === true
-        && (Array.isArray(parsed.sources) || parsed.remaining !== undefined)
-      if (isRealApiSnapshot) {
-        const result = normalize(parsed, parsed.origin, parsed.note || '来自 workbuddy.cn 积分接口快照')
-        result.balanceKnown = true
-        // A snapshot carries only a one-way account key, never a raw user id.
-        // Re-check it against today's local DB before merging any consumption.
-        const savedKey = String(parsed.account?.key || '')
-        attachIdentity(result, '', localUsage, savedKey)
-        result.account = parsed.account || null
-        return result
-      }
+      const reused = reuseSnapshot(parsed, localUsage, options)
+      if (reused) return reused
     } catch {}
   }
 
   // 5. Unauthenticated graceful degradation: real local consumption, balance
   // explicitly unknown. This mirrors the web app's signed-out state: it never
   // invents a balance and asks the user to sign in to see the account figure.
-  if (localUsage) return fromLocalUsage(localUsage)
+  if (localUsage) return withFailure(fromLocalUsage(localUsage), lastFailure)
 
-  return {
+  return withFailure({
     remaining: 0, total: 0, used: 0, granted: 0, purchased: 0,
     sources: [],
-    sourceText: '未登录，本机暂无可核对的消耗记录；账户余额需在已登录的积分页查看 ' + SOURCE_URL,
+    sourceText: '本机暂无可核对的消耗记录；账户余额暂不可用，需在积分页查看 ' + SOURCE_URL,
     purchasedText: '', origin: 'unavailable', note: '',
     sourceUrl: SOURCE_URL, balanceKnown: false,
     identity: {
       status: 'unknown', apiTail: '', localTails: [],
-      reason: '未登录且本机无消耗记录，无可显示的积分数据',
+      reason: '本次未取得余额且本机无可核对的消耗记录，暂无可显示的积分数据',
       matched: false,
     },
     updatedAt: new Date().toISOString(),
-  }
+  }, lastFailure)
 }

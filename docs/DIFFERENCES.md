@@ -1,8 +1,8 @@
 # dsh-context 原版与 bdy-context 适配版对照
 
-本文只讲两边“哪里不一样，为什么不一样，改完要去哪里复查”。上游身份和许可见 [UPSTREAM.md](./UPSTREAM.md)，运行与排错见 [OPERATIONS.md](./OPERATIONS.md)，仓库与绿色包的边界见 [PUBLISHING.md](./PUBLISHING.md)。
+本文只回答一个问题：相对 dsh-context 原版，这个移植版到底改了哪些地方，为什么改，改完要去哪里复查。项目定位见 [PROJECT.md](./PROJECT.md)，运行机制见 [OPERATIONS.md](./OPERATIONS.md)，上游身份与许可见 [UPSTREAM.md](./UPSTREAM.md)，边界成因见 [EDGE-CASES.md](./EDGE-CASES.md)，仓库与绿色包的边界见 [PUBLISHING.md](./PUBLISHING.md)。
 
-校对日期：2026-11-27。基准是 dsh-context v0.87.1 的 `upstream/` 快照，以及当前 bdy-context 源码和 `dist/web` 产物。
+校对日期：2026-11-28。对照对象是 dsh-context 项目的 `upstream/` 源码快照（含受控更新的时间线交互文件），以及当前 bdy-context 源码和 `dist/web` 产物。
 
 一句话概括：bdy-context 保留了 dsh-context 的界面骨架和类名，把宿主、数据源、费用语义、系统交互和保活链路全部换成了 Windows + WorkBuddy / CodeBuddy 本地实现。上游源码文件在磁盘上保持原样，真正运行时生效的改动来自 `app/`、`bin/`、`shims/` 和构建期 transform。
 
@@ -108,7 +108,7 @@ dsh-context 跟随宿主进程。bdy-context 用 Windows 计划任务 `bdy-conte
 
 | 路径 | 是否直接改 | 作用 |
 | --- | --- | --- |
-| `upstream/` | 否 | 保持与官方 v0.87.1 快照逐字节一致，用于校验和升级比对 |
+| `upstream/` | 仅受控更新例外 | 由 dsh-context 项目源码快照构成，时间线交互的 7 个文件为后续受控更新；其余按磁盘原样保留，用于校验和升级比对 |
 | `app/` | 是 | 外壳、数据注入、页面内路由应答、主题变量 |
 | `shims/` | 是 | 私有包最小替身和数据形状映射 |
 | `bin/` | 是 | 采集器、CLI、巡检、系统打开、计划任务 |
@@ -117,7 +117,7 @@ dsh-context 跟随宿主进程。bdy-context 用 Windows 计划任务 `bdy-conte
 | `adapters/` 与 `SKILL.md` | 谨慎 | 插件信息和技能说明不随普通 UI 改动调整 |
 | `app/data/` | 不入库 | 只放本机快照，仓库和绿色发布包不得带真实会话 |
 
-当前快照有 215 个上游源文件，按“相对路径 + 文件内容”计算的树哈希是 `b4ced60c24144a77efa177c398ca5a892eb4cfe69b0844a2e195dc0f2f892b20`。升级上游前先记录这个值，升级后重新计算。
+当前快照有 217 个上游源文件（含受控更新的时间线交互文件）。升级上游前先按 [PUBLISHING.md](./PUBLISHING.md) 记录树哈希，升级后重新计算并更新那里的权威值。
 
 ## 已知不等价项
 
@@ -144,4 +144,4 @@ dsh-context 跟随宿主进程。bdy-context 用 Windows 计划任务 `bdy-conte
 7. 确认计划任务状态和代码版本自愈仍然有效。
 8. 更新 [NOTICE.md](../NOTICE.md)、[UPSTREAM.md](./UPSTREAM.md)、本文和哈希记录，再发布绿色包。
 
-结论：这个分支不是“换了数据源的 dsh-context”，而是“借用上游界面资产的 Windows 本地看板”。判断一个改动是否放错位置，只需看它有没有写回 `upstream/`、有没有动插件说明、有没有把本机数据带进仓库。
+结论：这个分支不是“换了数据源的 dsh-context”，而是“借用上游界面资产的 Windows 本地看板”。判断一个改动是否放错位置，只需看三点：有没有写回 `upstream/`、有没有动插件说明、有没有把本机数据带进仓库。三项都否，改动才在正确的层。

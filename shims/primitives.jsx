@@ -51,7 +51,7 @@ export const IconPanelLeftOutlineRegular = regular('panelLeft')
 export const IconRightUpOutlineRegular = regular('rightUp')
 export const IconFlatListOutlineRegular = regular('flatList')
 export const IconSparkleRegular = regular('sparkle')
-// Upstream v0.87.1 added these icon names. Reuse existing artwork on this
+// Upstream added these icon names. Reuse existing artwork on this
 // private host boundary; upstream sources and product-logic transforms are
 // untouched. Selected glyphs are visually close stand-ins.
 export const IconAgentPresetOutlineRegular = regular('plugin')

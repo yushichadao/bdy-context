@@ -1,6 +1,6 @@
 # 合规边界与改造红线
 
-[COMPLIANCE.md](./COMPLIANCE.md) 是本项目的最高优先级约束。任何功能开发、数据访问和第三方插件移植都不得越过这里的红线。不违法既是结果要求，也是过程要求。
+本文是本项目的最高优先级约束。任何功能开发、数据访问和第三方插件移植都不得越过这里的红线。不违法既是结果要求，也是过程要求。安全隐私的用户侧说明见 [SECURITY.md](./SECURITY.md)，贡献约定见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 ## 功能红线
 
@@ -34,6 +34,8 @@ bdy-context 只读取三类数据，全部只读、全部不出本机：
 - `WORKBUDDY_ACCESS_TOKEN` 或 `WORKBUDDY_COOKIE` 手动提供凭证。
 - `WORKBUDDY_CREDITS_JSON` 直接提供积分明细，完全跳过接口。
 - 取不到数据时显示“余额不可用”，绝不编造数字。
+
+凭证的优先级、同人校验与快照复用规则见 [OPERATIONS.md](./docs/OPERATIONS.md)。
 
 ## 改造红线
 

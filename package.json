@@ -1,9 +1,9 @@
 {
   "name": "bdy-context",
-  "version": "0.87.1",
+  "version": "0.88.0",
   "private": true,
   "type": "module",
-  "description": "上下文看板（bdy-context）：dsh-context移植版的 WorkBuddy / CodeBuddy Code 原生 UI 适配版，由 yushichadao 维护",
+  "description": "上下文看板（bdy-context）：dsh-context 项目移植版的 WorkBuddy / CodeBuddy Code 原生 UI 适配版，由 yushichadao 维护",
   "author": "yushichadao",
   "contributors": [
     "yushichadao (bdy-context maintainer)",

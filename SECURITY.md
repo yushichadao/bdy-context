@@ -1,8 +1,10 @@
 # 安全与隐私说明
 
+本文面向使用者，说明读取范围、需要知情的敏感实现、本地服务边界与安全加固方式。合规红线与改造约束见 [COMPLIANCE.md](./COMPLIANCE.md)，凭证优先级与运行机制见 [OPERATIONS.md](./docs/OPERATIONS.md)。
+
 ## 支持范围
 
-当前 dsh-context 移植版 v0.87.1 为受支持版本。更早的适配版本不再接收安全修复。本项目只适配 Windows 桌面上的 WorkBuddy / CodeBuddy。
+当前 dsh-context 移植版 v0.88.0 为受支持版本。更早的适配版本不再接收安全修复。本项目只适配 Windows 桌面上的 WorkBuddy / CodeBuddy。
 
 ## 读取范围
 
@@ -29,17 +31,15 @@ bdy-context 是本地看板，解析和展示都发生在本机。它只读三�
 
 保活使用 Windows 计划任务 `bdy-context-keepalive`，由 Task Scheduler 服务持有，登录时触发，通过 `wscript` 隐藏启动巡检进程。它只启动本技能的巡检和服务，不安装系统服务、不伪装系统组件、不做隐蔽驻留。`keepalive off` 会删除任务并停止服务。计划任务注册依赖当前用户权限，注册失败时 CLI 会打印原因；公司策略禁用 `schtasks.exe` 或 `wscript.exe`、任务计划程序服务被禁、用户未登录等情况都会让保活失效，本项目不承诺任意电脑绝对常驻。
 
-## 报告安全问题
-
-如发现漏洞、越界数据访问或隐私风险，请通过 GitHub Issue 提交，尽量包含复现步骤、涉及文件、影响范围和建议修复方式。不要在公开 Issue 中粘贴真实 Token、Cookie、会话正文或本机路径，只提供脱敏片段。
-
-维护者优先处理未授权访问他人数据、数据外传、凭据留存或泄露、隐蔽驻留、绕过平台授权的报告。
-
 ## 加固措施
 
 - 设置 `WORKBUDDY_NO_AUTO_CREDENTIALS=1`，关闭自动凭证读取。
 - 不运行看板时执行 `node bin/cli.mjs stop`，彻底关闭常驻巡检时执行 `node bin/cli.mjs keepalive off`。
 - 分享目录前确认 `app/data/` 下没有真实会话数据，仓库已通过 `.gitignore` 排除这些数据。
-- 从源码构建时检查 `upstream/` 树哈希未被改写，避免引入非预期代码。
+- 从源码构建时检查 `upstream/` 树哈希未被改写，避免引入非预期代码；权威值与核验命令见 [PUBLISHING.md](./docs/PUBLISHING.md)。
 
-完整边界见 [COMPLIANCE.md](./COMPLIANCE.md)。
+## 报告安全问题
+
+如发现漏洞、越界数据访问或隐私风险，请通过 GitHub Issue 提交，尽量包含复现步骤、涉及文件、影响范围和建议修复方式。不要在公开 Issue 中粘贴真实 Token、Cookie、会话正文或本机路径，只提供脱敏片段。
+
+维护者优先处理未授权访问他人数据、数据外传、凭据留存或泄露、隐蔽驻留、绕过平台授权的报告。

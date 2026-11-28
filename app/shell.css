@@ -986,14 +986,14 @@ body {
 }
 .native-shell .bdy-list-pager { margin-top: auto !important; }
 
-/* Selecting a timeline bar expands the request detail (.lc-detail). Without a
-   cap that detail grows the timeline card, and the bottom-alignment pass then
-   drags the browser card up with it, leaving a large empty band. Keep the
-   detail in its own scroll window so both cards stay at a sane height. */
+/* Selecting a timeline bar expands the request detail (.lc-detail). Its
+   content is bounded (head + three one-line brief rows + stacked bar + legend),
+   so it must grow naturally instead of becoming a scroll container: the brief
+   rows use negative side margins, which turn into a stray horizontal bar as
+   soon as an ancestor gets overflow:auto. */
 .native-shell [data-lc-timeline] .lc-detail {
-  max-height: 168px !important;
-  overflow-y: auto !important;
-  scrollbar-width: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
 }
 
 .native-shell .lc-ov-grid { align-items: stretch !important; }

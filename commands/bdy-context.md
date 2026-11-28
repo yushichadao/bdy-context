@@ -1,5 +1,5 @@
 ---
-description: 打开由 yushichadao 维护的 dsh-context移植版“上下文”可视化看板
+description: 打开由 yushichadao 维护的 dsh-context 项目移植版“上下文”可视化看板
 ---
 
 启动“上下文”看板。用户参数：$ARGUMENTS

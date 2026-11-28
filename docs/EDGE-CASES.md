@@ -1,8 +1,10 @@
 # 边界情况与解决方案总表
 
-本文把散落在 README、DIFFERENCES、OPERATIONS、SECURITY、COMPLIANCE 和历次修复中的边界情况集中到一处，按“现象 / 原因 / 处理方式 / 落点”列清。这里只讲已经遇到并解决的，以及明确声明不承诺的部分。上游身份见 [UPSTREAM.md](./UPSTREAM.md)，验证口径见 [PUBLISHING.md](./PUBLISHING.md)。
+本文是边界情况的总表：只讲已经遇到并解决的问题，以及明确声明不承诺的部分，按“现象 / 原因 / 处理方式 / 落点”列清。差异对照见 [DIFFERENCES.md](./DIFFERENCES.md)，运行机制见 [OPERATIONS.md](./OPERATIONS.md)，验证口径见 [PUBLISHING.md](./PUBLISHING.md)。
 
-校对日期：2026-11-27。适配版本 v0.87.1。
+校对日期：2026-11-28。适配版本 v0.88.0。
+
+版本口径：产品版本以 `package.json` 为准，界面、`SKILL.md` frontmatter 与全部文档的“当前版本”表述统一为 v0.88.0，随上游 dsh-context 发布同步。移植对象是 dsh-context 项目本身，不是某个固定版本的快照；文中的具体上游版本只说明 `upstream/` 文件的来源时点与 Apache-2.0 署名。`upstream/` 的 217 个文件来自不同时点，不与任何单一上游 tag 逐字节一致，树哈希权威值与核验命令见 [PUBLISHING.md](./PUBLISHING.md)。
 
 ## 一、运行环境与分发
 
@@ -36,6 +38,13 @@
 | 用户不想常驻 | 保活是主动注册的能力 | `stop` 只停服务保留任务；`keepalive off` 才删除任务并停服务 | README、OPERATIONS |
 | `stop` 后残留巡检又把服务拉起 | 巡检读到了旧状态 | `stop` 写 `.bdy-stopped`，巡检本轮静默；下次 `open` 清除该标记 | `bin/cli.mjs`、`bin/guard.mjs` |
 | 任意电脑绝对常驻 | 属于外部权限和策略控制 | 明确不承诺，只承诺注册失败时如实打印 | SECURITY、README |
+| 更新角标永远不亮 | 上游客户端有 `/version` 检查和 updatePill，但绿色包本地服务没有该路由，shim 写死 `updateAvailable:false` | 服务端加 `/version`，用 Node 内置 https 查 releases latest，1 小时缓存；shim 转发到服务端，静态快照模式也给出可执行的更新提示 | `bin/lib/update-check.mjs`、`bin/cli.mjs`、`app/api-shim.js` |
+| 角标显示 `vv0.88.0` | 上游 updatePill 自己补 `v`，接口若返回带 `v` 的 tag 就会变成双前缀 | 服务端统一输出纯数字版本号，客户端解码时再剥一次前导 `v`；网络、缓存、失败降级三条路径都规范化 | `bin/lib/update-check.mjs`、`vite.config.mjs` |
+| GitHub 不可达 | 更新检查依赖 GitHub releases API；VM 或内网可能连不上 | 服务端返回 `failed=true` 和 `note`，角标显示“更新检查失败”并提供路径：可在 WorkBuddy 对话中让我自行更新此技能；CodeBuddy 没有技能机制，需回到 WorkBuddy 操作 | `bin/lib/update-check.mjs`、`vite.config.mjs`、`app/api-shim.js` |
+| 更新提示只提示不安装 | 绿色包本地无插件市场；自有仓库尚未公开发布 releases | 检查与角标链接统一指向 `yushichadao/bdy-context` releases latest；未发布时不显示假版本号、不下载、不替换任何本地文件 | `bin/lib/update-check.mjs`、`vite.config.mjs` |
+| 自有仓库没有版本却显示 `v0.88.0` | 切换到自有仓库后，本机缓存里还留着上游 dsh-context 的 `latest=0.88.0`；旧缓存不记仓库来源，又被 404 降级路径继续复用 | 缓存写入 `repo` 字段，读取时仓库不匹配直接作废；404 未发布时删掉缓存、不复用旧 latest，返回 `updateAvailable:false` 且 `failed:false`，角标不显示 | `bin/lib/update-check.mjs` |
+| 点角标不跳 GitHub | 上游 `openPluginSettings` 命中宿主的 `openBundle`，`preventDefault` 掉了<a>链接 | 构建期移除该点击拦截，角标直接打开 GitHub 发布页 | `vite.config.mjs`、`app/main.jsx` |
+| 受控更新上游时间线未同步 | 上游 0.87.2/0.88.0 加了滚轮缩放、常驻滚动条和时间线动画重播，但本移植版不是干净上游、还有大量构建期改写和 WorkBuddy 积分定制，不能整包覆盖 | 只取 `wheel.ts`、`timelineZoom.ts`、`overscroll.ts`、`tip.tsx`、两个时间线组件、`timelineChart.css`；各语言只合并 `timeline.overviewTip`/`zoomReset`；`overviewPanel.tsx`、余额组件与文案保持本地，避免引入两源下拉 | `upstream/client/`、`dist/web/` |
 
 ## 三、会话目录与输出文件
 
@@ -66,7 +75,10 @@
 | 详情到达前有空窗 | 懒加载有中间态 | 构建期 transform 改成明确载入提示 | `vite.config.mjs` |
 | 无服务或无数据 | 静态壳或空账号 | 保持空壳并保留真实状态，不显示假数据 | `app/api-shim.js` |
 | 上游要求服务端 delta | 本项目没有服务端增量源 | `delta` 固定返回 null，让上游退回本地快照差分 | DIFFERENCES 已知项 |
-| 服务商数值与重建值混淆 | 两种口径来源不同 | 报告的 prompt/output 作为实际值单独显示，重建组成项标为估算 | README |
+| 服务商数值与重建值混淆 | 两种口径来源不同 | 会话文件里已落盘的 prompt/output 作为实际值单独显示，不向供应商请求；按约 4 字符 ≈ 1 token 加固定开销重建的组成项标为估算 | README |
+| 页脚仍写 DeepSeek Harness tokenMeter | 上游 i18n 的 `footer` 原文描述内置 tokenMeter 与供应商上报，与本移植版的数据来源不符，构建期此前没有改写它 | 新增 `native-token-footer-transform`，八种语言统一改写为本地固定密度估算与会话落盘用量；README 同步同一口径 | `vite.config.mjs`、`README.md` |
+| WorkBuddy 归档会话无法识别 | 归档会话正文 JSONL 仍在 `~/.workbuddy/projects` 下照常采集，但“已归档”状态只存在会话库的 `status='archived'`，看板原来是写死 `archived:false`、归档计数 0、“仅看归档”直接返回空 | 采集时只读查会话库取归档 id 集合，`toTimeline` 给会话打 `archived` 标记；shim 按标记筛选与计数，概览卡显示“已归档” | `bin/lib/transcript.mjs`、`bin/collect.mjs`、`app/api-shim.js` |
+| 归档 6 个却显示 2 个 | 概览默认时间窗是最近 30 天，上游把 `archivedScoped` 当成“含归档 N”副标题；6 个归档里只有 2 个落在该窗口，状态本身没错 | 归档计数改为全量归档会话数，同时保留 `archivedInRange` 记录窗口内数量；“仅看归档”不再被默认时间窗截断，显式选的某一天/日历仍然生效 | `app/api-shim.js` 的 `rowMatchesScope`、`summaryValue` |
 
 ## 五、界面、几何与系统交互
 
@@ -76,6 +88,7 @@
 | 翻页器和列表底之间空隙过大 | 卡片高度被分页器撑开 | 翻页器贴卡片底，列表与翻页器只留 6px；`margin-top:0` | `app/shell.css` |
 | 浏览器列与时间线底部不齐 | 两列卡片结构不同 | 前端读取两者 bottom 差值写 CSS 变量，卡片结构变化后复查 | `app/main.jsx` |
 | 页面底部往上滚反复跳回底部 | Chromium 滚动锚定叠加虚拟列表 scrollTop 补偿 | CSS 对滚动容器设 `overflow-anchor:none`；构建期 transform 把锚点补偿限制为 force 刷新时才执行 | `app/shell.css`、`vite.config.mjs`、两处 dist |
+| 时间线详情出现多余横纵滚动条 | 宿主层曾给 `.lc-detail` 加 168px 高度上限，`overflow-y:auto` 让 `overflow-x` 计算成 auto，摘要行的负边距又制造横向溢出 | 取消高度上限，详情自然展开；内容本身是单行摘要加图例，高度有界 | `app/shell.css`、两处 dist |
 | 缩放时卡顿 | ResizeObserver 自激 | 只观察时间线卡片并用 rAF 节流 | `app/main.jsx` |
 | 跨日或超长会话时长难读 | 原生格式会出现 `94d` 之类 | 时间戳按浏览器语言本地化，活跃时长用无限 `H:MM:SS`，空闲超过 30 分钟不计 | `app/main.jsx` |
 | Token 口径看不出结果和调用各占多少 | 上游 toolCalls 分片 | 拆成 toolResults 与 toolCalls 两行 | `app/main.jsx` |
@@ -96,10 +109,21 @@
 | --- | --- | --- | --- |
 | 浏览器未登录 WorkBuddy | 余额接口拿不到登录态 | 按来源降级到快照或本地记录，并明确写出来源和“未登录”，不空着让人猜 | `credits.mjs`、设置页说明 |
 | 桌面端还登录但浏览器没登 | 两个登录态彼此独立 | 桌面进程 token 路径仍可取实时余额，不受浏览器影响 | `credits.mjs` |
+| 积分接口 401 被误报成超时 | 辅助脚本吞掉 HTTPError 后无输出，外层 deadline 先触发 | 辅助脚本只输出结构化错误（状态码与非敏感声明），采集器保留真实原因并写进日志和设置页说明 | `live-credits.py`、`credits.mjs`、`collect.mjs` |
+| 虚拟机只有 WorkBuddy 却拿到 `app_type=codebuddy` 的 token | 两个桌面端共用同一套 Keycloak 客户端标识，不能据此判定凭证来源；这类 token 本身有效，实测同 token 带桌面端 UA 时接口返回 200 | 不再按 `aud/app_type` 预筛 JWT，改为收集所有未过期 token，按声明去重后逐类尝试；错误摘要回传各类声明分布 | `live-credits.py`、`credits.mjs` |
+| 内存 token 有效却拿到 401/403 | APISIX 网关用 `User-Agent` 识别桌面客户端；缺 UA 时即便 Bearer 正确也返回 403，缺 `X-User-Id` 时返回 401 | 辅助脚本固定带 `User-Agent: WorkBuddy/1.0`（实测可通过）与 `X-User-Id`；路径用不带 `/v2` 的 `/billing/meter/get-user-resource-summary` | `live-credits.py` |
+| 换机器后所有 token 全部 401，宿主机同一套代码却成功 | 桌面客户端的 `X-User-Id` 来自 `GET /console/accounts` 返回的 `account.uid`（请求拦截器注入），不是 JWT 的 `sub`；宿主机上两者恰好一致，VM 上不一致，导致每次请求都带错用户 id | 先用同一 token 调 `/console/accounts` 取真实 uid（优先个人账号），用它作 `X-User-Id`；该接口 401/403 的 token 直接跳过省一次请求；仅在网络/解析失败时回退 JWT `sub`；成功与错误摘要都回传 uid 来源便于诊断是否生效 | `live-credits.py` |
+| 桌面端 Electron Cookie 库无法只读读取 | WorkBuddy 运行时独占锁住 `app/session/Network/Cookies`，Edge/Chrome 路径在该机器上不存在 | 保持现有降级，不伪造余额；日志明确写出已尝试的凭证类型，便于区分“类型不对”与“没有凭证” | `browser-cookie.mjs`、`live-credits.py` |
 | 一机多号 | token、浏览器 Cookie、本地库可能属于不同人 | 两侧账号都转成 SHA-256 key，只留尾号四位；key 不同就不并列余额和本机消耗，写清原因，本机其他账号消耗排除 | `credits.mjs` 的 `attachIdentity` |
 | 一号多机（含云端） | 本地库只记这台机器 | 文案改成“本机累计消耗”，注明不含其他设备和云端 | 八语言字典 |
 | 余额和本机消耗不是同一个人 | 强校验未通过 | 删掉 `history`，改写 `localOnly` 与明确原因，绝不默认关联 | `credits.mjs` |
 | 快照没有账号标识 | 过期快照复用时无法校验 | 快照只存 key 和尾号；旧快照没有核对字段时按“尚未核对”，不并列消耗 | `credits.mjs`、前端兼容 |
+| 后台轮询后同人状态从 same 变 mismatch、账号尾号消失 | 缓存命中重新核对时只传哈希 key，没把快照 `account.tail` 一起传进去，尾号被清空；key 若再对不上就显示 mismatch | 缓存与快照两条路径都把 `account.key` 和 `account.tail` 一起传给 `attachIdentity`；key 命中时尾号缺失用本机记录的尾号兜底，真不一致时两边尾号都写出来 | `credits.mjs`、`bin/collect.mjs` |
+| 采集报“积分接口超时”但网关其实返回 401 | 辅助脚本单次超时 12s、最多 40 次尝试，叠加约 7s 内存扫描，撞破 Node 采集器 20s deadline，进程被掐断前没输出结构化错误 | 辅助脚本自带 14s 总预算、单次请求 4s 且不超过剩余预算，预算耗尽提前停；错误摘要回传扫描/总耗时与预算状态，日志直接显示时间分布 | `live-credits.py`、`credits.mjs` |
+| 慢机器上扫描预算过早截断，token 有效却全 401 | 全量扫 10 个进程约 18.6s；旧逻辑扫 9s、抓到 12 个就退出，正则上限 1500 字符把约 1658 字符的真实 token 截断，外层 20s deadline 又短于内部 30s 超时。不是 token 类型错、不是过期、也不是 uid 错 | 扫描预算 9→25s、请求 5→8s；正则放宽到 4000 并允许 `%`，去掉 12 个提前退出；token 按 `/realms/copilot` + `aud=account` 优先排序；外层 deadline 20→42s、内部超时 30→38s（`cli.mjs` 的显式值同步改）；errors 为空仍输出结构化 scan 错误 | `live-credits.py`、`collect.mjs`、`credits.mjs`、`bin/cli.mjs` |
+| 一次失败刷新把页面积分清零 | 401/超时后 `loadCredits` 返回 remaining=0、balanceKnown=false 的降级对象，`collect` 无条件写进 `credits.json` 和 `live-index.json`，覆盖掉原本有效的真实快照；看板只读 live-index，于是积分归零 | 降级结果不再覆盖有效快照：本机快照以 `api:snapshot` 复用，保留原值和原 updatedAt 并标注非实时；只有真实 API 响应才写成实时来源 | `credits.mjs` 的 `reuseSnapshot`、`collect.mjs` 的 `loadCreditsCached` |
+| 同账号换机器被拒、不同账号同机器被放行 | machineKey 把“机器”当身份：克隆包在别的机器上 key 不同，于是自己的余额也读不到；反过来换账号登录同一台机器，key 相同就冒用了上个账号的余额 | 快照身份改为账号：从 `sessions.user_id`（当前会话优先，其次最近活跃，再退回 `storage/user-<uid>`）派生 key，快照 `account.key` 必须等于当前账号 key；同账号跨机器可复用，异账号同机器拒绝，旧的无 key 快照一律拒绝 | `credits.mjs` 的 `currentAccountId`/`snapshotBelongsHere`、`reuseSnapshot`、`collect.mjs` |
+| 快照复用被冒充成实时数据 | 旧逻辑复用快照时沿用 `api:desktop-live` 的 origin 文案（"实时数据"），用户无法分辨余额是刚取的还是几小时前的 | 复用统一改标 `api:snapshot`，界面显示"本机上次成功获取的积分快照（非实时）"，并优先展示快照时间；`balanceKnown` 保留 true 但来源诚实 | `credits.mjs`、`app/main.jsx`、两处 dist |
 | CLI 实时覆盖绕过校验 | overlay 曾把本机全量消耗无条件写回 history | `overlayLiveSpend` 和缓存命中分支都复用 `attachIdentity` | `bin/cli.mjs` |
 | 完全无数据 | 未登录、无凭证、无本地库 | 显示“余额不可用”，不编造数字 | `credits.mjs` |
 | 云端无桌面进程也无本地库 | 只能靠显式配置 | 拿不到就明确写无可用积分数据 | `credits.mjs` |

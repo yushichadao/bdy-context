@@ -1,4 +1,4 @@
-// 会话分组与署名概念移植自 dsh-context v0.87.1
+// 会话分组与署名概念移植自 dsh-context 项目
 // https://github.com/bowenliang123/dsh-context
 // Copyright 2025 bowenliang123. Licensed under Apache-2.0.
 // Reworked for WorkBuddy / CodeBuddy JSONL by agent-context-bridge contributors, 2026.
@@ -269,6 +269,29 @@ export async function discoverTranscripts(options = {}) {
     return sessions.filter((item) => item.file.toLowerCase().includes(needle));
   }
   return sessions.slice(0, options.maxFiles || 200);
+}
+
+// WorkBuddy 把归档会话留在会话库里（status='archived'），正文 JSONL 仍在
+// ~/.workbuddy/projects 下，采集照常能读到；但看板需要知道哪些是归档的，
+// 才能点亮概览卡片的“已归档”标记与“仅看归档”筛选。这里只读地取回 id 集合。
+export async function archivedSessionIds(options = {}) {
+  const dbPath = path.join(options.home || HOME, ".workbuddy", "workbuddy.db");
+  const ids = new Set();
+  if (!fs.existsSync(dbPath)) return ids;
+  let DatabaseSync;
+  try { ({ DatabaseSync } = await import("node:sqlite")); } catch { return ids; }
+  let db;
+  try { db = new DatabaseSync(dbPath, { readOnly: true }); } catch { return ids; }
+  try {
+    for (const row of db.prepare("SELECT id FROM sessions WHERE status = 'archived'").all()) {
+      const id = String(row.id || "");
+      if (id) ids.add(id);
+    }
+  } catch { /* 旧版会话库可能没有 status 列 */ }
+  finally {
+    try { db.close(); } catch { /* 句柄已关闭 */ }
+  }
+  return ids;
 }
 
 // WorkBuddy also runs conversations whose transcript never lands in a local
@@ -1489,7 +1512,7 @@ export function analyzeAll(options = {}) {
       days: options.days || null,
       sourceCount: analyzed.length,
       version: "0.1.0",
-      attribution: "Follows dsh-context v0.87.1 (Apache-2.0). See NOTICE.md.",
+      attribution: "Follows the dsh-context project (Apache-2.0). See NOTICE.md.",
     },
     aggregate,
     sessions: analyzed,

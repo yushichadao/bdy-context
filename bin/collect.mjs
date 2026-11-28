@@ -1,13 +1,13 @@
 // Collect WorkBuddy / CodeBuddy Code transcripts into the upstream dsh-context
 // ContextTimeline wire shape. Nothing here touches upstream source or CSS.
-// 部分实现移植自 dsh-context v0.87.1（Apache-2.0）；见 NOTICE.md。
+// 部分实现移植自 dsh-context 项目（Apache-2.0）；见 NOTICE.md。
 
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import os from 'node:os'
 import crypto from 'node:crypto'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { discoverCloudSessions, discoverTranscripts, analyzeSession, readEventsFrom, allTranscriptRootsDetailed, expandHome, rememberRoots } from './lib/transcript.mjs'
+import { discoverCloudSessions, discoverTranscripts, analyzeSession, readEventsFrom, allTranscriptRootsDetailed, expandHome, rememberRoots, archivedSessionIds } from './lib/transcript.mjs'
 import { discoverCodeBuddySessions, readCodeBuddyEvents, codeBuddyVirtualFile } from './lib/codebuddySessions.mjs'
 import { loadCredits, readLocalUsage } from './lib/credits.mjs'
 import { readContextUsage } from './lib/contextUsage.mjs'
@@ -396,7 +396,7 @@ function timingForIndex(timing) {
   return copy
 }
 
-function toTimeline(session, index, dbCredits, dbContextUsage) {
+function toTimeline(session, index, dbCredits, dbContextUsage, archivedIds) {
   const steps = (session.steps || []).filter((s) => num(s.usage?.totalTokens) > 0)
   const requests = []
   const nodes = []
@@ -581,6 +581,7 @@ function toTimeline(session, index, dbCredits, dbContextUsage) {
     project: session.project || '',
     cwd: session.cwd || '',
     isSubagent: Boolean(session.isSubagent),
+    archived: archivedIds instanceof Set && archivedIds.has(String(session.sessionId || session.id || '')),
     parentSessionId: session.parentSessionId || null,
     agentId: session.agentId || null,
     sourceFile: session.file,
@@ -687,6 +688,9 @@ async function main() {
   })
   const picked = discovered.slice(0, limit)
   progress('discover-wb', `${picked.length}`)
+  // WorkBuddy 会话库里的归档状态。正文 JSONL 仍在 projects 目录下照常采集，
+  // 这里只取 id 集合用于给会话打 archived 标记，让看板的归档筛选与计数生效。
+  const archivedIds = await archivedSessionIds({})
   const localUsage = readLocalUsage({})
   const dbCredits = localUsage?.bySession || null
   // WorkBuddy sessions get real usage from the app DB. CodeBuddy IDE sessions
@@ -709,7 +713,7 @@ async function main() {
       // injected fresh by toTimeline below.
       const cached = await analyzeWithCache(entry.file, maxSteps)
       if (!cached || !cached.analyzed) continue
-      sessions.push(toTimeline(cached.analyzed, sessions.length, dbCredits, dbContextUsage))
+      sessions.push(toTimeline(cached.analyzed, sessions.length, dbCredits, dbContextUsage, archivedIds))
     } catch {
       // a single unreadable transcript must not block the rest
     }
@@ -753,7 +757,7 @@ async function main() {
         analyzed.time = cb.updatedAt || cb.createdAt
         analyzed.createdAt = cb.createdAt
         analyzed.updatedAt = cb.updatedAt
-        sessions.push(toTimeline(analyzed, sessions.length, dbCredits, dbContextUsage))
+        sessions.push(toTimeline(analyzed, sessions.length, dbCredits, dbContextUsage, archivedIds))
       } catch {
         // a single unreadable IDE conversation must not block the rest
       }
@@ -796,7 +800,7 @@ async function main() {
       toolTally: {},
       programTally: {},
       commandStats: { runs: 0, failed: 0, ms: 0, bg: 0 },
-    }, sessions.length, dbCredits, dbContextUsage))
+    }, sessions.length, dbCredits, dbContextUsage, archivedIds))
   }
   sessions.sort((a, b) => num(b.lastTime) - num(a.lastTime) || b.requests.length - a.requests.length)
 
@@ -890,7 +894,7 @@ async function main() {
     meta: {
       generatedAt: new Date().toISOString(),
       cwd, days, limit,
-      attribution: 'UI: dsh-context v0.87.1 (Apache-2.0), bowenliang123. Adaptation: bdy-context by yushichadao.',
+      attribution: 'UI: dsh-context project (Apache-2.0), bowenliang123. Adaptation: bdy-context by yushichadao.',
     },
     credits,
     sessions,
@@ -1033,20 +1037,21 @@ async function main() {
   await writeAtomic(path.join(dataDir, 'base-index.json'), indexText)
   await writeAtomic(path.join(dataDir, 'live-index.json'), indexText)
   process.stdout.write(`收集完成：${sessions.length} 个会话，${sessions.reduce((n, s) => n + s.requests.length, 0)} 个请求\n`)
-  process.stdout.write(`积分余额：${credits.remaining.toFixed(2)} / ${credits.total}（${credits.origin}）\n`)
+  const creditFailure = credits.failureReason ? `，失败原因：${credits.failureReason}` : ''
+  process.stdout.write(`积分余额：${credits.remaining.toFixed(2)} / ${credits.total}（${credits.origin}）${creditFailure}\n`)
   process.stdout.write(`数据文件：${path.join(ROOT, 'app', 'data', 'sessions.js')}\n`)
   progress('done', `${sessions.length}`)
 }
 
 // Reading the live credit balance spawns a Python helper that scans the
-// WorkBuddy process memory for its token (~7.6s on Windows) and then calls the
-// billing API. That cost dominated every manual refresh even though the
-// balance barely moves second to second. Reuse the last on-disk snapshot for a
-// short TTL; a background refresh still happens naturally on the next collect
-// once the TTL lapses. `history` is derived from the local DB and is refreshed
-// separately below, so it never goes stale with the cached balance.
+// WorkBuddy process memory for its token (up to ~25s on a busy VM) and then
+// calls the billing API. That cost dominated every manual refresh even though
+// the balance barely moves second to second. Reuse the last on-disk snapshot
+// for a short TTL; a background refresh still happens naturally on the next
+// collect once the TTL lapses. `history` is derived from the local DB and is
+// refreshed separately below, so it never goes stale with the cached balance.
 const CREDITS_TTL_MS = 5 * 60 * 1000
-const CREDITS_FETCH_DEADLINE_MS = 20000
+const CREDITS_FETCH_DEADLINE_MS = 42000
 
 function withDeadline(promise, ms) {
   let timer
@@ -1070,32 +1075,59 @@ async function loadCreditsCached(options = {}) {
     // or a "balance unknown" result.
     if (Number.isFinite(age) && age >= 0 && age < CREDITS_TTL_MS
         && cached.balanceKnown && typeof cached.origin === 'string' && cached.origin.startsWith('api:')) {
-      // The local DB can change between refreshes — including which account
-      // owns the rows — so re-run the same-account check on every cache hit.
-      // Never inherit the previous run's history without checking it again.
+      // Even a fresh snapshot must belong to the current signed-in account. A
+      // release package copied from another computer can carry a recent updatedAt;
+      // age alone used to make its balance appear as ours. reuseSnapshot re-runs
+      // the account check against today's local DB on every hit, so the same
+      // account works across machines while a different account is rejected.
       try {
-        const { readLocalUsage, attachIdentity } = await import(pathToFileURL(path.join(ROOT, 'bin', 'lib', 'credits.mjs')).href)
-        const local = readLocalUsage(options)
-        if (local) {
-          attachIdentity(cached, '', local, String(cached.account?.key || ''))
-          delete cached.localOnly
-        }
-      } catch { /* keep cached identity */ }
-      return cached
+        const mod = await import(pathToFileURL(path.join(ROOT, 'bin', 'lib', 'credits.mjs')).href)
+        const local = mod.readLocalUsage(options)
+        const reused = mod.reuseSnapshot(cached, local, options)
+        if (reused) return reused
+      } catch { /* fall through to a fresh fetch */ }
     }
   } catch { /* no usable cache — fetch live below */ }
 
-  // Expired snapshot: refreshing the balance is nice-to-have, never a reason to
-  // stall collection. A deadline plus the last real snapshot keeps the dashboard
-  // updating even when the billing endpoint is slow, offline or unreachable.
+  // Refresh failed or expired: never let a degraded/unavailable result replace
+  // a valid snapshot on disk. A failed call may have zero remaining and
+  // balanceKnown=false; writing that into credits.json and live-index.json is
+  // what made the dashboard's balance drop to 0 after a single 401. Keep the
+  // last snapshot (freshly re-checked against today's local DB), labelled as a
+  // snapshot, so the number stays but is never passed off as a live reading.
   progress('credits')
+  let fresh = null
   try {
-    return await withDeadline(loadCredits(options), CREDITS_FETCH_DEADLINE_MS)
+    fresh = await withDeadline(loadCredits(options), CREDITS_FETCH_DEADLINE_MS)
+    if (fresh && fresh.failureReason) {
+      process.stderr.write(`[credits] ${fresh.failureReason}\n`)
+    }
   } catch (error) {
     process.stderr.write(`[credits] 刷新失败，沿用上次快照：${error.message}\n`)
-    if (cached && cached.origin && String(cached.origin).startsWith('api:')) return cached
-    return loadCredits({ ...options, skipLive: true })
   }
+  // A real API response (live / token / cookie / env) always wins. Only a
+  // degraded result is held back in favour of the on-disk snapshot.
+  if (fresh && fresh.balanceKnown === true && typeof fresh.origin === 'string'
+      && fresh.origin.startsWith('api:')) return fresh
+  if (fresh && fresh.origin === 'env-json') return fresh
+  if (cached) {
+    const { reuseSnapshot } = await import(pathToFileURL(path.join(ROOT, 'bin', 'lib', 'credits.mjs')).href)
+    let local = null
+    try {
+      const mod = await import(pathToFileURL(path.join(ROOT, 'bin', 'lib', 'credits.mjs')).href)
+      local = mod.readLocalUsage(options)
+    } catch { /* keep cached identity as-is */ }
+    const reused = reuseSnapshot(cached, local, options)
+    if (reused) {
+      if (fresh && fresh.failureReason) reused.failureReason = fresh.failureReason
+      return reused
+    }
+    // A snapshot from a different account (or an old unbound one) is not ours
+    // to show. Fall through to the degraded result rather than display a
+    // foreign balance as if it belonged to the signed-in user.
+    if (fresh) return fresh
+  }
+  return fresh || loadCredits({ ...options, skipLive: true })
 }
 
 // The transcript is an append-only journal. Re-reading + JSON-parsing a 90 MB

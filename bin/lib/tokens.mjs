@@ -1,4 +1,4 @@
-// 本文件部分实现移植自 dsh-context v0.87.1
+// 本文件部分实现移植自 dsh-context 项目
 // https://github.com/bowenliang123/dsh-context
 // Copyright 2025 bowenliang123. Licensed under Apache-2.0.
 // Modified for WorkBuddy / CodeBuddy Code by agent-context-bridge contributors, 2026.

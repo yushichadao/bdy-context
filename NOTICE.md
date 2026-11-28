@@ -1,18 +1,23 @@
 上下文看板（bdy-context）
 Copyright 2026 yushichadao
 
-本产品包含 bowenliang123 开发的 dsh-context v0.87.1
+本文件是 Apache-2.0 要求的署名与改动说明：上游归属、本适配版做了哪些改动、
+随包分发的第三方运行时及其许可证。项目定位见 README.md，完整边界见
+COMPLIANCE.md，发布检查见 docs/PUBLISHING.md。
+
+本产品包含 bowenliang123 开发的 dsh-context 项目源码及其衍生实现
 (https://github.com/bowenliang123/dsh-context)，采用 Apache License 2.0。
 上游许可证全文原样保留在 upstream/LICENSE。
 
 上游客户端源码、共享类型、语言字典和 CSS 在 upstream/ 下按磁盘原样保留，
 界面差异来自构建期 transform、宿主外壳和数据源适配层，不是对上游文件的
-直接编辑。upstream/ 当前有 215 个源文件，树哈希与核验方法见
+直接编辑。upstream/ 当前有 217 个源文件（含受控更新的时间线交互文件），树哈希与核验方法见
 docs/PUBLISHING.md。
 
-上下文看板是 dsh-context 的移植版，由 yushichadao 维护，用于 Windows 上的
-WorkBuddy / CodeBuddy 本地上下文可视化。界面对外产品名是“上下文”，版本号
-跟随上游 v0.87.1；“bdy-context”只作为内部技能名、目录名和命令名保留。
+上下文看板是 dsh-context 项目的移植版，由 yushichadao 维护，用于 Windows 上的
+WorkBuddy / CodeBuddy 本地上下文可视化。移植对象是 dsh-context 项目本身，不是
+某个上游版本的完整快照；界面对外产品名是“上下文”，当前版本 v0.88.0，版本号
+随上游 dsh-context 发布同步；“bdy-context”只作为内部技能名、目录名和命令名保留。
 
 本适配版的改动：
 
@@ -32,10 +37,10 @@ WorkBuddy / CodeBuddy 本地上下文可视化。界面对外产品名是“上�
 - adapters/ 提供 WorkBuddy / CodeBuddy 的原生技能与命令。
 - bin/ 提供采集器、CLI、巡检和 Windows 计划任务保活；计划任务由
   bin/lib/autostart.mjs 注册，注册失败时打印原因，不影响手动打开。
-- vite.config.mjs 在构建期把显示身份对齐为“上下文 v0.87.1”，把时间显示、
-  时区、文案、分页器和插件信息卡的项目链接指向 yushichadao/bdy-context。
-  原作者署名与上游项目链接仍保留在插件设置页、本文件和 upstream/LICENSE
-  中，符合 Apache-2.0 的署名要求。
+- vite.config.mjs 在构建期把显示身份对齐为“上下文 v0.88.0”，把时间显示、
+  时区、文案、分页器和插件信息卡的项目链接指向 yushichadao/bdy-context，
+  并按本地语义改写八语言的 Token 页脚口径。原作者署名与上游项目链接仍保留在
+  插件设置页、本文件和 upstream/LICENSE 中，符合 Apache-2.0 的署名要求。
 
 上游鲸鱼娘形象随 Apache-2.0 上游作品一并保留，不作为本项目自有商标或
 原创形象宣称。本项目不使用腾讯 buddy 形象。

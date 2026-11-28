@@ -1,11 +1,11 @@
 ---
 name: bdy-context
-description: dsh-context移植版的 WorkBuddy 上下文看板。把 WorkBuddy 与 CodeBuddy 的 JSONL 会话转成上游 Context 面板：上下文统计、Token 环形图、当前上下文堆叠条、上下文趋势、上下文浏览器、文件活动、命令执行、编队与洞察。用户提到上下文洞察、Token 花在哪里、上下文趋势、bdy-context、上下文看板时使用。
+description: dsh-context 项目移植版的 WorkBuddy 上下文看板。把 WorkBuddy 与 CodeBuddy 的 JSONL 会话转成上游 Context 面板：上下文统计、Token 环形图、当前上下文堆叠条、上下文趋势、上下文浏览器、文件活动、命令执行、编队与洞察。用户提到上下文洞察、Token 花在哪里、上下文趋势、bdy-context、上下文看板时使用。
 ---
 
 # 上下文（WorkBuddy 原生版，绿色开箱版）
 
-对外产品名是“上下文”，是 dsh-context移植版，原作者 bowenliang123（Apache-2.0），由 yushichadao 维护。`bdy-context` 只作为内部技能名保留。上游文件在 `upstream/` 中保持原样，界面差异由构建期 transform、宿主外壳和数据源适配实现。原作者信息在插件设置弹窗与 NOTICE.md 中可见。
+对外产品名是“上下文”，是 dsh-context 项目移植版，原作者 bowenliang123（Apache-2.0），由 yushichadao 维护。`bdy-context` 只作为内部技能名保留。上游文件在 `upstream/` 中保持原样，界面差异由构建期 transform、宿主外壳和数据源适配实现。原作者信息在插件设置弹窗与 NOTICE.md 中可见。
 
 这是绿色免安装版：技能自带 Node 运行时、采集器和预构建看板。对方机器上不需要装 Node、不需要 npm install、不需要构建。
 

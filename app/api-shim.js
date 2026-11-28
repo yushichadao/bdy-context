@@ -360,8 +360,12 @@ function rowMatchesScope(s, scope, tallyField) {
     const q = String(scope.query).toLowerCase()
     if (!(String(s.title || '') + ' ' + String(s.project || '')).toLowerCase().includes(q)) return false
   }
-  if (scope.coverage === 'archived') return false
-  if (scope.range) {
+  if (scope.coverage === 'archived' && s.archived !== true) return false
+  if (scope.coverage === 'active' && s.archived === true) return false
+  // “归档”筛选表示所有已归档会话。默认 30 天窗口只是概览的时间范围，
+  // 不该把更早归档的会话从归档列表里抹掉；显式选的某一天/日历仍然生效。
+  const rangeApplies = !(scope.coverage === 'archived' && !scope.calendar)
+  if (rangeApplies && scope.range) {
     const window = rangeWindowOf(scope.range)
     if (window) {
       const time = lastTimeOf(s)
@@ -453,6 +457,7 @@ function windowOf(scope) {
 
 function summaryValue(body) {
   const list = scopedSessions(body?.scope)
+  const archivedAll = visibleSessions().filter((s) => s.archived === true)
   // Upstream's cache-hit KPI is cumulative cache reads over billed input for
   // the same session family. RequestRecord.total is assembled context size and
   // deliberately excludes cached tokens, so dividing by it produced 226%%.
@@ -470,8 +475,11 @@ function summaryValue(body) {
     summary: {
       sessions: list.length,
       sessionsTotal: visibleSessions().length,
-      sessionsArchived: 0,
-      archivedScoped: 0,
+      sessionsArchived: archivedAll.length,
+      // 上游把该字段当作“含归档 N”副标题。归档是会话状态，不是时间窗属性：
+      // 报当前窗口的值会把 6 个归档在默认 30 天视图里说成 2 个，所以报全量。
+      archivedScoped: archivedAll.length,
+      archivedInRange: list.filter((s) => s.archived === true).length,
       tokens,
       turns,
       costUsd: cost,
@@ -552,7 +560,7 @@ function pageValue(body) {
       ...(lastUser ? { lastUser } : {}),
       cwd: s.cwd || s.project || undefined,
       updatedAt: lastTimeOf(s) || Date.now(),
-      running: false, archived: false,
+      running: false, archived: s.archived === true,
       group: projectLabelOf(s),
       tokens: familyTokensOf(s),
       turns: new Set(rows.map((r) => num(r.turn) || 1)).size,
@@ -1183,9 +1191,12 @@ function routeValue(route, body) {
   // Upstream reads the recommendation array directly from payload.value.
   if (r.endsWith('/recom')) return jsonResponse({ ...recomValue(), revision: revisionOfData() })
   if (r.endsWith('/version')) {
+    // 静态快照没有本地服务，也没有可用的更新检查通道。如实说明“未检查”，
+    // 不伪造“已是最新”，避免把没检查成功误报成没有新版。
     return envelope({
-      ready: true, failed: false, checkedAt: Date.now(),
-      current: String(DATA.meta?.version || '0.87.1'), updateAvailable: false,
+      ready: true, failed: true, checkedAt: Date.now(),
+      current: String(DATA.meta?.version || '0.88.0'), updateAvailable: false,
+      note: '静态快照模式无法连接本地服务检查 GitHub 更新；可在 WorkBuddy 对话中让我自行更新此技能（CodeBuddy 没有技能机制，需回到 WorkBuddy 操作）',
     })
   }
   if (r.endsWith('/attachment')) {
@@ -1211,6 +1222,25 @@ const responsePayloadOf = (response) => {
   }
 }
 
+// 服务端进程可能还是切换到自有仓库之前启动的，内存里留着上游 dsh-context
+// 的检查结果。浏览器拿到的 latest 若没标明仓库来源，就不能当成自有仓库的
+// 新版；清掉 latest/upgrade 标记，宁可不显示角标，也不报一个假版本号。
+const VERSION_REPO = 'yushichadao/bdy-context'
+function sanitizeVersionPayload(payload) {
+  if (!payload || typeof payload !== 'object' || payload.ok === false) return payload
+  const wrapped = payload.value !== undefined
+  const value = wrapped ? payload.value : payload
+  if (!value || typeof value !== 'object' || value.repo === VERSION_REPO) return payload
+  const { latest, updateAvailable, ...rest } = value
+  const clean = {
+    ...rest,
+    repo: VERSION_REPO,
+    updateAvailable: false,
+    note: '版本检查来源不匹配，已忽略旧缓存；自有仓库尚未发布 releases',
+  }
+  return wrapped ? { ...payload, value: clean } : clean
+}
+
 const nativeFetch = (input, init) => {
   const url = typeof input === 'string' ? input : input?.url || ''
   if (url.includes('api/dsh-context/live')) {
@@ -1229,6 +1259,16 @@ const nativeFetch = (input, init) => {
   // handler and would otherwise answer with an empty envelope.
   if (url.includes('api/dsh-context/detail')) {
     return window.__nativeFetch('/api/dsh-context/detail', init)
+  }
+  // 更新检查由本地 loopback 服务负责：浏览器直连 api.github.com 会受 CORS
+  // 与离线快照限制，服务端还能做 1 小时缓存。服务端不在时（静态快照）让
+  // 请求失败，versionSource 的失败分支会保留“未检查”状态，不会误报新版。
+  if (url.includes('api/dsh-context/version')) {
+    const call = window.__nativeFetch('/api/dsh-context/version', init)
+    return Promise.resolve(call).then((response) => responsePayloadOf(response).then(
+      (payload) => jsonResponse(sanitizeVersionPayload(payload)),
+      () => response,
+    ))
   }
   // Opening a workspace file must reach the loopback host, which is the only
   // place allowed to spawn the OS default application. The in-page route

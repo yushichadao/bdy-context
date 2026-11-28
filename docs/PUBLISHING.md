@@ -1,6 +1,6 @@
 # GitHub 发布准备
 
-本文记录公开仓库与绿色 Release 包的边界，以及发布前的检查清单。仓库地址是 https://github.com/yushichadao/bdy-context ，许可证为 Apache-2.0。上游身份和署名义务见 [UPSTREAM.md](./UPSTREAM.md)。
+本文是发布前的唯一检查清单，也是 `upstream/` 树哈希的权威出处——其他文档提到该值时都指向这里，避免多处数字不一致。仓库地址 https://github.com/yushichadao/bdy-context ，许可证 Apache-2.0。上游身份与署名义务见 [UPSTREAM.md](./UPSTREAM.md)，合规红线见 [COMPLIANCE.md](../COMPLIANCE.md)。
 
 ## 当前状态
 
@@ -8,15 +8,15 @@
 | --- | --- |
 | Git | 本地仓库已初始化，有连续提交记录；远端为 origin / https://github.com/yushichadao/bdy-context.git |
 | 分支 | 本地使用 main，发布时 `git push -u origin main` |
-| 版本 | `package.json`、`SKILL.md`、界面与文档统一为 0.87.1 |
+| 版本 | `package.json`、`SKILL.md`、界面与文档统一为 0.88.0 |
 | 支持范围 | Windows + WorkBuddy / CodeBuddy，不宣称跨平台 |
 | 会话数据 | `app/data/` 只跟踪 `sessions.js` 空运行时壳，无 live-index、credits、details |
 | 构建产物 | `dist/web/assets/` 不入库，由 `npm run build` 生成；绿色 Release 必须带上当前 bundle |
 | 内置运行时 | `bin/runtime/node.exe` 与 `NODE-LICENSE`，以及 `bin/runtime/python/` 精简 Python 运行时均已随仓库跟踪，也随 Release 提供 |
-| 上游快照 | 215 个源文件，另有 `LICENSE`；树哈希见下文 |
+| 上游快照 | 217 个源文件（含受控更新的时间线交互文件），另有 `LICENSE`；树哈希见下文 |
 | 保活 | Windows 计划任务实现，代码已完成；实际注册依赖用户权限，不承诺任意电脑绝对常驻 |
 
-上游树哈希按“相对路径 + 文件内容”计算：`b4ced60c24144a77efa177c398ca5a892eb4cfe69b0844a2e195dc0f2f892b20`。核验命令：
+本仓库 `upstream/` 树哈希按“相对路径 + 文件内容”计算：`b4c651d49ba4843256549ebb8faba615c19c9eba5c8c44f5e04dee850643b1e2`。该快照由 dsh-context 项目源码构成，时间线交互文件来自后续受控更新（见 EDGE-CASES.md），因此不与任何单一上游 tag 逐字节一致；三处安装目录和绿色包应彼此一致。核验命令：
 
 ```bash
 python - <<'PY'
@@ -35,7 +35,7 @@ print(len(files), h.hexdigest())
 PY
 ```
 
-预期输出为 `215 b4ced60c24144a77efa177c398ca5a892eb4cfe69b0844a2e195dc0f2f892b20`。
+预期输出为 `217 b4c651d49ba4843256549ebb8faba615c19c9eba5c8c44f5e04dee850643b1e2`。
 
 ## 仓库与 Release 的边界
 
@@ -71,12 +71,12 @@ npm run build
 - [ ] `upstream/LICENSE` 保持原样，含 `Copyright 2025 bowenliang123`。
 - [ ] [NOTICE.md](../NOTICE.md) 列出上游归属与适配层改动。
 - [ ] 插件信息卡与设置页仍可见原作者署名和上游仓库链接；frontmatter 里的展示字段未被改动。
-- [ ] 文案统一写“dsh-context移植版”，不宣称官方授权或背书。
+- [ ] 文案统一写“dsh-context 项目移植版”，不宣称官方授权或背书。
 - [ ] 不使用广告法极限词，不使用未经授权的腾讯 buddy 美术素材。
 
 ### 版本与产物
 
-- [ ] `package.json`、`SKILL.md`、界面与文档都是 v0.87.1。
+- [ ] `package.json`、`SKILL.md`、界面与文档都是 v0.88.0，与上游发布版本同步。
 - [ ] `dist/web/index.html` 引用的 JS / CSS 在绿色包里存在，主 bundle 动态 import 的 Shiki 语言包也齐全。
 - [ ] 绿色包 `dist/web/assets/` 只留当前产物：名单外的旧 `index-*.js` / `index-*.css` 已清理。
 - [ ] `npm run build` 的 transform 命中统计全部为非零，必需清单无缺失、构建无报错。
@@ -111,7 +111,7 @@ git push -u origin main
 
 打 Release 时把绿色目录压成 zip 上传，发布说明写清：
 
-- 本项目 Apache-2.0，上游 dsh-context v0.87.1 Apache-2.0，作者 bowenliang123。
+- 本项目 Apache-2.0，上游 dsh-context 项目 Apache-2.0，作者 bowenliang123。
 - 数据只在本机处理，唯一出站请求是积分余额查询。
 - 自动凭证读取可用 `WORKBUDDY_NO_AUTO_CREDENTIALS=1` 关闭。
 - 首次打开会采集本机会话，发布包不带任何人的快照。

@@ -12,6 +12,7 @@ import { spawn, spawnSync } from 'node:child_process'
 import { allTranscriptRoots } from './lib/transcript.mjs'
 import { readContextUsage } from './lib/contextUsage.mjs'
 import { loadCredits, readLocalUsage, attachIdentity } from './lib/credits.mjs'
+import { checkUpdate } from './lib/update-check.mjs'
 import {
   installAutostart, uninstallAutostart, autostartStatus, autostartPath,
   installScheduledTask, uninstallScheduledTask, scheduledTaskStatus, scheduledTaskName,
@@ -183,7 +184,8 @@ function overlayLiveSpend(payload) {
     // Re-run the same-account check on every live overlay. A changed local DB
     // (new account on this machine, signed out, cloud-only rows) must never be
     // merged into the signed-in balance just because it was once verified.
-    const checked = attachIdentity({ ...credits }, '', local, String(credits.account?.key || ''))
+    const checked = attachIdentity({ ...credits }, '', local,
+      String(credits.account?.key || ''), String(credits.account?.tail || ''))
     const now = new Date().toISOString()
     if (checked.history) {
       checked.history = { ...checked.history, live: true, observedAt: now }
@@ -231,12 +233,15 @@ function makeHandler() {
     creditsRefreshing = true
     lastCreditsRefresh = Date.now()
     try {
-      // Reading the signed-in token from the desktop process can take longer
-      // than 8s on a busy machine. Time out too early and every refresh falls
-      // back to the stale snapshot, which is exactly how the breakdown got
-      // stuck on the old PackageCode heuristic.
-      const next = await loadCredits({ cwd: ROOT, creditsTimeoutMs: 30000 })
+      // A full credential scan can take ~25s on a cloned VM. Time out earlier
+      // and every refresh falls back to a stale snapshot, which is exactly how
+      // the breakdown got stuck on the old PackageCode heuristic.
+      const next = await loadCredits({ cwd: ROOT, creditsTimeoutMs: 38000 })
       if (!next || !Number.isFinite(Number(next.remaining))) return
+      // Never let a degraded (balance-unknown) result replace a valid snapshot
+      // on disk. loadCredits already prefers a same-machine snapshot; this is a
+      // second guard so a failed live call cannot zero out the stored balance.
+      if (next.balanceKnown === false) return
       liveCredits = next
       // Persist the real API snapshot so a static preview / restart shows the
       // same truth and a failed API call can fall back to it honestly.
@@ -393,6 +398,20 @@ function makeHandler() {
           // routes forever (e.g. a newly added /open endpoint).
           codeVersion: DAEMON_CODE_VERSION,
         }))
+      return
+    }
+    if (url === '/api/dsh-context/version') {
+      // 只回答“有没有新版 + 去哪里更新”，不下载也不替换任何文件。
+      // 上游 versionSource 轮询这个路由来点亮概览页的更新角标。
+      void checkUpdate().then((value) => {
+        if (response.writableEnded || response.destroyed) return
+        response.writeHead(200, { 'content-type': 'application/json; charset=utf-8' })
+          .end(JSON.stringify({ ok: true, value }))
+      }, () => {
+        if (response.writableEnded || response.destroyed) return
+        response.writeHead(200, { 'content-type': 'application/json; charset=utf-8' })
+          .end(JSON.stringify({ ok: false }))
+      })
       return
     }
     if (url === '/api/dsh-context/media') {

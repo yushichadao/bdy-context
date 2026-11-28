@@ -1,13 +1,13 @@
 # 上游项目：dsh-context
 
-本文说明 bdy-context 所基于的上游项目身份、许可、在本仓库中的存在形式和分发时的署名义务。与当前实现的差异见 [DIFFERENCES.md](./DIFFERENCES.md)，发布检查见 [PUBLISHING.md](./PUBLISHING.md)。
+本文只讲上游：它是谁、以什么形式放在本仓库、分发时我们承担哪些署名义务、升级时要复查什么。与当前实现的差异见 [DIFFERENCES.md](./DIFFERENCES.md)，发布检查与树哈希权威值见 [PUBLISHING.md](./PUBLISHING.md)，署名与改动清单见 [NOTICE.md](../NOTICE.md)。
 
 ## 身份
 
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | dsh-context，DeepSeek Harness 上下文洞察插件 |
-| 版本 | v0.87.1 |
+| 版本口径 | 本项目移植 dsh-context 项目，版本号随上游发布同步（当前 v0.88.0） |
 | 作者 | bowenliang123 |
 | 上游仓库 | https://github.com/bowenliang123/dsh-context |
 | 许可证 | Apache License 2.0 |
@@ -24,10 +24,9 @@ dsh-context 运行在 DeepSeek Harness 客户端内部，以插件形式挂载�
 
 ## 在本仓库中的形式
 
-- `upstream/` 是上游源码快照，按磁盘原样保留，不直接编辑任何文件。包含 `client/`、`locale/`、`shared/`、`icon.svg` 与 `LICENSE`。
-- 源文件规模为 215 个，按“相对路径 + 文件内容”计算的树哈希是 `b4ced60c24144a77efa177c398ca5a892eb4cfe69b0844a2e195dc0f2f892b20`。核验方法见 [PUBLISHING.md](./PUBLISHING.md)。
-- 上游私有包边界由 `vite.config.mjs` 的 alias 指到 `shims/` 下的最小替身。
-- 界面与文案差异由构建期 transform 注入 `dist/web`，不写回 `upstream/`。因此源码层面的上游文件可与官方仓库逐字节比对。
+- `upstream/` 由 dsh-context 项目的源码快照构成，其中时间线交互文件来自后续受控更新；除这批受控文件外按磁盘原样保留，不直接编辑。包含 `client/`、`locale/`、`shared/`、`icon.svg` 与 `LICENSE`。
+- 源文件规模为 217 个，不与任何单一上游 tag 逐字节一致。树哈希权威值与核验命令见 [PUBLISHING.md](./PUBLISHING.md)。
+- 上游私有包边界由 `vite.config.mjs` 的 alias 指到 `shims/` 下的最小替身；其余界面与文案差异由构建期 transform 注入 `dist/web`，不写回 `upstream/`。
 - 插件信息卡、设置页 hero 与 [NOTICE.md](../NOTICE.md) 保留原作者署名、上游仓库链接和许可证说明；frontmatter 里的展示字段不随普通改动调整。
 
 ## 许可与署名义务
@@ -40,7 +39,7 @@ Apache License 2.0 允许修改与再分发，但对衍生作品有几项硬性�
 | 4(b) | 修改过的文件须有显著变更说明 | [NOTICE.md](../NOTICE.md) 逐条列出适配层改动 |
 | 4(c) | 保留源码中的版权、专利、商标与归属声明 | `upstream/` 原样保留 |
 | 4(d) | 若上游含 NOTICE，衍生作品须保留归属通知 | [NOTICE.md](../NOTICE.md) 转述并保留上游署名与项目地址 |
-| 6 | 不得利用许可暗示上游背书 | 统一表述为“dsh-context移植版” |
+| 6 | 不得利用许可暗示上游背书 | 统一表述为“dsh-context 项目移植版” |
 | 7 / 8 | 按“as is”提供，无担保、责任有限 | 两份许可证全文均已包含 |
 
 额外保留项：上游鲸鱼娘形象随 Apache-2.0 上游作品一并保留，不作为本项目自有商标或原创形象宣称。相关决定记录在 [COMPLIANCE.md](../COMPLIANCE.md)。

@@ -26,15 +26,24 @@ node bin/cli.mjs serve --port 4178
 
 ## 提交前检查
 
-- [ ] 未改动 `upstream/` 文件，`docs/PUBLISHING.md` 里的树哈希仍匹配。
+- [ ] 除受控移植的例外文件外未改动 `upstream/`，[PUBLISHING.md](./docs/PUBLISHING.md) 里的树哈希仍匹配（当前 217 个文件）。
 - [ ] 新增或修改的构建期 transform 有明确用途注释，上游结构变化时会显式暴露，而不是静默失效。
-- [ ] 版本口径统一为 v0.87.1。
+- [ ] 版本口径统一为 v0.88.0，随上游发布同步。
 - [ ] 未把真实会话、积分明细、Cookie、Token、tmp 文件或 `node_modules` 加入版本控制。
 - [ ] 涉及用户可见行为的改动同步更新 README、三处 SKILL 入口正文和 docs；frontmatter 里的插件展示信息不动。
 - [ ] 涉及安全或数据边界的改动同步更新 [SECURITY.md](./SECURITY.md) 与 [COMPLIANCE.md](./COMPLIANCE.md)。
 - [ ] 前端改动已重新构建，`dist/web/index.html` 引用的 bundle 在绿色包里存在。
 - [ ] 所有文档相对链接可解析，旧版入口、旧版列表高度和旧版发布边界的说法都已清干净。
 
-## 文档
+## 文档分工
 
-发布检查见 [PUBLISHING.md](./docs/PUBLISHING.md)，上游信息见 [UPSTREAM.md](./docs/UPSTREAM.md)，本项目说明见 [PROJECT.md](./docs/PROJECT.md)，与原版的差异见 [DIFFERENCES.md](./docs/DIFFERENCES.md)，运行机制见 [OPERATIONS.md](./docs/OPERATIONS.md)。
+| 文档 | 写什么 |
+| --- | --- |
+| [README.md](./README.md) | 门面与导航，不重复运行细节 |
+| [PROJECT.md](./docs/PROJECT.md) | 定位、身份、能力、边界与许可总览 |
+| [OPERATIONS.md](./docs/OPERATIONS.md) | 启动、保活、停止、排错、采集、凭证与系统打开的唯一权威 |
+| [DIFFERENCES.md](./docs/DIFFERENCES.md) | 与原版的逐项差异 |
+| [EDGE-CASES.md](./docs/EDGE-CASES.md) | 边界情况与不承诺项总表 |
+| [UPSTREAM.md](./docs/UPSTREAM.md) | 上游身份、许可义务与升级流程 |
+| [PUBLISHING.md](./docs/PUBLISHING.md) | 发布清单、树哈希与仓库边界的唯一权威 |
+| [SECURITY.md](./SECURITY.md) / [COMPLIANCE.md](./COMPLIANCE.md) | 安全隐私与合规红线 |

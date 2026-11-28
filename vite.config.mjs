@@ -27,8 +27,9 @@ const REQUIRED_HITS = [
   'native-popover-transform', 'native-prompt-settings-removal-transform',
   'native-session-time-transform', 'native-sidebar-preview-label-transform',
   'native-timing-other-tip-transform', 'native-timing-tip-transform',
-  'native-token-split-transform', 'native-wb-context-breakdown-transform',
-  'native-workbuddy-recom-transform',
+  'native-token-footer-transform', 'native-token-split-transform',
+  'native-update-notice-transform',
+  'native-wb-context-breakdown-transform', 'native-workbuddy-recom-transform',
 ]
 function tracked(plugin) {
   const original = plugin.transform
@@ -372,6 +373,162 @@ function sidebarPreviewLabelTransform() {
   }
 }
 
+// Build-time only: the upstream footer still describes DeepSeek Harness's
+// built-in tokenMeter and provider-reported billing. In this shell "estimated"
+// is a local fixed-density reconstruction of context composition, and "actual"
+// is usage already recorded in WorkBuddy / CodeBuddy session files.
+function tokenFooterTransform() {
+  const FOOTERS = {
+    Zh: [
+      "  'footer': 'Token 数量统计：「估算」与 DeepSeek Harness 内置 tokenMeter 相同的固定密度启发式（约 4 字符 ≈ 1 token）；「实际」为供应商上报用量。',",
+      "  'footer': 'Token 数量统计：“估算”由本地按约 4 字符 ≈ 1 token 推算，含消息与文本块的固定开销，用来还原上下文组成；“实际”直接读取 WorkBuddy / CodeBuddy 会话中记录的模型用量，不向供应商请求。',",
+    ],
+    En: [
+      "  'footer': 'Token amount: “Estimated” uses the same fixed-density heuristic as DeepSeek Harness’s built-in tokenMeter (~4 chars ≈ 1 token); “Actual” is provider-reported usage.',",
+      "  'footer': 'Token counts: “Estimated” is computed locally at about 4 characters per token, plus fixed per-message and per-block overhead, to reconstruct context composition; “Actual” is read directly from usage recorded in WorkBuddy / CodeBuddy sessions, with no request to the provider.',",
+    ],
+    Ja: [
+      "  'footer': 'Token 数の集計：「推定」は DeepSeek Harness 内蔵 tokenMeter と同じ固定密度ヒューリスティック（約 4 文字 ≈ 1 Token）を使用し、「実測」はプロバイダー報告の使用量です。',",
+      "  'footer': 'Token 数の集計：「推定」は約 4 文字 ≈ 1 Token としてローカルで算出し、メッセージとブロックの固定オーバーヘッドを含めます。「実測」は WorkBuddy / CodeBuddy のセッションに記録されたモデル使用量をそのまま読み取り、プロバイダーへは要求しません。',",
+    ],
+    Es: [
+      "  'footer': 'Cantidad de tokens: «Estimado» usa la misma heurística de densidad fija que el tokenMeter integrado de DeepSeek Harness (~4 caracteres ≈ 1 token); «Real» es el uso informado por el proveedor.',",
+      "  'footer': 'Cantidad de tokens: «Estimado» se calcula localmente a razón de unos 4 caracteres ≈ 1 token, con una sobrecarga fija por mensaje y bloque, para reconstruir la composición del contexto; «Real» se lee directamente del uso registrado en las sesiones de WorkBuddy / CodeBuddy, sin consultar al proveedor.',",
+    ],
+    Fr: [
+      "  'footer': 'Nombre de tokens : « Estimation » utilise la même heuristique de densité fixe que le tokenMeter intégré à DeepSeek Harness (environ 4 caractères ≈ 1 token) ; « Réel » correspond à l’utilisation signalée par le fournisseur.',",
+      "  'footer': 'Nombre de tokens : « Estimation » est calculé localement sur la base d’environ 4 caractères ≈ 1 jeton, avec un surcoût fixe par message et par bloc, pour reconstituer la composition du contexte ; « Réel » est lu directement dans l’utilisation enregistrée dans les sessions WorkBuddy / CodeBuddy, sans appel au fournisseur.',",
+    ],
+    De: [
+      "  'footer': 'Token-Menge: „Geschätzt“ verwendet dieselbe Heuristik mit fester Dichte wie der integrierte tokenMeter von DeepSeek Harness (~4 Zeichen ≈ 1 Token); „Tatsächlich“ ist die vom Anbieter gemeldete Nutzung.',",
+      "  'footer': 'Token-Menge: „Geschätzt“ wird lokal mit etwa 4 Zeichen ≈ 1 Token berechnet, zuzüglich fester Overheads pro Nachricht und Block, um die Kontextzusammensetzung zu rekonstruieren; „Tatsächlich“ wird direkt aus der in WorkBuddy / CodeBuddy-Sitzungen gespeicherten Nutzung gelesen, ohne Anfrage beim Anbieter.',",
+    ],
+    Ru: [
+      "  'footer': 'Количество токенов: «Оценка» использует ту же эвристику фиксированной плотности, что и встроенный tokenMeter DeepSeek Harness (~4 символа ≈ 1 токен); «Фактически» — данные провайдера.',",
+      "  'footer': 'Количество токенов: «Оценка» вычисляется локально из расчёта примерно 4 символа ≈ 1 токен с фиксированными накладными расходами на сообщение и блок, чтобы восстановить состав контекста; «Фактически» читается напрямую из данных об использовании, записанных в сессиях WorkBuddy / CodeBuddy, без запроса к провайдеру.',",
+    ],
+    Pt: [
+      "  'footer': 'Quantidade de tokens: “Estimado” usa a mesma heurística de densidade fixa do tokenMeter integrado ao DeepSeek Harness (~4 caracteres ≈ 1 token); “Real” é o uso informado pelo provedor.',",
+      "  'footer': 'Quantidade de tokens: “Estimado” é calculado localmente a cerca de 4 caracteres ≈ 1 token, com overhead fixo por mensagem e por bloco, para reconstruir a composição do contexto; “Real” é lido diretamente do uso registrado nas sessões do WorkBuddy / CodeBuddy, sem consultar o provedor.',",
+    ],
+  }
+  return {
+    name: 'native-token-footer-transform',
+    enforce: 'pre',
+    transform(code, id) {
+      const m = /\/upstream\/client\/i18n(Zh|En|Ja|Es|Fr|De|Ru|Pt)\.ts$/.exec(String(id).replace(/\\/g, '/'))
+      if (!m) return null
+      const pair = FOOTERS[m[1]]
+      if (!pair) return null
+      if (!code.includes(pair[0])) throw new Error('native-token-footer-transform: i18n' + m[1] + ' footer anchor missing')
+      return code.split(pair[0]).join(pair[1])
+    },
+  }
+}
+
+// Build-time only: the upstream update pill prepends "v" to whatever the
+// version route returns and points at a plugin marketplace this green package
+// does not have. Normalize the version everywhere and tell the real update
+// path: GitHub releases, or ask the agent to update the skill in WorkBuddy.
+// CodeBuddy has no skill mechanism, so it must go back to WorkBuddy.
+function updateNoticeTransform() {
+  const VERSION_FILE = '/upstream/client/versionSource.ts'
+  const PILL_FILE = '/upstream/client/components/updatePill.tsx'
+  const I18N_FILE = '/upstream/client/i18nZh.ts'
+  const HOOK = [
+    '',
+    'export function useVersionStatus(): { latest: string | null; note: string | null } {',
+    "  const [status, setStatus] = useState<{ latest: string | null; note: string | null }>({ latest: null, note: null })",
+    '  useEffect(() => {',
+    '    let on = true',
+    '    let timer: ReturnType<typeof setTimeout> | null = null',
+    '    let attempts = 0',
+    '    const read = (): void => {',
+    '      void readVersion().then((entry) => {',
+    '        if (!on || entry === null) return',
+    '        const latest = entry.updateAvailable === true ? entry.latest ?? null : null',
+    "        const note = entry.failed === true ? entry.note ?? '更新检查失败：无法连接 GitHub；可在 WorkBuddy 对话中让我自行更新（CodeBuddy 无技能机制，需回到 WorkBuddy 操作）' : null",
+    '        setStatus({ latest, note })',
+    '        if (note === null) return',
+    '        attempts++',
+    '        if (attempts >= 5) return',
+    '        timer = setTimeout(read, 30_000)',
+    '      })',
+    '    }',
+    '    read()',
+    '    return () => { on = false; if (timer !== null) clearTimeout(timer) }',
+    '  }, [])',
+    '  return status',
+    '}',
+  ].join('\n')
+  return {
+    name: 'native-update-notice-transform',
+    enforce: 'pre',
+    transform(code, id) {
+      const file = String(id).replace(/\\/g, '/')
+      if (file.endsWith(VERSION_FILE)) {
+        let out = code
+        const latestLine = "  const latest = typeof data.latest === 'string' && data.latest !== '' ? data.latest : undefined"
+        const ifaceTail = '  updateAvailable: boolean | null\n  latest?: string\n}'
+        const spreadLine = '    ...(latest === undefined ? {} : { latest }),'
+        const tail = '  return latest\n}\n'
+        if (!out.includes(latestLine) || !out.includes(ifaceTail) || !out.includes(spreadLine) || !out.includes(tail)) {
+          throw new Error('native-update-notice-transform: versionSource 锚点缺失')
+        }
+        out = out.replace(latestLine, [
+          "  const latest = typeof data.latest === 'string' && data.latest !== ''",
+          "    ? data.latest.replace(/^v(?=\\d)/i, '')",
+          '    : undefined',
+        ].join('\n'))
+        out = out.replace(ifaceTail, '  updateAvailable: boolean | null\n  latest?: string\n  note?: string\n}')
+        out = out.replace(spreadLine, spreadLine + "\n    ...(typeof data.note === 'string' && data.note !== '' ? { note: data.note } : {}),")
+        out = out.replace(tail, '  return latest\n}\n' + HOOK + '\n')
+        return out
+      }
+      if (file.endsWith(PILL_FILE)) {
+        let out = code
+        const importLine = "import { useNewerVersion } from '../versionSource'"
+        const bodyAnchor = '    const update = useNewerVersion()\n    if (update === null) return null'
+        const tipLine = "    const tip = t('update.tip', { version: 'v' + update })"
+        const releasesLine = "const RELEASES_URL = PLUGIN_REPO + '/releases/latest'"
+        const jumpAnchor = '    const jump = (event: MouseEvent): void => {\n      if (openPluginSettings(ctx)) event.preventDefault()\n    }\n'
+        const onClickLine = '        onClick={jump}\n'
+        if (!out.includes(importLine) || !out.includes(bodyAnchor) || !out.includes(tipLine)
+            || !out.includes(releasesLine) || !out.includes(jumpAnchor) || !out.includes(onClickLine)) {
+          throw new Error('native-update-notice-transform: updatePill 锚点缺失')
+        }
+        out = out.replace(importLine, "import { useVersionStatus } from '../versionSource'")
+        out = out.replace(tipLine, "    const tip = note !== null ? note : t('update.tip', { version: 'v' + update })")
+        // 角标链接必须指向真正被检查的版本源，否则点开的是另一个仓库的 404。
+        out = out.replace(releasesLine, "const RELEASES_URL = 'https://github.com/yushichadao/bdy-context/releases/latest'")
+        // 宿主把 openBundle 接到了“打开设置”，会 preventDefault 掉 GitHub 链接。
+        out = out.replace(jumpAnchor, '')
+        out = out.replace(onClickLine, '')
+        out = out.replace(bodyAnchor, [
+          '    const { latest: update, note } = useVersionStatus()',
+          '    if (update === null) {',
+          '      if (note === null) return null',
+          '      return (',
+          '        <span className="lc-ov-update" role="note" data-lc-tip={note} aria-label={note}>',
+          '          <span className="lc-ov-update-label">更新检查失败</span>',
+          '          <span className="lc-ov-update-version">?</span>',
+          '        </span>',
+          '      )',
+          '    }',
+        ].join('\n'))
+        return out
+      }
+      if (file.endsWith(I18N_FILE)) {
+        const tipLine = "  'update.tip': '新版本 {version} 已发布，点击前往插件页更新',"
+        if (!code.includes(tipLine)) throw new Error('native-update-notice-transform: i18nZh 锚点缺失')
+        return code.replace(tipLine,
+          "  'update.tip': '新版本 {version} 已发布；点击可打开 GitHub 发布页，或在 WorkBuddy 对话中让我自行更新此技能（CodeBuddy 无技能机制，需回到 WorkBuddy 操作）',")
+      }
+      return null
+    },
+  }
+}
+
 // Build-time only: replace the upstream DeepSeek promo card with WorkBuddy.
 // The upstream recoms.ts file itself stays byte-for-byte unchanged.
 function workbuddyRecomTransform() {
@@ -473,8 +630,8 @@ function promptSettingsRemovalTransform() {
   }
 }
 
-// 仅构建期改写显示身份：产品名保持“上下文”，版本号沿用上游 dsh-context
-// v0.87.1，让用户一眼看出这是 dsh-context移植版。插件信息卡的 GitHub 行指向本仓库
+// 仅构建期改写显示身份：产品名保持“上下文”，版本号随上游 dsh-context 发布同步，
+// 当前 v0.88.0，让用户一眼看出这是 dsh-context 项目移植版。插件信息卡的 GitHub 行指向本仓库
 // yushichadao/bdy-context，便于上线后用户找到源码；原作者署名与移植说明仍在
 // 设置页、NOTICE.md 和 LICENSE 中保留。bdy-context 只作为内部技能名、目录名和
 // 命令名保留，不对外当作产品名展示。upstream/ 下的文件从不在磁盘上被修改。
@@ -489,7 +646,7 @@ function identityTransform() {
         out = out.replace("export const PLUGIN_NAME = 'dsh-context'", "export const PLUGIN_NAME = '上下文'")
         out = out.replace(
           "typeof __DSH_CTX_VERSION__ === 'string' ? __DSH_CTX_VERSION__ : '0.0.0-dev'",
-          "typeof __DSH_CTX_VERSION__ === 'string' ? __DSH_CTX_VERSION__ : '0.87.1'",
+          "typeof __DSH_CTX_VERSION__ === 'string' ? __DSH_CTX_VERSION__ : '0.88.0'",
         )
         out = out.replace(
           "typeof __DSH_CTX_REPO__ === 'string' ? __DSH_CTX_REPO__ : 'https://github.com/bowenliang123/dsh-context'",
@@ -1102,7 +1259,7 @@ function columnFillTransform() {
   }
 }
 
-const PLUGINS = [identityTransform(), nativePopoverTransform(), agentJumpTransform(), sessionTimeTransform(), timingTipTransform(), overviewTimeTipTransform(), formatTimezoneTransform(), eventIconTransform(), sidebarPreviewLabelTransform(), creditsTransform(), creditsTextTransform(), workbuddyRecomTransform(), pluginCardIdentityTransform(), promptSettingsRemovalTransform(), fleetLoadingStateTransform(), tokenSplitTransform(), timingOtherTipTransform(), wbContextBreakdownTransform(), commandPagerTransform(), listPagerTransform(), browserPagerTransform(), filePagerTransform(), noAutoOverviewTransform(), fullNodeTransform(), pagedWindowTransform(), noScrollSnapBackTransform(), columnFillTransform(), react(), tailwindcss()]
+const PLUGINS = [identityTransform(), nativePopoverTransform(), agentJumpTransform(), sessionTimeTransform(), timingTipTransform(), overviewTimeTipTransform(), formatTimezoneTransform(), eventIconTransform(), sidebarPreviewLabelTransform(), tokenFooterTransform(), creditsTransform(), creditsTextTransform(), updateNoticeTransform(), workbuddyRecomTransform(), pluginCardIdentityTransform(), promptSettingsRemovalTransform(), fleetLoadingStateTransform(), tokenSplitTransform(), timingOtherTipTransform(), wbContextBreakdownTransform(), commandPagerTransform(), listPagerTransform(), browserPagerTransform(), filePagerTransform(), noAutoOverviewTransform(), fullNodeTransform(), pagedWindowTransform(), noScrollSnapBackTransform(), columnFillTransform(), react(), tailwindcss()]
 
 export default defineConfig({
   plugins: PLUGINS.map(tracked).concat([transformAudit(), staleAssetCleanup()]),

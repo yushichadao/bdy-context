@@ -74,10 +74,11 @@ const CREDIT_PURCHASED = CREDITS.purchasedText || '购买积分 0'
 function creditOriginLabel(origin) {
   switch (origin) {
     case 'api:desktop-live': return '桌面应用登录态实时接口'
+    case 'api:snapshot': return '本机上次成功获取的积分快照（非实时）'
     case 'api:token': return '访问令牌积分接口'
     case 'api:cookie': return '浏览器登录态积分接口'
     case 'env-json': return '手动提供的积分明细'
-    case 'local-db': return '本机数据库（未登录，仅消耗记录）'
+    case 'local-db': return '本机数据库（仅消耗记录，余额暂不可用）'
     case 'unavailable': return '无可用积分数据'
     default: return origin ? String(origin) : '未知来源'
   }
@@ -1315,7 +1316,8 @@ function SettingsPage({ open, onClose, dark, onDark, localeCode, onLocale }) {
   const localSpent = c.localOnly && Number.isFinite(Number(c.localOnly.totalSpent))
     ? numOf(c.localOnly.totalSpent).toLocaleString('zh-CN') : unverifiedSpent
   const creditOrigin = creditOriginLabel(c.origin)
-  const creditReason = c.identity?.reason
+  const creditReason = (c.origin === 'api:snapshot' ? c.note || '' : '')
+    || c.identity?.reason
     || (!c.identity ? '该积分为旧快照，尚未记录账号核对结果；本机消耗未与余额并列。重新采集后将显示核对状态。' : (c.note || ''))
 
   // 先放上游设置行，再放一组沿用相同行与胶囊样式的 WorkBuddy 适配项，
@@ -1342,7 +1344,7 @@ function SettingsPage({ open, onClose, dark, onDark, localeCode, onLocale }) {
             h('a', {
               href: 'https://github.com/bowenliang123/dsh-context',
               target: '_blank', rel: 'noreferrer',
-            }, 'bowenliang123 / dsh-context v0.87.1'),
+            }, 'bowenliang123 / dsh-context'),
             translate('adapt.maintainedBy'),
             h('a', {
               href: 'https://github.com/yushichadao/bdy-context',
