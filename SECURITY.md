@@ -38,6 +38,26 @@ bdy-context 是本地看板，解析和展示都发生在本机。它只读三�
 - 分享目录前确认 `app/data/` 下没有真实会话数据，仓库已通过 `.gitignore` 排除这些数据。
 - 从源码构建时检查 `upstream/` 树哈希未被改写，避免引入非预期代码；权威值与核验命令见 [PUBLISHING.md](./docs/PUBLISHING.md)。
 
+## CodeQL 告警的分流口径
+
+CodeQL 默认设置的扫描范围包含绿色包内置的 `bin/runtime/python/`，那是随包分发的 CPython 运行时与标准库，既不是本项目的适配器代码，也不在 `upstream/` 快照里。对这部分告警统一不改动内置标准库：本地打补丁会与 CPython 分叉，并在下次升级运行时被覆盖。升级以 CPython 官方发布为准。
+
+已按上下文误报归档的内置运行时告警，逐条原因写在对应告警的关闭说明里，归纳如下：
+
+- `http/server.py` 的 TLS 告警：`ssl.create_default_context()` 已经是安全默认值，规则没有跨过 `wrap_socket()` 识别出传入的上下文。
+- `urllib/request.py` 的 MD5 / SHA-1 / SHA-256 告警：实现的是 RFC 7616 HTTP Digest 的 `algorithm` 取值，属于协议要求，不是口令存储哈希；SHA-256 分支同样被规则命中。
+- `poplib.py` 的 MD5 告警：APOP（RFC 1939）协议指定 MD5。
+- `imaplib.py` 的明文日志告警：`__debug__` 下的协议 trace，本项目不启用，也不接触账号凭证。
+- `antigravity.py` 的明文输出告警：CPython 彩蛋模块，打印的是 xkcd 地理哈希坐标。
+- `asyncio/windows_utils.py` 与 `multiprocessing/connection.py` 的临时文件告警：`tempfile.mktemp()` 只用于生成命名管道和本地套接口地址，不创建临时文件，且是 CPython 原码。
+
+项目自身代码的两条同样按上下文误报归档：
+
+- `bin/collect.mjs` 用 SHA-1 计算本地明细文件的缓存校验值，只用于判断是否需要重写，不涉及敏感数据，也不依赖抗碰撞性。
+- `bin/lib/transcript.mjs` 用 `JSON.parse` 解码会话里被转义的本地媒体路径，外层有 try/catch，结果限定为绝对路径与已知媒体扩展名，并经 `fs.statSync` 校验，没有注入终点。
+
+后续新增告警沿用同一口径：先判断文件是否属于内置运行时或 `upstream/` 快照；只有本项目适配器代码里的真实风险才改代码，改动记入 [NOTICE.md](./NOTICE.md) 的适配清单，不回写上游源码。
+
 ## 报告安全问题
 
 优先通过 GitHub 私有漏洞报告提交：https://github.com/yushichadao/bdy-context/security/advisories/new 。报告默认只对维护者可见，适合包含尚未公开的细节；公开 Issue 只用于非敏感问题。尽量提供复现步骤、涉及文件、影响范围和建议修复方式，不要在公开 Issue 中粘贴真实 Token、Cookie、会话正文或本机路径。
