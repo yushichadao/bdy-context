@@ -15,9 +15,9 @@
 | 上游 | bowenliang123 的 dsh-context 项目，Apache-2.0 |
 | 支持范围 | Windows 桌面上的 WorkBuddy / CodeBuddy |
 
-本项目是独立运行的本地上下文看板。它把 WorkBuddy / CodeBuddy 在本机生成的 JSONL 会话映射成上游 Timeline 数据格式，复用上游前端组件与 CSS，再套上自己的宿主外壳、采集器和 API 层。它不需要 DeepSeek Harness，也不要求目标机器安装 Node、npm 或 Python——内置 Node 22 与 Python 3.14 运行时随包提供，均不依赖系统 PATH 或注册表。
+本项目是独立运行的本地上下文看板，直接读取 WorkBuddy / CodeBuddy 在本机生成的会话文件。绿色包内置所需运行组件，解压后即可打开，不需要另行安装开发环境。
 
-移植对象是 dsh-context 项目本身，不是某一个上游版本的完整快照；版本号随上游发布同步。具体版本时点与上游署名只用于说明 `upstream/` 快照的文件来源，不构成本产品的版本基线或官方背书。
+界面源自 dsh-context 开源项目，来源与署名见 [UPSTREAM.md](./UPSTREAM.md)。
 
 ## 核心能力
 
@@ -33,21 +33,11 @@
 
 运维：`open` 一键采集、起服务、开浏览器；`stop` 停服务；`keepalive` 管理 Windows 计划任务保活。命令与排错见 [OPERATIONS.md](./OPERATIONS.md)。
 
-## 边界
+## 使用边界
 
-本项目明确不做的事，不在文档或界面里说成已经具备：
+看板适用于 Windows 桌面上的 WorkBuddy / CodeBuddy。首次打开需要读取本机会话；余额查询默认关闭，开启后才访问官方只读接口。计划任务保活依赖当前用户权限，注册失败时界面会给出提示。
 
-1. 系统提示词前后缀不生效，设置项已从八语言移除。
-2. `delta` 固定为 null，退回本地快照差分，不是服务端增量。
-3. 手动强制刷新是全量扫描，不适合频繁点击；自动路径才是增量。
-4. 只适配 Windows 桌面，不支持 macOS、Linux 和纯浏览器部署。
-5. 系统打开只在本机有效，网页部署不具备该能力。
-6. 计划任务注册依赖 Windows 权限，失败时 CLI 打印原因，不承诺任意电脑绝对常驻。
-7. 安装技能前就已改走且产品不留痕的旧会话目录无法自动恢复，需要显式补配置。
-8. 积分不是货币，本机累计不含云端和其他设备。
-9. 构建期 transform 依赖对上游源码的字符串或正则匹配，上游升级后需逐项校验。
-
-边界的完整成因、解决方案与落点见 [EDGE-CASES.md](./EDGE-CASES.md)。
+更多边界情况与成因见 [EDGE-CASES.md](./EDGE-CASES.md)。
 
 ## 目录
 
