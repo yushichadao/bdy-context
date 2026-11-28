@@ -1,6 +1,6 @@
 ## 安装 / 更新
 
-从 https://github.com/yushichadao/bdy-context/releases/latest 下载 `bdy-context-v0.88.0.zip`，解压到任意目录。绿色包内置 Node 22 与 Python 3.14，不需要另装运行环境。
+从 https://github.com/yushichadao/bdy-context/releases/latest 下载本版附件（文件名形如 `bdy-context-vX.Y.Z.zip`，以附件实际名为准），解压到任意目录。绿色包内置 Node 22 与 Python 3.14，不需要另装运行环境。
 
 ## 本版变化
 

@@ -23,7 +23,7 @@ body:
     attributes:
       label: 技能版本
       description: 看板插件信息卡显示的版本号。
-      placeholder: 例如 0.88.0
+      placeholder: 填写插件信息卡显示的当前版本号
     validations:
       required: true
   - type: input
