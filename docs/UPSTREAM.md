@@ -7,7 +7,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 名称 | dsh-context，DeepSeek Harness 上下文洞察插件 |
-| 版本口径 | 本项目移植 dsh-context 项目，版本号随上游发布同步（当前 v0.88.0） |
+| 版本口径 | 本项目移植 dsh-context 项目，版本号随上游发布同步，当前值以 `package.json` 为准 |
 | 作者 | bowenliang123 |
 | 上游仓库 | https://github.com/bowenliang123/dsh-context |
 | 许可证 | Apache License 2.0 |

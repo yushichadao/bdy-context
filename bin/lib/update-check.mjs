@@ -20,7 +20,7 @@ const CACHE_TTL_MS = 60 * 60 * 1000   // 上游 versionSource 成功缓存 1 小
 const REQUEST_TIMEOUT_MS = 6000
 
 // 角标由上游 updatePill 渲染，它自己会补 "v"。这里统一输出纯数字版本号，
-// 任何入口（网络、缓存、失败降级）都不再带前导 v，避免显示成 vv0.88.0。
+// 任何入口（网络、缓存、失败降级）都不再带前导 v，避免显示成 vv<version>。
 const MANUAL_TIP = '点击角标可打开自有仓库的 GitHub 发布页；也可在 WorkBuddy 对话中让我自行更新此技能（CodeBuddy 没有技能机制，需回到 WorkBuddy 操作）'
 const OFFLINE_TIP = '更新检查失败：无法连接 GitHub 检查新版；可在 WorkBuddy 对话中让我自行更新此技能（CodeBuddy 没有技能机制，需回到 WorkBuddy 操作）'
 const CACHED_TIP = 'GitHub 暂不可达，下面是上次检查结果；可在 WorkBuddy 对话中让我自行更新此技能（CodeBuddy 没有技能机制，需回到 WorkBuddy 操作）'

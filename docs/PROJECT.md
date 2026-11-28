@@ -8,7 +8,7 @@
 | --- | --- |
 | 对外产品名 | 上下文看板，界面按八种语言显示对应翻译 |
 | 代号 | bdy-context，任何语言下均保留英文，用作技能名、目录名和命令名 |
-| 版本 | 0.88.0，随上游 dsh-context 发布同步 |
+| 版本 | 以 `package.json` 为准，随上游 dsh-context 发布同步 |
 | 维护者 | yushichadao |
 | 仓库 | https://github.com/yushichadao/bdy-context |
 | 许可证 | Apache License 2.0，Copyright 2026 yushichadao |

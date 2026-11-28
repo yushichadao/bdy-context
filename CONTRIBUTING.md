@@ -28,7 +28,7 @@ node bin/cli.mjs serve --port 4178
 
 - [ ] 除受控移植的例外文件外未改动 `upstream/`，[PUBLISHING.md](./docs/PUBLISHING.md) 里的树哈希仍匹配（当前 217 个文件）。
 - [ ] 新增或修改的构建期 transform 有明确用途注释，上游结构变化时会显式暴露，而不是静默失效。
-- [ ] 版本口径统一为 v0.88.0，随上游发布同步。
+- [ ] 版本号只在 `package.json` 的 `version` 改动；界面角标、文档与 Release 都从它派生，不在正文手写具体版本。
 - [ ] 未把真实会话、积分明细、Cookie、Token、tmp 文件或 `node_modules` 加入版本控制。
 - [ ] 涉及用户可见行为的改动同步更新 README、三处 SKILL 入口正文和 docs；frontmatter 里的插件展示信息不动。
 - [ ] 涉及安全或数据边界的改动同步更新 [SECURITY.md](./SECURITY.md) 与 [COMPLIANCE.md](./COMPLIANCE.md)。

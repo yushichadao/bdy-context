@@ -8,6 +8,10 @@ import { fileURLToPath } from 'node:url'
 const root = path.dirname(fileURLToPath(import.meta.url))
 const shim = (name) => path.join(root, 'shims', name)
 
+// 版本号只有一个来源：package.json。构建期从这里读取，界面角标、插件卡片和
+// 文档口径都随之派生，避免多处手写 vX.Y.Z 造成升级后过期或对不上。
+const PKG_VERSION = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version
+
 // 全部适配都发生在构建期字符串替换上。上游一旦改结构，某条替换静默失效时
 // 构建照样成功、页面悄悄回退到 DeepSeek 原文或无分页状态。这里统一统计每条
 // transform 是否真的命中过源文件，构建结束时核对；命中数为 0 直接抛错，
@@ -653,7 +657,7 @@ function promptSettingsRemovalTransform() {
 // 仅构建期改写显示身份：中文产品名设为“上下文看板”，其他界面语言由
 // pluginCardProductNameTransform 读取各自翻译。代号 bdy-context 是技术标识，
 // 任何语言下都不翻译，作为技能名、目录名和命令名保留。版本号随上游 dsh-context
-// 发布同步，当前 v0.88.0。插件信息卡 GitHub 行指向本仓库 yushichadao/bdy-context，
+// 发布同步，具体值取自 package.json。插件信息卡 GitHub 行指向本仓库 yushichadao/bdy-context，
 // 便于上线后用户找到源码；原作者署名与移植说明仍在设置页、NOTICE.md 和 LICENSE
 // 中保留。本项目不是 dsh-context 官方版本，也不表示获得上游背书。upstream/ 下的
 // 文件从不在磁盘上被修改。
@@ -668,7 +672,7 @@ function identityTransform() {
         out = out.replace("export const PLUGIN_NAME = 'dsh-context'", "export const PLUGIN_NAME = '上下文看板'")
         out = out.replace(
           "typeof __DSH_CTX_VERSION__ === 'string' ? __DSH_CTX_VERSION__ : '0.0.0-dev'",
-          "typeof __DSH_CTX_VERSION__ === 'string' ? __DSH_CTX_VERSION__ : '0.88.0'",
+          "typeof __DSH_CTX_VERSION__ === 'string' ? __DSH_CTX_VERSION__ : '" + PKG_VERSION + "'",
         )
         out = out.replace(
           "typeof __DSH_CTX_REPO__ === 'string' ? __DSH_CTX_REPO__ : 'https://github.com/bowenliang123/dsh-context'",
@@ -1285,6 +1289,9 @@ const PLUGINS = [identityTransform(), nativePopoverTransform(), agentJumpTransfo
 
 export default defineConfig({
   plugins: PLUGINS.map(tracked).concat([transformAudit(), staleAssetCleanup()]),
+  // 浏览器侧需要版本兜底的地方（如静态快照的 /version）从这里取，
+  // 与界面角标、package.json 共用一个来源，不再各自写死。
+  define: { __BDY_VERSION__: JSON.stringify(PKG_VERSION) },
   resolve: {
     alias: [
       { find: 'native-active-time', replacement: shim('activeTime.js') },

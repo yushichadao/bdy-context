@@ -4,7 +4,7 @@
 
 ## 支持范围
 
-当前 dsh-context 移植版 v0.88.0 为受支持版本。更早的适配版本不再接收安全修复。本项目只适配 Windows 桌面上的 WorkBuddy / CodeBuddy。
+以 GitHub Releases 标记的最新版本为受支持版本，具体版本号见 `package.json` 或 Releases 页。更早的适配版本不再接收安全修复。本项目只适配 Windows 桌面上的 WorkBuddy / CodeBuddy。
 
 ## 读取范围
 

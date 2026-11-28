@@ -17,8 +17,8 @@ docs/PUBLISHING.md。
 上下文看板是 dsh-context 项目的移植版，由 yushichadao 维护，用于 Windows 上的
 WorkBuddy / CodeBuddy 本地上下文可视化。移植对象是 dsh-context 项目本身，不是
 某个上游版本的完整快照；对外产品名是“上下文看板”，界面按八种语言显示对应
-翻译，当前版本 v0.88.0，版本号随上游 dsh-context 发布同步；“bdy-context”是代号，
-任何语言下都保留英文，用作内部技能名、目录名和命令名。
+翻译，版本号随上游 dsh-context 发布同步，当前值以 `package.json` 为准；“bdy-context”
+是代号，任何语言下都保留英文，用作内部技能名、目录名和命令名。
 
 本适配版的改动：
 
@@ -38,8 +38,9 @@ WorkBuddy / CodeBuddy 本地上下文可视化。移植对象是 dsh-context 项
 - adapters/ 提供 WorkBuddy / CodeBuddy 的原生技能与命令。
 - bin/ 提供采集器、CLI、巡检和 Windows 计划任务保活；计划任务由
   bin/lib/autostart.mjs 注册，注册失败时打印原因，不影响手动打开。
-- vite.config.mjs 在构建期把中文产品名对齐为“上下文看板 v0.88.0”，其他界面
-  语言用对应翻译，代号 bdy-context 在所有语言下都保留英文；同时把时间显示、
+- vite.config.mjs 在构建期从 `package.json` 读取版本号，把中文产品名对齐为
+  “上下文看板 + 当前版本”，其他界面语言用对应翻译，代号 bdy-context 在所有语言下
+  都保留英文；同时把时间显示、
   时区、文案、分页器和插件信息卡的项目链接指向 yushichadao/bdy-context，
   并按本地语义改写八语言的 Token 页脚口径。原作者署名与上游项目链接仍保留在
   插件设置页、本文件和 upstream/LICENSE 中，符合 Apache-2.0 的署名要求。

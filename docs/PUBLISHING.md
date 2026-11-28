@@ -8,7 +8,7 @@
 | --- | --- |
 | Git | 本地仓库已初始化，有连续提交记录；远端为 origin / https://github.com/yushichadao/bdy-context.git |
 | 分支 | 本地使用 main，发布时 `git push -u origin main` |
-| 版本 | `package.json`、`SKILL.md`、界面与文档统一为 0.88.0 |
+| 版本 | 唯一来源是 `package.json` 的 `version`，界面角标与文档都从它派生，不在正文写死 |
 | 支持范围 | Windows + WorkBuddy / CodeBuddy，不宣称跨平台 |
 | 会话数据 | `app/data/` 只跟踪 `sessions.js` 空运行时壳，无 live-index、credits、details |
 | 构建产物 | `dist/web/assets/` 不入库，由 `npm run build` 生成；绿色 Release 必须带上当前 bundle |
@@ -76,7 +76,7 @@ npm run build
 
 ### 版本与产物
 
-- [ ] `package.json`、`SKILL.md`、界面与文档都是 v0.88.0，与上游发布版本同步。
+- [ ] 版本号只在 `package.json` 的 `version` 更新，`SKILL.md` frontmatter 与界面角标与之一致；文档正文不写死具体版本，与上游发布版本同步。
 - [ ] `dist/web/index.html` 引用的 JS / CSS 在绿色包里存在，主 bundle 动态 import 的 Shiki 语言包也齐全。
 - [ ] 绿色包 `dist/web/assets/` 只留当前产物：名单外的旧 `index-*.js` / `index-*.css` 已清理。
 - [ ] `npm run build` 的 transform 命中统计全部为非零，必需清单无缺失、构建无报错。

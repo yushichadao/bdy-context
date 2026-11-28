@@ -1,10 +1,10 @@
 ---
 name: bdy-context
 version: 0.88.0
-display_name: 上下文
-display_name_en: Context
+display_name: 上下文看板
+display_name_en: Context Dashboard
 description: dsh-context 项目移植版的 WorkBuddy / CodeBuddy 上下文看板。把两端任意目录下的 JSONL 会话转成上游 Context 面板：上下文统计、Token 环形图、当前上下文堆叠条、上下文趋势、上下文浏览器、文件活动、命令执行、编队与洞察。看板内可切换显示两者 / 仅 WorkBuddy / 仅 CodeBuddy。用户提到上下文洞察、Token 花在哪里、上下文趋势、bdy-context、上下文看板、/bdy-context 时使用。
-description_zh: "上下文看板（bdy-context）。把 WorkBuddy 与 CodeBuddy 的本地 JSONL 会话转成 dsh-context 项目移植版的 Context 面板：上下文统计、Token 环形图、当前上下文堆叠条、上下文趋势、上下文浏览器、文件活动、命令执行、编队与洞察。绿色免安装版，技能自带 Node 运行时、采集器与预构建看板，对方机器不需要装 Node、npm 或 Python，解压即用，首次打开自动采集本机会话与积分，数据不出本机。积分通过官方接口自动读取当前登录用户的余额与消耗，跨电脑各取各的，未登录时按原版降级。子代理不单独列为项目，但项目内子代理消息完整保留。产品名是对外的“上下文”，bdy-context 只作为内部技能名与命令名保留；UI 是 dsh-context 项目移植版，原作者 bowenliang123（Apache-2.0），原作者信息在插件设置弹窗与 NOTICE.md 中可见。用户提到上下文洞察、上下文占用、Token 花在哪里、会话增长趋势、工具/文件活动、Agent 家族、bdy-context、上下文看板、打开上下文面板时使用。"
+description_zh: "上下文看板（bdy-context）。把 WorkBuddy 与 CodeBuddy 的本地 JSONL 会话转成 dsh-context 项目移植版的 Context 面板：上下文统计、Token 环形图、当前上下文堆叠条、上下文趋势、上下文浏览器、文件活动、命令执行、编队与洞察。绿色免安装版，技能自带 Node 运行时、采集器与预构建看板，对方机器不需要装 Node、npm 或 Python，解压即用，首次打开自动采集本机会话与积分，数据不出本机。积分通过官方接口自动读取当前登录用户的余额与消耗，跨电脑各取各的，未登录时按原版降级。子代理不单独列为项目，但项目内子代理消息完整保留。对外产品名是“上下文看板”，界面按八种语言显示对应翻译；bdy-context 是代号，任何语言下都保留英文，用作技能名、目录名与命令名；UI 是 dsh-context 项目移植版，原作者 bowenliang123（Apache-2.0），原作者信息在插件设置弹窗与 NOTICE.md 中可见。用户提到上下文洞察、上下文占用、Token 花在哪里、会话增长趋势、工具/文件活动、Agent 家族、bdy-context、上下文看板、打开上下文面板时使用。"
 description_en: "Context dashboard (bdy-context): converts local WorkBuddy and CodeBuddy JSONL sessions into a dashboard ported from the dsh-context project — context statistics, token ring chart, current-context stacked bar, context trends, context browser, file activity, command execution, fleet and insights. Green portable edition: bundles its own Node runtime, collector and prebuilt dashboard, so the target machine needs no Node, npm or Python; extract and run, with first open auto-collecting local sessions and credits and data never leaving the machine. Credits come from the official API for the currently logged-in user with per-machine isolation and graceful fallback when logged out. Subagents are not listed as separate projects, but their messages are fully preserved inside the parent project. The product name is Context; bdy-context remains the internal skill and command name. The UI is a port of bowenliang123's dsh-context project (Apache-2.0); original author credit appears in the plugin settings dialog and NOTICE.md. Use when the user asks for context insights, context usage, where tokens are spent, session growth trends, tool/file activity, agent families, bdy-context, context dashboard, or opening the context panel."
 agent_created: true
 ---
