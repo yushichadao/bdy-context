@@ -1,0 +1,11 @@
+name: bdy-context code scanning
+
+# 只分析本项目自己的适配层代码。
+# bin/runtime/python 是随绿色包分发的 CPython 运行时与标准库；
+# upstream 是上游 dsh-context 的只读快照；dist 是构建产物。
+# 这三部分保持原样，不在本项目里打补丁。
+paths-ignore:
+  - bin/runtime/**
+  - upstream/**
+  - dist/**
+  - node_modules/**
