@@ -7,7 +7,7 @@ Context Dashboard is a local context dashboard for WorkBuddy / CodeBuddy on Wind
 
 | Entry | Address |
 | --- | --- |
-| Official site | https://yushichadao.github.io/bdy-context/ |
+| Official site | https://cub3d-editor.cn/bdy-context/ |
 | Repository | https://github.com/yushichadao/bdy-context |
 | Portable package download | https://github.com/yushichadao/bdy-context/releases/latest |
 | Security and privacy | https://github.com/yushichadao/bdy-context/security |

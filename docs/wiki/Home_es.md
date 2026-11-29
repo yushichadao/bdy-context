@@ -7,7 +7,7 @@ El Panel de Contexto es un panel de contexto local para WorkBuddy / CodeBuddy en
 
 | Entrada | Dirección |
 | --- | --- |
-| Sitio web | https://yushichadao.github.io/bdy-context/ |
+| Sitio web | https://cub3d-editor.cn/bdy-context/ |
 | Repositorio | https://github.com/yushichadao/bdy-context |
 | Descarga del paquete portable | https://github.com/yushichadao/bdy-context/releases/latest |
 | Seguridad y privacidad | https://github.com/yushichadao/bdy-context/security |

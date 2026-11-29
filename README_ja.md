@@ -6,7 +6,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/yushichadao/bdy-context?style=social)](https://github.com/yushichadao/bdy-context)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-[実際の操作デモを見る](https://yushichadao.github.io/bdy-context/#demo)
+[実際の操作デモを見る](https://cub3d-editor.cn/bdy-context/#demo)
 
 Windows デスクトップ上の WorkBuddy / CodeBuddy 向けローカル コンテキストダッシュボードです。これら 2 つのツールが本機で生成した JSONL セッションを読みやすいパネルに変換し、3 つの問いに答えます：Agent が現在何を保持しているか、その内容はどこから来たか、そしてどのように使われているか。
 

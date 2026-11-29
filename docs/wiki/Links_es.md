@@ -3,7 +3,7 @@
 
 ## Este proyecto
 
-- Sitio web: https://yushichadao.github.io/bdy-context/
+- Sitio web: https://cub3d-editor.cn/bdy-context/
 - Repositorio: https://github.com/yushichadao/bdy-context
 - Releases: https://github.com/yushichadao/bdy-context/releases/latest
 - Página de seguridad: https://github.com/yushichadao/bdy-context/security

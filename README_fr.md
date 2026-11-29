@@ -6,7 +6,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/yushichadao/bdy-context?style=social)](https://github.com/yushichadao/bdy-context)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-[Voir la démonstration réelle](https://yushichadao.github.io/bdy-context/#demo)
+[Voir la démonstration réelle](https://cub3d-editor.cn/bdy-context/#demo)
 
 Tableau de bord du contexte local pour WorkBuddy / CodeBuddy sur Windows. Il transforme les sessions JSONL générées par ces deux outils sur votre machine en un panneau lisible, répondant à trois questions : que transporte actuellement l'Agent, d'où vient ce contenu et comment est-il utilisé.
 

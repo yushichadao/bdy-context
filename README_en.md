@@ -6,7 +6,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/yushichadao/bdy-context?style=social)](https://github.com/yushichadao/bdy-context)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-[Watch the real operation demo](https://yushichadao.github.io/bdy-context/#demo)
+[Watch the real operation demo](https://cub3d-editor.cn/bdy-context/#demo)
 
 A local context dashboard for WorkBuddy / CodeBuddy on Windows. It turns the JSONL sessions these two tools generate on your machine into a readable panel, answering three questions: what the Agent is currently carrying, where that content came from, and how it is being used.
 

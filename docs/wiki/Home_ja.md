@@ -7,7 +7,7 @@
 
 | 入口 | アドレス |
 | --- | --- |
-| 公式サイト | https://yushichadao.github.io/bdy-context/ |
+| 公式サイト | https://cub3d-editor.cn/bdy-context/ |
 | リポジトリ | https://github.com/yushichadao/bdy-context |
 | ポータブル パッケージのダウンロード | https://github.com/yushichadao/bdy-context/releases/latest |
 | セキュリティとプライバシー | https://github.com/yushichadao/bdy-context/security |

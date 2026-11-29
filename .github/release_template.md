@@ -18,5 +18,5 @@
 
 ## 链接
 
-- 官网：https://yushichadao.github.io/bdy-context/
+- 官网：https://cub3d-editor.cn/bdy-context/
 - Wiki：https://github.com/yushichadao/bdy-context/wiki

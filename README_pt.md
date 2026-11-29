@@ -6,7 +6,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/yushichadao/bdy-context?style=social)](https://github.com/yushichadao/bdy-context)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-[Assista à demonstração de operação real](https://yushichadao.github.io/bdy-context/#demo)
+[Assista à demonstração de operação real](https://cub3d-editor.cn/bdy-context/#demo)
 
 Um painel de contexto local para WorkBuddy / CodeBuddy no Windows. Ele converte as sessões JSONL geradas localmente por ambas as ferramentas em um painel legível, respondendo a três perguntas: o que o Agent está carregando, de onde vem esse conteúdo e como ele está sendo usado.
 

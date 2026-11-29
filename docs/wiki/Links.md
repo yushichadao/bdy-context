@@ -3,7 +3,7 @@
 
 ## 本项目
 
-- 官网：https://yushichadao.github.io/bdy-context/
+- 官网：https://cub3d-editor.cn/bdy-context/
 - 仓库：https://github.com/yushichadao/bdy-context
 - Releases：https://github.com/yushichadao/bdy-context/releases/latest
 - 安全页：https://github.com/yushichadao/bdy-context/security

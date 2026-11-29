@@ -6,7 +6,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/yushichadao/bdy-context?style=social)](https://github.com/yushichadao/bdy-context)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-[Echte Bedienungsdemonstration ansehen](https://yushichadao.github.io/bdy-context/#demo)
+[Echte Bedienungsdemonstration ansehen](https://cub3d-editor.cn/bdy-context/#demo)
 
 Ein lokales Kontext-Dashboard für WorkBuddy / CodeBuddy auf Windows-Desktops. Es wandelt die von beiden Tools lokal erzeugten JSONL-Sitzungen in ein lesbares Panel um und beantwortet drei Fragen: Was trägt der Agent gerade mit sich, woher stammen diese Inhalte und wie werden sie verwendet.
 

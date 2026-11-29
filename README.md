@@ -6,7 +6,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/yushichadao/bdy-context?style=social)](https://github.com/yushichadao/bdy-context)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-[观看真实操作演示](https://yushichadao.github.io/bdy-context/#demo)
+[观看真实操作演示](https://cub3d-editor.cn/bdy-context/#demo)
 
 Windows 桌面上 WorkBuddy / CodeBuddy 的本地上下文看板。它把两端在本机生成的 JSONL 会话转成可读面板，回答三个问题：Agent 正在携带什么，这些内容从哪里来，它们如何被使用。
 

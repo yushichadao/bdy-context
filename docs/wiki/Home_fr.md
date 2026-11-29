@@ -7,7 +7,7 @@ Le Tableau de bord du contexte est un tableau de bord local pour WorkBuddy / Cod
 
 | Accès | Adresse |
 | --- | --- |
-| Site officiel | https://yushichadao.github.io/bdy-context/ |
+| Site officiel | https://cub3d-editor.cn/bdy-context/ |
 | Dépôt | https://github.com/yushichadao/bdy-context |
 | Téléchargement du paquet portable | https://github.com/yushichadao/bdy-context/releases/latest |
 | Sécurité et confidentialité | https://github.com/yushichadao/bdy-context/security |

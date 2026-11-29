@@ -7,7 +7,7 @@ O Painel de Contexto é um painel de contexto local para WorkBuddy / CodeBuddy n
 
 | Acesso | Endereço |
 | --- | --- |
-| Site oficial | https://yushichadao.github.io/bdy-context/ |
+| Site oficial | https://cub3d-editor.cn/bdy-context/ |
 | Repositório | https://github.com/yushichadao/bdy-context |
 | Download do pacote portátil | https://github.com/yushichadao/bdy-context/releases/latest |
 | Segurança e privacidade | https://github.com/yushichadao/bdy-context/security |

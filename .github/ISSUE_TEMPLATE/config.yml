@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/yushichadao/bdy-context/security/advisories/new
     about: 漏洞、越界数据访问或隐私风险请用私有报告，不要在公开 Issue 贴敏感信息。
   - name: 官网与文档
-    url: https://yushichadao.github.io/bdy-context/
+    url: https://cub3d-editor.cn/bdy-context/
     about: 先看官网、README 和 Wiki，再决定是否提交 Issue。

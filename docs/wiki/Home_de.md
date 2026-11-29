@@ -7,7 +7,7 @@ Das Kontext-Dashboard ist ein lokales Kontext-Dashboard für WorkBuddy / CodeBud
 
 | Einstieg | Adresse |
 | --- | --- |
-| Offizielle Website | https://yushichadao.github.io/bdy-context/ |
+| Offizielle Website | https://cub3d-editor.cn/bdy-context/ |
 | Repository | https://github.com/yushichadao/bdy-context |
 | Download des tragbaren Pakets | https://github.com/yushichadao/bdy-context/releases/latest |
 | Sicherheit und Datenschutz | https://github.com/yushichadao/bdy-context/security |

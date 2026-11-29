@@ -7,7 +7,7 @@
 
 | 入口 | 地址 |
 | --- | --- |
-| 官网 | https://yushichadao.github.io/bdy-context/ |
+| 官网 | https://cub3d-editor.cn/bdy-context/ |
 | 仓库 | https://github.com/yushichadao/bdy-context |
 | 绿色包下载 | https://github.com/yushichadao/bdy-context/releases/latest |
 | 安全与隐私 | https://github.com/yushichadao/bdy-context/security |

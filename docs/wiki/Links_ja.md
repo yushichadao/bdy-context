@@ -3,7 +3,7 @@
 
 ## 本プロジェクト
 
-- 公式サイト：https://yushichadao.github.io/bdy-context/
+- 公式サイト：https://cub3d-editor.cn/bdy-context/
 - リポジトリ：https://github.com/yushichadao/bdy-context
 - Releases：https://github.com/yushichadao/bdy-context/releases/latest
 - セキュリティ ページ：https://github.com/yushichadao/bdy-context/security

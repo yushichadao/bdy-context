@@ -3,7 +3,7 @@
 
 ## Этот проект
 
-- Официальный сайт: https://yushichadao.github.io/bdy-context/
+- Официальный сайт: https://cub3d-editor.cn/bdy-context/
 - Репозиторий: https://github.com/yushichadao/bdy-context
 - Releases: https://github.com/yushichadao/bdy-context/releases/latest
 - Страница безопасности: https://github.com/yushichadao/bdy-context/security

@@ -6,7 +6,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/yushichadao/bdy-context?style=social)](https://github.com/yushichadao/bdy-context)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-[Посмотреть демонстрацию реальной работы](https://yushichadao.github.io/bdy-context/#demo)
+[Посмотреть демонстрацию реальной работы](https://cub3d-editor.cn/bdy-context/#demo)
 
 Локальная панель контекста для WorkBuddy / CodeBuddy на рабочем столе Windows. Она превращает созданные этими двумя инструментами на локальном компьютере JSONL-сессии в удобочитаемую панель, отвечая на три вопроса: что в данный момент несёт с собой Agent, откуда взялось это содержимое и как оно используется.
 
