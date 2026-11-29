@@ -1,4 +1,5 @@
 # 开发手记
+[简体中文](https://github.com/yushichadao/bdy-context/blob/main/README.md) · [English](https://github.com/yushichadao/bdy-context/blob/main/README_en.md) · [日本語](https://github.com/yushichadao/bdy-context/blob/main/README_ja.md) · [Español](https://github.com/yushichadao/bdy-context/blob/main/README_es.md) · [Français](https://github.com/yushichadao/bdy-context/blob/main/README_fr.md) · [Deutsch](https://github.com/yushichadao/bdy-context/blob/main/README_de.md) · [Русский](https://github.com/yushichadao/bdy-context/blob/main/README_ru.md) · [Português](https://github.com/yushichadao/bdy-context/blob/main/README_pt.md)
 
 这里记录这个项目为什么做、怎么做成，以及一路上真正花时间的地方。按日期的逐条改动见 [更新记录](./TIMELINE.md)，能力边界见 [EDGE-CASES](./EDGE-CASES.md)，与上游的界面差异见 [DIFFERENCES](./DIFFERENCES.md)。
 

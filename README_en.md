@@ -58,7 +58,9 @@ Files and directories in a session can be opened with local programs: directorie
 | [PUBLISHING_en.md](./docs/PUBLISHING_en.md) | Release checks and version information |
 | [SECURITY_en.md](./SECURITY_en.md) / [COMPLIANCE_en.md](./COMPLIANCE_en.md) / [CONTRIBUTING_en.md](./CONTRIBUTING_en.md) | Security and privacy, compliance notes and contribution guide |
 | [NOTICE_en.md](./NOTICE_en.md) | Upstream attribution, adaptation notes and third-party licenses |
+| [TIMELINE_en.md](./docs/TIMELINE_en.md) | Update log: important milestones from newest to oldest |
+| [DEVELOPMENT_en.md](./docs/DEVELOPMENT_en.md) | Development notes: reasons for the port, technical approach and difficulties encountered |
 
-The project codename is bdy-context and its product name is Context Dashboard (the interface shows the appropriate translation in each language). The interface comes from the open-source dsh-context project, copyright bowenliang123; this adaptation is maintained by yushichadao and is also licensed under Apache-2.0. Attribution and third-party components are listed in [NOTICE_en.md](./NOTICE_en.md).
+The project codename is bdy-context and its product name is Context Dashboard (the interface shows the appropriate translation in each language). The interface comes from the open-source dsh-context project, copyright bowenliang123; this adaptation is maintained by yushichadao and is also licensed under Apache-2.0. The license text is governed by the English original [LICENSE](./LICENSE), with a Chinese translation in [LICENSE_zh.md](./LICENSE_zh.md); in case of any discrepancy, the English version prevails. Attribution and third-party components are listed in [NOTICE_en.md](./NOTICE_en.md).
 
 Issues and pull requests are welcome: https://github.com/yushichadao/bdy-context

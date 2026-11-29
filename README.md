@@ -61,6 +61,6 @@ Windows 桌面上 WorkBuddy / CodeBuddy 的本地上下文看板。它把两端�
 | [TIMELINE.md](./docs/TIMELINE.md) | 更新记录：从新到旧的重要节点 |
 | [DEVELOPMENT.md](./docs/DEVELOPMENT.md) | 开发手记：移植理由、技术路线与遇到的困难 |
 
-项目代号是 bdy-context，对外名称是“上下文看板”。界面源自 dsh-context 开源项目，版权归 bowenliang123；本适配版由 yushichadao 维护，同样采用 Apache-2.0 许可，署名与第三方组件见 [NOTICE.md](./NOTICE.md)。
+项目代号是 bdy-context，对外名称是“上下文看板”。界面源自 dsh-context 开源项目，版权归 bowenliang123；本适配版由 yushichadao 维护，同样采用 Apache-2.0 许可。许可文本以英文原文 [LICENSE](./LICENSE) 为准，中文译文见 [LICENSE_zh.md](./LICENSE_zh.md)，如有歧义以英文为准；署名与第三方组件见 [NOTICE.md](./NOTICE.md)。
 
 欢迎提交 issue 和 pull request：https://github.com/yushichadao/bdy-context

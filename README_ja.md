@@ -58,7 +58,9 @@ Windows デスクトップ上の WorkBuddy / CodeBuddy 向けローカル コン
 | [PUBLISHING_ja.md](./docs/PUBLISHING_ja.md) | リリース前チェックとバージョン情報 |
 | [SECURITY_ja.md](./SECURITY_ja.md) / [COMPLIANCE_ja.md](./COMPLIANCE_ja.md) / [CONTRIBUTING_ja.md](./CONTRIBUTING_ja.md) | セキュリティとプライバシー、コンプライアンス、コントリビューション方法 |
 | [NOTICE_ja.md](./NOTICE_ja.md) | アップストリーム署名、適応の説明、サードパーティ コンポーネントのライセンス |
+| [TIMELINE_ja.md](./docs/TIMELINE_ja.md) | 更新履歴：新しい順に並べた重要な節目 |
+| [DEVELOPMENT_ja.md](./docs/DEVELOPMENT_ja.md) | 開発ノート：移植の理由、技術的アプローチ、直面した困難 |
 
-プロジェクトのコードネームは bdy-context で、対外名称は「コンテキストダッシュボード」です。インターフェースは dsh-context オープンソース プロジェクトに由来し、著作権は bowenliang123 にあります。本適応版は yushichadao が保守し、同じく Apache-2.0 ライセンスを採用しています。署名とサードパーティ コンポーネントは [NOTICE_ja.md](./NOTICE_ja.md) を参照してください。
+プロジェクトのコードネームは bdy-context で、対外名称は「コンテキストダッシュボード」です。インターフェースは dsh-context オープンソース プロジェクトに由来し、著作権は bowenliang123 にあります。本適応版は yushichadao が保守し、同じく Apache-2.0 ライセンスを採用しています。ライセンス条文は英文原文の [LICENSE](./LICENSE) を基準とし、中国語訳は [LICENSE_zh.md](./LICENSE_zh.md) を参照してください。両者に食い違いがある場合は英文原文を優先します。署名とサードパーティ コンポーネントは [NOTICE_ja.md](./NOTICE_ja.md) を参照してください。
 
 issue と pull request をお送りください：https://github.com/yushichadao/bdy-context

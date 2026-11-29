@@ -1,0 +1,164 @@
+# Registro de actualizaciones
+[简体中文](https://github.com/yushichadao/bdy-context/blob/main/README.md) · [English](https://github.com/yushichadao/bdy-context/blob/main/README_en.md) · [日本語](https://github.com/yushichadao/bdy-context/blob/main/README_ja.md) · [Español](https://github.com/yushichadao/bdy-context/blob/main/README_es.md) · [Français](https://github.com/yushichadao/bdy-context/blob/main/README_fr.md) · [Deutsch](https://github.com/yushichadao/bdy-context/blob/main/README_de.md) · [Русский](https://github.com/yushichadao/bdy-context/blob/main/README_ru.md) · [Português](https://github.com/yushichadao/bdy-context/blob/main/README_pt.md)
+
+Ordenado por fecha, del más reciente al más antiguo. Cada fecha tiene una tabla, con la celda de tipo combinada, seguida de una fila por acción. Los tipos se agrupan en seis categorías: Nuevo (incluye nuevas capacidades y entregables), Eliminado, Optimizado (incluye mejoras, refactorizaciones y localización), Corregido, Seguridad (incluye límites de cumplimiento) y Documentación. No se incluyen migraciones de repositorio, cambios de nombre, forks, copias de seguridad ni reconstrucciones de la configuración del repositorio; tampoco se incluyen reempaquetados repetidos, ajustes menores de la interfaz, cambios de entorno ni scripts temporales. Para las capacidades actuales, consulta [README](../README_es.md); para las diferencias de diseño con upstream, consulta [DIFFERENCES](./DIFFERENCES_es.md); para los límites y las limitaciones conocidas, consulta [EDGE-CASES](./EDGE-CASES_es.md).
+
+## 2026-11-29
+
+<table>
+<tr><th>Tipo</th><th>Acción</th><th>Resultado</th></tr>
+<tr><td rowspan="3">Nuevo</td><td>Crear la página de inicio de la Wiki e inicializar <code>.wiki.git</code>, y enviar 8 páginas</td><td>Home, Quick Start, Features, Credits and Tokens, FAQ, Security and Privacy, Development y Links están completas</td></tr>
+<tr><td>Añadir el flujo de trabajo de CodeQL y la configuración de análisis</td><td>Code scanning pasó de Needs setup a configurado, y se ejecuta con push, PR y cada lunes</td></tr>
+<tr><td>Rehacer el vídeo de demostración a 1920×1080, con recorrido automático de 11 capítulos, subtítulos en chino y codificación VP9</td><td>552 fotogramas y 46 segundos, cubre por completo la visión general, Token, el contexto actual, la línea de tiempo, el explorador, los eventos, archivos y comandos, la flota, los insights, la configuración y el regreso a la visión general</td></tr>
+<tr><td rowspan="2">Optimizado</td><td>Unificar los enlaces de demostración para apuntar al sitio web <code>#demo</code>, sin codificar el número de versión en el texto</td><td>Entrada coherente; la versión se actualiza con cada lanzamiento</td></tr>
+<tr><td>Completar 11 documentos × 8 idiomas, 88 en total; el archivo principal en chino no lleva sufijo y los idiomas extranjeros añaden el sufijo de idioma</td><td>Todos los documentos permiten cambiar de idioma; no se traducen el código, las rutas, los comandos ni los nombres en clave</td></tr>
+<tr><td>Corregido</td><td>Archivar 12 alertas de CodeQL según el contexto: 10 proceden de la biblioteca estándar integrada y 2 del código del proyecto (verificación de caché SHA-1 y decodificación de rutas de medios locales con <code>JSON.parse</code>)</td><td>Alertas abiertas reducidas a cero; los motivos se escriben en SECURITY.md y el código fuente no se modifica para conservar la equivalencia con upstream</td></tr>
+<tr><td>Seguridad</td><td>Excluir <code>bin/runtime/python/</code>, <code>upstream/</code>, <code>dist/</code> y <code>node_modules/</code> del ámbito del análisis</td><td>El CPython integrado y la instantánea de upstream ya no generan falsos positivos</td></tr>
+<tr><td>Documentación</td><td>Añadir este registro de actualizaciones e incluirlo en la navegación de README</td><td>Los visitantes de GitHub pueden acceder desde la página de inicio</td></tr>
+</table>
+
+## 2026-11-28
+
+<table>
+<tr><th>Tipo</th><th>Acción</th><th>Resultado</th></tr>
+<tr><td rowspan="2">Nuevo</td><td>Añadir la cadena de aviso de actualización: el servidor comprueba releases/latest, caché de 1 hora y, si falla, indica la ruta de actualización manual</td><td>La tarjeta de información del plugin muestra el estado de actualización; la insignia y el enlace coinciden y ya no se muestra una versión falsa</td></tr>
+<tr><td>Añadir el reconocimiento de sesiones archivadas: lectura de solo lectura de las sesiones archivadas, con recuento de todas las archivadas</td><td>Las 6 sesiones archivadas se enumeran por completo en «Mostrar solo archivadas» y la ventana de tiempo predeterminada ya no las omite</td></tr>
+<tr><td>Eliminado</td><td>Eliminar los párrafos duplicados de los diez documentos, unificando el contenido repetido en una única fuente</td><td>Se reduce el número total de líneas de los documentos y todos los enlaces se pueden resolver</td></tr>
+<tr><td rowspan="5">Optimizado</td><td>Adaptar solo 7 archivos de zoom de la línea de tiempo desde upstream 0.88.0, fusionando únicamente dos líneas de texto</td><td>Se obtiene la capacidad de zoom sin romper las modificaciones locales de créditos y texto</td></tr>
+<tr><td>Unificar el criterio de versión: <code>package.json</code> como única fuente, de la que derivan las macros de compilación y la alternativa del servidor</td><td>Los documentos usan insignias dinámicas y ya no copian el número de versión a mano</td></tr>
+<tr><td>Ampliar el presupuesto de escaneo de saldo para que el parámetro de tiempo de espera surta efecto y ordenar los tokens por prioridad de cuenta</td><td>La ruta de fallo entre máquinas ya no es un simple tiempo de espera agotado</td></tr>
+<tr><td>Cambiar la identidad de la instantánea del id de máquina a la clave de cuenta, reutilizándola solo para la misma cuenta</td><td>La misma cuenta funciona en máquinas distintas y cuentas distintas no se mezclan en la misma máquina</td></tr>
+<tr><td>Establecer el nombre del producto como «Panel de Contexto» y dejar el nombre en clave <code>bdy-context</code> sin traducir en los ocho idiomas</td><td>La interfaz muestra la traducción correspondiente según el idioma y la tarjeta de información del plugin muestra «Panel de Contexto (bdy-context v…) »</td></tr>
+<tr><td rowspan="4">Corregido</td><td>Corregir el error 401 al obtener el saldo entre máquinas: el <code>X-User-Id</code> del cliente real procede de <code>/console/accounts</code>, concretamente de <code>account.uid</code>, no del <code>sub</code> del JWT</td><td>Resolver primero el uid de la cuenta y después solicitar; solo se recurre al JWT si falla; la misma cuenta funciona entre máquinas</td></tr>
+<tr><td>Corregir el problema por el que un fallo de actualización ponía el saldo a cero: una instantánea no válida ya no sobrescribe los datos válidos y se conserva <code>failureReason</code></td><td>Si falla la obtención de datos, se sigue mostrando la última instantánea correcta del equipo, indicando que no es en tiempo real</td></tr>
+<tr><td>Corregir el texto que describía todo fallo de obtención de datos como «sesión no iniciada»</td><td>Cambiado a «Saldo de la cuenta no disponible temporalmente», con el motivo real procedente de <code>failureReason</code></td></tr>
+<tr><td>Corregir el criterio del pie de página de Token: «estimado» es una heurística local y «real» es el uso ya guardado de las sesiones locales</td><td>Reescritura unificada en los ocho idiomas, con una aserción en tiempo de compilación</td></tr>
+<tr><td>Seguridad</td><td>Actualizar Vite y esbuild para corregir 11 avisos de dependencias y reconstruir el paquete portable</td><td>Avisos de dependencias abiertos reducidos a cero</td></tr>
+<tr><td>Documentación</td><td>Reescribir y desduplicar los diez documentos, unificando la estructura</td><td>Todos los enlaces se pueden resolver</td></tr>
+</table>
+
+## 2026-11-27
+
+<table>
+<tr><th>Tipo</th><th>Acción</th><th>Resultado</th></tr>
+<tr><td rowspan="3">Nuevo</td><td>Añadir el comando de solo lectura <code>status</code>, que sale con error ante parámetros desconocidos</td><td>Permite ver el estado del servicio, el puerto, el pid, el mantenimiento activo y la instantánea sin iniciar la recopilación</td></tr>
+<tr><td>Añadir estadísticas de coincidencias y una lista obligatoria para las transformaciones en tiempo de compilación</td><td>Si alguna reescritura no coincide, se detiene la compilación</td></tr>
+<tr><td>Añadir la autorreparación mediante huella de versión para el guard</td><td>Tras una actualización del código, el proceso guardián reconstruye el servicio por sí mismo, sin necesidad de reiniciarlo manualmente en la sesión</td></tr>
+<tr><td>Eliminado</td><td>Eliminar la dependencia de la barra lateral derecha del host original</td><td>Los archivos y directorios los abren ahora programas del sistema y el texto se cambia a «Abrir en el sistema», sin dejar botones inactivos</td></tr>
+<tr><td rowspan="5">Optimizado</td><td>Hacer que el directorio de sesiones siga la configuración del propio producto y los registros de la base de sesiones, recordando las ubicaciones anteriores antes del cambio de configuración</td><td>Ya no se depende de adivinar el directorio de escaneo</td></tr>
+<tr><td>Cambiar el mantenimiento activo a un guardián residente y una entrada de inicio propios del proyecto</td><td>Al eliminar la skill, se limpia automáticamente el iniciador</td></tr>
+<tr><td>Unificar la geometría del área de visualización de listas y del paginador</td><td>50 elementos por página, paginador fijo en la parte inferior de la tarjeta y desplazamiento interno en un área amplia</td></tr>
+<tr><td>Ordenar la lista por tiempo descendente, mostrar la hora real al pasar el cursor y usar el criterio de duración activa para el tiempo relativo</td><td>Los periodos largos de inactividad ya no se cuentan como tiempo de ejecución</td></tr>
+<tr><td>Aplicar el formato regional BCP47 a las marcas de tiempo según el idioma de la interfaz</td><td>El chino, el inglés, el japonés, el alemán, etc. siguen sus convenciones locales; el cronómetro relativo no se ve afectado</td></tr>
+<tr><td rowspan="6">Corregido</td><td>Corregir que la capa desplegable de la página de configuración quedara tapada por los botones de la fila siguiente</td><td>Elevar el contexto de apilamiento del elemento ancestral, no solo la capa desplegable</td></tr>
+<tr><td>Corregir que los comandos en segundo plano fueran siempre 0</td><td>Analizar <code>run_in_background</code> y propagarlo por las capas de recopilación y proyección; ya se pueden mostrar 283 comandos en segundo plano reales</td></tr>
+<tr><td>Corregir que al hacer clic en un archivo no sucediera nada</td><td>Las respuestas que no son JSON ya no se descartan silenciosamente y muestran un aviso claro</td></tr>
+<tr><td>Corregir que no se pudiera abrir la ventana de la carpeta</td><td>Quitar <code>windowsHide</code> de explorer para que el Explorador de archivos muestre la carpeta correctamente</td></tr>
+<tr><td>Corregir que no se pudieran abrir rutas que contienen <code>&amp;</code>, <code>%</code> o <code>+</code></td><td>Los parámetros de consulta se decodifican una sola vez y ya no se truncan los nombres de archivo</td></tr>
+<tr><td>Corregir que no se pudieran abrir archivos con extensiones sin asociar, como <code>.md</code></td><td>Detección por contenido: el texto plano se abre con el Bloc de notas y los directorios y binarios con programas del sistema</td></tr>
+<tr><td>Documentación</td><td>Reescribir los diez documentos de lanzamiento según el código actual y unificar la explicación del acceso de IA en un único comando fijo</td><td>Evitar que la IA escriba mal el comando o malinterprete el mecanismo de mantenimiento activo</td></tr>
+</table>
+
+## 2026-11-26
+
+<table>
+<tr><th>Tipo</th><th>Acción</th><th>Resultado</th></tr>
+<tr><td rowspan="5">Nuevo</td><td>Incluir Node 22 y Python 3.14 reducido en el paquete portable, con biblioteca estándar, DLL de dependencias y archivos de licencia</td><td>La máquina de destino no necesita instalar un entorno de ejecución adicional</td></tr>
+<tr><td>Dividir la actualización en una capa autoritativa en tiempo real, una capa de análisis histórico y una capa de línea base de saldo</td><td>La actualización automática es rápida y precisa; la manual se encarga de la calibración</td></tr>
+<tr><td>Añadir análisis incremental a nivel de bytes: caché por huella de archivo y desplazamiento de bytes, procesando solo las líneas completas nuevas</td><td>Lectura y escritura cero para sesiones sin cambios; el tiempo de actualización ya no crece linealmente con la sesión</td></tr>
+<tr><td>Añadir la verificación de identidad para créditos: clave de cuenta y últimos dígitos, fusionando la visualización solo cuando la cuenta coincide</td><td>Varias cuentas en una máquina o una cuenta en varias máquinas no mezclan saldos</td></tr>
+<tr><td>Añadir <code>docs/EDGE-CASES.md</code> para recopilar siete tipos de casos límite y diez equivalencias conocidas que faltan</td><td>Los límites tienen un único documento de referencia</td></tr>
+<tr><td>Eliminado</td><td>Eliminar del paquete público los datos reales locales, los restos de desarrollo y los metadatos de rutas absolutas</td><td>La copia pública no contiene sesiones personales ni rutas locales</td></tr>
+<tr><td rowspan="3">Optimizado</td><td>Limpiar artefactos de compilación antiguos, conservando solo el cierre alcanzable desde el punto de entrada</td><td>El directorio de recursos pasa de 275 archivos a 31</td></tr>
+<tr><td>Sustituir el presupuesto total en máquinas lentas por dos presupuestos independientes: escaneo y solicitudes</td><td>Ya no se sale silenciosamente por agotar el presupuesto de solicitudes durante el escaneo</td></tr>
+<tr><td>Cambiar el mantenimiento activo a un guardián residente en Node, junto con una entrada de inicio de sesión</td><td>El servicio se reinicia automáticamente tras un error y se desinstala solo al eliminar la skill</td></tr>
+<tr><td rowspan="4">Corregido</td><td>Corregir que al desplazarse hacia arriba se volviera siempre al fondo</td><td>Desactivar el anclaje de desplazamiento del navegador y limitar la compensación de la lista al momento de actualizar datos</td></tr>
+<tr><td>Corregir que un 401 se informara erróneamente como «tiempo de espera de la interfaz agotado»</td><td>El motivo del fallo se devuelve de forma estructurada entre procesos, con el código de estado y declaraciones no sensibles</td></tr>
+<tr><td>Corregir la causa real del 401: la pasarela identifica al cliente de escritorio por el User-Agent</td><td>Ya no se preseleccionan credenciales por aud/app_type; con la cabecera correcta se obtiene el saldo real</td></tr>
+<tr><td>Corregir que, tras un acierto de caché, desaparecieran los últimos dígitos de la cuenta y el estado se informara como incoherente</td><td>La rama de instantánea ahora transmite también los últimos dígitos</td></tr>
+<tr><td rowspan="2">Seguridad</td><td>Añadir un interruptor para la lectura automática de credenciales y documentar los límites de datos en COMPLIANCE.md</td><td>Permite desactivar con un clic la lectura automática de la memoria del proceso y de las cookies del navegador</td></tr>
+<tr><td>Limpiar las rutas locales, las sesiones personales y los metadatos de ubicación absoluta de la copia pública</td><td>La entrega no incluye información de la máquina del desarrollador</td></tr>
+</table>
+
+## 2026-11-25
+
+<table>
+<tr><th>Tipo</th><th>Acción</th><th>Resultado</th></tr>
+<tr><td rowspan="6">Nuevo</td><td>Añadir un paginador unificado en comandos, eventos y archivos, con 50 elementos por página</td><td>Las listas largas se pueden paginar y las páginas cortas no generan espacios vacíos</td></tr>
+<tr><td>Añadir recopilación incremental en segundo plano y reanudación desde el último punto</td><td>Al abrir el panel, primero se escucha el puerto y después se recopila en segundo plano; la página ya no espera tanto tiempo</td></tr>
+<tr><td>Añadir lectura de avatares y archivos adjuntos multimedia: miniaturas de imágenes, tarjetas de vídeo adjunto y ruta de medios local</td><td>El contenido generado en las sesiones se puede previsualizar directamente</td></tr>
+<tr><td>Añadir filtro de producto: ambos, solo WorkBuddy o solo CodeBuddy</td><td>El producto se determina por la ubicación real de almacenamiento de la sesión, no por el directorio de trabajo</td></tr>
+<tr><td>Mostrar el progreso de recopilación arriba y recuperar el botón de actualización cuando esté inactivo</td><td>El usuario puede distinguir si se está actualizando o ya está sincronizado</td></tr>
+<tr><td>Añadir resaltado de sintaxis para comandos y corregir los valores devueltos y los nombres de modelos</td><td>Al expandir un comando se ven la salida real, el código de salida y la duración, en lugar de unknown</td></tr>
+<tr><td rowspan="2">Optimizado</td><td>Generar una página de carga local para eliminar el parpadeo en blanco de la primera pantalla</td><td>Muestra el progreso durante la carga y se retira automáticamente una vez montado</td></tr>
+<tr><td>Dividir los datos de sesión en capas: los detalles se cargan bajo demanda y un índice ligero sondea la primera pantalla</td><td>El tamaño de la primera pantalla disminuye notablemente; si faltan detalles, se reintenta o se usa la fuente de verdad como respaldo</td></tr>
+<tr><td rowspan="4">Corregido</td><td>Corregir que el primer fotograma activara el límite global de errores por falta de campos en la proyección, convirtiendo toda la página en una tarjeta de «Reintentar»</td><td>Completar los valores nulos seguros antes de la inyección, sin modificar upstream ni la estructura del índice</td></tr>
+<tr><td>Corregir el aviso «No se encontró el contenido completo en los registros» al expandir definiciones de herramientas</td><td>La cabecera de la herramienta y el texto del sistema usan seq distintos y ya no se sobrescriben</td></tr>
+<tr><td>Corregir que el desplegable de sesiones mostrara «Sin hora»</td><td>Eliminar el centinela de marca de tiempo fuera de rango y rechazar fechas Date no válidas en el frontend</td></tr>
+<tr><td>Corregir el bloqueo de la recopilación que detenía la actualización del panel de forma permanente</td><td>Añadir tiempo de espera a las solicitudes de red, progreso por fase y un watchdog a la recopilación</td></tr>
+</table>
+
+## 2026-11-24
+
+<table>
+<tr><th>Tipo</th><th>Acción</th><th>Resultado</th></tr>
+<tr><td rowspan="3">Nuevo</td><td>Añadir el índice de dos niveles <code>base-index.json</code> y la capa ligera <code>/live</code></td><td>La primera pantalla lee datos básicos y profundiza después; el repositorio de código no incluye datos locales</td></tr>
+<tr><td>Incorporar metadatos de sesiones en la nube (las versiones posteriores ya no los escriben por defecto)</td><td>Cuando hay registros en la nube, ya no se muestran como vacíos</td></tr>
+<tr><td>Corregir la segmentación real y el criterio estadístico de la barra de tiempo</td><td>El eje horizontal y las indicaciones usan la misma línea de tiempo acumulada</td></tr>
+<tr><td>Eliminado</td><td>Dejar de modificar el saldo de la cuenta con incrementos locales</td><td>El saldo proviene solo de la instantánea de la interfaz, evitando distorsiones por estimación</td></tr>
+<tr><td rowspan="4">Optimizado</td><td>Seguir el upstream hasta la rama principal actual y verificar uno por uno los anclajes en tiempo de compilación</td><td>Los 42 anclajes siguen vigentes y las modificaciones del producto no se han interrumpido</td></tr>
+<tr><td>Unificar la disposición en pantallas anchas y estrechas: filas horizontales en pantallas estrechas, ventana de desplazamiento fija y espaciado uniforme entre tarjetas</td><td>Ya no hay desbordamiento horizontal ni grandes espacios vacíos dentro de las tarjetas</td></tr>
+<tr><td>Trasladar una por una las correcciones puramente estéticas de upstream, sin tocar las refactorizaciones de lógica</td><td>Mantiene la cercanía visual con upstream sin romper las modificaciones existentes</td></tr>
+<tr><td>Dividir una actualización en tres tipos de datos con costes distintos y cambiar el análisis histórico a incremental a nivel de bytes</td><td>Las funciones de la actualización automática y la manual ya no se solapan</td></tr>
+<tr><td rowspan="2">Corregido</td><td>Corregir que el árbol contara el contexto acumulado como un único nodo y lo sumara repetidamente</td><td>Un nodo por solicitud; las estadísticas coinciden con la interfaz</td></tr>
+<tr><td>Corregir que la tarjeta de duración mostrara un porcentaje demasiado alto de «Otros gastos»</td><td>Se mide el tiempo con el emparejamiento real de herramientas y la proporción baja</td></tr>
+</table>
+
+## 2026-11-23
+
+<table>
+<tr><th>Tipo</th><th>Acción</th><th>Resultado</th></tr>
+<tr><td rowspan="2">Nuevo</td><td>Definir el formato del paquete portable: Node integrado, datos ficticios vacíos y tres puntos de entrada por lotes</td><td>Funciona al descomprimirlo, sin que el usuario instale un entorno</td></tr>
+<tr><td>Completar los metadatos de publicación de la skill, el icono y la descripción de la versión</td><td>Se puede instalar como skill de WorkBuddy / CodeBuddy</td></tr>
+<tr><td rowspan="2">Eliminado</td><td>Eliminar la configuración de zona horaria añadida por la capa de adaptación</td><td>La versión original no tiene esa función; ahora se usa siempre la zona horaria local</td></tr>
+<tr><td>Detener la investigación de plugins y eliminar los directorios y listas de candidatos relacionados</td><td>En adelante solo se pulirá este panel</td></tr>
+<tr><td rowspan="2">Optimizado</td><td>Personalizar la barra de desplazamiento del tema</td><td>Con el tema oscuro ya no aparece una barra de desplazamiento del sistema gruesa y brillante</td></tr>
+<tr><td>Completar el diccionario de la capa de adaptación en ocho idiomas</td><td>Las opciones de configuración, las etiquetas, las fases de recopilación y las atribuciones siguen el cambio de idioma</td></tr>
+<tr><td rowspan="3">Corregido</td><td>Corregir el bloqueo de toda la página por valores de zona horaria no válidos, el cambio de zona horaria ineficaz y el recuento erróneo de sesiones vacías</td><td>Lista blanca, actualización por difusión y omisión de archivos con cero eventos</td></tr>
+<tr><td>Corregir que los mensajes de los subagentes mostraran siempre un texto predefinido</td><td>Analizar los mensajes reales según la semántica original; 42 de 64 subsesiones muestran el texto completo</td></tr>
+<tr><td>Corregir que los tres interruptores de entrada se guardaran pero no surtieran efecto</td><td>Sincronizar la visibilidad en la capa del host; al ocultarlos, se vuelve automáticamente a una página visible</td></tr>
+<tr><td rowspan="3">Seguridad</td><td>Añadir un interruptor para la lectura automática de credenciales</td><td>Al desactivarlo, no se accede automáticamente a credenciales</td></tr>
+<tr><td>Añadir COMPLIANCE.md para definir las líneas rojas funcionales, los límites de datos, las rutas de credenciales y la lista de veto absoluto</td><td>Cualquier modificación posterior debe pasar primero el filtro de cumplimiento</td></tr>
+<tr><td>Eliminar de la tarjeta de información del plugin palabras extremas como «mejor» y «⭐», conservando la atribución a upstream y el icono original</td><td>Como es una skill de WorkBuddy / CodeBuddy, ya no muestra el eslogan promocional de DSH</td></tr>
+</table>
+
+## 2026-11-22
+
+<table>
+<tr><th>Tipo</th><th>Acción</th><th>Resultado</th></tr>
+<tr><td rowspan="5">Nuevo</td><td>Conectar la interfaz real de créditos para obtener el saldo de la cuenta actual desde la sesión iniciada en el escritorio local</td><td>El saldo proviene de la interfaz oficial de solo lectura, ya no es una instantánea predefinida</td></tr>
+<tr><td>Reconstruir el explorador de contexto según el contrato de upstream</td><td>El prompt del sistema y las definiciones de herramientas muestran el texto real y se pueden expandir para verificarlo</td></tr>
+<tr><td>Refacer la página de configuración siguiendo la estructura original</td><td>Se usa la tarjeta de información del plugin de upstream y el contenido de depuración se saca de la primera pantalla</td></tr>
+<tr><td>Unificar la cadena de credenciales y una degradación transparente</td><td>Si no hay credenciales disponibles, se muestra el saldo como no disponible y el consumo acumulado local</td></tr>
+<tr><td>Añadir paginación unificada y un menú de sesiones para comandos, eventos y archivos</td><td>Todas las listas largas tienen controles de paginación</td></tr>
+<tr><td>Eliminado</td><td>Eliminar la instantánea de saldo predefinida y las opciones de configuración de depuración</td><td>Si falla la obtención de datos, se degrada con transparencia y no se falsifica el saldo</td></tr>
+<tr><td>Optimizado</td><td>Cambiar globalmente la semántica de coste por la de créditos</td><td>La interfaz, las estadísticas y los eventos se expresan en créditos y ya no muestran precios en moneda legal</td></tr>
+<tr><td rowspan="3">Corregido</td><td>Corregir el árbol con «más de mil elementos restantes», el porcentaje excesivo de «Otros gastos» en la tarjeta de duración y los signos de porcentaje duplicados tras un acierto de caché</td><td>Las estadísticas coinciden con el criterio de upstream</td></tr>
+<tr><td>Corregir que el cambio de rango de fechas no surtiera efecto</td><td>Las cadenas predefinidas y las fechas personalizadas se procesan según la semántica de ventana de upstream</td></tr>
+<tr><td>Corregir la deriva automática del desplegable de sesiones</td><td>El estado de selección pasa del índice de array al id de sesión</td></tr>
+</table>
+
+## 2026-11-21
+
+<table>
+<tr><th>Tipo</th><th>Acción</th><th>Resultado</th></tr>
+<tr><td rowspan="3">Nuevo</td><td>Añadir un comando Node sin dependencias y una entrada de skill</td><td>Permite leer en el equipo los registros de sesión de ambos hosts</td></tr>
+<tr><td>Conservar el texto original de la licencia de upstream y añadir una nota de atribución</td><td>Se cumplen las obligaciones de Apache-2.0 y la declaración de adaptación</td></tr>
+<tr><td>Añadir apertura y detención con un clic, además de una comprobación de estado</td><td>El panel se puede abrir directamente en el navegador local</td></tr>
+<tr><td>Eliminado</td><td>Descartar el enfoque de panel de un solo archivo dibujado a mano</td><td>Se conservan los archivos de la interfaz de upstream sin cambios y los datos se adaptan en la capa del host</td></tr>
+<tr><td rowspan="2">Optimizado</td><td>Restaurar las animaciones y la barra de desplazamiento a los valores predeterminados de upstream</td><td>El comportamiento de interacción coincide con la versión original</td></tr>
+<tr><td>Convertir el plugin de dsh-context en un panel de contexto local para WorkBuddy / CodeBuddy</td><td>Se conserva la estructura de la interfaz de upstream y se sustituyen el host, la fuente de datos, la semántica de coste y las interacciones del sistema</td></tr>
+<tr><td rowspan="3">Corregido</td><td>Corregir títulos de sesión anómalos, la fusión de todos los subagentes, la pérdida de rutas con barras invertidas y el truncamiento del número de solicitudes</td><td>El rango predeterminado se amplía a 365 días y 600 sesiones; los títulos y las rutas funcionan correctamente</td></tr>
+<tr><td>Corregir que el cambio de modelo mostrara solo signos de interrogación, el panel de eventos estuviera vacío y las tarjetas de estadísticas mostraran ceros</td><td>Recuperar de los registros originales la inyección, los cambios, la duración y las estadísticas de herramientas</td></tr>
+<tr><td>Corregir los detalles de pasos en blanco y la imposibilidad de volver al modo del gráfico de tendencias</td><td>Corregir el contrato seq y el interruptor predeterminado de la visión general</td></tr>
+</table>

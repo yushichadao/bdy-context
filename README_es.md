@@ -58,7 +58,9 @@ Los archivos y directorios de una sesión se pueden abrir con programas locales:
 | [PUBLISHING_es.md](./docs/PUBLISHING_es.md) | Comprobaciones antes de publicar e información de versión |
 | [SECURITY_es.md](./SECURITY_es.md) / [COMPLIANCE_es.md](./COMPLIANCE_es.md) / [CONTRIBUTING_es.md](./CONTRIBUTING_es.md) | Seguridad y privacidad, notas de cumplimiento y guía de contribución |
 | [NOTICE_es.md](./NOTICE_es.md) | Atribución a upstream, notas de adaptación y licencias de terceros |
+| [TIMELINE_es.md](./docs/TIMELINE_es.md) | Registro de actualizaciones: hitos importantes de más reciente a más antiguo |
+| [DEVELOPMENT_es.md](./docs/DEVELOPMENT_es.md) | Notas de desarrollo: motivos de la adaptación, enfoque técnico y dificultades encontradas |
 
-El nombre en clave del proyecto es bdy-context y su nombre de producto es Panel de Contexto (la interfaz muestra la traducción correspondiente en cada idioma). La interfaz proviene del proyecto de código abierto dsh-context, con copyright de bowenliang123; esta adaptación es mantenida por yushichadao y también está bajo la licencia Apache-2.0. Las atribuciones y los componentes de terceros se enumeran en [NOTICE_es.md](./NOTICE_es.md).
+El nombre en clave del proyecto es bdy-context y su nombre de producto es Panel de Contexto (la interfaz muestra la traducción correspondiente en cada idioma). La interfaz proviene del proyecto de código abierto dsh-context, con copyright de bowenliang123; esta adaptación es mantenida por yushichadao y también está bajo la licencia Apache-2.0. El texto de la licencia se rige por el original en inglés [LICENSE](./LICENSE); la traducción al chino está en [LICENSE_zh.md](./LICENSE_zh.md) y, en caso de discrepancia, prevalece la versión en inglés. Las atribuciones y los componentes de terceros se enumeran en [NOTICE_es.md](./NOTICE_es.md).
 
 Se agradecen los issues y pull requests: https://github.com/yushichadao/bdy-context

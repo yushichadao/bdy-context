@@ -58,7 +58,9 @@ Dateien und Verzeichnisse in einer Sitzung können mit lokalen Programmen geöff
 | [PUBLISHING_de.md](./docs/PUBLISHING_de.md) | Veröffentlichungsprüfung und Versionsinformationen |
 | [SECURITY_de.md](./SECURITY_de.md) / [COMPLIANCE_de.md](./COMPLIANCE_de.md) / [CONTRIBUTING_de.md](./CONTRIBUTING_de.md) | Sicherheit und Datenschutz, Compliance-Hinweise und Mitwirkungsanleitung |
 | [NOTICE_de.md](./NOTICE_de.md) | Upstream-Nennung, Anpassungshinweise und Lizenzen von Drittkomponenten |
+| [TIMELINE_de.md](./docs/TIMELINE_de.md) | Änderungsverlauf: Wichtige Meilensteine von neu nach alt |
+| [DEVELOPMENT_de.md](./docs/DEVELOPMENT_de.md) | Entwicklungsnotizen: Gründe für die Portierung, technischer Ansatz und aufgetretene Schwierigkeiten |
 
-Der Projektcodename ist bdy-context, der Außenname lautet „Kontext-Dashboard“. Die Oberfläche stammt aus dem Open-Source-Projekt dsh-context, Copyright bowenliang123; diese angepasste Version wird von yushichadao gepflegt und steht ebenfalls unter der Apache-2.0-Lizenz. Nennungen und Drittkomponenten finden sich in [NOTICE_de.md](./NOTICE_de.md).
+Der Projektcodename ist bdy-context, der Außenname lautet „Kontext-Dashboard“. Die Oberfläche stammt aus dem Open-Source-Projekt dsh-context, Copyright bowenliang123; diese angepasste Version wird von yushichadao gepflegt und steht ebenfalls unter der Apache-2.0-Lizenz. Maßgeblich ist der englische Originaltext der Lizenz [LICENSE](./LICENSE); die chinesische Übersetzung findet sich in [LICENSE_zh.md](./LICENSE_zh.md). Bei Abweichungen gilt die englische Fassung. Nennungen und Drittkomponenten finden sich in [NOTICE_de.md](./NOTICE_de.md).
 
 Issues und Pull Requests sind willkommen: https://github.com/yushichadao/bdy-context

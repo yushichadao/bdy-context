@@ -1,4 +1,5 @@
 # 更新记录
+[简体中文](https://github.com/yushichadao/bdy-context/blob/main/README.md) · [English](https://github.com/yushichadao/bdy-context/blob/main/README_en.md) · [日本語](https://github.com/yushichadao/bdy-context/blob/main/README_ja.md) · [Español](https://github.com/yushichadao/bdy-context/blob/main/README_es.md) · [Français](https://github.com/yushichadao/bdy-context/blob/main/README_fr.md) · [Deutsch](https://github.com/yushichadao/bdy-context/blob/main/README_de.md) · [Русский](https://github.com/yushichadao/bdy-context/blob/main/README_ru.md) · [Português](https://github.com/yushichadao/bdy-context/blob/main/README_pt.md)
 
 按日期从新到旧排列。每个日期一张表格，类型格合并，后面按行为逐行列出。类型合并为六类：新增（含新增能力与交付物）、删除、优化（含改进、重构与本地化）、修复、安全（含合规边界）、文档。仓库迁移、改名、fork、备份、仓库设置重建不列入，反复打包、界面微调、环境折腾、临时脚本也不列入。当前能力看 [README](../README.md)，与上游的设计差异看 [DIFFERENCES](./DIFFERENCES.md)，边界与已知限制看 [EDGE-CASES](./EDGE-CASES.md)。
 

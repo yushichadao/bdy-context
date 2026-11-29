@@ -58,7 +58,9 @@ Les fichiers et répertoires d'une session peuvent être ouverts avec des progra
 | [PUBLISHING_fr.md](./docs/PUBLISHING_fr.md) | Vérifications avant publication et informations de version |
 | [SECURITY_fr.md](./SECURITY_fr.md) / [COMPLIANCE_fr.md](./COMPLIANCE_fr.md) / [CONTRIBUTING_fr.md](./CONTRIBUTING_fr.md) | Sécurité et confidentialité, conformité et contribution |
 | [NOTICE_fr.md](./NOTICE_fr.md) | Attribution amont, notes d'adaptation et licences des composants tiers |
+| [TIMELINE_fr.md](./docs/TIMELINE_fr.md) | Journal des mises à jour : les étapes importantes, du plus récent au plus ancien |
+| [DEVELOPMENT_fr.md](./docs/DEVELOPMENT_fr.md) | Notes de développement : raisons du portage, approche technique et difficultés rencontrées |
 
-Le nom de code du projet est bdy-context et son nom public est « Tableau de bord du contexte ». L'interface provient du projet open source dsh-context, dont le copyright appartient à bowenliang123 ; cette version adaptée est maintenue par yushichadao et utilise également la licence Apache-2.0. L'attribution et les composants tiers sont listés dans [NOTICE_fr.md](./NOTICE_fr.md).
+Le nom de code du projet est bdy-context et son nom public est « Tableau de bord du contexte ». L'interface provient du projet open source dsh-context, dont le copyright appartient à bowenliang123 ; cette version adaptée est maintenue par yushichadao et utilise également la licence Apache-2.0. Le texte de licence fait foi dans sa version originale anglaise [LICENSE](./LICENSE) ; la traduction chinoise figure dans [LICENSE_zh.md](./LICENSE_zh.md) ; en cas de divergence, la version anglaise prévaut. L'attribution et les composants tiers sont listés dans [NOTICE_fr.md](./NOTICE_fr.md).
 
 Les issues et les pull requests sont les bienvenues : https://github.com/yushichadao/bdy-context

@@ -58,7 +58,9 @@ Arquivos e diretórios das sessões podem ser abertos com programas locais: dire
 | [PUBLISHING_pt.md](./docs/PUBLISHING_pt.md) | Verificações de lançamento e informações de versão |
 | [SECURITY_pt.md](./SECURITY_pt.md) / [COMPLIANCE_pt.md](./COMPLIANCE_pt.md) / [CONTRIBUTING_pt.md](./CONTRIBUTING_pt.md) | Segurança e privacidade, conformidade e como contribuir |
 | [NOTICE_pt.md](./NOTICE_pt.md) | Atribuição ao upstream, notas de adaptação e licenças de componentes de terceiros |
+| [TIMELINE_pt.md](./docs/TIMELINE_pt.md) | Registro de atualizações: marcos importantes do mais recente ao mais antigo |
+| [DEVELOPMENT_pt.md](./docs/DEVELOPMENT_pt.md) | Notas de desenvolvimento: motivos da portabilidade, abordagem técnica e dificuldades encontradas |
 
-O codinome do projeto é bdy-context e o nome público é "Painel de Contexto". A interface vem do projeto de código aberto dsh-context, com direitos autorais de bowenliang123; esta versão adaptada é mantida por yushichadao e também usa a licença Apache-2.0. Atribuições e componentes de terceiros estão em [NOTICE_pt.md](./NOTICE_pt.md).
+O codinome do projeto é bdy-context e o nome público é "Painel de Contexto". A interface vem do projeto de código aberto dsh-context, com direitos autorais de bowenliang123; esta versão adaptada é mantida por yushichadao e também usa a licença Apache-2.0. O texto da licença tem como referência o original em inglês [LICENSE](./LICENSE), e a tradução em chinês está em [LICENSE_zh.md](./LICENSE_zh.md); em caso de divergência, prevalece a versão em inglês. Atribuições e componentes de terceiros estão em [NOTICE_pt.md](./NOTICE_pt.md).
 
 Contribuições por meio de issues e pull requests são bem-vindas: https://github.com/yushichadao/bdy-context
