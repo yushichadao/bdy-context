@@ -3,6 +3,14 @@
 
 Ordenado por fecha, del más reciente al más antiguo. Cada fecha tiene una tabla, con la celda de tipo combinada, seguida de una fila por acción. Los tipos se agrupan en seis categorías: Nuevo (incluye nuevas capacidades y entregables), Eliminado, Optimizado (incluye mejoras, refactorizaciones y localización), Corregido, Seguridad (incluye límites de cumplimiento) y Documentación. No se incluyen migraciones de repositorio, cambios de nombre, forks, copias de seguridad ni reconstrucciones de la configuración del repositorio; tampoco se incluyen reempaquetados repetidos, ajustes menores de la interfaz, cambios de entorno ni scripts temporales. Para las capacidades actuales, consulta [README](../README_es.md); para las diferencias de diseño con upstream, consulta [DIFFERENCES](./DIFFERENCES_es.md); para los límites y las limitaciones conocidas, consulta [EDGE-CASES](./EDGE-CASES_es.md).
 
+
+## 2026-11-30
+
+<table>
+<table>
+<tr><td>Optimizado</td><td>Reemplazar la antigua página de inicio de GitHub Pages por el nuevo sitio de descarga y unificar los enlaces del sitio web del repositorio, los README, la Wiki, la plantilla de issues y las notas de Release a cub3d-editor.cn/bdy-context/</td><td>GitHub y el sitio oficial muestran la misma versión y todas las entradas llevan al mismo sitio nuevo</td></tr>
+</table>
+
 ## 2026-11-29
 
 <table>

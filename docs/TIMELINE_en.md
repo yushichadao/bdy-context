@@ -3,6 +3,14 @@
 
 Arranged by date from newest to oldest. One table per date, with the type cells merged and the rest listed row by row by action. Types are merged into six categories: Added (including new capabilities and deliverables), Removed, Optimized (including improvements, refactoring and localization), Fixed, Security (including compliance boundaries) and Documentation. Repository migrations, renames, forks, backups and repository-setting rebuilds are not listed, nor are repeated packaging, minor interface tweaks, environment tinkering or temporary scripts. For current capabilities see [README](../README_en.md), for design differences from upstream see [DIFFERENCES](./DIFFERENCES_en.md), and for boundaries and known limitations see [EDGE-CASES](./EDGE-CASES_en.md).
 
+
+## 2026-11-30
+
+<table>
+<table>
+<tr><td>Optimized</td><td>Replace the old GitHub Pages home page with the new download site, and point the repository Website, READMEs, Wiki, issue template and release notes to cub3d-editor.cn/bdy-context/</td><td>GitHub and the official site now look the same, and every entry leads to the same new site</td></tr>
+</table>
+
 ## 2026-11-29
 
 <table>

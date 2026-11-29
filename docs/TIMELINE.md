@@ -3,6 +3,14 @@
 
 按日期从新到旧排列。每个日期一张表格，类型格合并，后面按行为逐行列出。类型合并为六类：新增（含新增能力与交付物）、删除、优化（含改进、重构与本地化）、修复、安全（含合规边界）、文档。仓库迁移、改名、fork、备份、仓库设置重建不列入，反复打包、界面微调、环境折腾、临时脚本也不列入。当前能力看 [README](../README.md)，与上游的设计差异看 [DIFFERENCES](./DIFFERENCES.md)，边界与已知限制看 [EDGE-CASES](./EDGE-CASES.md)。
 
+
+## 2026-11-30
+
+<table>
+<table>
+<tr><td>优化</td><td>用新版下载站替换 GitHub Pages 旧首页，仓库 Website、README、Wiki、Issue 模板与 Release 正文的官网链接统一指向 cub3d-editor.cn/bdy-context/</td><td>GitHub 与官网呈现一致，访客从任意入口都进入同一新版站点</td></tr>
+</table>
+
 ## 2026-11-29
 
 <table>

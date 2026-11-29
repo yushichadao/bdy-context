@@ -3,6 +3,14 @@
 
 Classé par date, du plus récent au plus ancien. Un tableau par date, les cellules de type sont fusionnées, puis les actions sont énumérées ligne par ligne. Les types sont regroupés en six catégories : Ajout (y compris nouvelles fonctionnalités et livrables), Suppression, Optimisation (y compris améliorations, refactorisations et localisation), Correction, Sécurité (y compris limites de conformité), Documentation. Les migrations de dépôt, renommages, forks, sauvegardes et reconstructions des paramètres du dépôt ne sont pas inclus ; les empaquetages répétés, les ajustements d'interface, les bricolages d'environnement et les scripts temporaires ne sont pas inclus non plus. Pour les capacités actuelles, voir [README](../README_fr.md) ; pour les différences de conception avec l'amont, voir [DIFFERENCES](./DIFFERENCES_fr.md) ; pour les limites et les restrictions connues, voir [EDGE-CASES](./EDGE-CASES_fr.md).
 
+
+## 2026-11-30
+
+<table>
+<table>
+<tr><td>Optimisation</td><td>Remplacer l'ancienne page d'accueil GitHub Pages par le nouveau site de téléchargement et uniformiser les liens du site Web du dépôt, des README, du Wiki, du modèle d'issue et des notes de version vers cub3d-editor.cn/bdy-context/</td><td>GitHub et le site officiel affichent désormais la même version, et toutes les entrées mènent au même nouveau site</td></tr>
+</table>
+
 ## 2026-11-29
 
 <table>

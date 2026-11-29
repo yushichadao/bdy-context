@@ -3,6 +3,14 @@
 
 Nach Datum von neu nach alt geordnet. Zu jedem Datum eine Tabelle, die Typzellen sind zusammengeführt, danach die einzelnen Aktionen Zeile für Zeile. Die Typen sind in sechs Kategorien zusammengefasst: Neu (einschließlich neuer Funktionen und Ergebnisse), Entfernt, Optimiert (einschließlich Verbesserungen, Refactorings und Lokalisierung), Behoben, Sicherheit (einschließlich Compliance-Grenzen), Dokumentation. Repository-Umzüge, Umbenennungen, forks, Sicherungen und der Neuaufbau von Repository-Einstellungen sind nicht aufgeführt; ebensowenig wiederholte Paketierungen, kleine Oberflächenkorrekturen, Basteleien an der Umgebung und temporäre Skripte. Aktuelle Funktionen siehe [README](../README_de.md), die Design-Unterschiede zum Upstream [DIFFERENCES](./DIFFERENCES_de.md) und Grenzen sowie bekannte Einschränkungen [EDGE-CASES](./EDGE-CASES_de.md).
 
+
+## 2026-11-30
+
+<table>
+<table>
+<tr><td>Optimiert</td><td>Die alte GitHub-Pages-Startseite durch die neue Download-Site ersetzen und das Website-Feld des Repositories, die READMEs, das Wiki, die Issue-Vorlage und die Release-Notizen auf cub3d-editor.cn/bdy-context/ umstellen</td><td>GitHub und offizielle Website sehen jetzt gleich aus, und alle Einstiegspunkte führen zur gleichen neuen Site</td></tr>
+</table>
+
 ## 2026-11-29
 
 <table>
