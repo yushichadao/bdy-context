@@ -7,14 +7,17 @@ Nach Datum von neu nach alt geordnet. Zu jedem Datum eine Tabelle, die Typzellen
 
 <table>
 <tr><th>Typ</th><th>Aktion</th><th>Ergebnis</th></tr>
-<tr><td rowspan="3">Neu</td><td>Wiki-Startseite erstellt und <code>.wiki.git</code> initialisiert, 8 Seiten gepusht</td><td>Home, Quick Start, Features, Credits and Tokens, FAQ, Security and Privacy, Development und Links alle vollständig</td></tr>
+<tr><td rowspan="4">Neu</td><td>Wiki-Startseite erstellt und <code>.wiki.git</code> initialisiert, 8 Seiten gepusht</td><td>Home, Quick Start, Features, Credits and Tokens, FAQ, Security and Privacy, Development und Links alle vollständig</td></tr>
 <tr><td>CodeQL-Workflow und Analysekonfiguration hinzugefügt</td><td>Code scanning von Needs setup auf konfiguriert umgestellt, läuft bei push, PR und jeden Montag</td></tr>
 <tr><td>Demovideo neu erstellt: 1920×1080, 11 Kapitel automatische Führung, chinesische Untertitel, VP9-Codierung</td><td>552 Frames, 46 Sekunden, vollständige Abdeckung von Übersicht, Token, aktuellem Kontext, Zeitachse, Browser, Ereignissen, Dateien und Befehlen, Flotte, Erkenntnissen, Einstellungen und Rückkehr zur Übersicht</td></tr>
-<tr><td rowspan="2">Optimiert</td><td>Demolinks einheitlich auf die offizielle Website <code>#demo</code> umgestellt, Versionsnummern nicht mehr im Text festgeschrieben</td><td>Einheitlicher Einstieg, Version wird mit dem Release aktualisiert</td></tr>
+<tr><td><code>LICENSE_zh.md</code> hinzufügen: vollständige vereinfacht-chinesische Übersetzung von Apache 2.0 mit dem Hinweis, dass die englische Fassung maßgeblich ist</td><td>Chinesische Leser können die Lizenz lesen; rechtlich verbindlich bleibt der englische Text</td></tr>
+<tr><td rowspan="3">Optimiert</td><td>Demolinks einheitlich auf die offizielle Website <code>#demo</code> umgestellt, Versionsnummern nicht mehr im Text festgeschrieben</td><td>Einheitlicher Einstieg, Version wird mit dem Release aktualisiert</td></tr>
 <tr><td>11 Dokumente × 8 Sprachen = 88 Dateien fertiggestellt, chinesische Hauptdateien ohne Suffix, Fremdsprachen mit Sprach-Suffix</td><td>Alle Dokumente sind sprachwechselbar, Code, Pfade, Befehle und Codenamen werden nicht übersetzt</td></tr>
+<tr><td>Entwicklungsnotizen, Änderungsprotokoll und 8 Wiki-Seiten in sieben Sprachen übersetzen (70 Dateien)</td><td>Alle Dokumentationen im Repository unterstützen jetzt acht Sprachen</td></tr>
 <tr><td>Behoben</td><td>12 CodeQL-Warnungen kontextbezogen archiviert: 10 aus der integrierten Standardbibliothek, 2 im Projektcode – SHA-1-Cache-Prüfung und <code>JSON.parse</code>-Dekodierung lokaler Medienpfade</td><td>Offene Warnungen auf null, Begründung in SECURITY.md festgehalten, Quellcode unverändert zur Wahrung der Quellengleichheit</td></tr>
 <tr><td>Sicherheit</td><td><code>bin/runtime/python/</code>, <code>upstream/</code>, <code>dist/</code> und <code>node_modules/</code> aus dem Analysebereich ausgeschlossen</td><td>Integriertes CPython und Upstream-Snapshot erzeugen keine Fehlmeldungen mehr</td></tr>
-<tr><td>Dokumentation</td><td>Diesen Änderungsverlauf hinzugefügt und in die README-Navigation aufgenommen</td><td>GitHub-Besucher können von der Startseite dorthin gelangen</td></tr>
+<tr><td rowspan="2">Dokumentation</td><td>Diesen Änderungsverlauf hinzugefügt und in die README-Navigation aufgenommen</td><td>GitHub-Besucher können von der Startseite dorthin gelangen</td></tr>
+<tr><td>In allen README-Übersetzungen Navigation zu den neuen Dokumenten und den Hinweis auf die maßgebliche englische Lizenz ergänzen</td><td>Die Startseite jeder Sprache verweist auf die neuen Dokumente und die Lizenzübersetzung</td></tr>
 </table>
 
 ## 2026-11-28

@@ -7,14 +7,17 @@ Classé par date, du plus récent au plus ancien. Un tableau par date, les cellu
 
 <table>
 <tr><th>Type</th><th>Action</th><th>Résultat</th></tr>
-<tr><td rowspan="3">Ajout</td><td>Création de la page d'accueil du Wiki et initialisation de <code>.wiki.git</code>, 8 pages poussées</td><td>Home, Quick Start, Features, Credits and Tokens, FAQ, Security and Privacy, Development, Links : tout est complet</td></tr>
+<tr><td rowspan="4">Ajout</td><td>Création de la page d'accueil du Wiki et initialisation de <code>.wiki.git</code>, 8 pages poussées</td><td>Home, Quick Start, Features, Credits and Tokens, FAQ, Security and Privacy, Development, Links : tout est complet</td></tr>
 <tr><td>Ajout du workflow et de la configuration d'analyse CodeQL</td><td>Code scanning passe de Needs setup à configuré, exécution à chaque push, PR et tous les lundis</td></tr>
 <tr><td>Vidéo de démonstration refaite en 1920×1080, 11 chapitres de visite automatique, sous-titres chinois, encodage VP9</td><td>552 images, 46 secondes, couverture complète : vue d'ensemble, Token, contexte actuel, chronologie, navigateur, événements, fichiers et commandes, flotte, analyses, paramètres, retour à la vue d'ensemble</td></tr>
-<tr><td rowspan="2">Optimisation</td><td>Uniformisation des liens de démonstration vers le site officiel <code>#demo</code>, le texte ne code plus la version en dur</td><td>Entrée cohérente, la version est mise à jour à chaque publication</td></tr>
+<tr><td>Ajouter <code>LICENSE_zh.md</code>, traduction complète en chinois simplifié d'Apache 2.0 avec une mention indiquant que la version anglaise prévaut</td><td>Les lecteurs chinois peuvent lire la licence, la version anglaise restant la référence</td></tr>
+<tr><td rowspan="3">Optimisation</td><td>Uniformisation des liens de démonstration vers le site officiel <code>#demo</code>, le texte ne code plus la version en dur</td><td>Entrée cohérente, la version est mise à jour à chaque publication</td></tr>
 <tr><td>11 documents × 8 langues, soit 88 au total ; le fichier principal chinois n'a pas de suffixe, les versions étrangères ajoutent le suffixe de langue</td><td>Tous les documents proposent un changement de langue ; le code, les chemins, les commandes et les noms de code ne sont pas traduits</td></tr>
+<tr><td>Traduire les notes de développement, le journal des modifications et 8 pages Wiki en sept langues (70 fichiers)</td><td>Toute la documentation du dépôt prend en charge huit langues</td></tr>
 <tr><td>Correction</td><td>12 alertes CodeQL archivées par contexte : 10 proviennent de la bibliothèque standard intégrée, 2 concernent la validation du cache SHA-1 et le décodage des chemins multimédias locaux par <code>JSON.parse</code> dans le code du projet</td><td>Aucune alerte ouverte restante, les justifications sont consignées dans SECURITY.md, le code source n'est pas modifié pour préserver l'identité avec l'amont</td></tr>
 <tr><td>Sécurité</td><td><code>bin/runtime/python/</code>, <code>upstream/</code>, <code>dist/</code> et <code>node_modules/</code> exclus du champ d'analyse</td><td>Le CPython intégré et l'instantané amont ne génèrent plus de faux positifs</td></tr>
-<tr><td>Documentation</td><td>Ajout de ce journal des mises à jour et intégration à la navigation du README</td><td>Les visiteurs GitHub peuvent y accéder depuis la page d'accueil</td></tr>
+<tr><td rowspan="2">Documentation</td><td>Ajout de ce journal des mises à jour et intégration à la navigation du README</td><td>Les visiteurs GitHub peuvent y accéder depuis la page d'accueil</td></tr>
+<tr><td>Ajouter à tous les README traduits les liens vers les nouveaux documents et la mention selon laquelle la licence anglaise prévaut</td><td>La page d'accueil de chaque langue mène aux nouveaux documents et à la traduction de la licence</td></tr>
 </table>
 
 ## 2026-11-28

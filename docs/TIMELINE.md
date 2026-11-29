@@ -7,14 +7,17 @@
 
 <table>
 <tr><th>类型</th><th>行为</th><th>结果</th></tr>
-<tr><td rowspan="3">新增</td><td>创建 Wiki 首页并初始化 <code>.wiki.git</code>，推送 8 个页面</td><td>Home、Quick Start、Features、Credits and Tokens、FAQ、Security and Privacy、Development、Links 全部齐全</td></tr>
+<tr><td rowspan="4">新增</td><td>创建 Wiki 首页并初始化 <code>.wiki.git</code>，推送 8 个页面</td><td>Home、Quick Start、Features、Credits and Tokens、FAQ、Security and Privacy、Development、Links 全部齐全</td></tr>
 <tr><td>增加 CodeQL 工作流与分析配置</td><td>Code scanning 从 Needs setup 变为已配置，按 push、PR、每周一运行</td></tr>
 <tr><td>重制演示视频为 1920×1080、11 章自动导览、中文字幕、VP9 编码</td><td>552 帧 46 秒，完整覆盖总览、Token、当前上下文、时间线、浏览器、事件、文件命令、编队、洞察、设置、回到总览</td></tr>
-<tr><td rowspan="2">优化</td><td>统一演示链接指向官网 <code>#demo</code>，正文不再写死版本号</td><td>入口一致，版本随发布更新</td></tr>
+<tr><td>新增 <code>LICENSE_zh.md</code>，完整翻译 Apache 2.0 并声明以英文原文为准</td><td>中文读者可读，法律效力仍以英文原文为准</td></tr>
+<tr><td rowspan="3">优化</td><td>统一演示链接指向官网 <code>#demo</code>，正文不再写死版本号</td><td>入口一致，版本随发布更新</td></tr>
 <tr><td>完成 11 份文档 × 8 语言共 88 份，中文主文件无后缀，外语加语言后缀</td><td>全部文档可切换语言，代码、路径、命令、代号不翻译</td></tr>
+<tr><td>为开发手记、更新记录与 8 个 Wiki 页面补齐七语版本，共 70 份译文</td><td>仓库内全部说明文档支持八语言</td></tr>
 <tr><td>修复</td><td>按上下文归档 12 条 CodeQL 告警：10 条来自内置标准库，2 条为项目代码的 SHA-1 缓存校验与 <code>JSON.parse</code> 本地媒体路径解码</td><td>开放告警归零，理由写入 SECURITY.md，源码不改以维持同源性</td></tr>
 <tr><td>安全</td><td>把 <code>bin/runtime/python/</code>、<code>upstream/</code>、<code>dist/</code>、<code>node_modules/</code> 排除出分析范围</td><td>内置 CPython 与上游快照不再产生误报</td></tr>
-<tr><td>文档</td><td>新增本更新记录并加入 README 导航</td><td>GitHub 访客可以从首页进入</td></tr>
+<tr><td rowspan="2">文档</td><td>新增本更新记录并加入 README 导航</td><td>GitHub 访客可以从首页进入</td></tr>
+<tr><td>各语言 README 补上新增文档导航与许可证英文为准声明</td><td>首页可直达新文档与许可证译文</td></tr>
 </table>
 
 ## 2026-11-28

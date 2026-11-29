@@ -7,14 +7,17 @@ Organizado por data, do mais recente ao mais antigo. Cada data tem uma tabela, c
 
 <table>
 <tr><th>Tipo</th><th>Ação</th><th>Resultado</th></tr>
-<tr><td rowspan="3">Adicionado</td><td>Criar a página inicial da Wiki e inicializar <code>.wiki.git</code>, enviando 8 páginas</td><td>Home, Quick Start, Features, Credits and Tokens, FAQ, Security and Privacy, Development e Links — todas completas</td></tr>
+<tr><td rowspan="4">Adicionado</td><td>Criar a página inicial da Wiki e inicializar <code>.wiki.git</code>, enviando 8 páginas</td><td>Home, Quick Start, Features, Credits and Tokens, FAQ, Security and Privacy, Development e Links — todas completas</td></tr>
 <tr><td>Adicionar o fluxo de trabalho do CodeQL e a configuração de análise</td><td>A varredura de código passou de "Needs setup" para configurada, executando a cada push, PR e segunda-feira</td></tr>
 <tr><td>Refazer o vídeo de demonstração em 1920×1080, visita guiada automática em 11 capítulos, legendas em chinês e codificação VP9</td><td>552 quadros, 46 segundos, cobrindo visão geral, Token, contexto atual, linha do tempo, navegador, eventos, arquivos e comandos, formação, insights, configurações e retorno à visão geral</td></tr>
-<tr><td rowspan="2">Otimizado</td><td>Unificar os links de demonstração para apontar ao site oficial <code>#demo</code>; o texto não fixa mais números de versão</td><td>Entrada consistente; a versão é atualizada a cada lançamento</td></tr>
+<tr><td>Adicionar <code>LICENSE_zh.md</code>, tradução completa para chinês simplificado da Apache 2.0 com a ressalva de que a versão em inglês prevalece</td><td>Leitores chineses podem ler a licença, mas a versão inglesa continua sendo a autoritativa</td></tr>
+<tr><td rowspan="3">Otimizado</td><td>Unificar os links de demonstração para apontar ao site oficial <code>#demo</code>; o texto não fixa mais números de versão</td><td>Entrada consistente; a versão é atualizada a cada lançamento</td></tr>
 <tr><td>Concluir 11 documentos × 8 idiomas, totalizando 88; os arquivos mestres em chinês não têm sufixo e os idiomas estrangeiros recebem o sufixo do idioma</td><td>Todos os documentos podem alternar de idioma; código, caminhos, comandos e codinomes não são traduzidos</td></tr>
+<tr><td>Traduzir notas de desenvolvimento, registro de alterações e 8 páginas Wiki para sete idiomas (70 arquivos)</td><td>Toda a documentação do repositório passa a oferecer oito idiomas</td></tr>
 <tr><td>Corrigido</td><td>Arquivar 12 alertas do CodeQL conforme o contexto: 10 da biblioteca padrão integrada e 2 do código do projeto (verificação de cache SHA-1 e decodificação de caminhos de mídia local com <code>JSON.parse</code>)</td><td>Alertas abertos zerados; os motivos foram registrados no SECURITY.md, sem alterar o código-fonte para manter a identidade com a fonte original</td></tr>
 <tr><td>Segurança</td><td>Excluir <code>bin/runtime/python/</code>, <code>upstream/</code>, <code>dist/</code> e <code>node_modules/</code> do escopo da análise</td><td>O CPython integrado e o snapshot do upstream não geram mais falsos positivos</td></tr>
-<tr><td>Documentação</td><td>Adicionar este registro de atualizações e incluí-lo na navegação do README</td><td>Visitantes do GitHub podem acessá-lo pela página inicial</td></tr>
+<tr><td rowspan="2">Documentação</td><td>Adicionar este registro de atualizações e incluí-lo na navegação do README</td><td>Visitantes do GitHub podem acessá-lo pela página inicial</td></tr>
+<tr><td>Acrescentar a todos os READMEs traduzidos a navegação para os novos documentos e o aviso de que a licença em inglês prevalece</td><td>A página inicial de cada idioma aponta para os novos documentos e a tradução da licença</td></tr>
 </table>
 
 ## 2026-11-28

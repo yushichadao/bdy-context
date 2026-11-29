@@ -7,14 +7,17 @@ Arranged by date from newest to oldest. One table per date, with the type cells 
 
 <table>
 <tr><th>Type</th><th>Action</th><th>Result</th></tr>
-<tr><td rowspan="3">Added</td><td>Created the Wiki home page and initialized <code>.wiki.git</code>, pushed 8 pages</td><td>Home, Quick Start, Features, Credits and Tokens, FAQ, Security and Privacy, Development and Links are all complete</td></tr>
+<tr><td rowspan="4">Added</td><td>Created the Wiki home page and initialized <code>.wiki.git</code>, pushed 8 pages</td><td>Home, Quick Start, Features, Credits and Tokens, FAQ, Security and Privacy, Development and Links are all complete</td></tr>
 <tr><td>Added the CodeQL workflow and analysis configuration</td><td>Code scanning changed from Needs setup to configured, running on push, PR and every Monday</td></tr>
 <tr><td>Remade the demo video at 1920×1080 with an 11-chapter auto tour, Chinese subtitles and VP9 encoding</td><td>552 frames, 46 seconds, fully covering overview, Token, current context, timeline, browser, events, file commands, fleet, insights, settings and back to overview</td></tr>
-<tr><td rowspan="2">Optimized</td><td>Unified the demo link to point to the official site's <code>#demo</code>, no longer hardcoding version numbers in the text</td><td>One consistent entry point, version updates with releases</td></tr>
+<tr><td>Add <code>LICENSE_zh.md</code>, a full Simplified Chinese translation of Apache 2.0 with an explicit English-prevails disclaimer</td><td>Chinese readers can read the license while the English text remains authoritative</td></tr>
+<tr><td rowspan="3">Optimized</td><td>Unified the demo link to point to the official site's <code>#demo</code>, no longer hardcoding version numbers in the text</td><td>One consistent entry point, version updates with releases</td></tr>
 <tr><td>Completed 11 documents × 8 languages, 88 in total; Chinese main files have no suffix, foreign languages add a language suffix</td><td>All documents can switch languages; code, paths, commands and codenames are not translated</td></tr>
+<tr><td>Translate the development notes, changelog and 8 Wiki pages into seven languages (70 files)</td><td>Every documentation page in the repository now supports eight languages</td></tr>
 <tr><td>Fixed</td><td>Triaged 12 CodeQL alerts by context: 10 from the bundled standard library, 2 in project code for SHA-1 cache validation and <code>JSON.parse</code> local media path decoding</td><td>Open alerts down to zero, reasons written to SECURITY.md, source unchanged to maintain sameness</td></tr>
 <tr><td>Security</td><td>Excluded <code>bin/runtime/python/</code>, <code>upstream/</code>, <code>dist/</code> and <code>node_modules/</code> from the analysis scope</td><td>Bundled CPython and the upstream snapshot no longer produce false positives</td></tr>
-<tr><td>Documentation</td><td>Added this update log and included it in the README navigation</td><td>GitHub visitors can enter from the home page</td></tr>
+<tr><td rowspan="2">Documentation</td><td>Added this update log and included it in the README navigation</td><td>GitHub visitors can enter from the home page</td></tr>
+<tr><td>Add navigation to the new docs and the license disclaimer to every README translation</td><td>Each language's homepage links to the new docs and the license translation</td></tr>
 </table>
 
 ## 2026-11-28

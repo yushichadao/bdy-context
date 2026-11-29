@@ -7,14 +7,17 @@
 
 <table>
 <tr><th>種類</th><th>行為</th><th>結果</th></tr>
-<tr><td rowspan="3">追加</td><td>Wiki のホーム ページを作成して <code>.wiki.git</code> を初期化し、8 ページをプッシュ</td><td>Home、Quick Start、Features、Credits and Tokens、FAQ、Security and Privacy、Development、Links がすべて揃った</td></tr>
+<tr><td rowspan="4">追加</td><td>Wiki のホーム ページを作成して <code>.wiki.git</code> を初期化し、8 ページをプッシュ</td><td>Home、Quick Start、Features、Credits and Tokens、FAQ、Security and Privacy、Development、Links がすべて揃った</td></tr>
 <tr><td>CodeQL ワークフローと解析構成を追加</td><td>Code scanning が Needs setup から構成済みに変わり、push、PR、毎週月曜日に実行される</td></tr>
 <tr><td>デモ動画を 1920×1080、11 章の自動ガイド、中国語字幕、VP9 エンコードで作り直した</td><td>552 フレーム 46 秒で、概要、Token、現在のコンテキスト、タイムライン、ブラウザー、イベント、ファイルとコマンド、編隊、洞察、設定、概要への復帰をすべて網羅</td></tr>
-<tr><td rowspan="2">最適化</td><td>デモ リンクを公式サイトの <code>#demo</code> に統一し、本文でバージョン番号を固定表記しないようにした</td><td>入口が統一され、バージョンはリリースに追随して更新される</td></tr>
+<tr><td><code>LICENSE_zh.md</code> を追加し、Apache 2.0 の完全な簡体字中国語訳と英文原文が優先される旨の声明を記載</td><td>中国語利用者がライセンスを読めるようにしつつ、法的効力は英文原文に存続</td></tr>
+<tr><td rowspan="3">最適化</td><td>デモ リンクを公式サイトの <code>#demo</code> に統一し、本文でバージョン番号を固定表記しないようにした</td><td>入口が統一され、バージョンはリリースに追随して更新される</td></tr>
 <tr><td>11 種類のドキュメント × 8 言語＝計 88 ファイルを完成。中国語のマスター ファイルには接尾辞がなく、外国語には言語接尾辞を付与</td><td>すべてのドキュメントで言語切り替えが可能で、コード、パス、コマンド、コードネームは翻訳しない</td></tr>
+<tr><td>開発手記、更新記録、8 つの Wiki ページを 7 言語に翻訳（計 70 ファイル）</td><td>リポジトリ内のすべての説明ドキュメントが 8 言語に対応</td></tr>
 <tr><td>修正</td><td>コンテキストに基づき 12 件の CodeQL 警告をアーカイブ。10 件は組み込み標準ライブラリ由来、2 件はプロジェクト コードの SHA-1 キャッシュ検証と <code>JSON.parse</code> によるローカル メディア パスのデコード</td><td>未解決警告はゼロになり、理由は SECURITY.md に記載。同一ソース性を保つためソースは変更しない</td></tr>
 <tr><td>セキュリティ</td><td><code>bin/runtime/python/</code>、<code>upstream/</code>、<code>dist/</code>、<code>node_modules/</code> を解析対象から除外</td><td>組み込み CPython とアップストリームのスナップショットが誤検知しなくなった</td></tr>
-<tr><td>ドキュメント</td><td>本更新履歴を追加し、README のナビゲーションに登録</td><td>GitHub の訪問者がトップ ページからアクセスできる</td></tr>
+<tr><td rowspan="2">ドキュメント</td><td>本更新履歴を追加し、README のナビゲーションに登録</td><td>GitHub の訪問者がトップ ページからアクセスできる</td></tr>
+<tr><td>各言語の README に新規ドキュメントへのナビゲーションとライセンス英文優先の声明を追加</td><td>各言語のトップページから新規ドキュメントとライセンス訳へ移動可能</td></tr>
 </table>
 
 ## 2026-11-28
