@@ -9,7 +9,7 @@ import { ensureFamilyDetail } from './detailLoader.js'
 import { filterByProduct, getProductFilter, setProductFilter, subscribeProductFilter } from './productFilter.js'
 import { resetListPage } from './list-pager.js'
 import { installContentFace } from '../shims/contentFace.js'
-import { setActiveOrigin, setTimestampLocale } from '../shims/activeTime.js'
+import { setActiveOrigin, setTimestampLocale, fmtWallDateTime } from '../shims/activeTime.js'
 import {
   conversationNodesOf as buildConversationNodes,
   mergedSessionOf as buildMergedSession,
@@ -641,8 +641,7 @@ function translate(key, params) {
   // Credit detail is live API data. The dictionaries are built once at module
   // load, so read these three strings from the current snapshot at render time
   // instead of freezing the first frame's balance breakdown.
-  if (key === 'adapt.creditSource') text = creditOriginLabel(DATA.credits?.origin)
-  else if (key === 'balance.tip.granted') text = DATA.credits?.sourceText || CREDIT_SOURCE
+  if (key === 'balance.tip.granted') text = DATA.credits?.sourceText || CREDIT_SOURCE
   else if (key === 'balance.tip.toppedUp') text = DATA.credits?.purchasedText || CREDIT_PURCHASED
   else if (key === 'stats.costTipCny') text = String(text).split(CREDIT_SOURCE).join(DATA.credits?.sourceText || CREDIT_SOURCE)
   if (params) {
@@ -1408,7 +1407,7 @@ function SettingsPage({ open, onClose, dark, onDark, localeCode, onLocale }) {
             localSpent && !matched
               ? h('div', null, translate('adapt.creditSpent') + localSpent + translate('adapt.localOnly'))
               : null,
-            c.updatedAt ? h('div', null, translate('adapt.creditUpdated') + '：' + c.updatedAt) : null,
+            c.updatedAt ? h('div', null, translate('adapt.creditUpdated') + '：' + fmtWallDateTime(c.updatedAt)) : null,
           ),
         ),
       ),
