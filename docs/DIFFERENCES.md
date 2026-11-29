@@ -1,5 +1,7 @@
 # dsh-context 原版与 bdy-context 适配版对照
 
+[简体中文](https://github.com/yushichadao/bdy-context/blob/main/README.md) · [English](https://github.com/yushichadao/bdy-context/blob/main/README_en.md) · [日本語](https://github.com/yushichadao/bdy-context/blob/main/README_ja.md) · [Español](https://github.com/yushichadao/bdy-context/blob/main/README_es.md) · [Français](https://github.com/yushichadao/bdy-context/blob/main/README_fr.md) · [Deutsch](https://github.com/yushichadao/bdy-context/blob/main/README_de.md) · [Русский](https://github.com/yushichadao/bdy-context/blob/main/README_ru.md) · [Português](https://github.com/yushichadao/bdy-context/blob/main/README_pt.md)
+
 本文只回答一个问题：相对 dsh-context 原版，这个移植版到底改了哪些地方，为什么改，改完要去哪里复查。项目定位见 [PROJECT.md](./PROJECT.md)，运行机制见 [OPERATIONS.md](./OPERATIONS.md)，上游身份与许可见 [UPSTREAM.md](./UPSTREAM.md)，边界成因见 [EDGE-CASES.md](./EDGE-CASES.md)，仓库与绿色包的边界见 [PUBLISHING.md](./PUBLISHING.md)。
 
 校对日期：2026-11-28。对照对象是 dsh-context 项目的 `upstream/` 源码快照（含受控更新的时间线交互文件），以及当前 bdy-context 源码和 `dist/web` 产物。

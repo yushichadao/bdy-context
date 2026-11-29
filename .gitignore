@@ -26,3 +26,8 @@ session-roots.txt
 # 内置 Python 运行时不携带字节码缓存。
 bin/runtime/python/**/__pycache__/
 bin/runtime/python/**/*.pyc
+
+# 翻译过程临时文件
+docs/_i18n_work/
+
+app/data/update-check.json

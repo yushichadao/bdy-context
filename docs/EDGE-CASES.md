@@ -1,5 +1,7 @@
 # 边界情况与解决方案总表
 
+[简体中文](https://github.com/yushichadao/bdy-context/blob/main/README.md) · [English](https://github.com/yushichadao/bdy-context/blob/main/README_en.md) · [日本語](https://github.com/yushichadao/bdy-context/blob/main/README_ja.md) · [Español](https://github.com/yushichadao/bdy-context/blob/main/README_es.md) · [Français](https://github.com/yushichadao/bdy-context/blob/main/README_fr.md) · [Deutsch](https://github.com/yushichadao/bdy-context/blob/main/README_de.md) · [Русский](https://github.com/yushichadao/bdy-context/blob/main/README_ru.md) · [Português](https://github.com/yushichadao/bdy-context/blob/main/README_pt.md)
+
 本文是边界情况的总表：只讲已经遇到并解决的问题，以及明确声明不承诺的部分，按“现象 / 原因 / 处理方式 / 落点”列清。差异对照见 [DIFFERENCES.md](./DIFFERENCES.md)，运行机制见 [OPERATIONS.md](./OPERATIONS.md)，验证口径见 [PUBLISHING.md](./PUBLISHING.md)。
 
 校对日期：2026-11-28。适配版本以 `package.json` 为准。

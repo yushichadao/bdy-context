@@ -1,5 +1,7 @@
 # 项目说明
 
+[简体中文](https://github.com/yushichadao/bdy-context/blob/main/README.md) · [English](https://github.com/yushichadao/bdy-context/blob/main/README_en.md) · [日本語](https://github.com/yushichadao/bdy-context/blob/main/README_ja.md) · [Español](https://github.com/yushichadao/bdy-context/blob/main/README_es.md) · [Français](https://github.com/yushichadao/bdy-context/blob/main/README_fr.md) · [Deutsch](https://github.com/yushichadao/bdy-context/blob/main/README_de.md) · [Русский](https://github.com/yushichadao/bdy-context/blob/main/README_ru.md) · [Português](https://github.com/yushichadao/bdy-context/blob/main/README_pt.md)
+
 本文说明 bdy-context 的定位、身份、核心能力、边界与许可总览。运行机制见 [OPERATIONS.md](./OPERATIONS.md)，与原版的差异见 [DIFFERENCES.md](./DIFFERENCES.md)，上游信息见 [UPSTREAM.md](./UPSTREAM.md)，合规边界见 [COMPLIANCE.md](../COMPLIANCE.md)。
 
 ## 身份

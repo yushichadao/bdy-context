@@ -1,5 +1,7 @@
 # 安全与隐私说明
 
+[简体中文](https://github.com/yushichadao/bdy-context/blob/main/README.md) · [English](https://github.com/yushichadao/bdy-context/blob/main/README_en.md) · [日本語](https://github.com/yushichadao/bdy-context/blob/main/README_ja.md) · [Español](https://github.com/yushichadao/bdy-context/blob/main/README_es.md) · [Français](https://github.com/yushichadao/bdy-context/blob/main/README_fr.md) · [Deutsch](https://github.com/yushichadao/bdy-context/blob/main/README_de.md) · [Русский](https://github.com/yushichadao/bdy-context/blob/main/README_ru.md) · [Português](https://github.com/yushichadao/bdy-context/blob/main/README_pt.md)
+
 本文面向使用者，说明读取范围、需要知情的敏感实现、本地服务边界与安全加固方式。合规红线与改造约束见 [COMPLIANCE.md](./COMPLIANCE.md)，凭证优先级与运行机制见 [OPERATIONS.md](./docs/OPERATIONS.md)。
 
 ## 支持范围

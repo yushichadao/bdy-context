@@ -1,5 +1,7 @@
 # GitHub 发布准备
 
+[简体中文](https://github.com/yushichadao/bdy-context/blob/main/README.md) · [English](https://github.com/yushichadao/bdy-context/blob/main/README_en.md) · [日本語](https://github.com/yushichadao/bdy-context/blob/main/README_ja.md) · [Español](https://github.com/yushichadao/bdy-context/blob/main/README_es.md) · [Français](https://github.com/yushichadao/bdy-context/blob/main/README_fr.md) · [Deutsch](https://github.com/yushichadao/bdy-context/blob/main/README_de.md) · [Русский](https://github.com/yushichadao/bdy-context/blob/main/README_ru.md) · [Português](https://github.com/yushichadao/bdy-context/blob/main/README_pt.md)
+
 本文是发布前的唯一检查清单，也是 `upstream/` 树哈希的权威出处——其他文档提到该值时都指向这里，避免多处数字不一致。仓库地址 https://github.com/yushichadao/bdy-context ，许可证 Apache-2.0。上游身份与署名义务见 [UPSTREAM.md](./UPSTREAM.md)，合规红线见 [COMPLIANCE.md](../COMPLIANCE.md)。
 
 ## 当前状态

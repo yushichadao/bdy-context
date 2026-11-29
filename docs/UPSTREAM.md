@@ -1,5 +1,7 @@
 # 上游项目：dsh-context
 
+[简体中文](https://github.com/yushichadao/bdy-context/blob/main/README.md) · [English](https://github.com/yushichadao/bdy-context/blob/main/README_en.md) · [日本語](https://github.com/yushichadao/bdy-context/blob/main/README_ja.md) · [Español](https://github.com/yushichadao/bdy-context/blob/main/README_es.md) · [Français](https://github.com/yushichadao/bdy-context/blob/main/README_fr.md) · [Deutsch](https://github.com/yushichadao/bdy-context/blob/main/README_de.md) · [Русский](https://github.com/yushichadao/bdy-context/blob/main/README_ru.md) · [Português](https://github.com/yushichadao/bdy-context/blob/main/README_pt.md)
+
 本文只讲上游：它是谁、以什么形式放在本仓库、分发时我们承担哪些署名义务、升级时要复查什么。与当前实现的差异见 [DIFFERENCES.md](./DIFFERENCES.md)，发布检查与树哈希权威值见 [PUBLISHING.md](./PUBLISHING.md)，署名与改动清单见 [NOTICE.md](../NOTICE.md)。
 
 ## 身份

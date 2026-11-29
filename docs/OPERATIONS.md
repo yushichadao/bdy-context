@@ -1,5 +1,7 @@
 # 运行手册
 
+[简体中文](https://github.com/yushichadao/bdy-context/blob/main/README.md) · [English](https://github.com/yushichadao/bdy-context/blob/main/README_en.md) · [日本語](https://github.com/yushichadao/bdy-context/blob/main/README_ja.md) · [Español](https://github.com/yushichadao/bdy-context/blob/main/README_es.md) · [Français](https://github.com/yushichadao/bdy-context/blob/main/README_fr.md) · [Deutsch](https://github.com/yushichadao/bdy-context/blob/main/README_de.md) · [Русский](https://github.com/yushichadao/bdy-context/blob/main/README_ru.md) · [Português](https://github.com/yushichadao/bdy-context/blob/main/README_pt.md)
+
 本文按实际代码描述启动、保活、停止、排错、采集、积分凭证与系统打开机制，是这些内容的唯一权威出处。产品能力见 [README.md](../README.md)，与原版的差异见 [DIFFERENCES.md](./DIFFERENCES.md)，边界成因见 [EDGE-CASES.md](./EDGE-CASES.md)。
 
 ## 启动

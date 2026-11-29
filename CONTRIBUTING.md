@@ -1,5 +1,7 @@
 # 贡献指南
 
+[简体中文](https://github.com/yushichadao/bdy-context/blob/main/README.md) · [English](https://github.com/yushichadao/bdy-context/blob/main/README_en.md) · [日本語](https://github.com/yushichadao/bdy-context/blob/main/README_ja.md) · [Español](https://github.com/yushichadao/bdy-context/blob/main/README_es.md) · [Français](https://github.com/yushichadao/bdy-context/blob/main/README_fr.md) · [Deutsch](https://github.com/yushichadao/bdy-context/blob/main/README_de.md) · [Русский](https://github.com/yushichadao/bdy-context/blob/main/README_ru.md) · [Português](https://github.com/yushichadao/bdy-context/blob/main/README_pt.md)
+
 欢迎提交问题、文档修正和代码改进。参与本项目即表示你同意贡献内容按 Apache License 2.0 提供。提交前请先读合规边界 [COMPLIANCE.md](./COMPLIANCE.md) 和发布检查 [PUBLISHING.md](./docs/PUBLISHING.md)。
 
 ## 开发红线
