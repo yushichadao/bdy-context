@@ -69,7 +69,7 @@ Der Build schreibt nur nach `dist/web/` und verändert `upstream/` nicht. Änder
 
 ### Lizenz und Nennung
 
-- [ ] Wurzel-`LICENSE` ist der vollständige Apache-2.0-Text, die Urheberrechtszeile lautet `Copyright 2026 yushichadao (bdy-context)`.
+- [ ] Wurzel-`LICENSE` ist der vollständige Apache-2.0-Text, die Urheberrechtszeilen lauten `Copyright 2025 bowenliang123 (dsh-context)` und `Copyright 2026 yushichadao (bdy-context)`.
 - [ ] `upstream/LICENSE` bleibt unverändert und enthält `Copyright 2025 bowenliang123`.
 - [ ] [NOTICE_de.md](../NOTICE_de.md) führt Upstream-Herkunft und Änderungen der Anpassungsebene auf.
 - [ ] Plugin-Infokarte und Einstellungsseite zeigen weiterhin die Nennung des ursprünglichen Autors und den Upstream-Repository-Link; die Anzeigefelder im frontmatter sind unverändert.

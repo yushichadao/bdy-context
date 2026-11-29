@@ -69,7 +69,7 @@ La compilación solo escribe en `dist/web/` y no modifica `upstream/`. Los cambi
 
 ### Licencia y atribución
 
-- [ ] El `LICENSE` de la raíz contiene el texto íntegro de Apache-2.0 y la línea de copyright es `Copyright 2026 yushichadao (bdy-context)`.
+- [ ] El `LICENSE` de la raíz contiene el texto íntegro de Apache-2.0 y las líneas de copyright son `Copyright 2025 bowenliang123 (dsh-context)` y `Copyright 2026 yushichadao (bdy-context)`.
 - [ ] `upstream/LICENSE` se conserva tal cual e incluye `Copyright 2025 bowenliang123`.
 - [ ] [NOTICE_es.md](../NOTICE_es.md) enumera la procedencia del upstream y los cambios de la capa de adaptación.
 - [ ] La tarjeta de información del plugin y la página de ajustes siguen mostrando la atribución al autor original y el enlace al repositorio upstream; los campos de presentación del frontmatter no se han modificado.

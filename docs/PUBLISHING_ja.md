@@ -69,7 +69,7 @@ npm run build
 
 ### ライセンスと署名
 
-- [ ] ルートの `LICENSE` が Apache-2.0 全文で、著作権行が `Copyright 2026 yushichadao (bdy-context)` である。
+- [ ] ルートの `LICENSE` が Apache-2.0 全文で、著作権行に `Copyright 2025 bowenliang123 (dsh-context)` と `Copyright 2026 yushichadao (bdy-context)` の両方が含まれる。
 - [ ] `upstream/LICENSE` がそのままで、`Copyright 2025 bowenliang123` を含む。
 - [ ] [NOTICE_ja.md](../NOTICE_ja.md) にアップストリームの帰属と適応レイヤーの変更が記載されている。
 - [ ] プラグイン情報カードと設定ページに原作者の署名とアップストリーム リポジトリのリンクが引き続き表示され、frontmatter の表示フィールドが変更されていない。

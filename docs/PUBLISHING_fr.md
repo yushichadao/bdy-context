@@ -69,7 +69,7 @@ La construction n'écrit que dans `dist/web/` et ne modifie pas `upstream/`. Les
 
 ### Licence et attribution
 
-- [ ] Le `LICENSE` racine contient le texte intégral Apache-2.0, avec la mention `Copyright 2026 yushichadao (bdy-context)`.
+- [ ] Le `LICENSE` racine contient le texte intégral Apache-2.0, avec les mentions `Copyright 2025 bowenliang123 (dsh-context)` et `Copyright 2026 yushichadao (bdy-context)`.
 - [ ] `upstream/LICENSE` est inchangé et contient `Copyright 2025 bowenliang123`.
 - [ ] [NOTICE_fr.md](../NOTICE_fr.md) énumère l'attribution amont et les modifications de la couche d'adaptation.
 - [ ] La fiche d'information du plugin et la page de paramètres affichent toujours l'attribution à l'auteur d'origine et le lien vers le dépôt amont ; les champs d'affichage du frontmatter n'ont pas été modifiés.

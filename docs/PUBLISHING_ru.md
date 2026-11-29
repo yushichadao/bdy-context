@@ -69,7 +69,7 @@ npm run build
 
 ### Лицензия и атрибуция
 
-- [ ] Корневой `LICENSE` содержит полный текст Apache-2.0, строка авторских прав — `Copyright 2026 yushichadao (bdy-context)`.
+- [ ] Корневой `LICENSE` содержит полный текст Apache-2.0, строки авторских прав — `Copyright 2025 bowenliang123 (dsh-context)` и `Copyright 2026 yushichadao (bdy-context)`.
 - [ ] `upstream/LICENSE` остаётся без изменений и содержит `Copyright 2025 bowenliang123`.
 - [ ] [NOTICE_ru.md](../NOTICE_ru.md) перечисляет принадлежность upstream и изменения слоя адаптации.
 - [ ] В карточке информации о плагине и на странице настроек по-прежнему видны атрибуция исходного автора и ссылка на репозиторий upstream; демонстрационные поля во frontmatter не изменены.

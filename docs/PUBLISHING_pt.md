@@ -69,7 +69,7 @@ O build grava apenas em `dist/web/` e não modifica `upstream/`. Alterações no
 
 ### Licença e atribuição
 
-- [ ] `LICENSE` na raiz contém o texto integral Apache-2.0, com linha de direitos autorais `Copyright 2026 yushichadao (bdy-context)`.
+- [ ] `LICENSE` na raiz contém o texto integral Apache-2.0, com linhas de direitos autorais `Copyright 2025 bowenliang123 (dsh-context)` e `Copyright 2026 yushichadao (bdy-context)`.
 - [ ] `upstream/LICENSE` permanece integral, contendo `Copyright 2025 bowenliang123`.
 - [ ] [NOTICE_pt.md](../NOTICE_pt.md) lista a atribuição ao upstream e as alterações da camada de adaptação.
 - [ ] Cartão de informações do plug-in e página de configurações ainda exibem a atribuição ao autor original e o link do repositório upstream; campos de exibição no frontmatter não foram alterados.

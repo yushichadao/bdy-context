@@ -69,7 +69,7 @@ The build writes only to `dist/web/` and does not modify `upstream/`. Frontend s
 
 ### License and attribution
 
-- [ ] Root `LICENSE` is the full Apache-2.0 text, with the copyright line `Copyright 2026 yushichadao (bdy-context)`.
+- [ ] Root `LICENSE` is the full Apache-2.0 text, with copyright lines `Copyright 2025 bowenliang123 (dsh-context)` and `Copyright 2026 yushichadao (bdy-context)`.
 - [ ] `upstream/LICENSE` is unchanged and contains `Copyright 2025 bowenliang123`.
 - [ ] [NOTICE_en.md](../NOTICE_en.md) lists upstream attribution and adaptation-layer changes.
 - [ ] The plugin info card and settings page still show the original author's attribution and the upstream repository link; display fields in frontmatter are unchanged.

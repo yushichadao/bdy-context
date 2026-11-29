@@ -69,7 +69,7 @@ npm run build
 
 ### 许可与署名
 
-- [ ] 根 `LICENSE` 为 Apache-2.0 全文，版权行为 `Copyright 2026 yushichadao (bdy-context)`。
+- [ ] 根 `LICENSE` 为 Apache-2.0 全文，附录版权行含 `Copyright 2025 bowenliang123 (dsh-context)` 与 `Copyright 2026 yushichadao (bdy-context)` 两行。
 - [ ] `upstream/LICENSE` 保持原样，含 `Copyright 2025 bowenliang123`。
 - [ ] [NOTICE.md](../NOTICE.md) 列出上游归属与适配层改动。
 - [ ] 插件信息卡与设置页仍可见原作者署名和上游仓库链接；frontmatter 里的展示字段未被改动。
