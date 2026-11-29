@@ -15,7 +15,8 @@
 <tr><td>11 種類のドキュメント × 8 言語＝計 88 ファイルを完成。中国語のマスター ファイルには接尾辞がなく、外国語には言語接尾辞を付与</td><td>すべてのドキュメントで言語切り替えが可能で、コード、パス、コマンド、コードネームは翻訳しない</td></tr>
 <tr><td>開発手記、更新記録、8 つの Wiki ページを 7 言語に翻訳（計 70 ファイル）</td><td>リポジトリ内のすべての説明ドキュメントが 8 言語に対応</td></tr>
 <tr><td>修正</td><td>コンテキストに基づき 12 件の CodeQL 警告をアーカイブ。10 件は組み込み標準ライブラリ由来、2 件はプロジェクト コードの SHA-1 キャッシュ検証と <code>JSON.parse</code> によるローカル メディア パスのデコード</td><td>未解決警告はゼロになり、理由は SECURITY.md に記載。同一ソース性を保つためソースは変更しない</td></tr>
-<tr><td>セキュリティ</td><td><code>bin/runtime/python/</code>、<code>upstream/</code>、<code>dist/</code>、<code>node_modules/</code> を解析対象から除外</td><td>組み込み CPython とアップストリームのスナップショットが誤検知しなくなった</td></tr>
+<tr><td rowspan="2">セキュリティ</td><td><code>bin/runtime/python/</code>、<code>upstream/</code>、<code>dist/</code>、<code>node_modules/</code> を解析対象から除外</td><td>組み込み CPython とアップストリームのスナップショットが誤検知しなくなった</td></tr>
+<tr><td>ルートの <code>LICENSE</code> と <code>LICENSE_zh.md</code> の付録に原作者の著作権表示を追加し、8 言語の公開チェック項目も更新</td><td>出典のクレジットが完全になり、ライセンス ファイルとチェック項目が一致する</td></tr>
 <tr><td rowspan="2">ドキュメント</td><td>本更新履歴を追加し、README のナビゲーションに登録</td><td>GitHub の訪問者がトップ ページからアクセスできる</td></tr>
 <tr><td>各言語の README に新規ドキュメントへのナビゲーションとライセンス英文優先の声明を追加</td><td>各言語のトップページから新規ドキュメントとライセンス訳へ移動可能</td></tr>
 </table>

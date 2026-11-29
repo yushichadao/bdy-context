@@ -15,7 +15,8 @@
 <tr><td>完成 11 份文档 × 8 语言共 88 份，中文主文件无后缀，外语加语言后缀</td><td>全部文档可切换语言，代码、路径、命令、代号不翻译</td></tr>
 <tr><td>为开发手记、更新记录与 8 个 Wiki 页面补齐七语版本，共 70 份译文</td><td>仓库内全部说明文档支持八语言</td></tr>
 <tr><td>修复</td><td>按上下文归档 12 条 CodeQL 告警：10 条来自内置标准库，2 条为项目代码的 SHA-1 缓存校验与 <code>JSON.parse</code> 本地媒体路径解码</td><td>开放告警归零，理由写入 SECURITY.md，源码不改以维持同源性</td></tr>
-<tr><td>安全</td><td>把 <code>bin/runtime/python/</code>、<code>upstream/</code>、<code>dist/</code>、<code>node_modules/</code> 排除出分析范围</td><td>内置 CPython 与上游快照不再产生误报</td></tr>
+<tr><td rowspan="2">安全</td><td>把 <code>bin/runtime/python/</code>、<code>upstream/</code>、<code>dist/</code>、<code>node_modules/</code> 排除出分析范围</td><td>内置 CPython 与上游快照不再产生误报</td></tr>
+<tr><td>根 <code>LICENSE</code> 与 <code>LICENSE_zh.md</code> 附录补齐原作者版权行，同步八语发布检查项</td><td>来源署名完整，许可证附件与检查口径一致</td></tr>
 <tr><td rowspan="2">文档</td><td>新增本更新记录并加入 README 导航</td><td>GitHub 访客可以从首页进入</td></tr>
 <tr><td>各语言 README 补上新增文档导航与许可证英文为准声明</td><td>首页可直达新文档与许可证译文</td></tr>
 </table>
