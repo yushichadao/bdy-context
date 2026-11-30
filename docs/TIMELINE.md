@@ -7,8 +7,11 @@
 ## 2026-11-30
 
 <table>
-<table>
-<tr><td>优化</td><td>用新版下载站替换 GitHub Pages 旧首页，仓库 Website、README、Wiki、Issue 模板与 Release 正文的官网链接统一指向 cub3d-editor.cn/bdy-context/</td><td>GitHub 与官网呈现一致，访客从任意入口都进入同一新版站点</td></tr>
+<tr><th>类型</th><th>行为</th><th>结果</th></tr>
+<tr><td rowspan="2">新增</td><td>受控同步上游 0.89.0，合入会话上下文组件、步骤序列与时间线吞吐率、缓存命中指标</td><td>能力与上游同源，本地积分与文案适配保留</td></tr>
+<tr><td>版本号统一升级到 0.89.0，构建宏、文档与发布包口径一致</td><td>本地版本不再与上游不一致</td></tr>
+<tr><td rowspan="2">优化</td><td>按原版界面形态收敛，移除本 fork 自行加上的上下文摘要卡片，只保留必要的宿主适配</td><td>界面与原版 0.89.0 一致，不做额外改造</td></tr>
+<tr><td>用新版下载站替换 GitHub Pages 旧首页，仓库 Website、README、Wiki、Issue 模板与 Release 正文的官网链接统一指向 cub3d-editor.cn/bdy-context/</td><td>GitHub 与官网呈现一致，访客从任意入口都进入同一新版站点</td></tr>
 </table>
 
 ## 2026-11-29

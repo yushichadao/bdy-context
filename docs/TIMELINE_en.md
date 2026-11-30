@@ -7,8 +7,11 @@ Arranged by date from newest to oldest. One table per date, with the type cells 
 ## 2026-11-30
 
 <table>
-<table>
-<tr><td>Optimized</td><td>Replace the old GitHub Pages home page with the new download site, and point the repository Website, READMEs, Wiki, issue template and release notes to cub3d-editor.cn/bdy-context/</td><td>GitHub and the official site now look the same, and every entry leads to the same new site</td></tr>
+<tr><th>Type</th><th>Action</th><th>Result</th></tr>
+<tr><td rowspan="2">Added</td><td>Controlled sync with upstream 0.89.0: bring in the session context component, step series, and timeline throughput and cache-hit metrics</td><td>Capabilities match upstream while local credits and wording adaptations are preserved</td></tr>
+<tr><td>Unify the version at 0.89.0 across build macros, documentation and release packages</td><td>No more mismatch between the local version and upstream</td></tr>
+<tr><td rowspan="2">Optimized</td><td>Converge on the upstream interface: remove the context summary card added only in this fork and keep only necessary host adaptation</td><td>The interface matches upstream 0.89.0 without extra redesign</td></tr>
+<tr><td>Replace the old GitHub Pages home page with the new download site, and point the repository Website, READMEs, Wiki, issue template and release notes to cub3d-editor.cn/bdy-context/</td><td>GitHub and the official site now look the same, and every entry leads to the same new site</td></tr>
 </table>
 
 ## 2026-11-29

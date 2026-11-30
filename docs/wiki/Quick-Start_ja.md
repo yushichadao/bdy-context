@@ -5,7 +5,7 @@
 
 ポータブル パッケージはインストール不要で、対象マシンに Node、Python、npm、node_modules を別途インストールする必要はありません。Node 22 と軽量 Python 3.14 を内蔵し、システムの PATH を読まず、レジストリにも書き込みません。
 
-https://github.com/yushichadao/bdy-context/releases/latest から `bdy-context-v0.88.0.zip` をダウンロードして、任意のディレクトリに解凍してください。パッケージ内の `app/data/` には空のスタブしかなく、誰かのセッション本文は含まれていません。
+https://github.com/yushichadao/bdy-context/releases/latest から `bdy-context-v0.89.0.zip` をダウンロードして、任意のディレクトリに解凍してください。パッケージ内の `app/data/` には空のスタブしかなく、誰かのセッション本文は含まれていません。
 
 ## ダッシュボードを開く
 

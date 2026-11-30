@@ -7,8 +7,11 @@ Classé par date, du plus récent au plus ancien. Un tableau par date, les cellu
 ## 2026-11-30
 
 <table>
-<table>
-<tr><td>Optimisation</td><td>Remplacer l'ancienne page d'accueil GitHub Pages par le nouveau site de téléchargement et uniformiser les liens du site Web du dépôt, des README, du Wiki, du modèle d'issue et des notes de version vers cub3d-editor.cn/bdy-context/</td><td>GitHub et le site officiel affichent désormais la même version, et toutes les entrées mènent au même nouveau site</td></tr>
+<tr><th>Type</th><th>Action</th><th>Résultat</th></tr>
+<tr><td rowspan="2">Ajout</td><td>Synchronisation contrôlée avec l'amont 0.89.0 : intégrer le composant de contexte de session, les séries d'étapes et les métriques de débit et de taux de cache de la chronologie</td><td>Fonctionnalités alignées sur l'amont, en conservant les adaptations locales de crédits et de libellés</td></tr>
+<tr><td>Unifier la version à 0.89.0 dans les macros de build, la documentation et le paquet de publication</td><td>Plus d'écart entre la version locale et celle de l'amont</td></tr>
+<tr><td rowspan="2">Optimisation</td><td>Rapprocher l'interface de l'original : supprimer la carte de résumé de contexte propre à ce fork et ne garder que les adaptations d'hôte nécessaires</td><td>Interface conforme à l'amont 0.89.0, sans refonte supplémentaire</td></tr>
+<tr><td>Remplacer l'ancienne page d'accueil GitHub Pages par le nouveau site de téléchargement et uniformiser les liens du site Web du dépôt, des README, du Wiki, du modèle d'issue et des notes de version vers cub3d-editor.cn/bdy-context/</td><td>GitHub et le site officiel affichent désormais la même version, et toutes les entrées mènent au même nouveau site</td></tr>
 </table>
 
 ## 2026-11-29

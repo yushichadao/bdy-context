@@ -23,7 +23,7 @@ Le transform de la construction Vite relie l'interface amont aux implémentation
 
 ## Processus de publication
 
-1. Confirmer que la version suit l'amont ; elle est actuellement de 0.88.0.
+1. Confirmer que la version suit l'amont ; elle est actuellement de 0.89.0.
 2. Reconstruire et vérifier que le bundle principal est identique dans les trois répertoires d'installation.
 3. Générer le paquet portable sans `.git`, `node_modules` ni données de session réelles.
 4. Créer ou remplacer la pièce jointe du GitHub Release du même nom, et mettre à jour le SHA256.

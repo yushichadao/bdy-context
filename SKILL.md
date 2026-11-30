@@ -1,6 +1,6 @@
 ---
 name: bdy-context
-version: 0.88.0
+version: 0.89.0
 display_name: 上下文看板
 display_name_en: Context Dashboard
 description: dsh-context 项目移植版的 WorkBuddy / CodeBuddy 上下文看板。把两端任意目录下的 JSONL 会话转成上游 Context 面板：上下文统计、Token 环形图、当前上下文堆叠条、上下文趋势、上下文浏览器、文件活动、命令执行、编队与洞察。看板内可切换显示两者 / 仅 WorkBuddy / 仅 CodeBuddy。用户提到上下文洞察、Token 花在哪里、上下文趋势、bdy-context、上下文看板、/bdy-context 时使用。

@@ -7,8 +7,11 @@ Nach Datum von neu nach alt geordnet. Zu jedem Datum eine Tabelle, die Typzellen
 ## 2026-11-30
 
 <table>
-<table>
-<tr><td>Optimiert</td><td>Die alte GitHub-Pages-Startseite durch die neue Download-Site ersetzen und das Website-Feld des Repositories, die READMEs, das Wiki, die Issue-Vorlage und die Release-Notizen auf cub3d-editor.cn/bdy-context/ umstellen</td><td>GitHub und offizielle Website sehen jetzt gleich aus, und alle Einstiegspunkte führen zur gleichen neuen Site</td></tr>
+<tr><th>Typ</th><th>Aktion</th><th>Ergebnis</th></tr>
+<tr><td rowspan="2">Neu</td><td>Upstream 0.89.0 kontrolliert synchronisieren: Sitzungskontext-Komponente, Schrittserien sowie Durchsatz- und Cache-Treffer-Metriken der Zeitleiste übernehmen</td><td>Funktionsumfang entspricht dem Upstream, lokale Guthaben- und Textanpassungen bleiben erhalten</td></tr>
+<tr><td>Version auf 0.89.0 vereinheitlichen – in Build-Makros, Dokumentation und Release-Paket</td><td>Keine Abweichung zwischen lokaler und Upstream-Version mehr</td></tr>
+<tr><td rowspan="2">Optimiert</td><td>Oberfläche auf das Original zurückführen: die nur in diesem Fork vorhandene Kontext-Zusammenfassungskarte entfernen und nur notwendige Host-Anpassungen behalten</td><td>Oberfläche entspricht Upstream 0.89.0 ohne zusätzliche Umgestaltung</td></tr>
+<tr><td>Die alte GitHub-Pages-Startseite durch die neue Download-Site ersetzen und das Website-Feld des Repositories, die READMEs, das Wiki, die Issue-Vorlage und die Release-Notizen auf cub3d-editor.cn/bdy-context/ umstellen</td><td>GitHub und offizielle Website sehen jetzt gleich aus, und alle Einstiegspunkte führen zur gleichen neuen Site</td></tr>
 </table>
 
 ## 2026-11-29

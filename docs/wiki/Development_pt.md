@@ -23,7 +23,7 @@ O transform do Vite em tempo de build conecta a interface do upstream à impleme
 
 ## Processo de publicação
 
-1. Confirme que a versão acompanha o upstream; atualmente é 0.88.0.
+1. Confirme que a versão acompanha o upstream; atualmente é 0.89.0.
 2. Recompile e verifique se o bundle principal é idêntico nos três diretórios de instalação.
 3. Gere o pacote portátil sem `.git`, `node_modules` nem dados reais de sessão.
 4. Crie ou substitua o anexo de Release no GitHub com o mesmo nome e atualize o SHA256.

@@ -7,8 +7,11 @@ Ordenado por fecha, del más reciente al más antiguo. Cada fecha tiene una tabl
 ## 2026-11-30
 
 <table>
-<table>
-<tr><td>Optimizado</td><td>Reemplazar la antigua página de inicio de GitHub Pages por el nuevo sitio de descarga y unificar los enlaces del sitio web del repositorio, los README, la Wiki, la plantilla de issues y las notas de Release a cub3d-editor.cn/bdy-context/</td><td>GitHub y el sitio oficial muestran la misma versión y todas las entradas llevan al mismo sitio nuevo</td></tr>
+<tr><th>Tipo</th><th>Acción</th><th>Resultado</th></tr>
+<tr><td rowspan="2">Añadido</td><td>Sincronización controlada con upstream 0.89.0: incorporar el componente de contexto de sesión, las series de pasos y las métricas de rendimiento y aciertos de caché de la línea de tiempo</td><td>Funciones alineadas con upstream, conservando las adaptaciones locales de créditos y textos</td></tr>
+<tr><td>Unificar la versión 0.89.0 en macros de compilación, documentación y paquete de lanzamiento</td><td>Sin desajuste entre la versión local y la de upstream</td></tr>
+<tr><td rowspan="2">Optimizado</td><td>Ajustar la interfaz al original: eliminar la tarjeta de resumen de contexto exclusiva de este fork y conservar solo las adaptaciones de host necesarias</td><td>Interfaz igual a upstream 0.89.0, sin cambios adicionales</td></tr>
+<tr><td>Reemplazar la antigua página de inicio de GitHub Pages por el nuevo sitio de descarga y unificar los enlaces del sitio web del repositorio, los README, la Wiki, la plantilla de issues y las notas de Release a cub3d-editor.cn/bdy-context/</td><td>GitHub y el sitio oficial muestran la misma versión y todas las entradas llevan al mismo sitio nuevo</td></tr>
 </table>
 
 ## 2026-11-29

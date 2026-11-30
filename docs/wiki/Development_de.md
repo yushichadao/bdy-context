@@ -23,7 +23,7 @@ Der Vite-Transform zur Build-Zeit verbindet die Upstream-Oberfläche mit der lok
 
 ## Veröffentlichungsablauf
 
-1. Sicherstellen, dass die Version mit dem Upstream synchron ist, derzeit 0.88.0.
+1. Sicherstellen, dass die Version mit dem Upstream synchron ist, derzeit 0.89.0.
 2. Neu bauen und prüfen, dass das Haupt-bundle mit den drei Installationsverzeichnissen übereinstimmt.
 3. Tragbares Paket ohne `.git`, `node_modules` und echte Sitzungsdaten erzeugen.
 4. Anhang des gleichnamigen GitHub Release erstellen oder überschreiben und SHA256 aktualisieren.
