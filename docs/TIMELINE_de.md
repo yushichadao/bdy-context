@@ -11,6 +11,7 @@ Nach Datum von neu nach alt geordnet. Zu jedem Datum eine Tabelle, die Typzellen
 <tr><td rowspan="2">Neu</td><td>Gesteuerte Synchronisierung mit Upstream 0.90.0: einklappbarer Kontextbereich, Anzahl der Subagenten, Meilenstein-Markierungen pro Schritt und Delta-Schaltfläche über die ganze Zeile</td><td>Das Sitzungspanel entspricht Upstream 0.90.0, die Host-Anpassung bleibt minimal</td></tr>
 <tr><td>Native context-usage-Einträge von CodeBuddy lesen, einschließlich des skills-Tokenanteils, für echte Belegung und Fünf-Kategorien-Aufteilung</td><td>CodeBuddy-Sitzungen zeigen ihren aufgezeichneten Verbrauch und Skills-Anteil statt einer Schätzung über Textlänge</td></tr>
 <tr><td>Optimiert</td><td>Version 0.90.0 in Build-Transformationen, Dokumentation und Release-Paketen vereinheitlicht</td><td>Die lokale Version bleibt mit Upstream synchron</td></tr>
+<tr><td>Behoben</td><td>Veraltete Formulierungen zur CodeBuddy-Skill-Unterstützung in Update-Hinweisen und Grenzdokumenten durch die aktuelle Aussage ersetzt, dass beide Produkte den Skill aktualisieren können</td><td>Die öffentliche Beschreibung entspricht der tatsächlichen Unterstützung</td></tr>
 </table>
 
 ## 2026-11-30

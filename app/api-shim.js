@@ -1196,7 +1196,7 @@ function routeValue(route, body) {
     return envelope({
       ready: true, failed: true, checkedAt: Date.now(),
       current: String(DATA.meta?.version || (typeof __BDY_VERSION__ === 'string' ? __BDY_VERSION__ : '')), updateAvailable: false,
-      note: '静态快照模式无法连接本地服务检查 GitHub 更新；可在 WorkBuddy 对话中让我自行更新此技能（CodeBuddy 没有技能机制，需回到 WorkBuddy 操作）',
+      note: '静态快照模式无法连接本地服务检查 GitHub 更新；可在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能',
     })
   }
   if (r.endsWith('/attachment')) {

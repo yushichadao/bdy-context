@@ -11,6 +11,7 @@ Organizado por data, do mais recente ao mais antigo. Cada data tem uma tabela, c
 <tr><td rowspan="2">Adicionado</td><td>Sincronização controlada com o upstream 0.90.0: seção de contexto recolhível, contagem de subagentes, marcadores de marcos nas etapas e botão Delta que responde em toda a linha</td><td>O painel da sessão acompanha o upstream 0.90.0 e a adaptação do host continua mínima</td></tr>
 <tr><td>Leitura dos registros nativos context-usage do CodeBuddy, incluindo a parcela de tokens de skills, para ocupação real e divisão em cinco categorias</td><td>As sessões do CodeBuddy mostram seu uso registrado e sua parcela de skills, em vez de uma estimativa por tamanho de texto</td></tr>
 <tr><td>Otimizado</td><td>Versão 0.90.0 unificada nas transformações de build, documentação e pacotes de lançamento</td><td>A versão local permanece sincronizada com o upstream</td></tr>
+<tr><td>Corrigido</td><td>As formulações antigas sobre o suporte a habilidades no CodeBuddy foram substituídas nas dicas de atualização e nos documentos de limites pela de que ambos os produtos podem atualizar a habilidade</td><td>O texto público corresponde ao suporte real dos dois produtos</td></tr>
 </table>
 
 ## 2026-11-30

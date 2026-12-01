@@ -11,6 +11,7 @@ Ordenado por fecha, del más reciente al más antiguo. Cada fecha tiene una tabl
 <tr><td rowspan="2">Añadido</td><td>Sincronización controlada con la versión 0.90.0 de upstream: sección de contexto plegable, recuento de subagentes, marcadores de hitos en los pasos y botón Delta que responde en toda la fila</td><td>El panel de sesión coincide con upstream 0.90.0 y la adaptación del anfitrión sigue siendo mínima</td></tr>
 <tr><td>Leer las filas nativas context-usage de CodeBuddy, incluida la parte de tokens de skills, para obtener el uso real y el desglose por categorías</td><td>Las sesiones de CodeBuddy muestran su uso registrado y su proporción de skills, en lugar de una estimación por longitud de texto</td></tr>
 <tr><td>Optimizado</td><td>Unificar la versión 0.90.0 en transformaciones de compilación, documentación y paquetes de lanzamiento</td><td>La versión local sigue sincronizada con upstream</td></tr>
+<tr><td>Corregido</td><td>Reemplazar en las notificaciones de actualización y los documentos de límites las formulaciones obsoletas sobre la compatibilidad con skills de CodeBuddy por la de que ambos productos pueden actualizar la skill</td><td>El texto público coincide con lo que ambos productos realmente admiten</td></tr>
 </table>
 
 ## 2026-11-30

@@ -42,7 +42,7 @@
 | 任意电脑绝对常驻 | 属于外部权限和策略控制 | 明确不承诺，只承诺注册失败时如实打印 | SECURITY、README |
 | 更新角标永远不亮 | 上游客户端有 `/version` 检查和 updatePill，但绿色包本地服务没有该路由，shim 写死 `updateAvailable:false` | 服务端加 `/version`，用 Node 内置 https 查 releases latest，1 小时缓存；shim 转发到服务端，静态快照模式也给出可执行的更新提示 | `bin/lib/update-check.mjs`、`bin/cli.mjs`、`app/api-shim.js` |
 | 角标显示 `vv0.88.0` | 上游 updatePill 自己补 `v`，接口若返回带 `v` 的 tag 就会变成双前缀 | 服务端统一输出纯数字版本号，客户端解码时再剥一次前导 `v`；网络、缓存、失败降级三条路径都规范化 | `bin/lib/update-check.mjs`、`vite.config.mjs` |
-| GitHub 不可达 | 更新检查依赖 GitHub releases API；VM 或内网可能连不上 | 服务端返回 `failed=true` 和 `note`，角标显示“更新检查失败”并提供路径：可在 WorkBuddy 对话中让我自行更新此技能；CodeBuddy 没有技能机制，需回到 WorkBuddy 操作 | `bin/lib/update-check.mjs`、`vite.config.mjs`、`app/api-shim.js` |
+| GitHub 不可达 | 更新检查依赖 GitHub releases API；VM 或内网可能连不上 | 服务端返回 `failed=true` 和 `note`，角标显示“更新检查失败”并提供路径：可在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能；也可打开 GitHub 发布页手动下载 | `bin/lib/update-check.mjs`、`vite.config.mjs`、`app/api-shim.js` |
 | 更新提示只提示不安装 | 绿色包本地无插件市场；自有仓库尚未公开发布 releases | 检查与角标链接统一指向 `yushichadao/bdy-context` releases latest；未发布时不显示假版本号、不下载、不替换任何本地文件 | `bin/lib/update-check.mjs`、`vite.config.mjs` |
 | 自有仓库没有版本却显示 `v0.88.0` | 切换到自有仓库后，本机缓存里还留着上游 dsh-context 的 `latest=0.88.0`；旧缓存不记仓库来源，又被 404 降级路径继续复用 | 缓存写入 `repo` 字段，读取时仓库不匹配直接作废；404 未发布时删掉缓存、不复用旧 latest，返回 `updateAvailable:false` 且 `failed:false`，角标不显示 | `bin/lib/update-check.mjs` |
 | 点角标不跳 GitHub | 上游 `openPluginSettings` 命中宿主的 `openBundle`，`preventDefault` 掉了<a>链接 | 构建期移除该点击拦截，角标直接打开 GitHub 发布页 | `vite.config.mjs`、`app/main.jsx` |

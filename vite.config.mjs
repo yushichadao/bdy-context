@@ -433,8 +433,8 @@ function tokenFooterTransform() {
 // Build-time only: the upstream update pill prepends "v" to whatever the
 // version route returns and points at a plugin marketplace this green package
 // does not have. Normalize the version everywhere and tell the real update
-// path: GitHub releases, or ask the agent to update the skill in WorkBuddy.
-// CodeBuddy has no skill mechanism, so it must go back to WorkBuddy.
+// path: GitHub releases, or ask the agent to update the skill in either host.
+// WorkBuddy and CodeBuddy both support skills now.
 function updateNoticeTransform() {
   const VERSION_FILE = '/upstream/client/versionSource.ts'
   const PILL_FILE = '/upstream/client/components/updatePill.tsx'
@@ -451,7 +451,7 @@ function updateNoticeTransform() {
     '      void readVersion().then((entry) => {',
     '        if (!on || entry === null) return',
     '        const latest = entry.updateAvailable === true ? entry.latest ?? null : null',
-    "        const note = entry.failed === true ? entry.note ?? '更新检查失败：无法连接 GitHub；可在 WorkBuddy 对话中让我自行更新（CodeBuddy 无技能机制，需回到 WorkBuddy 操作）' : null",
+    "        const note = entry.failed === true ? entry.note ?? '更新检查失败：无法连接 GitHub；可在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能' : null",
     '        setStatus({ latest, note })',
     '        if (note === null) return',
     '        attempts++',
@@ -526,7 +526,7 @@ function updateNoticeTransform() {
         const tipLine = "  'update.tip': '新版本 {version} 已发布，点击前往插件页更新',"
         if (!code.includes(tipLine)) throw new Error('native-update-notice-transform: i18nZh 锚点缺失')
         return code.replace(tipLine,
-          "  'update.tip': '新版本 {version} 已发布；点击可打开 GitHub 发布页，或在 WorkBuddy 对话中让我自行更新此技能（CodeBuddy 无技能机制，需回到 WorkBuddy 操作）',")
+          "  'update.tip': '新版本 {version} 已发布；点击可打开 GitHub 发布页，或在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能',")
       }
       return null
     },

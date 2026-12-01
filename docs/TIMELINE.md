@@ -11,6 +11,7 @@
 <tr><td rowspan="2">新增</td><td>受控同步上游 0.90.0，合入上下文区块折叠、子智能体数量、步骤里程碑标记与 Delta 整行按钮</td><td>会话面板行为与上游 0.90.0 对齐，宿主适配保持最小</td></tr>
 <tr><td>读取 CodeBuddy 原生 context-usage 记录，纳入其中的 skills 技能 token 占比与真实上下文占用</td><td>CodeBuddy 会话显示自身记录的用量与技能占比，不再只靠文本长度估算</td></tr>
 <tr><td>优化</td><td>版本号统一升级到 0.90.0，构建宏、文档与发布包口径一致</td><td>本地版本继续与上游同步</td></tr>
+<tr><td>修复</td><td>修正更新提示与边界文档中关于 CodeBuddy 技能支持的过时表述，改为 WorkBuddy / CodeBuddy 均可更新技能</td><td>对外口径与实际支持能力一致</td></tr>
 </table>
 
 ## 2026-11-30
