@@ -1,7 +1,7 @@
 # コンテキストダッシュボード Wiki
 [简体中文](https://github.com/yushichadao/bdy-context/blob/main/README.md) · [English](https://github.com/yushichadao/bdy-context/blob/main/README_en.md) · [日本語](https://github.com/yushichadao/bdy-context/blob/main/README_ja.md) · [Español](https://github.com/yushichadao/bdy-context/blob/main/README_es.md) · [Français](https://github.com/yushichadao/bdy-context/blob/main/README_fr.md) · [Deutsch](https://github.com/yushichadao/bdy-context/blob/main/README_de.md) · [Русский](https://github.com/yushichadao/bdy-context/blob/main/README_ru.md) · [Português](https://github.com/yushichadao/bdy-context/blob/main/README_pt.md)
 
-コンテキストダッシュボードは Windows デスクトップ上の WorkBuddy / CodeBuddy 向けローカル コンテキストダッシュボードで、bowenliang123 の dsh-context プロジェクトから移植されたものです。対外製品名は「コンテキストダッシュボード」で、インターフェースは簡体字中国語、English、日本語、Español、Français、Deutsch、Русский、Português の 8 言語で対応する訳名を表示します。コードネーム bdy-context は技術的な識別子であり、どの言語でも英語のまま、スキル名、ディレクトリ名、コマンド名として使われます。現在のバージョンは v0.89.0 で、バージョン番号はアップストリームの dsh-context のリリースに同期します。本プロジェクトは dsh-context の公式版ではなく、アップストリームの承認を示すものでもありません。
+コンテキストダッシュボードは Windows デスクトップ上の WorkBuddy / CodeBuddy 向けローカル コンテキストダッシュボードで、bowenliang123 の dsh-context プロジェクトから移植されたものです。対外製品名は「コンテキストダッシュボード」で、インターフェースは簡体字中国語、English、日本語、Español、Français、Deutsch、Русский、Português の 8 言語で対応する訳名を表示します。コードネーム bdy-context は技術的な識別子であり、どの言語でも英語のまま、スキル名、ディレクトリ名、コマンド名として使われます。現在のバージョンは v0.90.0 で、バージョン番号はアップストリームの dsh-context のリリースに同期します。本プロジェクトは dsh-context の公式版ではなく、アップストリームの承認を示すものでもありません。
 
 ## クイック エントリー
 

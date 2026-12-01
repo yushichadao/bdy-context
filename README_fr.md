@@ -25,6 +25,8 @@ L'interface est disponible en huit langues : chinois simplifié, anglais, japona
 
 Le tableau de bord permet de basculer entre WorkBuddy, CodeBuddy ou les deux combinés. Les titres et chemins des sessions proviennent des enregistrements locaux, et les sous-agents sont entièrement conservés dans la chronologie, les statistiques et la vue flotte.
 
+Le contexte actuel privilégie l'utilisation réelle enregistrée par WorkBuddy / CodeBuddy ; dans les nouvelles sessions CodeBuddy, les jetons skills sont comptés dans leur propre catégorie.
+
 ## Démarrage rapide
 
 Le paquet portable fonctionne dès l'extraction, sans installation supplémentaire de Node, Python ou npm. Le paquet de publication ne contient que des données factices et aucun contenu de session réel.

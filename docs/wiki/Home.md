@@ -1,7 +1,7 @@
 # 上下文看板 Wiki
 [简体中文](https://github.com/yushichadao/bdy-context/blob/main/README.md) · [English](https://github.com/yushichadao/bdy-context/blob/main/README_en.md) · [日本語](https://github.com/yushichadao/bdy-context/blob/main/README_ja.md) · [Español](https://github.com/yushichadao/bdy-context/blob/main/README_es.md) · [Français](https://github.com/yushichadao/bdy-context/blob/main/README_fr.md) · [Deutsch](https://github.com/yushichadao/bdy-context/blob/main/README_de.md) · [Русский](https://github.com/yushichadao/bdy-context/blob/main/README_ru.md) · [Português](https://github.com/yushichadao/bdy-context/blob/main/README_pt.md)
 
-上下文看板是 Windows 桌面上 WorkBuddy / CodeBuddy 的本地上下文看板，移植自 bowenliang123 的 dsh-context 项目。对外产品名是“上下文看板”，界面按简体中文、English、日本語、Español、Français、Deutsch、Русский、Português 八种语言显示对应翻译；代号 bdy-context 是技术标识，任何语言下都保留英文，用作技能名、目录名和命令名。当前版本 v0.89.0，版本号随上游 dsh-context 发布同步；本项目不是 dsh-context 的官方版本，也不表示获得上游背书。
+上下文看板是 Windows 桌面上 WorkBuddy / CodeBuddy 的本地上下文看板，移植自 bowenliang123 的 dsh-context 项目。对外产品名是“上下文看板”，界面按简体中文、English、日本語、Español、Français、Deutsch、Русский、Português 八种语言显示对应翻译；代号 bdy-context 是技术标识，任何语言下都保留英文，用作技能名、目录名和命令名。当前版本 v0.90.0，版本号随上游 dsh-context 发布同步；本项目不是 dsh-context 的官方版本，也不表示获得上游背书。
 
 ## 快速入口
 

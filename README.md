@@ -25,6 +25,8 @@ Windows 桌面上 WorkBuddy / CodeBuddy 的本地上下文看板。它把两端�
 
 看板内可切换 WorkBuddy、CodeBuddy 或两者合看。会话标题和路径取自本机记录，子 Agent 在时间线、统计和编队中完整保留。
 
+当前上下文优先采用 WorkBuddy / CodeBuddy 自身记录的真实用量；CodeBuddy 新版会话记录中的 skills 技能 token 单独计入技能分类。
+
 ## 快速开始
 
 绿色包解压即用，不需要另外安装 Node、Python 或 npm。发布包里只有空桩数据，不带任何人的会话正文。

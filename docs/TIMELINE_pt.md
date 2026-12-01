@@ -4,6 +4,15 @@
 Organizado por data, do mais recente ao mais antigo. Cada data tem uma tabela, com as células de tipo agrupadas e as ações listadas linha por linha em seguida. Os tipos são agrupados em seis categorias: Adicionado (inclui novas capacidades e produtos entregues), Removido, Otimizado (inclui melhorias, refatoração e localização), Corrigido, Segurança (inclui limites de conformidade) e Documentação. Migrações de repositório, renomes, forks, backups e reconstrução de configurações do repositório não são incluídos; reembalagens repetidas, ajustes visuais, configurações de ambiente e scripts temporários também não. As capacidades atuais estão em [README](../README_pt.md), as diferenças de design em relação ao upstream em [DIFFERENCES](./DIFFERENCES_pt.md), e os limites e restrições conhecidos em [EDGE-CASES](./EDGE-CASES_pt.md).
 
 
+## 2026-12-01
+
+<table>
+<tr><th>Tipo</th><th>Ação</th><th>Resultado</th></tr>
+<tr><td rowspan="2">Adicionado</td><td>Sincronização controlada com o upstream 0.90.0: seção de contexto recolhível, contagem de subagentes, marcadores de marcos nas etapas e botão Delta que responde em toda a linha</td><td>O painel da sessão acompanha o upstream 0.90.0 e a adaptação do host continua mínima</td></tr>
+<tr><td>Leitura dos registros nativos context-usage do CodeBuddy, incluindo a parcela de tokens de skills, para ocupação real e divisão em cinco categorias</td><td>As sessões do CodeBuddy mostram seu uso registrado e sua parcela de skills, em vez de uma estimativa por tamanho de texto</td></tr>
+<tr><td>Otimizado</td><td>Versão 0.90.0 unificada nas transformações de build, documentação e pacotes de lançamento</td><td>A versão local permanece sincronizada com o upstream</td></tr>
+</table>
+
 ## 2026-11-30
 
 <table>

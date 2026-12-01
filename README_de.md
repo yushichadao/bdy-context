@@ -25,6 +25,8 @@ Die Oberfläche ist in acht Sprachen verfügbar: Vereinfachtes Chinesisch, Engli
 
 Im Dashboard kann man zwischen WorkBuddy, CodeBuddy oder der gemeinsamen Ansicht wechseln. Sitzungstitel und Pfade stammen aus lokalen Aufzeichnungen, und untergeordnete Agenten werden in Zeitachse, Statistik und Flottenansicht vollständig erhalten.
 
+Der aktuelle Kontext bevorzugt den von WorkBuddy / CodeBuddy selbst aufgezeichneten echten Verbrauch; in neueren CodeBuddy-Sitzungen werden skills-Token als eigene Kategorie gezählt.
+
 ## Schnellstart
 
 Das tragbare Paket funktioniert direkt nach dem Entpacken; Node, Python oder npm müssen nicht separat installiert werden. Das Release-Paket enthält nur Platzhalterdaten und keine Sitzungsinhalte irgendeiner Person.

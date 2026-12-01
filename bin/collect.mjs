@@ -12,6 +12,7 @@ import { discoverCodeBuddySessions, readCodeBuddyEvents, codeBuddyVirtualFile } 
 import { loadCredits, readLocalUsage } from './lib/credits.mjs'
 import { readContextUsage } from './lib/contextUsage.mjs'
 import { readCodeBuddyUsage } from './lib/codebuddyUsage.mjs'
+import { readCodeBuddyContextUsage } from './lib/codebuddyContextUsage.mjs'
 import { computeCategoryWeights } from './lib/categoryBreakdown.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -628,7 +629,7 @@ function toTimeline(session, index, dbCredits, dbContextUsage, archivedIds) {
     ...(appUsage ? { contextUsage: {
       used: authoritativeUsed,
       size: authoritativeWindow,
-      source: 'app-db',
+      source: appUsage.source || 'app-db',
       ...((appUsage && appUsage.categoryWeights)
         ? { categoryWeights: appUsage.categoryWeights }
         : (session.categoryWeights ? { categoryWeights: session.categoryWeights } : {})),
@@ -702,6 +703,20 @@ async function main() {
   try { cbUsage = readCodeBuddyUsage({ days }) } catch { /* logs optional */ }
   for (const [sid, usage] of cbUsage) {
     if (!dbContextUsage.has(sid)) dbContextUsage.set(sid, usage)
+  }
+  // New CodeBuddy transcripts carry a native `context-usage` row with the
+  // exact five-bucket split (including skills). Prefer it for sessions the
+  // desktop DB and IDE logs never saw; when a session exists in both, keep
+  // the authoritative DB/log numbers and only attach the native split.
+  let cbNativeUsage = new Map()
+  try { cbNativeUsage = readCodeBuddyContextUsage({ days }) } catch { /* native rows optional */ }
+  for (const [sid, usage] of cbNativeUsage) {
+    const prior = dbContextUsage.get(sid)
+    if (!prior) {
+      dbContextUsage.set(sid, usage)
+    } else if (!prior.categoryWeights && usage.categoryWeights) {
+      prior.categoryWeights = usage.categoryWeights
+    }
   }
   const sessions = []
   for (let wi = 0; wi < picked.length; wi++) {

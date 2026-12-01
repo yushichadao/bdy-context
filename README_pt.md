@@ -25,6 +25,8 @@ A interface está disponível em oito idiomas: chinês simplificado, inglês, ja
 
 No painel, é possível alternar entre WorkBuddy, CodeBuddy ou ambos. Os títulos e caminhos das sessões vêm dos registros locais, e os sub-Agents são preservados integralmente na linha do tempo, nas estatísticas e na formação.
 
+O contexto atual prefere o uso real registrado pelo próprio WorkBuddy / CodeBuddy; nas sessões mais novas do CodeBuddy, os tokens de skills são contados em sua própria categoria.
+
 ## Início rápido
 
 O pacote portátil funciona imediatamente após a extração, sem necessidade de instalar Node, Python ou npm separadamente. O pacote de lançamento contém apenas dados fictícios vazios, sem o conteúdo de sessão de ninguém.

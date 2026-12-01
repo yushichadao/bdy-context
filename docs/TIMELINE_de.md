@@ -4,6 +4,15 @@
 Nach Datum von neu nach alt geordnet. Zu jedem Datum eine Tabelle, die Typzellen sind zusammengeführt, danach die einzelnen Aktionen Zeile für Zeile. Die Typen sind in sechs Kategorien zusammengefasst: Neu (einschließlich neuer Funktionen und Ergebnisse), Entfernt, Optimiert (einschließlich Verbesserungen, Refactorings und Lokalisierung), Behoben, Sicherheit (einschließlich Compliance-Grenzen), Dokumentation. Repository-Umzüge, Umbenennungen, forks, Sicherungen und der Neuaufbau von Repository-Einstellungen sind nicht aufgeführt; ebensowenig wiederholte Paketierungen, kleine Oberflächenkorrekturen, Basteleien an der Umgebung und temporäre Skripte. Aktuelle Funktionen siehe [README](../README_de.md), die Design-Unterschiede zum Upstream [DIFFERENCES](./DIFFERENCES_de.md) und Grenzen sowie bekannte Einschränkungen [EDGE-CASES](./EDGE-CASES_de.md).
 
 
+## 2026-12-01
+
+<table>
+<tr><th>Typ</th><th>Aktion</th><th>Ergebnis</th></tr>
+<tr><td rowspan="2">Neu</td><td>Gesteuerte Synchronisierung mit Upstream 0.90.0: einklappbarer Kontextbereich, Anzahl der Subagenten, Meilenstein-Markierungen pro Schritt und Delta-Schaltfläche über die ganze Zeile</td><td>Das Sitzungspanel entspricht Upstream 0.90.0, die Host-Anpassung bleibt minimal</td></tr>
+<tr><td>Native context-usage-Einträge von CodeBuddy lesen, einschließlich des skills-Tokenanteils, für echte Belegung und Fünf-Kategorien-Aufteilung</td><td>CodeBuddy-Sitzungen zeigen ihren aufgezeichneten Verbrauch und Skills-Anteil statt einer Schätzung über Textlänge</td></tr>
+<tr><td>Optimiert</td><td>Version 0.90.0 in Build-Transformationen, Dokumentation und Release-Paketen vereinheitlicht</td><td>Die lokale Version bleibt mit Upstream synchron</td></tr>
+</table>
+
 ## 2026-11-30
 
 <table>

@@ -25,6 +25,8 @@ The interface is available in eight languages: Simplified Chinese, English, Japa
 
 The dashboard lets you switch between WorkBuddy, CodeBuddy, or both combined. Session titles and paths come from local records, and subagents are fully preserved in the timeline, statistics and fleet views.
 
+Current context prefers the real usage recorded by WorkBuddy / CodeBuddy itself; in newer CodeBuddy transcripts the skills token share is counted in its own category.
+
 ## Quick start
 
 The portable package works after extraction, with no separate installation of Node, Python or npm. The release package contains only stub data and no one's session content.

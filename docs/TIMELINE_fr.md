@@ -4,6 +4,15 @@
 Classé par date, du plus récent au plus ancien. Un tableau par date, les cellules de type sont fusionnées, puis les actions sont énumérées ligne par ligne. Les types sont regroupés en six catégories : Ajout (y compris nouvelles fonctionnalités et livrables), Suppression, Optimisation (y compris améliorations, refactorisations et localisation), Correction, Sécurité (y compris limites de conformité), Documentation. Les migrations de dépôt, renommages, forks, sauvegardes et reconstructions des paramètres du dépôt ne sont pas inclus ; les empaquetages répétés, les ajustements d'interface, les bricolages d'environnement et les scripts temporaires ne sont pas inclus non plus. Pour les capacités actuelles, voir [README](../README_fr.md) ; pour les différences de conception avec l'amont, voir [DIFFERENCES](./DIFFERENCES_fr.md) ; pour les limites et les restrictions connues, voir [EDGE-CASES](./EDGE-CASES_fr.md).
 
 
+## 2026-12-01
+
+<table>
+<tr><th>Type</th><th>Action</th><th>Résultat</th></tr>
+<tr><td rowspan="2">Ajout</td><td>Synchronisation contrôlée avec la version 0.90.0 en amont : section de contexte repliable, nombre de sous-agents, indicateurs d'étape et bouton Delta actif sur toute la ligne</td><td>Le panneau de session suit le comportement de la version 0.90.0 en amont, avec une adaptation minimale de l'hôte</td></tr>
+<tr><td>Lecture des entrées context-usage natives de CodeBuddy, y compris la part de jetons skills, pour l'occupation réelle et la répartition en cinq catégories</td><td>Les sessions CodeBuddy affichent leur usage enregistré et leur part de skills, au lieu d'une estimation de longueur de texte</td></tr>
+<tr><td>Optimisation</td><td>Unification de la version 0.90.0 dans les transformations de build, la documentation et les paquets publiés</td><td>La version locale reste alignée sur l'amont</td></tr>
+</table>
+
 ## 2026-11-30
 
 <table>

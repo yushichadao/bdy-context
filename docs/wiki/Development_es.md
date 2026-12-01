@@ -23,7 +23,7 @@ El transform de Vite en tiempo de compilación conecta la interfaz de upstream c
 
 ## Proceso de publicación
 
-1. Confirmar que la versión está sincronizada con upstream; actualmente es 0.89.0.
+1. Confirmar que la versión está sincronizada con upstream; actualmente es 0.90.0.
 2. Recompilar y comprobar que el bundle principal coincide con los tres directorios de instalación.
 3. Generar el paquete portable sin `.git`, `node_modules` ni datos de sesión reales.
 4. Crear o sobrescribir el archivo adjunto del GitHub Release con el mismo nombre y actualizar el SHA256.

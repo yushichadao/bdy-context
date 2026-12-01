@@ -4,6 +4,15 @@
 Arranged by date from newest to oldest. One table per date, with the type cells merged and the rest listed row by row by action. Types are merged into six categories: Added (including new capabilities and deliverables), Removed, Optimized (including improvements, refactoring and localization), Fixed, Security (including compliance boundaries) and Documentation. Repository migrations, renames, forks, backups and repository-setting rebuilds are not listed, nor are repeated packaging, minor interface tweaks, environment tinkering or temporary scripts. For current capabilities see [README](../README_en.md), for design differences from upstream see [DIFFERENCES](./DIFFERENCES_en.md), and for boundaries and known limitations see [EDGE-CASES](./EDGE-CASES_en.md).
 
 
+## 2026-12-01
+
+<table>
+<tr><th>Type</th><th>Action</th><th>Result</th></tr>
+<tr><td rowspan="2">Added</td><td>Controlled sync with upstream 0.90.0, bringing in the foldable context section, subagent count, step milestone flags and the single whole-row Delta button</td><td>Session panel behavior matches upstream 0.90.0 while host-only adaptations stay minimal</td></tr>
+<tr><td>Read CodeBuddy's native context-usage rows, including the skills token share, for real occupancy and the five-bucket split</td><td>CodeBuddy sessions show their own recorded usage and skills share instead of a text-length estimate</td></tr>
+<tr><td>Optimized</td><td>Unify the version at 0.90.0 across build macros, documentation and release packages</td><td>The local version stays in step with upstream</td></tr>
+</table>
+
 ## 2026-11-30
 
 <table>

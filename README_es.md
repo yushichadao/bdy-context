@@ -25,6 +25,8 @@ La interfaz está disponible en ocho idiomas: chino simplificado, inglés, japon
 
 En el panel puedes alternar entre WorkBuddy, CodeBuddy o ver ambos combinados. Los títulos y las rutas de las sesiones provienen de los registros locales, y los subagentes se conservan íntegramente en la línea de tiempo, las estadísticas y la vista de flota.
 
+El contexto actual prefiere el uso real registrado por WorkBuddy / CodeBuddy; en las sesiones nuevas de CodeBuddy, los tokens de skills se contabilizan en su propia categoría.
+
 ## Inicio rápido
 
 El paquete portable funciona nada más descomprimirlo, sin necesidad de instalar Node, Python ni npm por separado. El paquete de lanzamiento contiene únicamente datos ficticios vacíos y no incluye el contenido de sesión de nadie.

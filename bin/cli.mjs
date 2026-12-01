@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { spawn, spawnSync } from 'node:child_process'
 import { allTranscriptRoots } from './lib/transcript.mjs'
 import { readContextUsage } from './lib/contextUsage.mjs'
+import { readCodeBuddyContextUsage } from './lib/codebuddyContextUsage.mjs'
 import { loadCredits, readLocalUsage, attachIdentity } from './lib/credits.mjs'
 import { checkUpdate } from './lib/update-check.mjs'
 import {
@@ -139,28 +140,34 @@ function transcriptRoots() {
 function overlayLiveContextUsage(payload) {
   try {
     const usage = readContextUsage({ home: HOME })
-    if (!usage || usage.size === 0 || !payload || !Array.isArray(payload.sessions)) return
+    // CodeBuddy's native `context-usage` rows are the only live source for
+    // its newer transcript sessions; the desktop DB does not contain them.
+    let cbUsage = new Map()
+    try { cbUsage = readCodeBuddyContextUsage({ home: HOME }) } catch { /* optional */ }
+    if ((!usage || usage.size === 0) && cbUsage.size === 0) return
+    if (!payload || !Array.isArray(payload.sessions)) return
     for (const s of payload.sessions) {
       if (!s || !s.sessionId) continue
       const sid = String(s.sessionId)
-      const live = usage.get(sid) || (s.parentSessionId ? usage.get(String(s.parentSessionId)) : null)
+      const parent = s.parentSessionId ? String(s.parentSessionId) : ''
+      const dbLive = usage.get(sid) || (parent ? usage.get(parent) : null)
+      const cbLive = cbUsage.get(sid) || (parent ? cbUsage.get(parent) : null)
+      const live = dbLive || cbLive
       if (!live) continue
+      // Keep the authoritative DB number when both sources know the session,
+      // but CodeBuddy's native split carries the real skills bucket.
+      const weights = dbLive?.categoryWeights || cbLive?.categoryWeights
+        || s.contextUsage?.categoryWeights
       s.contextUsage = {
         used: live.used,
         size: live.size,
         model: live.model || undefined,
         rawSize: live.rawSize,
-        source: 'app-db-live',
-        // Prefer the app's own persisted five-bucket split (exact WB popover
-        // numbers, refreshed every poll); fall back to the collector's
-        // algorithm reconstruction for sessions the app never reported.
-        ...(live.categoryWeights
-          ? { categoryWeights: live.categoryWeights }
-          : (s.contextUsage && s.contextUsage.categoryWeights
-            ? { categoryWeights: s.contextUsage.categoryWeights } : {})),
+        source: dbLive ? 'app-db-live' : (live.source || 'codebuddy-context-usage'),
+        ...(weights ? { categoryWeights: weights } : {}),
       }
-      // Keep the tier coherent on the session itself so every consumer agrees.
-      s.contextWindow = live.size
+      // Native rows do not carry the window tier; keep the session's own tier.
+      if (live.size > 0) s.contextWindow = live.size
     }
   } catch { /* best-effort: stale snapshot is still usable */ }
 }
