@@ -4,6 +4,18 @@
 Ordenado por fecha, del más reciente al más antiguo. Cada fecha tiene una tabla, con la celda de tipo combinada, seguida de una fila por acción. Los tipos se agrupan en seis categorías: Nuevo (incluye nuevas capacidades y entregables), Eliminado, Optimizado (incluye mejoras, refactorizaciones y localización), Corregido, Seguridad (incluye límites de cumplimiento) y Documentación. No se incluyen migraciones de repositorio, cambios de nombre, forks, copias de seguridad ni reconstrucciones de la configuración del repositorio; tampoco se incluyen reempaquetados repetidos, ajustes menores de la interfaz, cambios de entorno ni scripts temporales. Para las capacidades actuales, consulta [README](../README_es.md); para las diferencias de diseño con upstream, consulta [DIFFERENCES](./DIFFERENCES_es.md); para los límites y las limitaciones conocidas, consulta [EDGE-CASES](./EDGE-CASES_es.md).
 
 
+## 2026-12-05
+
+<table>
+<tr><th>Tipo</th><th>Acción</th><th>Resultado</th></tr>
+<tr><td rowspan="2">Optimizado</td><td>Adaptar el límite de contexto de CodeBuddy al modelo real de cada sesión: leer los tamaños de ventana de los registros del IDE y agregar el uso nativo más reciente por sesión</td><td>Paridad de capacidad con WorkBuddy; el límite sigue al modelo de la sesión</td></tr>
+<tr><td>Reconstruir los paquetes corregidos 0.90.1 con hashes sincronizados y subir el código del skill a 0.90.3</td><td>La versión del proyecto sigue en 0.90.1 como upstream, mientras la versión interna del skill coincide con el entregable</td></tr>
+<tr><td rowspan="3">Corregido</td><td>Restaurar la inicialización del estado de settings del upstream y eliminar el error <code>state is not defined</code> al abrir 0.90.0/0.90.1</td><td>La página de ajustes y la interfaz vuelven a funcionar</td></tr>
+<tr><td>Ocultar la ventana del proceso hijo de descifrado de Cookie para que PowerShell no aparezca repetidamente</td><td>La actualización en segundo plano y los reinicios del guardia no interrumpen el escritorio</td></tr>
+<tr><td>Leer solo el registro de uso nativo más reciente de cada sesión para no confundir texto de uso antiguo incrustado con el valor actual</td><td>El uso de contexto mostrado coincide con el texto original de CodeBuddy</td></tr>
+<tr><td>Documentación</td><td>Añadir las correcciones y la información de lanzamiento del 2026-12-05 y sincronizar las notas de Release y ambas páginas de destino</td><td>El registro de actualizaciones coincide con lo realmente publicado</td></tr>
+</table>
+
 ## 2026-12-04
 
 <table>

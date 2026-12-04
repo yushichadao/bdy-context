@@ -4,6 +4,18 @@
 Arranged by date from newest to oldest. One table per date, with the type cells merged and the rest listed row by row by action. Types are merged into six categories: Added (including new capabilities and deliverables), Removed, Optimized (including improvements, refactoring and localization), Fixed, Security (including compliance boundaries) and Documentation. Repository migrations, renames, forks, backups and repository-setting rebuilds are not listed, nor are repeated packaging, minor interface tweaks, environment tinkering or temporary scripts. For current capabilities see [README](../README_en.md), for design differences from upstream see [DIFFERENCES](./DIFFERENCES_en.md), and for boundaries and known limitations see [EDGE-CASES](./EDGE-CASES_en.md).
 
 
+## 2026-12-05
+
+<table>
+<tr><th>Type</th><th>Action</th><th>Result</th></tr>
+<tr><td rowspan="2">Optimized</td><td>Make the CodeBuddy context window adaptive to the actual model of each session: read model window sizes from IDE logs and aggregate the latest native usage by session</td><td>Feature parity with WorkBuddy; the limit follows the session model</td></tr>
+<tr><td>Rebuild the corrected 0.90.1 packages with matching hashes and bump the skill code to 0.90.3</td><td>The project version stays at 0.90.1 with upstream while the internal skill version matches the deliverable</td></tr>
+<tr><td rowspan="3">Fixed</td><td>Restore the upstream settings state initialization, removing the <code>state is not defined</code> error on first launch in 0.90.0/0.90.1</td><td>The settings page and front end work again</td></tr>
+<tr><td>Hide the Cookie decryption child process window so PowerShell no longer pops up repeatedly</td><td>Background refresh and guard restarts no longer disturb the desktop</td></tr>
+<tr><td>Read only the newest native usage record per session so embedded old usage text is not mistaken for the current value</td><td>Context usage matches the original CodeBuddy figures</td></tr>
+<tr><td>Documentation</td><td>Add the 2026-12-05 fixes and release info, and align the Release notes and both landing pages</td><td>The update log matches what was actually shipped</td></tr>
+</table>
+
 ## 2026-12-04
 
 <table>

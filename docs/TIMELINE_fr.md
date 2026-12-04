@@ -4,6 +4,18 @@
 Classé par date, du plus récent au plus ancien. Un tableau par date, les cellules de type sont fusionnées, puis les actions sont énumérées ligne par ligne. Les types sont regroupés en six catégories : Ajout (y compris nouvelles fonctionnalités et livrables), Suppression, Optimisation (y compris améliorations, refactorisations et localisation), Correction, Sécurité (y compris limites de conformité), Documentation. Les migrations de dépôt, renommages, forks, sauvegardes et reconstructions des paramètres du dépôt ne sont pas inclus ; les empaquetages répétés, les ajustements d'interface, les bricolages d'environnement et les scripts temporaires ne sont pas inclus non plus. Pour les capacités actuelles, voir [README](../README_fr.md) ; pour les différences de conception avec l'amont, voir [DIFFERENCES](./DIFFERENCES_fr.md) ; pour les limites et les restrictions connues, voir [EDGE-CASES](./EDGE-CASES_fr.md).
 
 
+## 2026-12-05
+
+<table>
+<tr><th>Type</th><th>Action</th><th>Résultat</th></tr>
+<tr><td rowspan="2">Optimisation</td><td>Adapter la limite de contexte CodeBuddy au modèle réel de chaque session : lire les tailles de fenêtre depuis les journaux de l'IDE et agréger l'utilisation native la plus récente par session</td><td>Parité de capacités avec WorkBuddy ; la limite suit le modèle de la session</td></tr>
+<tr><td>Reconstruire les paquets corrigés 0.90.1 avec des hachages synchronisés et faire passer le code du skill à 0.90.3</td><td>La version du projet reste 0.90.1 comme l'amont, tandis que la version interne du skill correspond à la livraison</td></tr>
+<tr><td rowspan="3">Correction</td><td>Rétablir l'initialisation de l'état de settings en amont et supprimer l'erreur <code>state is not defined</code> au premier lancement de 0.90.0/0.90.1</td><td>La page de réglages et l'interface frontale fonctionnent à nouveau</td></tr>
+<tr><td>Masquer la fenêtre du processus enfant de déchiffrement des cookies pour que PowerShell ne s'ouvre plus en boucle</td><td>Les rafraîchissements en arrière-plan et les redémarrages du gardien ne perturbent plus le bureau</td></tr>
+<tr><td>Ne lire que l'enregistrement d'utilisation native le plus récent par session afin de ne pas prendre un ancien texte d'utilisation imbriqué pour la valeur courante</td><td>L'occupation du contexte affichée correspond au texte d'origine de CodeBuddy</td></tr>
+<tr><td>Documentation</td><td>Ajouter les corrections et les informations de publication du 2026-12-05 et synchroniser les notes de Release et les deux pages d'accueil</td><td>Le journal des mises à jour correspond à ce qui a réellement été publié</td></tr>
+</table>
+
 ## 2026-12-04
 
 <table>
