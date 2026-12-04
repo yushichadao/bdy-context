@@ -67,6 +67,51 @@ function logFiles(root, days) {
   return out
 }
 
+// Model window tiers advertised by the IDE itself, keyed by model id. The
+// native context-usage rows do not carry a window tier, so we join each
+// session's model id (from providerData) against this table. This mirrors how
+// WorkBuddy reads sessions.context_window per session instead of hardcoding a
+// single global size. Also returns an `any` tier as a coarse fallback.
+export function readCodeBuddyModelWindows(options = {}) {
+  const root = logRoot(options)
+  const files = logFiles(root, Number(options.days) || 365)
+  const byId = new Map()
+  let any = 0
+  for (const { file } of files) {
+    let text
+    try { text = fs.readFileSync(file, 'utf8') } catch { continue }
+    for (const line of text.split(/\r?\n/)) {
+      const i = line.indexOf('model: {')
+      if (i < 0 || !line.includes('contextWindow')) continue
+      const j = line.indexOf('{', i)
+      let depth = 0
+      let end = -1
+      for (let k = j; k < line.length; k += 1) {
+        if (line[k] === '{') depth += 1
+        else if (line[k] === '}') {
+          depth -= 1
+          if (depth === 0) { end = k + 1; break }
+        }
+      }
+      if (end < 0) continue
+      let model
+      try { model = JSON.parse(line.slice(j, end)) } catch { continue }
+      const cw = model?.contextWindow
+      const size = finite(cw?.defaultLength)
+      if (size <= 0) continue
+      if (size > any) any = size
+      const id = String(model.id || model.name || '')
+      if (id && size > (byId.get(id) || 0)) byId.set(id, size)
+    }
+  }
+  return { byId, any }
+}
+
+// Backwards-compatible helper used elsewhere: largest advertised tier.
+export function readCodeBuddyWindowSize(options = {}) {
+  return readCodeBuddyModelWindows(options).any
+}
+
 export function readCodeBuddyUsage(options = {}) {
   const root = logRoot(options)
   const out = new Map()
@@ -81,7 +126,7 @@ export function readCodeBuddyUsage(options = {}) {
   const reqTime = new Map()
   // requestId -> model id taken from the model/endpoint line when available.
   const reqModel = new Map()
-  let windowSize = 0
+  const windowSize = readCodeBuddyWindowSize(options)
 
   const lineTime = (line) => {
     const m = line.match(/^\[(\d{4})\/(\d{2})\/(\d{2}) (\d{2}):(\d{2}):(\d{2})\.(\d{3})\]/)
@@ -92,10 +137,6 @@ export function readCodeBuddyUsage(options = {}) {
   for (const { file } of files) {
     let text
     try { text = fs.readFileSync(file, 'utf8') } catch { continue }
-    // Window tier is model-dependent; prefer the largest advertised default
-    // seen in the logs and let a per-session value override later.
-    const wm = text.match(/"contextWindow"\s*:\s*\{"defaultLength"\s*:\s*(\d+)/)
-    if (wm && finite(wm[1]) > windowSize) windowSize = finite(wm[1])
 
     for (const line of text.split(/\r?\n/)) {
       // 1) conversation <-> request binding
