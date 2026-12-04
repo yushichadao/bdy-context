@@ -14,6 +14,8 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const CACHE_FILE = path.join(ROOT, 'app', 'data', 'update-check.json')
 const REPO = 'yushichadao/bdy-context'
+// 两个独立更新源：自有服务器在国内直连，GitHub 作为兜底。两源都不可达才报离线。
+const SERVER_URL = 'https://cub3d-editor.cn/bdy-context/'
 const RELEASES_URL = 'https://api.github.com/repos/' + REPO + '/releases/latest'
 const RELEASE_PAGE_URL = 'https://github.com/' + REPO + '/releases/latest'
 const UA = 'bdy-context-update-check/1.0'
@@ -23,8 +25,8 @@ const REQUEST_TIMEOUT_MS = 8000
 // 角标由上游 updatePill 渲染，它自己会补 "v"。这里统一输出纯数字版本号，
 // 任何入口（网络、缓存、失败降级）都不再带前导 v，避免显示成 vv<version>。
 const MANUAL_TIP = '点击角标可打开自有仓库的 GitHub 发布页；也可在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能'
-const OFFLINE_TIP = '更新检查失败：无法连接 GitHub 检查新版；可在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能'
-const CACHED_TIP = 'GitHub 暂不可达，下面是上次检查结果；可在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能'
+const OFFLINE_TIP = '更新检查失败：服务器与 GitHub 两个更新源都不可达；可在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能'
+const CACHED_TIP = '两个更新源暂不可达，下面是上次检查结果；可在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能'
 const NOT_PUBLISHED_TIP = '自有仓库尚未发布 releases，暂无可比较的版本号；发布后角标会自动显示新版（也可在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能）'
 
 function normalizeVersion(value) {
@@ -134,7 +136,7 @@ function tagFrom(payload) {
 
 // GitHub 偶发超时或 TLS 抖动时，旧实现直接给出“无法连接”。同一 API 再试一次，
 // 再退到网页版 /releases/latest，三条链路都失败才报离线；404 仍然代表尚未发布。
-async function fetchLatestTag() {
+async function fetchGitHubTag() {
   let lastError = null
   for (const url of [RELEASES_URL, RELEASES_URL, RELEASE_PAGE_URL]) {
     try {
@@ -148,50 +150,91 @@ async function fetchLatestTag() {
   throw lastError || new Error('no update source')
 }
 
+// 服务器落地页的下载链接本身带版本号，不需要另建清单文件。页面上若出现
+// 多个历史链接，取最高版本，避免旧包把结果拉回去。
+function serverTagFrom(body) {
+  const matches = String(body || '').match(/bdy-context-v\d+(?:\.\d+){2,3}\.zip/g) || []
+  let best = ''
+  for (const name of matches) {
+    const tag = normalizeVersion(name.slice(13, -4))
+    if (!best || isNewerRelease(tag, best)) best = tag
+  }
+  return best
+}
+
+async function fetchServerTag() {
+  const tag = serverTagFrom((await fetchText(SERVER_URL)).body)
+  if (!tag) throw new Error('no version on server page')
+  return tag
+}
+
+// 先查自有服务器，失败再查 GitHub。两源结果都带回去，便于诊断“查看两个更新源”。
+async function fetchLatestFromSources() {
+  const sources = { server: { ok: false }, github: { ok: false, skipped: true } }
+  try {
+    const tag = await fetchServerTag()
+    sources.server = { ok: true, latest: tag }
+    return { tag, source: 'server', sources }
+  } catch (error) {
+    sources.server = { ok: false, error: String(error instanceof Error ? error.message : error) }
+    sources.github.skipped = false
+  }
+  try {
+    const tag = await fetchGitHubTag()
+    sources.github = { ok: true, latest: tag }
+    return { tag, source: 'github', sources }
+  } catch (error) {
+    const message = String(error instanceof Error ? error.message : error)
+    sources.github = { ok: false, error: message }
+    return { tag: '', source: '', sources, error: message }
+  }
+}
+
 // 返回上游 versionSource.ts 的 VersionRead 结构。
 // 失败时 failed=true 并给出 note，让角标显示“去哪里更新”，而不是静默消失。
 export async function checkUpdate(options = {}) {
   const current = currentVersion()
   const cached = readCache()
   const now = Date.now()
+  const base = { ready: true, repo: REPO, current }
   if (!options.force && cached && cached.current === current && typeof cached.latest === 'string'
       && Number.isFinite(cached.checkedAt) && now - cached.checkedAt < CACHE_TTL_MS) {
     const latest = normalizeVersion(cached.latest)
     return {
-      ready: true, repo: REPO, failed: false, checkedAt: cached.checkedAt,
-      current, latest, note: MANUAL_TIP,
+      ...base, failed: false, checkedAt: cached.checkedAt, latest, note: MANUAL_TIP,
+      source: cached.source || 'cache',
+      sources: { server: { ok: cached.source === 'server' }, github: { ok: cached.source === 'github' } },
       updateAvailable: isNewerRelease(latest, current),
     }
   }
-  try {
-    const latest = await fetchLatestTag()
-    writeCache({ checkedAt: now, current, latest })
+  const result = await fetchLatestFromSources()
+  if (result.tag) {
+    writeCache({ checkedAt: now, current, latest: result.tag, source: result.source })
     return {
-      ready: true, repo: REPO, failed: false, checkedAt: now, current, latest, note: MANUAL_TIP,
+      ...base, failed: false, checkedAt: now, latest: result.tag, note: MANUAL_TIP,
+      source: result.source, sources: result.sources,
+      updateAvailable: isNewerRelease(result.tag, current),
+    }
+  }
+  // 自有仓库未发布（404）与网络不可达是两件事。未发布时不能拿缓存里的
+  // 旧版本冒充本仓库的新版：清掉缓存、不报 failed，让角标安静地不出现。
+  if (/HTTP 404/.test(result.error || '')) {
+    dropCache()
+    return {
+      ...base, failed: false, checkedAt: now, updateAvailable: false,
+      note: NOT_PUBLISHED_TIP, sources: result.sources,
+    }
+  }
+  if (cached && typeof cached.latest === 'string') {
+    const latest = normalizeVersion(cached.latest)
+    return {
+      ...base, failed: true, checkedAt: cached.checkedAt, latest, note: CACHED_TIP,
+      sources: result.sources,
       updateAvailable: isNewerRelease(latest, current),
     }
-  } catch (error) {
-    // 自有仓库未发布（404）与网络不可达是两件事。未发布时不能拿缓存里的
-    // 旧版本冒充本仓库的新版：清掉缓存、不报 failed，让角标安静地不出现。
-    const notPublished = /HTTP 404/.test(error instanceof Error ? error.message : String(error))
-    if (notPublished) {
-      dropCache()
-      return {
-        ready: true, repo: REPO, failed: false, checkedAt: now, current,
-        updateAvailable: false, note: NOT_PUBLISHED_TIP,
-      }
-    }
-    if (cached && typeof cached.latest === 'string') {
-      const latest = normalizeVersion(cached.latest)
-      return {
-        ready: true, repo: REPO, failed: true, checkedAt: cached.checkedAt,
-        current, latest, note: CACHED_TIP,
-        updateAvailable: isNewerRelease(latest, current),
-      }
-    }
-    return {
-      ready: true, repo: REPO, failed: true, checkedAt: now, current,
-      updateAvailable: false, note: OFFLINE_TIP,
-    }
+  }
+  return {
+    ...base, failed: true, checkedAt: now, updateAvailable: false,
+    note: OFFLINE_TIP, sources: result.sources,
   }
 }
