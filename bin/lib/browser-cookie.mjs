@@ -111,7 +111,7 @@ function winDpapi(buf) {
     const ps = '[Convert]::ToBase64String([System.Security.Cryptography.ProtectedData]::Unprotect(' +
       '[Convert]::FromBase64String($args[0]),$null,[System.Security.Cryptography.DataProtectionScope]::CurrentUser))'
     const out = execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', ps, b64], {
-      encoding: 'utf8', timeout: 8000, stdio: ['ignore', 'pipe', 'ignore'],
+      encoding: 'utf8', timeout: 8000, stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true,
     }).trim()
     return Buffer.from(out, 'base64').toString('utf8')
   } catch {
@@ -136,7 +136,7 @@ function loadWindowsKey(userData) {
     const ps = '[Convert]::ToBase64String([System.Security.Cryptography.ProtectedData]::Unprotect(' +
       '[Convert]::FromBase64String($args[0]),$null,[System.Security.Cryptography.DataProtectionScope]::CurrentUser))'
     const b64 = execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', ps, payload.toString('base64')], {
-      encoding: 'utf8', timeout: 8000, stdio: ['ignore', 'pipe', 'ignore'],
+      encoding: 'utf8', timeout: 8000, stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true,
     }).trim()
     globalThis.__wbAesKey = Buffer.from(b64, 'base64')
     return true
