@@ -10,7 +10,7 @@
 <tr><th>类型</th><th>行为</th><th>结果</th></tr>
 <tr><td rowspan="2">优化</td><td>CodeBuddy 上下文上限改为按会话实际模型自适应，从 IDE 日志读取模型窗口档位，并按会话聚合最新原生用量</td><td>与 WorkBuddy 的能力口径对称，上限随会话模型变化</td></tr>
 <tr><td>重建修复后的 0.90.1 包并同步哈希，技能包代号递增到 0.90.4</td><td>项目版本继续随上游保持 0.90.1，技能内部版本与交付物一一对应</td></tr>
-<tr><td rowspan="9">修复</td><td>恢复上游 settings 状态初始化，消除 0.90.0/0.90.1 首次打开时的 <code>state is not defined</code> 报错</td><td>设置页与前端界面恢复正常</td></tr>
+<tr><td rowspan="10">修复</td><td>恢复上游 settings 状态初始化，消除 0.90.0/0.90.1 首次打开时的 <code>state is not defined</code> 报错</td><td>设置页与前端界面恢复正常</td></tr>
 <tr><td>Cookie 解密子进程改为隐藏窗口，不再反复弹出 PowerShell</td><td>后台刷新与守护重启时桌面不再被打扰</td></tr>
 <tr><td>原生用量按会话只取最新记录，避免把嵌入的旧用量文本误判为当前值</td><td>上下文占用显示与 CodeBuddy 原文一致</td></tr>
 <tr><td>WorkBuddy 桌面主进程改名为 <code>WorkBuddy-app.exe</code> 后，凭证扫描覆盖新旧 WorkBuddy 与 CodeBuddy CN 进程名</td><td>积分恢复为真实接口余额，不再只显示本机累计消耗</td></tr>
@@ -18,7 +18,8 @@
 <tr><td>更新检查增加自有服务器更新源，优先从官网下载页读取版本，服务器不可达时回退 GitHub</td><td>两个源任一可用即可发现新版，国内直连不再依赖 GitHub</td></tr>
 <tr><td>绿色包五个 .bat 统一 UTF-8 控制台代码页与 CRLF 换行，中文输出不再乱码；启动时检测管理员权限并自动提权，手册写明必须以管理员身份运行</td><td>计划任务注册失败原因可读，权限不足有明确指引</td></tr>
 <tr><td>保活启动脚本改为 UTF-16LE 带 BOM 编码，中文路径不再被 WSH 按 ANSI 解成乱码，避免 80070002 找不到 node.exe</td><td>中文目录下的计划任务也能正常拉起巡检</td></tr>
-<tr><td>CodeBuddy 会话积分改为汇总每轮所有模型调用的 rawUsage.credit 与 original_credit，不再只取每次轮次中最大的一次调用</td><td>21.9M 令牌会话从 36.20 积分修正为 724.32 积分，与真实扣费口径一致</td></tr>
+<tr><td>CodeBuddy 会话积分改为汇总每轮所有模型调用的 rawUsage.credit，不再只取每次轮次中最大的一次调用；free 额度的 original_credit 按官网消耗明细记 0，不计入实际扣费</td><td>21.9M 令牌会话从 36.20 积分修正为 578.15 积分，与 CodeBuddy 官网消耗明细口径一致</td></tr>
+<tr><td>CodeBuddy 用户消息改为识别 system-reminder 结束标签后的正文，不再只认 user_query 标签，恢复“最后消息”预览与用户消息归类</td><td>CodeBuddy 会话卡片重新显示最后一条真实提问</td></tr>
 <tr><td>文档</td><td>补记 2026-12-05 的修复与发布信息，Release 说明与两处落地页口径同步</td><td>更新记录与实际发布内容一致</td></tr>
 </table>
 

@@ -593,7 +593,10 @@ function mediaRefsOf(value, depth = 0) {
 }
 
 function isInjectedText(text) {
-  return /<system-reminder|<identity_context|<project_context|<connector-status|<wecom_|<user_memory|<memory>/i.test(text || "");
+  const raw = typeof text === "string" ? text : "";
+  const { query, skill } = splitUserMessage(raw);
+  if (query || skill) return false;
+  return /<system-reminder|<identity_context|<project_context|<connector-status|<wecom_|<user_memory|<memory>/i.test(raw);
 }
 
 // WorkBuddy / CodeBuddy put the real user prompt inside a system-reminder
@@ -603,19 +606,28 @@ function isInjectedText(text) {
 function splitUserMessage(text) {
   const raw = typeof text === "string" ? text : "";
   const queryMatch = /<user_query>([\s\S]*?)<\/user_query>/i.exec(raw);
-  const query = queryMatch ? queryMatch[1].trim() : "";
-  const systemMatch = /<system-reminder data-role="user-context">([\s\S]*?)<\/system-reminder>/i.exec(raw);
-  const system = systemMatch ? systemMatch[1].trim() : "";
+  let query = queryMatch ? queryMatch[1].trim() : "";
+  let rest = queryMatch ? raw.replace(queryMatch[0], " ") : raw;
+  const systemParts = [];
+  rest = rest.replace(/<system-reminder\b[^>]*>([\s\S]*?)<\/system-reminder>/gi, (_, inner) => {
+    systemParts.push(String(inner).trim());
+    return " ";
+  });
+  const system = systemParts.filter(Boolean).join("\n\n");
   // WorkBuddy attaches skills inside a dedicated envelope. Upstream counts
   // these as a separate composition category; without splitting them out they
   // were silently lumped into "inject" and the skill token count stayed 0.
-  const skillMatch = /<manually_attached_skills>([\s\S]*?)<\/manually_attached_skills>/i.exec(raw);
+  const skillMatch = /<manually_attached_skills>([\s\S]*?)<\/manually_attached_skills>/i.exec(rest);
   const skill = skillMatch ? skillMatch[1].trim() : "";
-  let inject = raw;
-  if (queryMatch) inject = inject.replace(queryMatch[0], "");
-  if (systemMatch) inject = inject.replace(systemMatch[0], "");
-  if (skillMatch) inject = inject.replace(skillMatch[0], "");
-  inject = inject.replace(/<system-reminder[^>]*>|<\/system-reminder>/gi, " ").replace(/\s+/g, " ").trim();
+  if (skillMatch) rest = rest.replace(skillMatch[0], " ");
+  // CodeBuddy keeps the real prompt after the closing system-reminder tag
+  // instead of wrapping it in <user_query>. Everything left after the
+  // envelope belongs to the user, not to injected context.
+  if (!query) {
+    query = rest.replace(/\s+/g, " ").trim();
+    rest = "";
+  }
+  const inject = rest.replace(/<system-reminder[^>]*>|<\/system-reminder>/gi, " ").replace(/\s+/g, " ").trim();
   return { query, system, skill, inject };
 }
 
@@ -1044,20 +1056,18 @@ export function analyzeSession(file, events, options = {}) {
     });
   }
   let totalCredit = creditEvents.reduce((sum, item) => sum + item.credit, 0);
-  // CodeBuddy writes the real charge into providerData.rawUsage on every
-  // model call, including retries and extra calls inside one turn. chooseUsage()
-  // keeps only the largest usage per step, so summing step.usage.credit counts
-  // roughly one call per turn and badly understates the session (36 instead of
-  // 700+ on a 22M-token session). credit and original_credit are mutually
-  // exclusive on this host, so both are real charges and must be added.
+  // CodeBuddy writes the actual charge into providerData.rawUsage.credit on
+  // every model call, including retries and extra calls inside one turn.
+  // chooseUsage() keeps only the largest usage per step, so summing
+  // step.usage.credit understates the session badly. original_credit is the
+  // pre-discount/reference amount for free-quota models: the official
+  // plans-usage detail records those requests as 0, so it must NOT be added.
   let rawCreditTotal = 0;
   for (const event of events) {
     const raw = event.pd?.rawUsage;
     if (!raw || typeof raw !== "object") continue;
-    for (const key of ["credit", "original_credit"]) {
-      const value = Number(raw[key]);
-      if (Number.isFinite(value) && value > 0) rawCreditTotal += value;
-    }
+    const value = Number(raw.credit);
+    if (Number.isFinite(value) && value > 0) rawCreditTotal += value;
   }
 
   const groupsOrdered = [...groups.entries()].sort((a, b) => {
@@ -1068,6 +1078,7 @@ export function analyzeSession(file, events, options = {}) {
 
   const timing = emptyTiming();
   let turnCounter = 0;
+  let lastUserText = "";
 
   groupsOrdered.forEach(([requestId, stepEvents], index) => {
     // A genuine user message opens a new conversational turn. Injected
@@ -1112,6 +1123,9 @@ export function analyzeSession(file, events, options = {}) {
         const media = mediaRefsOf(event.content);
         if (!text && media.length === 0) continue;
         const parts = splitUserMessage(text);
+        if (parts.query && !/^Please continue with the conversation based on the summarized context above/i.test(parts.query)) {
+          lastUserText = parts.query.replace(/\s+/g, " ").trim().slice(0, 200);
+        }
         if (parts.system) {
           if (systemPrompt === "") systemPrompt = parts.system;
         }
@@ -1454,6 +1468,7 @@ export function analyzeSession(file, events, options = {}) {
     })(),
     firstTime: events.find((event) => event.timestamp)?.timestamp || null,
     lastTime: events.filter((event) => event.timestamp).at(-1)?.timestamp || null,
+    ...(lastUserText ? { lastUser: lastUserText } : {}),
     steps,
     timeline,
     systemPrompt,

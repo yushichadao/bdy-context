@@ -570,9 +570,11 @@ function toTimeline(session, index, dbCredits, dbContextUsage, archivedIds) {
   // carries a short `lastUser` preview. Derive it here from the last user node
   // so the light index can include it without shipping any detail body.
   const lastUserNode = [...nodes].reverse().find((n) => n && n.cat === 'user')
-  const lastUserText = lastUserNode
-    ? String(lastUserNode.full || lastUserNode.text || '').replace(/\s+/g, ' ').trim()
-    : ''
+  const lastUserText = typeof session.lastUser === 'string' && session.lastUser !== ''
+    ? session.lastUser
+    : lastUserNode
+      ? String(lastUserNode.full || lastUserNode.text || '').replace(/\s+/g, ' ').trim()
+      : ''
 
   return {
     ok: true,
