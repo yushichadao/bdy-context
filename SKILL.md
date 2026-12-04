@@ -1,11 +1,11 @@
 ---
 name: bdy-context
-version: 0.90.0
+version: 0.90.1
 display_name: 上下文看板
 display_name_en: Context Dashboard
 description: dsh-context 项目移植版的 WorkBuddy / CodeBuddy 上下文看板。把两端任意目录下的 JSONL 会话转成上游 Context 面板：上下文统计、Token 环形图、当前上下文堆叠条、上下文趋势、上下文浏览器、文件活动、命令执行、编队与洞察。看板内可切换显示两者 / 仅 WorkBuddy / 仅 CodeBuddy。用户提到上下文洞察、Token 花在哪里、上下文趋势、bdy-context、上下文看板、/bdy-context 时使用。
-description_zh: "上下文看板（bdy-context）。把 WorkBuddy 与 CodeBuddy 的本地 JSONL 会话转成 dsh-context 项目移植版的 Context 面板：上下文统计、Token 环形图、当前上下文堆叠条、上下文趋势、上下文浏览器、文件活动、命令执行、编队与洞察。绿色免安装版，技能自带 Node 运行时、采集器与预构建看板，对方机器不需要装 Node、npm 或 Python，解压即用，首次打开自动采集本机会话与积分，数据不出本机。积分通过官方接口自动读取当前登录用户的余额与消耗，跨电脑各取各的，未登录时按原版降级。子代理不单独列为项目，但项目内子代理消息完整保留。对外产品名是“上下文看板”，界面按八种语言显示对应翻译；bdy-context 是代号，任何语言下都保留英文，用作技能名、目录名与命令名；UI 是 dsh-context 项目移植版，原作者 bowenliang123（Apache-2.0），原作者信息在插件设置弹窗与 NOTICE.md 中可见。用户提到上下文洞察、上下文占用、Token 花在哪里、会话增长趋势、工具/文件活动、Agent 家族、bdy-context、上下文看板、打开上下文面板时使用。"
-description_en: "Context dashboard (bdy-context): converts local WorkBuddy and CodeBuddy JSONL sessions into a dashboard ported from the dsh-context project — context statistics, token ring chart, current-context stacked bar, context trends, context browser, file activity, command execution, fleet and insights. Green portable edition: bundles its own Node runtime, collector and prebuilt dashboard, so the target machine needs no Node, npm or Python; extract and run, with first open auto-collecting local sessions and credits and data never leaving the machine. Credits come from the official API for the currently logged-in user with per-machine isolation and graceful fallback when logged out. Subagents are not listed as separate projects, but their messages are fully preserved inside the parent project. The product name is Context; bdy-context remains the internal skill and command name. The UI is a port of bowenliang123's dsh-context project (Apache-2.0); original author credit appears in the plugin settings dialog and NOTICE.md. Use when the user asks for context insights, context usage, where tokens are spent, session growth trends, tool/file activity, agent families, bdy-context, context dashboard, or opening the context panel."
+description_zh: "上下文看板（bdy-context）。把 WorkBuddy 与 CodeBuddy 的 JSONL 会话转成 dsh-context 移植版面板：上下文统计、Token 环形图、当前占用堆叠条、趋势、上下文浏览器、文件与命令活动、编队与洞察。绿色免安装：自带 Node 运行时、采集器和预构建看板，无需 Node/npm/Python，首次打开自动采集，数据不出本机；运行环境缺失时安装脚本自动下载。积分走官方接口，按当前登录用户跨机独立读取，未登录时降级。子代理不单列项目，消息保留在父项目。产品名“上下文看板”，界面八语；bdy-context 保留为技能名与命令名。原作者 bowenliang123（Apache-2.0），署名见插件设置与 NOTICE.md。用户提到上下文洞察、Token 花在哪里、上下文趋势、bdy-context、打开看板时使用。"
+description_en: "Context dashboard (bdy-context): converts local WorkBuddy and CodeBuddy JSONL sessions into a dashboard ported from dsh-context - context stats, token ring, current-context bar, trends, browser, file and command activity, fleet and insights. Portable edition: bundles Node, collector and prebuilt UI; no Node/npm/Python needed; first open auto-collects local data; nothing leaves the machine; missing runtime is installed automatically by the setup script. Credits come from the official API per logged-in user, isolated across machines, with logged-out fallback. Subagents stay in the parent project. Product name is Context Dashboard; bdy-context remains the skill and command name. Original author: bowenliang123 (Apache-2.0), credited in plugin settings and NOTICE.md. Use for context insights, token usage, trends, activity, bdy-context, or opening the dashboard."
 agent_created: true
 ---
 
@@ -13,7 +13,7 @@ agent_created: true
 
 对外产品名是“上下文”，是 dsh-context 项目移植版，原作者 bowenliang123（Apache-2.0），由 yushichadao 维护。`bdy-context` 只作为内部技能名和命令名保留。上游文件在 `upstream/` 中保持原样，界面差异由构建期 transform、宿主外壳和数据源适配实现。原作者信息在插件设置弹窗与 NOTICE.md 中可见。
 
-这是绿色免安装版：技能自带 Node 运行时、采集器和预构建看板。对方机器上不需要装 Node、不需要 npm install、不需要构建。
+技能市场包只有两层目录、体积在 3MB 以内，里面放的是安装器：SKILL.md、安装脚本、元数据和图标。首次使用前由安装脚本从官方发布包下载完整的 0.90.0 看板（约 55MB）并解压到位；已经装好的会直接跳过。装好之后，对方机器不需要装 Node、不需要 npm install、不需要构建。
 
 ## 何时使用
 
@@ -21,11 +21,36 @@ agent_created: true
 - 用户要图表而不是文字报告。
 - 用户要看工具、文件、命令、子 Agent 编队与上下文时间线的消耗分布。
 
+## 交付形态（优先遵从用户指令）
+
+用户明确指定了交付文件或目录时（例如“把完整回应写成 Markdown 保存到 ./output/ 下”），以用户指定为准：把结论、数据摘要和入口写进该文件，回复里只做简短确认。没有指定文件时，才按默认在回复里给出看板入口、会话数、请求数与关键结论；图表让用户直接看页面，不在回复里堆明细。
+
+用户要求先读某个日志（例如 `install-selftest.log`）时，先读日志原文再回答：结论先行、篇幅简短、数字带单位。失败原因只按日志事实说明（例如下载 0 字节、网络不可达），不要猜测或补写日志里没有的内容。
+
+用户指令与下面默认流程冲突时，优先满足用户指令。安装和打开看板只是获取数据和展示的手段，不是交付目的；任何一步失败或中断，都要继续完成用户指定的交付，并在交付物里如实说明哪一步失败。
+
+## 首次使用：自动安装运行环境（只做一次）
+
+市场上传包限制 3MB 且只允许两级目录，完整看板和运行时不能随包上传。AI 先自检：`<技能目录>/bin/runtime/node.exe` 和 `<技能目录>/dist/web/assets` 已经齐全就直接跳过安装，不要重复下载约 55MB 的发布包。
+
+在 PowerShell 工具里直接执行安装脚本，不要从 bash 调 `powershell.exe`（会被安全策略拒绝）：
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+& "<技能目录>\install-env.ps1"
+```
+
+若执行策略仍拦住脚本，再用 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "<技能目录>\install-env.ps1"`；这些绕过只在当前进程生效，不要修改机器级策略。`<技能目录>` 就是本 SKILL.md 所在目录（即 `SKILL_DIR`）。用户也可以双击技能根目录的 `安装环境.bat`。脚本本身不需要 Node。若本机已有发布包 zip，可加 `-LocalZip "<zip 路径>"` 离线安装。
+
+脚本先检查 `bin/runtime/node.exe` 与 `dist/web/assets` 是否齐全；齐全就立即返回，不下载、不改动任何文件。缺失时从 GitHub Release 下载 0.90.0 绿色包（约 55MB），校验 SHA-256 后解压到技能目录，自动剥掉压缩包顶层目录；再把包内自带的 `assets.zip` 展开到 `dist/web/assets`，补上绿色包里被 gitignore 排除的预构建看板。安装器自身的文件（SKILL.md、安装脚本、元数据、图标、assets.zip）不会被覆盖，会话数据与本机配置也不受影响。GitHub 不可达时自动切换到官网镜像。
+
+用户提到上次失败或自检日志时，先读用户指定的日志文件（例如 `install-selftest.log`），按日志里的原始错误说明原因，再决定是否重装。安装失败时不要卡在重试：继续按下面的“open 失败时的数据降级”完成交付，并如实写明安装失败。
+
 ## 标准流程（一条命令打开）
 
 这是默认方式。命令会自动采集本机最新数据、在后台启动本地服务、打开系统默认浏览器，然后立即返回地址。内置 Node 运行时，无需任何外部环境。
 
-AI 只需执行这一条命令。首次采集已包含在内，不要在会话里单独跑 `collect`，不要自行拼命令，也不要改动插件信息或插件说明；停服务、保活、排错都按下面的固定子命令执行。
+默认先执行这一条命令；首次采集已包含在内，不要在会话里单独跑 `collect`。但这条命令不是唯一路径：如果它中断、超时或没有返回地址，不要反复重试或停在原处，直接按下面的“open 失败时的数据降级”完成用户要求的交付。停服务、保活、排错按下面的固定子命令执行。
 
 程序自动跟随产品保存的目录：运行时环境变量 `WORKBUDDY_CONFIG_DIR` / `CODEBUDDY_CONFIG_DIR`、`app-config.json` 的 `defaultWorkspacePath`、会话库 cwd，改过配置后的旧目录由本机 `.bdy-roots.json` 记忆。不要在会话里手工推算这些路径。装技能前就已改走且产品不留痕的旧目录，程序无法恢复；只有用户明确给出路径时，才写 `session-roots.txt` 或追加 `--roots`，不要让 AI 猜目录、不要全盘搜索、不要复制会话正文。输出文件走 transcript 里的绝对路径，不需要配置输出目录。
 
@@ -68,7 +93,21 @@ Windows 用户也可以直接双击技能根目录的 `打开看板.bat`；它�
 "$SKILL_DIR/bin/runtime/node.exe" "$SKILL_DIR/bin/cli.mjs" collect --days 365 --limit 600
 ```
 
-回复中给出看板入口、会话数、请求数与关键结论。图表让用户直接看页面，不要在回复里堆文字。
+## open 失败时的数据降级
+
+`open` 正常会立即返回，但沙箱或受限环境里可能中断且没有任何输出。遇到这种情况不要把它当作任务失败，按下面顺序继续：
+
+1. 只读检查：`"$SKILL_DIR/bin/runtime/node.exe" "$SKILL_DIR/bin/cli.mjs" status`，拿到服务状态、端口、数据生成时间和会话数。
+2. 直接从已有快照取数：快照在 `<技能目录>/app/data/live-index.json`。会话数是 `sessions` 数组长度，请求数是所有 `sessions[].requests` 数组长度之和；`sessions[].contextUsage` 和 `credits` 字段可支撑 Token 与积分结论。用内置 Node 读取，不需要 Python：
+
+```bash
+"$SKILL_DIR/bin/runtime/node.exe" -e "const d=require(process.argv[1]);const s=d.sessions||[];console.log(JSON.stringify({sessions:s.length,requests:s.reduce((n,x)=>n+(x.requests||[]).length,0),generatedAt:d.meta&&d.meta.generatedAt}))" "$SKILL_DIR/app/data/live-index.json"
+```
+
+3. 快照不存在或为空时，如实写“当前没有可用采集数据”，不要编造会话数、请求数或结论；可以再尝试 `collect`，但不要让它阻塞交付。
+4. 用户只要文字交付、不要求看板时，直接用快照写文件，不必强求打开页面。
+
+默认在回复中给出看板入口、会话数、请求数与关键结论；用户指定了交付文件时，以“交付形态”一节为准写入文件。图表让用户直接看页面，不要在回复里堆文字。
 
 ## 界面
 
@@ -86,7 +125,7 @@ Windows 用户也可以直接双击技能根目录的 `打开看板.bat`；它�
 
 ## 绿色与边界
 
-- 零依赖：内置 `bin/runtime/node.exe`（Node 22，随包附带许可证 `bin/runtime/NODE-LICENSE`），采集器只用 Node 内置模块，看板 `dist/web/` 已预构建。对方机器不需要 Node/npm/Python。
+- 零依赖：运行环境由上面的安装脚本一次性补齐内置 `bin/runtime/node.exe`（Node 22，许可证见 `bin/runtime/NODE-LICENSE`）与 Python 运行时；采集器只用 Node 内置模块，看板 `dist/web/` 已预构建。补齐后对方机器不需要 Node/npm/Python。
 - 首次采集：随包数据是空桩；第一次 `open` 会自动采集对方本机的 WorkBuddy / CodeBuddy 会话与积分，写入技能目录后即时显示，不上传。
 - 可移植：所有路径相对技能自身计算，不依赖当前工作目录。整个目录复制到任意位置都能跑。
 - 服务以 detached 后台进程运行，`open` 会立即返回；状态写在技能根目录的 `.bdy-server.json`，`stop` 用于清理。

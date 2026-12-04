@@ -4,6 +4,17 @@
 Arranged by date from newest to oldest. One table per date, with the type cells merged and the rest listed row by row by action. Types are merged into six categories: Added (including new capabilities and deliverables), Removed, Optimized (including improvements, refactoring and localization), Fixed, Security (including compliance boundaries) and Documentation. Repository migrations, renames, forks, backups and repository-setting rebuilds are not listed, nor are repeated packaging, minor interface tweaks, environment tinkering or temporary scripts. For current capabilities see [README](../README_en.md), for design differences from upstream see [DIFFERENCES](./DIFFERENCES_en.md), and for boundaries and known limitations see [EDGE-CASES](./EDGE-CASES_en.md).
 
 
+## 2026-12-04
+
+<table>
+<tr><th>Type</th><th>Action</th><th>Result</th></tr>
+<tr><td>Added</td><td>Controlled sync with upstream 0.90.1: the Session panel Context card can be shown or hidden, folding animates, and collapsed command rows show their descriptions</td><td>Session panel behavior matches upstream 0.90.1 with the original new setting kept</td></tr>
+<tr><td>Optimized</td><td>Unify the version at 0.90.1 across build macros, eight-language docs and release packages</td><td>The local version stays in step with upstream</td></tr>
+<tr><td rowspan="2">Fixed</td><td>Anchor the Last-7-Days chart to the host day key, avoiding a missing day when the browser date lags the host</td><td>Date axis and stats agree on remote or containerized hosts</td></tr>
+<tr><td>Stop the sidebar file activity and context event lists from snapping back while scrolling up</td><td>Scroll position stays stable in narrow panels</td></tr>
+<tr><td>Documentation</td><td>Sync eight-language README, Wiki, update log and both landing pages to 0.90.1</td><td>All entry points show the same version and download links</td></tr>
+</table>
+
 ## 2026-12-01
 
 <table>

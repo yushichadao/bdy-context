@@ -5,7 +5,7 @@
 
 El paquete portable no requiere instalación: la máquina de destino no necesita instalar Node, Python, npm ni node_modules por separado. Incluye Node 22 y Python 3.14 reducido, no lee el PATH del sistema ni escribe en el registro.
 
-Descarga `bdy-context-v0.90.0.zip` desde https://github.com/yushichadao/bdy-context/releases/latest y descomprímelo en cualquier directorio. Dentro del paquete, `app/data/` solo contiene datos ficticios vacíos y no incluye el contenido de sesión de nadie.
+Descarga `bdy-context-v0.90.1.zip` desde https://github.com/yushichadao/bdy-context/releases/latest y descomprímelo en cualquier directorio. Dentro del paquete, `app/data/` solo contiene datos ficticios vacíos y no incluye el contenido de sesión de nadie.
 
 ## Abrir el panel
 

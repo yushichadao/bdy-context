@@ -23,7 +23,7 @@ The Vite build-time transform connects the upstream interface to the local imple
 
 ## Release process
 
-1. Confirm the version is synced with upstream, currently 0.90.0.
+1. Confirm the version is synced with upstream, currently 0.90.1.
 2. Rebuild and verify that the main bundle matches the three installation directories.
 3. Generate a portable package containing no `.git`, `node_modules` or real session data.
 4. Create or overwrite the GitHub Release asset of the same name and update the SHA256.

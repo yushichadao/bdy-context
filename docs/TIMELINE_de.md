@@ -4,6 +4,17 @@
 Nach Datum von neu nach alt geordnet. Zu jedem Datum eine Tabelle, die Typzellen sind zusammengeführt, danach die einzelnen Aktionen Zeile für Zeile. Die Typen sind in sechs Kategorien zusammengefasst: Neu (einschließlich neuer Funktionen und Ergebnisse), Entfernt, Optimiert (einschließlich Verbesserungen, Refactorings und Lokalisierung), Behoben, Sicherheit (einschließlich Compliance-Grenzen), Dokumentation. Repository-Umzüge, Umbenennungen, forks, Sicherungen und der Neuaufbau von Repository-Einstellungen sind nicht aufgeführt; ebensowenig wiederholte Paketierungen, kleine Oberflächenkorrekturen, Basteleien an der Umgebung und temporäre Skripte. Aktuelle Funktionen siehe [README](../README_de.md), die Design-Unterschiede zum Upstream [DIFFERENCES](./DIFFERENCES_de.md) und Grenzen sowie bekannte Einschränkungen [EDGE-CASES](./EDGE-CASES_de.md).
 
 
+## 2026-12-04
+
+<table>
+<tr><th>Typ</th><th>Aktion</th><th>Ergebnis</th></tr>
+<tr><td>Neu</td><td>Kontrollierte Synchronisierung mit Upstream 0.90.1: Die Context-Karte im Session-Panel kann ein- oder ausgeblendet werden, das Einklappen ist animiert und eingeklappte Befehlszeilen zeigen ihre Beschreibung</td><td>Das Session-Panel entspricht Upstream 0.90.1 und die neue Originaleinstellung bleibt erhalten</td></tr>
+<tr><td>Optimiert</td><td>Version 0.90.1 in Build-Makros, Dokumentation in acht Sprachen und Verteilungspaketen vereinheitlichen</td><td>Die lokale Version bleibt mit dem Upstream synchron</td></tr>
+<tr><td rowspan="2">Behoben</td><td>Das Diagramm der letzten 7 Tage an den Host-Tag binden, damit bei abweichender Browserzeit kein Tag fehlt</td><td>Datumsachse und Zahlen stimmen auf Remote- und Container-Hosts überein</td></tr>
+<tr><td>Die Listen für Dateiaktivität und Kontextereignisse in der Seitenleiste springen beim Hochscrollen nicht mehr zurück</td><td>Die Scrollposition bleibt in schmalen Bereichen stabil</td></tr>
+<tr><td>Dokumentation</td><td>README, Wiki, Änderungsprotokoll und beide Landingpages in acht Sprachen auf 0.90.1 synchronisieren</td><td>Alle Einstiegspunkte zeigen dieselbe Version und dieselben Download-Links</td></tr>
+</table>
+
 ## 2026-12-01
 
 <table>

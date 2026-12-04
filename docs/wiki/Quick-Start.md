@@ -5,7 +5,7 @@
 
 绿色包免安装，目标机器不需要另装 Node、Python、npm 或 node_modules。内置 Node 22 与精简 Python 3.14，不读系统 PATH、不写注册表。
 
-从 https://github.com/yushichadao/bdy-context/releases/latest 下载 `bdy-context-v0.90.0.zip`，解压到任意目录。包内 `app/data/` 只有空桩，不含任何人的会话正文。
+从 https://github.com/yushichadao/bdy-context/releases/latest 下载 `bdy-context-v0.90.1.zip`，解压到任意目录。包内 `app/data/` 只有空桩，不含任何人的会话正文。
 
 ## 打开看板
 

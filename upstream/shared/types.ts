@@ -170,13 +170,17 @@ export type DefaultToolSort = 'size' | 'count' | 'name'
 
 export type DefaultPlacement = 'all' | 'tab' | 'sidebar' | 'hide'
 
-export type InsightsEntry = 'show' | 'hide'
+export type ShowHide = 'show' | 'hide'
+
+export type InsightsEntry = ShowHide
 
 export type OverviewAutoSteps = 'off' | '100' | '200' | '300'
 
 export type DefaultOverviewRange = 'today' | '7d' | '30d'
 
-export type FleetTab = 'show' | 'hide'
+export type FleetTab = ShowHide
+
+export type SessionPanelCard = ShowHide
 
 export interface PluginSettings {
   defaultPlacement: DefaultPlacement
@@ -189,6 +193,7 @@ export interface PluginSettings {
   overviewAutoSteps: OverviewAutoSteps
   defaultOverviewRange: DefaultOverviewRange
   fleetTab: FleetTab
+  sessionPanelCard: SessionPanelCard
   promptPrefix: string
   promptSuffix: string
 }
@@ -711,6 +716,7 @@ export interface OverviewDaysValue {
   revision: string
   pricingReady: boolean
   days: OverviewDay[]
+  today: string | null
 }
 
 export interface OverviewPageValue {

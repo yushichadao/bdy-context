@@ -4,6 +4,17 @@
 Ordenado por fecha, del más reciente al más antiguo. Cada fecha tiene una tabla, con la celda de tipo combinada, seguida de una fila por acción. Los tipos se agrupan en seis categorías: Nuevo (incluye nuevas capacidades y entregables), Eliminado, Optimizado (incluye mejoras, refactorizaciones y localización), Corregido, Seguridad (incluye límites de cumplimiento) y Documentación. No se incluyen migraciones de repositorio, cambios de nombre, forks, copias de seguridad ni reconstrucciones de la configuración del repositorio; tampoco se incluyen reempaquetados repetidos, ajustes menores de la interfaz, cambios de entorno ni scripts temporales. Para las capacidades actuales, consulta [README](../README_es.md); para las diferencias de diseño con upstream, consulta [DIFFERENCES](./DIFFERENCES_es.md); para los límites y las limitaciones conocidas, consulta [EDGE-CASES](./EDGE-CASES_es.md).
 
 
+## 2026-12-04
+
+<table>
+<tr><th>Tipo</th><th>Acción</th><th>Resultado</th></tr>
+<tr><td>Añadido</td><td>Sincronización controlada con upstream 0.90.1: la tarjeta Context del panel Session puede mostrarse u ocultarse, el plegado tiene animación y las filas de comando plegadas muestran su descripción</td><td>El panel de sesión coincide con upstream 0.90.1 y se conserva la nueva ajuste original</td></tr>
+<tr><td>Optimizado</td><td>Unificar la versión 0.90.1 en macros de compilación, documentación en ocho idiomas y paquetes de lanzamiento</td><td>La versión local sigue sincronizada con upstream</td></tr>
+<tr><td rowspan="2">Corregido</td><td>Anclar el gráfico de los últimos 7 días al día del host para no perder un día cuando el navegador va desfasado</td><td>El eje de fechas y las cifras coinciden en entornos remotos o contenedores</td></tr>
+<tr><td>Evitar que las listas de actividad de archivos y eventos de contexto de la barra lateral salten al desplazarse hacia arriba</td><td>La posición de desplazamiento se mantiene estable en paneles estrechos</td></tr>
+<tr><td>Documentación</td><td>Sincronizar README, Wiki, registro de cambios y ambas páginas de destino a 0.90.1 en ocho idiomas</td><td>Todas las entradas muestran la misma versión y los mismos enlaces de descarga</td></tr>
+</table>
+
 ## 2026-12-01
 
 <table>

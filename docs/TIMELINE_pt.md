@@ -4,6 +4,17 @@
 Organizado por data, do mais recente ao mais antigo. Cada data tem uma tabela, com as células de tipo agrupadas e as ações listadas linha por linha em seguida. Os tipos são agrupados em seis categorias: Adicionado (inclui novas capacidades e produtos entregues), Removido, Otimizado (inclui melhorias, refatoração e localização), Corrigido, Segurança (inclui limites de conformidade) e Documentação. Migrações de repositório, renomes, forks, backups e reconstrução de configurações do repositório não são incluídos; reembalagens repetidas, ajustes visuais, configurações de ambiente e scripts temporários também não. As capacidades atuais estão em [README](../README_pt.md), as diferenças de design em relação ao upstream em [DIFFERENCES](./DIFFERENCES_pt.md), e os limites e restrições conhecidos em [EDGE-CASES](./EDGE-CASES_pt.md).
 
 
+## 2026-12-04
+
+<table>
+<tr><th>Tipo</th><th>Ação</th><th>Resultado</th></tr>
+<tr><td>Adicionado</td><td>Sincronização controlada com o upstream 0.90.1: o cartão Context do painel Session pode ser mostrado ou oculto, a dobra tem animação e as linhas de comando recolhidas mostram a descrição</td><td>O painel de sessão corresponde ao upstream 0.90.1 e a nova configuração original foi preservada</td></tr>
+<tr><td>Otimizado</td><td>Unificar a versão 0.90.1 nos macros de build, documentação em oito idiomas e pacotes de lançamento</td><td>A versão local continua sincronizada com o upstream</td></tr>
+<tr><td rowspan="2">Corrigido</td><td>Ancorar o gráfico dos últimos 7 dias no dia do host para não perder um dia quando a data do navegador está atrasada</td><td>O eixo de datas e os números coincidem em hosts remotos ou em contêineres</td></tr>
+<tr><td>Impedir que as listas de atividade de arquivos e eventos de contexto da barra lateral saltem ao rolar para cima</td><td>A posição de rolagem permanece estável em painéis estreitos</td></tr>
+<tr><td>Documentação</td><td>Sincronizar README, Wiki, registro de atualizações e as duas páginas de destino em oito idiomas para 0.90.1</td><td>Todas as entradas mostram a mesma versão e os mesmos links de download</td></tr>
+</table>
+
 ## 2026-12-01
 
 <table>

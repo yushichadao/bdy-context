@@ -4,6 +4,17 @@
 Classé par date, du plus récent au plus ancien. Un tableau par date, les cellules de type sont fusionnées, puis les actions sont énumérées ligne par ligne. Les types sont regroupés en six catégories : Ajout (y compris nouvelles fonctionnalités et livrables), Suppression, Optimisation (y compris améliorations, refactorisations et localisation), Correction, Sécurité (y compris limites de conformité), Documentation. Les migrations de dépôt, renommages, forks, sauvegardes et reconstructions des paramètres du dépôt ne sont pas inclus ; les empaquetages répétés, les ajustements d'interface, les bricolages d'environnement et les scripts temporaires ne sont pas inclus non plus. Pour les capacités actuelles, voir [README](../README_fr.md) ; pour les différences de conception avec l'amont, voir [DIFFERENCES](./DIFFERENCES_fr.md) ; pour les limites et les restrictions connues, voir [EDGE-CASES](./EDGE-CASES_fr.md).
 
 
+## 2026-12-04
+
+<table>
+<tr><th>Type</th><th>Action</th><th>Résultat</th></tr>
+<tr><td>Ajout</td><td>Synchronisation contrôlée avec l'amont 0.90.1 : la carte Context du panneau Session peut être affichée ou masquée, le repli est animé et les lignes de commande repliées affichent leur description</td><td>Le panneau de session correspond à l'amont 0.90.1 et le nouveau réglage d'origine est conservé</td></tr>
+<tr><td>Optimisation</td><td>Unifier la version 0.90.1 dans les macros de build, les documents en huit langues et les paquets publiés</td><td>La version locale reste synchronisée avec l'amont</td></tr>
+<tr><td rowspan="2">Correction</td><td>Ancrer le graphique des 7 derniers jours sur le jour de l'hôte afin d'éviter un jour manquant lorsque la date du navigateur est décalée</td><td>Axe des dates et chiffres cohérents sur les hôtes distants ou conteneurisés</td></tr>
+<tr><td>Empêcher les listes d'activité des fichiers et d'événements de contexte de la barre latérale de rebondir au défilement vers le haut</td><td>La position de défilement reste stable dans les panneaux étroits</td></tr>
+<tr><td>Documentation</td><td>Synchroniser README, Wiki, journal des mises à jour et les deux pages d'accueil en huit langues vers 0.90.1</td><td>Toutes les entrées affichent la même version et les mêmes liens de téléchargement</td></tr>
+</table>
+
 ## 2026-12-01
 
 <table>
