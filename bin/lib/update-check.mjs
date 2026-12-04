@@ -15,9 +15,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const CACHE_FILE = path.join(ROOT, 'app', 'data', 'update-check.json')
 const REPO = 'yushichadao/bdy-context'
 const RELEASES_URL = 'https://api.github.com/repos/' + REPO + '/releases/latest'
+const RELEASE_PAGE_URL = 'https://github.com/' + REPO + '/releases/latest'
 const UA = 'bdy-context-update-check/1.0'
 const CACHE_TTL_MS = 60 * 60 * 1000   // 上游 versionSource 成功缓存 1 小时
-const REQUEST_TIMEOUT_MS = 6000
+const REQUEST_TIMEOUT_MS = 8000
 
 // 角标由上游 updatePill 渲染，它自己会补 "v"。这里统一输出纯数字版本号，
 // 任何入口（网络、缓存、失败降级）都不再带前导 v，避免显示成 vv<version>。
@@ -88,48 +89,63 @@ function dropCache() {
   try { fs.rmSync(CACHE_FILE, { force: true }) } catch { /* 缓存删不掉也不影响本次应答 */ }
 }
 
-function fetchLatestTag() {
+// 单次请求只负责拿文本和最终 URL，解析交给上层。GitHub 的 /releases/latest
+// 会 302 到 /releases/tag/<tag>，最终 URL 里就有版本号，可作为 API 故障时的
+// 独立降级源；两条链路都不依赖浏览器 CORS。
+function fetchText(url, redirectsLeft = 3) {
   return new Promise((resolve, reject) => {
-    const req = https.get(RELEASES_URL, {
+    const req = https.get(url, {
       headers: {
         'user-agent': UA,
-        'accept': 'application/vnd.github+json',
+        'accept': 'application/vnd.github+json, text/html;q=0.9',
       },
       timeout: REQUEST_TIMEOUT_MS,
     }, (res) => {
-      // 跟随 GitHub 的 3xx（少数网络下会跳到 objects.githubusercontent）
-      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirectsLeft > 0) {
         res.resume()
-        try {
-          const next = https.get(res.headers.location, { headers: { 'user-agent': UA }, timeout: REQUEST_TIMEOUT_MS }, (r2) => {
-            let body = ''
-            r2.setEncoding('utf8')
-            r2.on('data', (chunk) => { body += chunk })
-            r2.on('end', () => finish(r2.statusCode, body))
-          })
-          next.on('timeout', () => next.destroy(new Error('timeout')))
-          next.on('error', reject)
-        } catch (error) { reject(error) }
+        const next = new URL(res.headers.location, url).toString()
+        fetchText(next, redirectsLeft - 1).then(resolve, reject)
         return
       }
       let body = ''
       res.setEncoding('utf8')
       res.on('data', (chunk) => { body += chunk })
-      res.on('end', () => finish(res.statusCode, body))
+      res.on('end', () => {
+        if (res.statusCode !== 200) return reject(new Error('HTTP ' + res.statusCode))
+        resolve({ url, body })
+      })
     })
     req.on('timeout', () => req.destroy(new Error('timeout')))
     req.on('error', reject)
-
-    function finish(status, body) {
-      if (status !== 200) return reject(new Error('HTTP ' + status))
-      try {
-        const data = JSON.parse(body)
-        const tag = String(data.tag_name || data.name || '').trim()
-        if (!tag) return reject(new Error('no tag in release'))
-        resolve(normalizeVersion(tag))
-      } catch (error) { reject(error) }
-    }
   })
+}
+
+function tagFrom(payload) {
+  const fromUrl = /(?:^|\/)releases\/tag\/([^/?#]+)/.exec(payload.url || '')
+  if (fromUrl) return normalizeVersion(decodeURIComponent(fromUrl[1]))
+  try {
+    const data = JSON.parse(payload.body)
+    const tag = String(data.tag_name || data.name || '').trim()
+    if (tag) return normalizeVersion(tag)
+  } catch {}
+  const fromBody = /releases\/tag\/(v?\d+(?:\.\d+){2}[A-Za-z0-9.+_-]*)/.exec(payload.body || '')
+  return fromBody ? normalizeVersion(fromBody[1]) : ''
+}
+
+// GitHub 偶发超时或 TLS 抖动时，旧实现直接给出“无法连接”。同一 API 再试一次，
+// 再退到网页版 /releases/latest，三条链路都失败才报离线；404 仍然代表尚未发布。
+async function fetchLatestTag() {
+  let lastError = null
+  for (const url of [RELEASES_URL, RELEASES_URL, RELEASE_PAGE_URL]) {
+    try {
+      const tag = tagFrom(await fetchText(url))
+      if (!tag) throw new Error('no tag in release')
+      return tag
+    } catch (error) {
+      lastError = error
+    }
+  }
+  throw lastError || new Error('no update source')
 }
 
 // 返回上游 versionSource.ts 的 VersionRead 结构。

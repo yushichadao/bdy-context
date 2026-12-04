@@ -8,7 +8,7 @@ Output: the raw API JSON on stdout on success; on authentication/network failure
 small structured error object with the HTTP status and non-sensitive token claims.
 Never print the token itself.
 """
-import sys, json, re, base64, ctypes, time
+import sys, json, re, base64, ctypes, time, os
 from ctypes import wintypes
 
 # The bundled runtime has no console locale assumptions: always emit UTF-8 so
@@ -69,7 +69,13 @@ def _windows_token_candidates():
                 hProc = win32api.OpenProcess(win32con.PROCESS_QUERY_INFORMATION | win32con.PROCESS_VM_READ, False, pid)
                 name = win32process.GetModuleFileNameEx(hProc, 0)
                 hProc.Close()
-                if name.lower().endswith('workbuddy.exe'):
+                # The signed-in desktop process is named WorkBuddy-app.exe on
+                # current builds, not workbuddy.exe. Older releases and the
+                # CodeBuddy CN client use other names; cover all of them so a
+                # rename never silently turns the automatic credit lookup into
+                # a 0.05s empty scan again.
+                base = os.path.basename(name).lower()
+                if base in ('workbuddy.exe', 'workbuddy-app.exe', 'codebuddy.exe', 'codebuddy cn.exe'):
                     pids.append(pid)
             except Exception:
                 continue
