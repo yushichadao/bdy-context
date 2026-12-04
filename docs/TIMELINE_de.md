@@ -9,7 +9,7 @@ Nach Datum von neu nach alt geordnet. Zu jedem Datum eine Tabelle, die Typzellen
 <table>
 <tr><th>Typ</th><th>Aktion</th><th>Ergebnis</th></tr>
 <tr><td rowspan="2">Optimiert</td><td>Das CodeBuddy-Kontextlimit an das tatsächliche Modell jeder Sitzung anpassen: Fenstergrößen aus IDE-Protokollen lesen und die neueste native Nutzung pro Sitzung zusammenführen</td><td>Funktionsgleichheit mit WorkBuddy; das Limit folgt dem Sitzungsmodell</td></tr>
-<tr><td>Korrigierte 0.90.1-Pakete mit synchronisierten Hashes neu bauen und die Skill-Version auf 0.90.3.1 erhöhen</td><td>Die Projektversion bleibt wie im Upstream bei 0.90.1, während die interne Skill-Version zur Lieferung passt</td></tr>
+<tr><td>Korrigierte 0.90.1-Pakete mit synchronisierten Hashes neu bauen und die Skill-Version auf 0.90.4 erhöhen</td><td>Die Projektversion bleibt wie im Upstream bei 0.90.1, während die interne Skill-Version zur Lieferung passt</td></tr>
 <tr><td rowspan="3">Behoben</td><td>Die Initialisierung des Upstream-Settings-State wiederherstellen und den Fehler <code>state is not defined</code> beim ersten Start von 0.90.0/0.90.1 beheben</td><td>Einstellungsseite und Frontend funktionieren wieder</td></tr>
 <tr><td>Das Fenster des Cookie-Entschlüsselungs-Unterprozesses ausblenden, sodass PowerShell nicht mehr wiederholt auftaucht</td><td>Hintergrundaktualisierungen und Guard-Neustarts stören den Desktop nicht mehr</td></tr>
 <tr><td>Pro Sitzung nur den neuesten nativen Nutzungseintrag lesen, damit eingebetteter alter Usage-Text nicht als aktueller Wert gilt</td><td>Die angezeigte Kontextnutzung stimmt mit dem Originaltext von CodeBuddy überein</td></tr>

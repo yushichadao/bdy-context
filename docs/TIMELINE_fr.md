@@ -9,7 +9,7 @@ Classé par date, du plus récent au plus ancien. Un tableau par date, les cellu
 <table>
 <tr><th>Type</th><th>Action</th><th>Résultat</th></tr>
 <tr><td rowspan="2">Optimisation</td><td>Adapter la limite de contexte CodeBuddy au modèle réel de chaque session : lire les tailles de fenêtre depuis les journaux de l'IDE et agréger l'utilisation native la plus récente par session</td><td>Parité de capacités avec WorkBuddy ; la limite suit le modèle de la session</td></tr>
-<tr><td>Reconstruire les paquets corrigés 0.90.1 avec des hachages synchronisés et faire passer le code du skill à 0.90.3.1</td><td>La version du projet reste 0.90.1 comme l'amont, tandis que la version interne du skill correspond à la livraison</td></tr>
+<tr><td>Reconstruire les paquets corrigés 0.90.1 avec des hachages synchronisés et faire passer le code du skill à 0.90.4</td><td>La version du projet reste 0.90.1 comme l'amont, tandis que la version interne du skill correspond à la livraison</td></tr>
 <tr><td rowspan="3">Correction</td><td>Rétablir l'initialisation de l'état de settings en amont et supprimer l'erreur <code>state is not defined</code> au premier lancement de 0.90.0/0.90.1</td><td>La page de réglages et l'interface frontale fonctionnent à nouveau</td></tr>
 <tr><td>Masquer la fenêtre du processus enfant de déchiffrement des cookies pour que PowerShell ne s'ouvre plus en boucle</td><td>Les rafraîchissements en arrière-plan et les redémarrages du gardien ne perturbent plus le bureau</td></tr>
 <tr><td>Ne lire que l'enregistrement d'utilisation native le plus récent par session afin de ne pas prendre un ancien texte d'utilisation imbriqué pour la valeur courante</td><td>L'occupation du contexte affichée correspond au texte d'origine de CodeBuddy</td></tr>
