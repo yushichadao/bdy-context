@@ -35,6 +35,7 @@ El paquete portable funciona nada más descomprimirlo, sin necesidad de instalar
 
 1. Ábrelo con la IA: coloca el directorio en el directorio de skills de WorkBuddy / CodeBuddy y di «abrir el panel de contexto».
 2. Ábrelo manualmente: en Windows, haz doble clic en `打开看板.bat`.
+   > Permisos: los cinco archivos `.bat` deben ejecutarse como administrador. Los scripts detectan el privilegio y solicitan la elevación; confirme el aviso de UAC. Si se rechaza, fallan la instalación y la tarea programada, pero el panel puede abrirse manualmente desde la CLI.
 
 Una vez iniciado el servicio, el navegador abre automáticamente la página local. La primera ejecución genera una instantánea de sesión en tu equipo; las ejecuciones posteriores la reutilizan. Si el puerto está ocupado, se elige automáticamente otro libre.
 

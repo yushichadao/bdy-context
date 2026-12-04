@@ -35,6 +35,7 @@ Le paquet portable fonctionne dès l'extraction, sans installation supplémentai
 
 1. Laisser l'IA l'ouvrir : placez le répertoire dans le répertoire skills de WorkBuddy / CodeBuddy et dites « ouvre le tableau de bord du contexte ».
 2. Ouvrir manuellement : sur Windows, double-cliquez sur `打开看板.bat`.
+   > Autorisations : les cinq fichiers `.bat` doivent être exécutés en tant qu’administrateur. Les scripts détectent le niveau de privilège et demandent l’élévation ; confirmez l’invite UAC. Un refus empêche l’installation et le maintien en vie, mais le tableau de bord reste ouvrable manuellement via la CLI.
 
 Une fois le service démarré, le navigateur ouvre automatiquement la page locale. La première exécution génère un instantané des sessions sur votre machine ; les ouvertures suivantes le réutilisent directement. Si le port est occupé, un port libre est choisi automatiquement.
 

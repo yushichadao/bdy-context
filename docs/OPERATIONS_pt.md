@@ -4,6 +4,10 @@
 
 Este documento descreve, com base no código real, os mecanismos de inicialização, manutenção ativa, parada, solução de problemas, coleta, credenciais de créditos e abertura pelo sistema, sendo a única fonte autoritativa sobre esses temas. As capacidades do produto estão em [README_pt.md](../README_pt.md), as diferenças em relação à versão original em [DIFFERENCES_pt.md](./DIFFERENCES_pt.md) e as causas dos limites em [EDGE-CASES_pt.md](./EDGE-CASES_pt.md).
 
+## Permissões
+
+No Windows, os cinco scripts `.bat` exigem direitos de administrador porque a manutenção ativa registra uma tarefa agendada. Ao dar dois cliques, o script verifica o privilégio e solicita elevação; confirme o aviso do UAC. Se recusar, `install` e `keepalive on` retornam acesso negado, mas o painel continua abrindo manualmente com `open`. A saída GBK do `schtasks.exe` no Windows em chinês é decodificada e normalizada, em vez de aparecer ilegível.
+
 ## Inicialização
 
 ### Abertura com um clique

@@ -119,11 +119,36 @@ function writeLauncherVbs() {
   return VBS_PATH
 }
 
+// 中文 Windows 的 schtasks.exe 输出是 GBK 字节。按 utf8 解码会得到一堆
+// 替换字符，再把这串乱码交给 CLI 显示就成了“乱码: 拒绝访问”。这里先把
+// 权限错误映射成明确提示，其余情况只保留可读的 ASCII 片段。
+const GBK_ACCESS_DENIED = Buffer.from([0xbe, 0xe0, 0xbe, 0xcd, 0xb7, 0xc3, 0xce, 0xca])
+function readableTaskOutput(buffer, text) {
+  if (!String(text || '').trim()) {
+    return '未获得有效错误信息（右键以管理员身份运行后重试）'
+  }
+  const lower = String(text || '').toLowerCase()
+  if (/access is denied|access denied/.test(lower) || buffer.includes(GBK_ACCESS_DENIED)) {
+    return '拒绝访问，需要管理员权限（右键以管理员身份运行）'
+  }
+  if (String(text || '').includes('\uFFFD')) {
+    const ascii = String(text).replace(/[^\x20-\x7E\r\n]/g, '').trim()
+    return ascii
+      ? ascii + '（中文错误详情请在管理员命令提示符中直接运行 schtasks 查看）'
+      : '计划任务命令返回错误（右键以管理员身份运行后重试）'
+  }
+  return String(text || '').trim()
+}
+
 function schtasks(args) {
-  const result = spawnSync('schtasks.exe', args, { encoding: 'utf8', windowsHide: true })
+  const result = spawnSync('schtasks.exe', args, { windowsHide: true })
+  const buffer = Buffer.concat([
+    Buffer.isBuffer(result.stdout) ? result.stdout : Buffer.from(String(result.stdout || '')),
+    Buffer.isBuffer(result.stderr) ? result.stderr : Buffer.from(String(result.stderr || '')),
+  ])
   return {
     ok: result.status === 0,
-    output: String(result.stdout || '') + String(result.stderr || ''),
+    output: readableTaskOutput(buffer, buffer.toString('utf8')),
   }
 }
 

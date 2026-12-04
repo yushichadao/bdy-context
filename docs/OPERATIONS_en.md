@@ -4,6 +4,10 @@
 
 This document describes startup, keep-alive, shutdown, troubleshooting, collection, credit credentials and system-opening mechanisms according to the actual code, and is the single authoritative source for these topics. For product capabilities see [README_en.md](../README_en.md), for differences from the original version see [DIFFERENCES_en.md](./DIFFERENCES_en.md), and for the causes of boundaries see [EDGE-CASES_en.md](./EDGE-CASES_en.md).
 
+## Permissions
+
+On Windows, all five `.bat` scripts require administrator rights because keepalive registers a scheduled task. Double-clicking checks the current privilege and requests elevation; confirm the UAC prompt. If declined, `install` and `keepalive on` report access denied, while the dashboard still opens manually through `open`. GBK output from `schtasks.exe` on Chinese Windows is decoded and normalized instead of appearing as mojibake.
+
 ## Startup
 
 ### One-click open

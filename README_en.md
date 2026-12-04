@@ -35,6 +35,7 @@ The portable package works after extraction, with no separate installation of No
 
 1. Let the AI open it: put the directory in the WorkBuddy / CodeBuddy skills directory and say "open the context dashboard".
 2. Open it manually: on Windows, double-click `打开看板.bat`.
+   > Permissions: all five `.bat` files must be run as administrator (right-click, Run as administrator). The scripts detect this and request elevation; confirm the UAC prompt. Declining breaks install and keepalive, but the dashboard can still be opened from the CLI.
 
 Once the service starts, the browser opens the local page automatically. The first run generates a session snapshot on your machine; later runs reuse it. If the port is occupied, a free one is chosen automatically.
 

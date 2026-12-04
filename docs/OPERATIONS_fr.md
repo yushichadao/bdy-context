@@ -4,6 +4,10 @@
 
 Ce document décrit, sur la base du code réel, les mécanismes de démarrage, de maintien en vie, d'arrêt, de dépannage, de collecte, d'identifiants de crédits et d'ouverture système ; il en constitue la référence unique. Les capacités du produit figurent dans [README_fr.md](../README_fr.md), les différences avec la version d'origine dans [DIFFERENCES_fr.md](./DIFFERENCES_fr.md) et les causes des cas limites dans [EDGE-CASES_fr.md](./EDGE-CASES_fr.md).
 
+## Autorisations
+
+Sous Windows, les cinq scripts `.bat` nécessitent les droits administrateur, car le maintien en vie enregistre une tâche planifiée. Un double-clic vérifie le niveau de privilège et demande l’élévation ; confirmez l’invite UAC. En cas de refus, `install` et `keepalive on` signalent un accès refusé, mais le tableau de bord reste ouvrable avec `open`. La sortie GBK de `schtasks.exe` sur Windows chinois est décodée et normalisée au lieu d’afficher des caractères illisibles.
+
 ## Démarrage
 
 ### Ouverture en un clic

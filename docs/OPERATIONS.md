@@ -4,6 +4,10 @@
 
 本文按实际代码描述启动、保活、停止、排错、采集、积分凭证与系统打开机制，是这些内容的唯一权威出处。产品能力见 [README.md](../README.md)，与原版的差异见 [DIFFERENCES.md](./DIFFERENCES.md)，边界成因见 [EDGE-CASES.md](./EDGE-CASES.md)。
 
+## 权限要求
+
+Windows 下五个 `.bat` 脚本都必须以管理员身份运行：注册计划任务保活需要管理员权限。双击时脚本先检测权限，非管理员会自动申请提权，需在 UAC 弹窗中确认。拒绝提权时 `install` 与 `keepalive on` 会返回“拒绝访问”，看板仍可用 `open` 手动打开。中文 Windows 的 `schtasks.exe` 输出按 GBK 解码并归一化，不再把权限错误显示成乱码。
+
 ## 启动
 
 ### 一键打开

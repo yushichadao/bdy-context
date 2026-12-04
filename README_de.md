@@ -35,6 +35,7 @@ Das tragbare Paket funktioniert direkt nach dem Entpacken; Node, Python oder npm
 
 1. Von der KI öffnen lassen: Das Verzeichnis in den Skills-Ordner von WorkBuddy / CodeBuddy legen und sagen: „Kontext-Dashboard öffnen“.
 2. Manuell öffnen: Unter Windows auf `打开看板.bat` doppelklicken.
+   > Berechtigungen: Alle fünf `.bat`-Dateien müssen als Administrator ausgeführt werden. Die Skripte erkennen die Rechte und fordern die Erhöhung an; bitte die UAC-Abfrage bestätigen. Ohne Erhöhung schlagen Installation und Persistenz fehl, das Dashboard lässt sich aber weiterhin per CLI manuell öffnen.
 
 Nach dem Start des Dienstes öffnet der Browser die lokale Seite automatisch. Beim ersten Lauf wird lokal eine Sitzungsmomentaufnahme erstellt; spätere Aufrufe nutzen sie direkt wieder. Wenn der Port belegt ist, wird automatisch ein freier Port gewählt.
 

@@ -4,6 +4,10 @@
 
 Dieser Text beschreibt anhand des tatsächlichen Codes Start, Persistenz, Stopp, Fehlerbehebung, Erfassung, Credit-Zugangsdaten und den System-Öffnen-Mechanismus; er ist die alleinige autoritative Quelle dafür. Produktfunktionen siehe [README_de.md](../README_de.md), die Unterschiede zum Original [DIFFERENCES_de.md](./DIFFERENCES_de.md) und die Ursachen von Grenzfällen [EDGE-CASES_de.md](./EDGE-CASES_de.md).
 
+## Berechtigungen
+
+Unter Windows erfordern alle fünf `.bat`-Skripte Administratorrechte, da die Persistenz eine geplante Aufgabe registriert. Ein Doppelklick prüft die Rechte und fordert die Erhöhung an; bitte die UAC-Abfrage bestätigen. Bei Ablehnung melden `install` und `keepalive on` Zugriff verweigert, das Dashboard lässt sich aber weiterhin mit `open` manuell starten. Die GBK-Ausgabe von `schtasks.exe` unter chinesischem Windows wird dekodiert und normalisiert statt als Zeichenmüll angezeigt.
+
 ## Start
 
 ### Öffnen mit einem Klick

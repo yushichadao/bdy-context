@@ -35,6 +35,7 @@ O pacote portátil funciona imediatamente após a extração, sem necessidade de
 
 1. Abrir pela IA: coloque o diretório na pasta `skills` do WorkBuddy / CodeBuddy e diga algo como "abrir o painel de contexto".
 2. Abrir manualmente: no Windows, dê dois cliques em `打开看板.bat`.
+   > Permissões: os cinco arquivos `.bat` devem ser executados como administrador. Os scripts detectam o privilégio e solicitam elevação; confirme o aviso do UAC. Se recusar, a instalação e a tarefa agendada falham, mas o painel ainda pode ser aberto manualmente pela CLI.
 
 Após a inicialização do serviço, o navegador abrirá automaticamente a página local. Na primeira execução, um snapshot das sessões é gerado localmente; nas aberturas seguintes, ele é reutilizado. Se a porta estiver ocupada, outra porta livre será escolhida automaticamente.
 
