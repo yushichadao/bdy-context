@@ -67,6 +67,7 @@ async function collect() {
     '--days', arg('days', '365'),
     '--limit', arg('limit', '600'),
     '--max-steps', arg('max-steps', '400'),
+    ...(process.argv.includes('--full') ? ['--full'] : []),
     ...(arg('session', '') ? ['--session', arg('session', '')] : []),
     ...(arg('project', '') ? ['--project', arg('project', '')] : []),
     ...(arg('roots', '') ? ['--roots', arg('roots', '')] : []),
