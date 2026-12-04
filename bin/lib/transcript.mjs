@@ -1044,6 +1044,21 @@ export function analyzeSession(file, events, options = {}) {
     });
   }
   let totalCredit = creditEvents.reduce((sum, item) => sum + item.credit, 0);
+  // CodeBuddy writes the real charge into providerData.rawUsage on every
+  // model call, including retries and extra calls inside one turn. chooseUsage()
+  // keeps only the largest usage per step, so summing step.usage.credit counts
+  // roughly one call per turn and badly understates the session (36 instead of
+  // 700+ on a 22M-token session). credit and original_credit are mutually
+  // exclusive on this host, so both are real charges and must be added.
+  let rawCreditTotal = 0;
+  for (const event of events) {
+    const raw = event.pd?.rawUsage;
+    if (!raw || typeof raw !== "object") continue;
+    for (const key of ["credit", "original_credit"]) {
+      const value = Number(raw[key]);
+      if (Number.isFinite(value) && value > 0) rawCreditTotal += value;
+    }
+  }
 
   const groupsOrdered = [...groups.entries()].sort((a, b) => {
     const at = Math.min(...a[1].map((item) => item.timestamp || Number.MAX_SAFE_INTEGER));
@@ -1449,7 +1464,7 @@ export function analyzeSession(file, events, options = {}) {
     toolTally,
     programTally,
     commandStats,
-    credit: totalCredit || steps.reduce((sum, step) => sum + (step.usage.credit || 0), 0),
+    credit: totalCredit || rawCreditTotal || steps.reduce((sum, step) => sum + (step.usage.credit || 0), 0),
     creditEvents,
     tools: [...tools.values()].map((item) => ({ ...item, steps: [...item.steps] })).sort((a, b) => b.count - a.count),
     files: [...files.values()].sort((a, b) => (b.write + b.read + b.search) - (a.write + a.read + a.search)),

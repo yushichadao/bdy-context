@@ -115,7 +115,9 @@ function writeLauncherVbs() {
     'sh.Run """" & nodePath & """ """ & guardPath & """ --loop", 0, false',
     '',
   ].join('\r\n')
-  fs.writeFileSync(VBS_PATH, body, 'utf8')
+  // WSH 按 ANSI 读取无 BOM 的 .vbs，路径里的中文会被解成乱码并导致
+  // 80070002（找不到 node.exe）。写成 UTF-16LE + BOM，WSH 才能正确识别。
+  fs.writeFileSync(VBS_PATH, '\uFEFF' + body, 'utf16le')
   return VBS_PATH
 }
 
