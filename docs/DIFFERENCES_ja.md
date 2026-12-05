@@ -4,7 +4,7 @@
 
 本文が答えるのは 1 つの問いだけです：dsh-context 原版と比べて、この移植版は一体どこを変更し、なぜ変更し、変更後にどこで再確認すればよいか。プロジェクトの位置づけは [PROJECT_ja.md](./PROJECT_ja.md)、動作機序は [OPERATIONS_ja.md](./OPERATIONS_ja.md)、アップストリームの身分とライセンスは [UPSTREAM_ja.md](./UPSTREAM_ja.md)、境界の成因は [EDGE-CASES_ja.md](./EDGE-CASES_ja.md)、リポジトリとポータブル パッケージの境界は [PUBLISHING_ja.md](./PUBLISHING_ja.md) を参照してください。
 
-校正日：2026-11-28。対照対象は dsh-context プロジェクトの `upstream/` ソース スナップショット（制御された更新によるタイムライン操作ファイルを含む）と、現在の bdy-context ソースおよび `dist/web` 成果物です。
+校正日：2026-12-05。対照対象は dsh-context プロジェクトの `upstream/` ソース スナップショット（制御された更新によるタイムライン操作ファイルを含む）と、現在の bdy-context ソースおよび `dist/web` 成果物です。
 
 一言で言えば：bdy-context は dsh-context のインターフェースの骨格とクラス名を保持し、宿主、データ ソース、費用の意味、システム操作、常駐の経路をすべて Windows + WorkBuddy / CodeBuddy のローカル実装に置き換えました。アップストリームのソース ファイルはディスク上でそのまま保持され、実際の実行時に効く変更は `app/`、`bin/`、`shims/`、ビルド時 transform によるものです。
 

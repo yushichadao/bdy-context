@@ -4,7 +4,7 @@
 
 Este documento es la tabla general de casos límite: solo describe los problemas ya encontrados y resueltos, además de las partes que se declaran explícitamente como no prometidas, organizadas en «síntoma / causa / tratamiento / ubicación». La comparación de diferencias está en [DIFFERENCES_es.md](./DIFFERENCES_es.md), el mecanismo de funcionamiento en [OPERATIONS_es.md](./OPERATIONS_es.md) y los criterios de verificación en [PUBLISHING_es.md](./PUBLISHING_es.md).
 
-Fecha de revisión: 2026-11-28. La versión adaptada se rige por `package.json`.
+Fecha de revisión: 2026-12-05. La versión adaptada se rige por `package.json`.
 
 Criterio de versión: la versión del producto tiene como única fuente el campo `version` de `package.json`; la insignia de la interfaz, el frontmatter de `SKILL.md` y las insignias de versión dinámicas de los documentos derivan de él. El texto no fija cifras concretas y sigue sincronizado con los lanzamientos del upstream dsh-context. Los números de versión con `v` que aparecen en algún caso de la tabla son registros reales del problema de aquel momento y sirven solo para ilustrar el síntoma, no representan la versión actual. El objeto de la portación es el proyecto dsh-context en sí, no una instantánea de una versión fija; las versiones concretas del upstream mencionadas solo indican el momento de procedencia de los archivos de `upstream/` y la atribución Apache-2.0. Los 217 archivos de `upstream/` proceden de momentos distintos y no son byte a byte idénticos a ningún tag único del upstream; el valor autorizado del hash del árbol y el comando de verificación están en [PUBLISHING_es.md](./PUBLISHING_es.md).
 

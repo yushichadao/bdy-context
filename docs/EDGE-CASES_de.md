@@ -4,7 +4,7 @@
 
 Dieser Text ist die Gesamttabelle der Grenzfälle: Er behandelt nur bereits aufgetretene und gelöste Probleme sowie ausdrücklich nicht zugesagte Punkte, aufgeschlüsselt nach „Erscheinung / Ursache / Behandlungsart / Umsetzungsort“. Den Vergleich der Unterschiede siehe [DIFFERENCES_de.md](./DIFFERENCES_de.md), die Funktionsweise [OPERATIONS_de.md](./OPERATIONS_de.md) und die Prüfkriterien [PUBLISHING_de.md](./PUBLISHING_de.md).
 
-Prüfdatum: 2026-11-28. Die angepasste Version richtet sich nach `package.json`.
+Prüfdatum: 2026-12-05. Die angepasste Version richtet sich nach `package.json`.
 
 Versionsbezugsgröße: Die Produktversion hat `version` in `package.json` als einzige Quelle; das Abzeichen in der Oberfläche, der frontmatter von `SKILL.md` und die dynamischen Versionsabzeichen in den Dokumenten leiten sich daraus ab, im Fließtext werden keine konkreten Zahlen festgeschrieben, und die Synchronisierung erfolgt mit den Veröffentlichungen des Upstream-Projekts dsh-context. Die in einzelnen Fällen unten mit `v` versehenen Versionsnummern sind echte Aufzeichnungen des damaligen Problems und dienen nur der Erläuterung der Erscheinung, nicht der Angabe der aktuellen Version. Portiert wird das dsh-context-Projekt selbst, nicht ein Snapshot einer festen Version; konkrete Upstream-Versionen im Text erklären nur den Zeitpunkt der Herkunft der `upstream/`-Dateien und die Apache-2.0-Nennung. Die 217 Dateien unter `upstream/` stammen aus unterschiedlichen Zeitpunkten und stimmen nicht bytegenau mit einem einzigen Upstream-Tag überein; maßgeblicher Baum-Hash und Prüfbefehl finden sich in [PUBLISHING_de.md](./PUBLISHING_de.md).
 

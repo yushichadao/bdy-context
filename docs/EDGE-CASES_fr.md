@@ -4,7 +4,7 @@
 
 Ce document est le tableau général des cas limites : il ne traite que des problèmes déjà rencontrés et résolus, ainsi que des parties explicitement déclarées non garanties, classées selon « symptôme / cause / traitement / point d'aboutissement ». La comparaison des différences figure dans [DIFFERENCES_fr.md](./DIFFERENCES_fr.md), les mécanismes d'exécution dans [OPERATIONS_fr.md](./OPERATIONS_fr.md) et les critères de vérification dans [PUBLISHING_fr.md](./PUBLISHING_fr.md).
 
-Date de relecture : 2026-11-28. La version adaptée est définie par `package.json`.
+Date de relecture : 2026-12-05. La version adaptée est définie par `package.json`.
 
 Critère de version : la version du produit a pour seule source le champ `version` de `package.json` ; le badge de l'interface, le frontmatter de `SKILL.md` et le badge de version dynamique de la documentation en dérivent, sans chiffre écrit en dur dans le texte, et suivent les publications amont de dsh-context. Les numéros de version précédés de `v` apparaissant dans quelques cas du tableau ci-dessous sont des relevés réels de l'époque : ils servent uniquement à illustrer le symptôme et ne représentent pas la version actuelle. L'objet du portage est le projet dsh-context lui-même, et non un instantané de version fixe ; les versions amont précises mentionnées dans le texte indiquent uniquement le moment d'origine des fichiers `upstream/` et l'attribution Apache-2.0. Les 217 fichiers de `upstream/` proviennent de moments différents et ne sont pas octet pour octet identiques à un seul tag amont ; la valeur de référence du hachage de l'arborescence et la commande de vérification figurent dans [PUBLISHING_fr.md](./PUBLISHING_fr.md).
 

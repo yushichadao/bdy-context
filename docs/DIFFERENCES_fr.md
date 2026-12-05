@@ -4,7 +4,7 @@
 
 Ce document répond à une seule question : par rapport à la version d'origine de dsh-context, qu'est-ce que cette version portée a exactement modifié, pourquoi, et où faut-il vérifier après modification ? Le positionnement du projet figure dans [PROJECT_fr.md](./PROJECT_fr.md), les mécanismes d'exécution dans [OPERATIONS_fr.md](./OPERATIONS_fr.md), l'identité et la licence amont dans [UPSTREAM_fr.md](./UPSTREAM_fr.md), les causes des cas limites dans [EDGE-CASES_fr.md](./EDGE-CASES_fr.md) et les limites du dépôt et du paquet portable dans [PUBLISHING_fr.md](./PUBLISHING_fr.md).
 
-Date de relecture : 2026-11-28. La comparaison porte sur l'instantané des sources `upstream/` du projet dsh-context (y compris les fichiers d'interaction de la chronologie faisant l'objet d'une mise à jour contrôlée), ainsi que sur les sources actuelles de bdy-context et les artefacts `dist/web`.
+Date de relecture : 2026-12-05. La comparaison porte sur l'instantané des sources `upstream/` du projet dsh-context (y compris les fichiers d'interaction de la chronologie faisant l'objet d'une mise à jour contrôlée), ainsi que sur les sources actuelles de bdy-context et les artefacts `dist/web`.
 
 En résumé : bdy-context conserve la structure d'interface et les noms de classes de dsh-context, mais remplace l'hôte, la source de données, la sémantique des coûts, les interactions système et la chaîne de maintien en vie par des implémentations locales Windows + WorkBuddy / CodeBuddy. Les fichiers source amont restent inchangés sur disque ; les modifications réellement actives à l'exécution proviennent de `app/`, `bin/`, `shims/` et des transforms de construction.
 

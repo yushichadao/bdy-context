@@ -4,7 +4,7 @@
 
 Este documento responde a uma única pergunta: em comparação com a versão original do dsh-context, o que exatamente esta versão portada alterou, por quê e onde verificar após as alterações. A proposta do projeto está em [PROJECT_pt.md](./PROJECT_pt.md), o mecanismo de funcionamento em [OPERATIONS_pt.md](./OPERATIONS_pt.md), a identidade e a licença do upstream em [UPSTREAM_pt.md](./UPSTREAM_pt.md), as causas dos limites em [EDGE-CASES_pt.md](./EDGE-CASES_pt.md) e os limites entre repositório e pacote portátil em [PUBLISHING_pt.md](./PUBLISHING_pt.md).
 
-Data da revisão: 2026-11-28. O objeto de comparação é o snapshot do código-fonte `upstream/` do projeto dsh-context (incluindo os arquivos de interação da linha do tempo com atualização controlada), bem como o código-fonte atual do bdy-context e os produtos em `dist/web`.
+Data da revisão: 2026-12-05. O objeto de comparação é o snapshot do código-fonte `upstream/` do projeto dsh-context (incluindo os arquivos de interação da linha do tempo com atualização controlada), bem como o código-fonte atual do bdy-context e os produtos em `dist/web`.
 
 Em resumo: o bdy-context preserva a estrutura da interface e os nomes de classe do dsh-context, mas substitui o host, a fonte de dados, a semântica de custos, a interação com o sistema e a cadeia de manutenção ativa por implementações locais para Windows + WorkBuddy / CodeBuddy. Os arquivos de código-fonte upstream permanecem intactos em disco; as alterações efetivas em tempo de execução vêm de `app/`, `bin/`, `shims/` e das transformações em tempo de construção.
 

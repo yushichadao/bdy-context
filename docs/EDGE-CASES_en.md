@@ -4,7 +4,7 @@
 
 This document is the master table of edge cases: it covers only problems already encountered and solved, plus parts explicitly declared as not promised, listed by "symptom / cause / resolution / location". For the comparison of differences see [DIFFERENCES_en.md](./DIFFERENCES_en.md), for runtime mechanisms see [OPERATIONS_en.md](./OPERATIONS_en.md), and for verification criteria see [PUBLISHING_en.md](./PUBLISHING_en.md).
 
-Review date: 2026-11-28. The adapted version follows `package.json`.
+Review date: 2026-12-05. The adapted version follows `package.json`.
 
 Version policy: the product version has `package.json`'s `version` as its single source; the interface badge, `SKILL.md` frontmatter and the documentation's dynamic version badge all derive from it, with no hard-coded number in body text, synchronized with upstream dsh-context releases. The `v`-prefixed version numbers appearing in a few cases below are real records of the issue at the time, used only to illustrate the symptom and not representing the current version. The porting target is the dsh-context project itself, not a snapshot of any fixed version; specific upstream versions in the text only indicate the time point from which `upstream/` files originated and the Apache-2.0 attribution. The 217 files in `upstream/` come from different time points and are not byte-for-byte identical to any single upstream tag; the authoritative tree hash and verification command are in [PUBLISHING_en.md](./PUBLISHING_en.md).
 

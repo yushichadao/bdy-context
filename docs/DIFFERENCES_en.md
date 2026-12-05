@@ -4,7 +4,7 @@
 
 This document answers one question: relative to the original dsh-context, what exactly has this port changed, why, and where to re-check after changes. For project positioning see [PROJECT_en.md](./PROJECT_en.md), for runtime mechanisms see [OPERATIONS_en.md](./OPERATIONS_en.md), for upstream identity and licensing see [UPSTREAM_en.md](./UPSTREAM_en.md), for the causes of boundaries see [EDGE-CASES_en.md](./EDGE-CASES_en.md), and for the repository versus portable package boundary see [PUBLISHING_en.md](./PUBLISHING_en.md).
 
-Review date: 2026-11-28. The comparison targets the `upstream/` source snapshot of the dsh-context project (including the controlled-update timeline interaction files), as well as the current bdy-context source and `dist/web` artifacts.
+Review date: 2026-12-05. The comparison targets the `upstream/` source snapshot of the dsh-context project (including the controlled-update timeline interaction files), as well as the current bdy-context source and `dist/web` artifacts.
 
 In short: bdy-context preserves dsh-context's interface skeleton and class names, replacing the host, data source, cost semantics, system interactions and keep-alive chain entirely with Windows + WorkBuddy / CodeBuddy local implementations. The upstream source files remain unchanged on disk; the changes that actually take effect at runtime come from `app/`, `bin/`, `shims/` and build-time transforms.
 

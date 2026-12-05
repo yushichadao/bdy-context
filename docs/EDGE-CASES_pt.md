@@ -4,7 +4,7 @@
 
 Este documento é o quadro geral dos casos limítrofes: abrange apenas problemas já encontrados e resolvidos, além das partes explicitamente declaradas como não garantidas, organizadas como "sintoma / causa / tratamento / ponto de implementação". A comparação de diferenças está em [DIFFERENCES_pt.md](./DIFFERENCES_pt.md), o mecanismo de funcionamento em [OPERATIONS_pt.md](./OPERATIONS_pt.md) e os critérios de verificação em [PUBLISHING_pt.md](./PUBLISHING_pt.md).
 
-Data da revisão: 2026-11-28. A versão adaptada segue `package.json`.
+Data da revisão: 2026-12-05. A versão adaptada segue `package.json`.
 
 Critério de versão: a versão do produto tem como única fonte `version` em `package.json`; o selo da interface, o frontmatter de `SKILL.md` e os selos dinâmicos de versão na documentação derivam dele. Números específicos não são escritos no texto, e a versão é sincronizada com os lançamentos do dsh-context upstream. Números de versão com `v` que aparecem em alguns casos da tabela abaixo são registros reais de problemas da época, usados apenas para ilustrar o sintoma e não representam a versão atual. O alvo da portação é o projeto dsh-context em si, não um snapshot de versão fixa; as versões upstream específicas mencionadas no texto apenas indicam o momento de origem dos arquivos `upstream/` e a atribuição Apache-2.0. Os 217 arquivos em `upstream/` vêm de momentos diferentes e não são byte a byte idênticos a nenhuma tag upstream única; o valor autoritativo do hash da árvore e o comando de verificação estão em [PUBLISHING_pt.md](./PUBLISHING_pt.md).
 

@@ -4,7 +4,7 @@
 
 Este documento responde a una sola pregunta: respecto al dsh-context original, qué se ha cambiado exactamente en esta portación, por qué y dónde hay que volver a comprobarlo. El posicionamiento del proyecto está en [PROJECT_es.md](./PROJECT_es.md), el mecanismo de funcionamiento en [OPERATIONS_es.md](./OPERATIONS_es.md), la identidad y la licencia del upstream en [UPSTREAM_es.md](./UPSTREAM_es.md), las causas de los límites en [EDGE-CASES_es.md](./EDGE-CASES_es.md) y los límites del repositorio y del paquete portable en [PUBLISHING_es.md](./PUBLISHING_es.md).
 
-Fecha de revisión: 2026-11-28. Los objetos de comparación son la instantánea del código fuente de dsh-context en `upstream/` (incluidos los archivos de interacción de la línea de tiempo con actualizaciones controladas), el código fuente actual de bdy-context y los productos de `dist/web`.
+Fecha de revisión: 2026-12-05. Los objetos de comparación son la instantánea del código fuente de dsh-context en `upstream/` (incluidos los archivos de interacción de la línea de tiempo con actualizaciones controladas), el código fuente actual de bdy-context y los productos de `dist/web`.
 
 En una frase: bdy-context conserva la estructura de la interfaz y los nombres de clase de dsh-context, pero sustituye por completo el host, la fuente de datos, la semántica de costes, la interacción con el sistema y la cadena de mantenimiento activo por implementaciones locales para Windows + WorkBuddy / CodeBuddy. Los archivos fuente del upstream se mantienen tal cual en disco; los cambios realmente efectivos en ejecución provienen de `app/`, `bin/`, `shims/` y las transformaciones en tiempo de compilación.
 

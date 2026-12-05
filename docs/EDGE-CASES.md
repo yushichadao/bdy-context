@@ -4,7 +4,7 @@
 
 本文是边界情况的总表：只讲已经遇到并解决的问题，以及明确声明不承诺的部分，按“现象 / 原因 / 处理方式 / 落点”列清。差异对照见 [DIFFERENCES.md](./DIFFERENCES.md)，运行机制见 [OPERATIONS.md](./OPERATIONS.md)，验证口径见 [PUBLISHING.md](./PUBLISHING.md)。
 
-校对日期：2026-11-28。适配版本以 `package.json` 为准。
+校对日期：2026-12-05。适配版本以 `package.json` 为准。
 
 版本口径：产品版本以 `package.json` 的 `version` 为唯一来源，界面角标、`SKILL.md` frontmatter 与文档的动态版本徽章都从它派生，正文不写死具体数字，随上游 dsh-context 发布同步。下表个别案例里出现的带 `v` 版本号是当时问题的真实记录，只用于说明现象，不代表当前版本。移植对象是 dsh-context 项目本身，不是某个固定版本的快照；文中的具体上游版本只说明 `upstream/` 文件的来源时点与 Apache-2.0 署名。`upstream/` 的 217 个文件来自不同时点，不与任何单一上游 tag 逐字节一致，树哈希权威值与核验命令见 [PUBLISHING.md](./PUBLISHING.md)。
 

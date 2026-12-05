@@ -4,7 +4,7 @@
 
 Dieser Text beantwortet nur eine Frage: Was wurde an dieser Portierung gegenüber dem dsh-context-Original konkret geändert, warum und wo ist es danach zu überprüfen. Zur Projektpositionierung siehe [PROJECT_de.md](./PROJECT_de.md), zur Funktionsweise [OPERATIONS_de.md](./OPERATIONS_de.md), zu Upstream-Identität und Lizenz [UPSTREAM_de.md](./UPSTREAM_de.md), zu Ursachen von Grenzfällen [EDGE-CASES_de.md](./EDGE-CASES_de.md) und zu Repository- und Paketgrenzen [PUBLISHING_de.md](./PUBLISHING_de.md).
 
-Prüfdatum: 2026-11-28. Vergleichsobjekte sind der Quellcode-Snapshot des dsh-context-Projekts unter `upstream/` (einschließlich der geregelt aktualisierten Interaktionsdateien der Zeitleiste) sowie der aktuelle bdy-context-Quellcode und die Artefakte unter `dist/web`.
+Prüfdatum: 2026-12-05. Vergleichsobjekte sind der Quellcode-Snapshot des dsh-context-Projekts unter `upstream/` (einschließlich der geregelt aktualisierten Interaktionsdateien der Zeitleiste) sowie der aktuelle bdy-context-Quellcode und die Artefakte unter `dist/web`.
 
 Kurz gesagt: bdy-context behält das Oberflächengerüst und die Klassennamen von dsh-context, ersetzt aber Host, Datenquelle, Kosten-Semantik, Systeminteraktion und Persistenzkette vollständig durch lokale Implementierungen für Windows + WorkBuddy / CodeBuddy. Die Upstream-Quelldateien bleiben auf der Festplatte unverändert; die zur Laufzeit wirksamen Änderungen stammen aus `app/`, `bin/`, `shims/` und den Build-Zeit-Transforms.
 
