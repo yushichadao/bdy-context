@@ -1155,7 +1155,8 @@ function agentJumpTransform() {
     transform(code, id) {
       const file = String(id).replace(/\\/g, '/')
       if (!file.endsWith('/upstream/client/components/commsEvent.tsx')
-        && !file.endsWith('/upstream/client/components/pulseEvents.tsx')) return null
+        && !file.endsWith('/upstream/client/components/pulseEvents.tsx')
+        && !file.endsWith('/upstream/client/components/missionPulse.tsx')) return null
       let out = code
       out = out.replace(
         'onClick={() => { props.onSelect(person.id) }}',
@@ -1178,6 +1179,15 @@ function agentJumpTransform() {
       if (file.endsWith('/pulseEvents.tsx')) {
         out = out.replace(
           /\{delegation\.mode !== 'external' \? \(\s*<>\s*<button[\s\S]*?IconPanelLeftOutlineRegular[\s\S]*?<\/button>\s*<button[\s\S]*?IconRightUpOutlineRegular[\s\S]*?<\/button>\s*<\/>\s*\) : null\}/,
+          '',
+        )
+      }
+      if (file.endsWith('/missionPulse.tsx')) {
+        // 任务负责人展开区里"在系统中打开"(onOpen) 和"打开会话"(onEnter)
+        // 在本原生壳里都桥到同一个 openAgentView。按 commsEvent/pulseEvents
+        // 的既有口径合并成一个：删掉误导性且冗余的 onOpen，只留"打开会话"。
+        out = out.replace(
+          '                                    <button type="button" onClick={() => { props.onOpen(owner.id) }}><IconPanelLeftOutlineRegular size={11} />{t(\'fleet.openSidebar\')}</button>\n',
           '',
         )
       }
