@@ -68,6 +68,8 @@
   .callout b{color:var(--text)}
   .download{background:linear-gradient(180deg,var(--bg-soft),var(--bg));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .download .box{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .download .box + .box{margin-top:20px;border-top:1px dashed var(--line);padding-top:20px}
+  .skill-box h3{margin:6px 0 0;font-size:18px}
   .hash{font-family:"SF Mono",Consolas,Menlo,monospace;font-size:11.5px;color:var(--dim);word-break:break-all;margin-top:14px}
   .doclist{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
   @media(max-width:620px){.doclist{grid-template-columns:1fr}}
@@ -129,6 +131,7 @@
     <p class="lede">上下文看板（bdy-context）把 WorkBuddy 与 CodeBuddy 在本机生成的会话记录，转成一眼可读的面板：Agent 此刻携带什么、这些内容从哪里来、又是如何被使用。</p>
     <div class="cta">
       <a class="btn btn-primary" href="https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-v0.90.1.zip">下载绿色包（Windows）</a>
+      <a class="btn btn-ghost" href="https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.5.zip">下载技能包（v0.90.5）</a>
       <a class="btn btn-ghost" href="https://github.com/yushichadao/bdy-context">GitHub 仓库</a>
     </div>
     <p class="note">无需账号 · 解压即用 · 内置运行时，不需要另外安装 Node / Python / npm · 不改动原始会话文件</p>
@@ -205,7 +208,7 @@
 <section class="download" id="download">
   <div class="wrap">
     <div class="eyebrow">下载</div>
-    <h2>上下文看板 · Windows 绿色包</h2>
+    <h2>上下文看板 · Windows 绿色包与技能包</h2>
     <div class="box">
       <div>
         <p class="lede">解压即用，不写入系统目录，不捆绑额外组件。当前版本 v0.90.1，约 56.9 MB。</p>
@@ -220,6 +223,25 @@
           <tr><th>许可</th><td>Apache-2.0</td></tr>
         </table>
         <p class="note">发布包里只有空桩数据，不含任何人的会话正文。历史版本与发布说明见 GitHub Releases。</p>
+      </div>
+    </div>
+    <div class="box skill-box">
+      <div>
+        <div class="eyebrow">技能包</div>
+        <h3>WorkBuddy / CodeBuddy 技能包 v0.90.5</h3>
+        <p class="lede">给技能市场或本地 skills 目录使用。包内只有安装器与入口脚本，首次使用时自动下载上面那份 v0.90.1 绿色包并校验；装好后无需 Node / npm / Python。</p>
+        <div class="cta"><a class="btn btn-primary" href="https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.5.zip">下载 bdy-context-skill-bootstrap-v0.90.5.zip</a></div>
+        <div class="hash">SHA-256 · 4eb088e8e3289d601e454afe9923ce2c226914d1dc0e385b6b0e2b766d1f4ae5</div>
+      </div>
+      <div style="max-width:340px">
+        <table>
+          <tr><th>技能版本</th><td>0.90.5</td></tr>
+          <tr><th>宿主</th><td>WorkBuddy / CodeBuddy</td></tr>
+          <tr><th>体积</th><td>约 733 KB</td></tr>
+          <tr><th>目录</th><td>两层，bdy-context/</td></tr>
+          <tr><th>许可</th><td>Apache-2.0</td></tr>
+        </table>
+        <p class="note">技能包不携带会话数据；安装脚本会校验绿色包 SHA-256，失败时自动切换下载源。</p>
       </div>
     </div>
   </div>
