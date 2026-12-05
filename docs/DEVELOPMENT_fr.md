@@ -4,10 +4,6 @@
 Ci-après sont consignés le pourquoi et le comment de ce projet, ainsi que les endroits qui ont réellement pris du temps en chemin. Les modifications détaillées par date figurent dans [Journal des mises à jour](./TIMELINE_fr.md), les limites fonctionnelles dans [EDGE-CASES](./EDGE-CASES_fr.md) et les différences d'interface avec l'amont dans [DIFFERENCES](./DIFFERENCES_fr.md).
 
 
-## 2026-12-05 Notes de développement
-
-L'analyse et les corrections du 12.5 portent sur trois axes, tous intégrés au paquet portable et vérifiables dans le code : base des crédits — CodeBuddy est passé du seul appel le plus important par tour à la somme de tous les `rawUsage.credit`, avec `original_credit` du quota gratuit consigné à 0 selon le site officiel, supprimant ainsi sous-estimation et surestimation ; encodage — VBS utilise UTF-16LE avec BOM pour corriger 80070002 sur les chemins chinois, la sortie de `schtasks` est décodée en GBK afin qu'accès refusé soit lisible, et les cinq `.bat` utilisent CRLF et la page de code UTF-8 ; fiabilité des sources — la vérification des mises à jour utilise deux sources avec réessai et repli, et l'analyse des noms de processus couvre `WorkBuddy-app.exe` et `CodeBuddy CN`. Les messages utilisateur reconnaissent le texte après la balise fermante `system-reminder` et `collect --full` force la reconstruction du cache. Leçon : le détail officiel de consommation et le code réel du paquet font autorité, sans déduire des captures d'écran, et reproduire avec `collect --full` après chaque modification.
-
 ## Pourquoi le portage
 
 Au départ, j'ai vu un camarade utiliser DeepSeek Harness, dont le plugin dsh-context permet de décomposer le contexte pour l'afficher : quelle part occupent le prompt système, les définitions d'outils et les messages historiques, comment il grandit requête après requête, et ce que font les sous-agents. Ces éléments étaient une boîte noire dans mon quotidien, et il les a transformés en un panneau vérifiable point par point.
@@ -41,6 +37,9 @@ Le processus doit être géré par le projet lui-même. Un service d'arrière-pl
 Quand « ça ne correspond pas », demandez d'abord de quelle carte il s'agit. Une fois, j'ai enquêté sur le graphique des durées le plus visible de la capture ; après correction, j'ai réalisé que l'utilisateur parlait d'un écart entre l'usage du contexte et l'interface WorkBuddy. Même chose pour les crédits : « estimé » n'est pas une donnée remontée par le fournisseur, et « réel » ne l'est pas non plus — c'est l'usage déjà enregistré des sessions locales. Tant que les conventions ne sont pas alignées, le diagnostic technique dévie facilement.
 
 Une dégradation honnête des données. Lorsque le solde est inaccessible, n'écrivez pas « non connecté », car le code ne vérifie jamais réellement l'état de connexion ; utilisez plutôt « solde du compte temporairement indisponible » et placez la vraie raison dans failureReason. Les erreurs 401 entre machines ne doivent pas être masquées par le cache : il faut trouver la cause profonde.
+
+L'analyse et les corrections du 12.5 portent sur trois axes, tous intégrés au paquet portable et vérifiables dans le code : base des crédits — CodeBuddy est passé du seul appel le plus important par tour à la somme de tous les `rawUsage.credit`, avec `original_credit` du quota gratuit consigné à 0 selon le site officiel, supprimant ainsi sous-estimation et surestimation ; encodage — VBS utilise UTF-16LE avec BOM pour corriger 80070002 sur les chemins chinois, la sortie de `schtasks` est décodée en GBK afin qu'accès refusé soit lisible, et les cinq `.bat` utilisent CRLF et la page de code UTF-8 ; fiabilité des sources — la vérification des mises à jour utilise deux sources avec réessai et repli, et l'analyse des noms de processus couvre `WorkBuddy-app.exe` et `CodeBuddy CN`. Les messages utilisateur reconnaissent le texte après la balise fermante `system-reminder` et `collect --full` force la reconstruction du cache. Leçon : le détail officiel de consommation et le code réel du paquet font autorité, sans déduire des captures d'écran, et reproduire avec `collect --full` après chaque modification.
+
 
 ## Difficultés rencontrées
 

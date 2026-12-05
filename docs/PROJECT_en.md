@@ -5,10 +5,6 @@
 This document explains bdy-context's positioning, identity, core capabilities, boundaries and license overview. For runtime mechanisms see [OPERATIONS_en.md](./OPERATIONS_en.md), for differences from the original version see [DIFFERENCES_en.md](./DIFFERENCES_en.md), for upstream information see [UPSTREAM_en.md](./UPSTREAM_en.md), and for compliance boundaries see [COMPLIANCE_en.md](../COMPLIANCE_en.md).
 
 
-## 2026-12-05 Status update
-
-The positioning, capability boundaries and license attribution described here are unchanged. The 12.5 changes only fix implementations within existing capabilities: CodeBuddy credits now sum all `rawUsage.credit` with free-quota `original_credit` recorded as 0, symmetric with WorkBuddy's direct `session_usage.credit_json`; update check adds a self-hosted source; all five `.bat` require administrator rights and the keepalive script uses UTF-16LE. The project version stays 0.90.1 and the skill package is 0.90.5. See [DIFFERENCES.md](./DIFFERENCES_en.md) and [EDGE-CASES.md](./EDGE-CASES_en.md).
-
 ## Identity
 
 | Item | Content |
@@ -39,6 +35,9 @@ Locality: sessions, files, commands and credentials are processed only on the lo
 Portable and installation-free: the Release package bundles the Node 22 and slim Python 3.14 runtimes, the collector, the credit helper and a prebuilt dashboard; the frontend can be rebuilt with npm from the source repository.
 
 Operations: `open` collects, starts the service and opens the browser in one step; `stop` stops the service; `keepalive` manages Windows scheduled-task keep-alive. For commands and troubleshooting see [OPERATIONS_en.md](./OPERATIONS_en.md).
+
+The positioning, capability boundaries and license attribution described here are unchanged. The 12.5 changes only fix implementations within existing capabilities: CodeBuddy credits now sum all `rawUsage.credit` with free-quota `original_credit` recorded as 0, symmetric with WorkBuddy's direct `session_usage.credit_json`; update check adds a self-hosted source; all five `.bat` require administrator rights and the keepalive script uses UTF-16LE. The project version stays 0.90.1 and the skill package is 0.90.5. See [DIFFERENCES.md](./DIFFERENCES_en.md) and [EDGE-CASES.md](./EDGE-CASES_en.md).
+
 
 ## Usage boundaries
 

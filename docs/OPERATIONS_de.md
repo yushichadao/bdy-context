@@ -5,15 +5,11 @@
 Dieser Text beschreibt anhand des tatsächlichen Codes Start, Persistenz, Stopp, Fehlerbehebung, Erfassung, Credit-Zugangsdaten und den System-Öffnen-Mechanismus; er ist die alleinige autoritative Quelle dafür. Produktfunktionen siehe [README_de.md](../README_de.md), die Unterschiede zum Original [DIFFERENCES_de.md](./DIFFERENCES_de.md) und die Ursachen von Grenzfällen [EDGE-CASES_de.md](./EDGE-CASES_de.md).
 
 
-## 2026-12-05 Änderungen
-
-- Update-Prüfung: `bin/lib/update-check.mjs` liest zuerst die Version von der eigenen Download-Seite `cub3d-editor.cn/bdy-context/` und fällt bei Nichtverfügbarkeit auf GitHub releases/latest zurück; API-Timeouts werden wiederholt, bevor auf die Releases-Seite ausgewichen wird. Bei Fehlern bleibt ein manueller Update-Hinweis.
-- Keepalive und Berechtigungen: alle fünf `.bat` nutzen CRLF und `chcp 65001`, prüfen beim Start Administratorrechte und fordern Erhöhung an, melden verweigerten Zugriff klar; `bin/lib/autostart.mjs` schreibt `keepalive.vbs` als UTF-16LE mit BOM und dekodiert `schtasks` als GBK, sodass chinesische Pfade kein 80070002 mehr auslösen; der Cookie-Entschlüsselungsprozess nutzt `windowsHide` und öffnet kein PowerShell mehr.
-- Credits und Sitzungen: CodeBuddy-Sitzungen summieren die tatsächlichen Kosten aus `rawUsage.credit`, `original_credit` des Free-Kontingents wird mit 0 erfasst; Benutzernachrichten erkennen Text nach dem schließenden `system-reminder`-Tag und stellen die Vorschau der letzten Nachricht wieder her; `bin/lib/live-credits.py` durchsucht `WorkBuddy-app.exe`, `WorkBuddy.exe` und `CodeBuddy CN`. Behobene Daten lassen sich mit `collect --full` sofort reproduzieren.
-
 ## Berechtigungen
 
 Unter Windows erfordern alle fünf `.bat`-Skripte Administratorrechte, da die Persistenz eine geplante Aufgabe registriert. Ein Doppelklick prüft die Rechte und fordert die Erhöhung an; bitte die UAC-Abfrage bestätigen. Bei Ablehnung melden `install` und `keepalive on` Zugriff verweigert, das Dashboard lässt sich aber weiterhin mit `open` manuell starten. Die GBK-Ausgabe von `schtasks.exe` unter chinesischem Windows wird dekodiert und normalisiert statt als Zeichenmüll angezeigt.
+
+
 
 ## Start
 
@@ -52,6 +48,9 @@ Das Release-Paket enthält nur Platzhalterdaten. Beim ersten Öffnen werden loka
 Gemeinsame Parameter: `--days 365`, `--limit 600`, `--max-steps 400`, `--session ID`, `--project PATH`, `--port 4178`. Die Befehle im tragbaren Paket laufen alle über `bin/runtime/node.exe` und hängen nicht von der System-PATH-Variable ab; der Credit-Assistent wird von `bin/runtime/python/python.exe` ausgeführt.
 
 Unbekannte Befehle fallen nicht mehr in den `all`-Zweig, sondern geben die Liste gültiger Befehle aus und enden mit Exit-Code 2. Erfassung findet nur bei explizitem `all` oder `collect` statt; bei der Fehlerbehebung ist `status` zu bevorzugen.
+
+- Update-Prüfung: `bin/lib/update-check.mjs` liest zuerst die Version von der eigenen Download-Seite `cub3d-editor.cn/bdy-context/` und fällt bei Nichtverfügbarkeit auf GitHub releases/latest zurück; API-Timeouts werden wiederholt, bevor auf die Releases-Seite ausgewichen wird. Bei Fehlern bleibt ein manueller Update-Hinweis.
+
 
 ## Persistenz
 
@@ -122,6 +121,9 @@ Credits sind keine Währung. Der historische Verbrauch stammt stets aus `session
 Die Prüfung der Kontenidentität erfolgt nach Konto, nicht nach Maschine: Beide Kontoseiten werden in einen SHA-256-Key umgewandelt, von dem nur die letzten vier Stellen behalten werden; weichen die Keys ab, werden Guthaben und lokaler Verbrauch nicht nebeneinander gestellt. Dasselbe Konto auf anderer Maschine kann eine echte Momentaufnahme wiederverwenden, ein anderes Konto auf derselben Maschine wird abgelehnt, und alte Momentaufnahmen ohne Key werden grundsätzlich abgelehnt. Ein fehlgeschlagener Aktualisierungsversuch überschreibt keine vorhandene echte Momentaufnahme; nur echte API-Antworten werden als Echtzeit-Quelle gespeichert.
 
 `WORKBUDDY_NO_AUTO_CREDENTIALS=1` schaltet sowohl das automatische Auslesen des Tokens aus dem Prozessspeicher als auch der Browser-Cookies ab. Die API-Adresse kann über `WORKBUDDY_ENDPOINT` überschrieben werden. Diese beiden automatischen Pfade sind sensible Implementierungen, über die der Benutzer informiert sein muss; Beschränkungen und Deaktivierung siehe [SECURITY_de.md](../SECURITY_de.md) und [COMPLIANCE_de.md](../COMPLIANCE_de.md).
+
+- Credits und Sitzungen: CodeBuddy-Sitzungen summieren die tatsächlichen Kosten aus `rawUsage.credit`, `original_credit` des Free-Kontingents wird mit 0 erfasst; Benutzernachrichten erkennen Text nach dem schließenden `system-reminder`-Tag und stellen die Vorschau der letzten Nachricht wieder her; `bin/lib/live-credits.py` durchsucht `WorkBuddy-app.exe`, `WorkBuddy.exe` und `CodeBuddy CN`. Behobene Daten lassen sich mit `collect --full` sofort reproduzieren.
+
 
 ## Fehlerbehebung
 

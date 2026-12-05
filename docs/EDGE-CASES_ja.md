@@ -6,23 +6,6 @@
 
 校正日：2026-12-05。適応バージョンは `package.json` を参照してください。
 
-## 2026-12-05 新たに解決したエッジケース
-
-以下のエッジケースは現在のポータブル パッケージ `bdy-context-v0.90.1.zip` 内で修正済みです。現象 / 原因 / 処理 / 箇所で記録し、パッケージ内のコードで再確認できます。
-
-| 現象 | 原因 | 処理 | 箇所 |
-| --- | --- | --- | --- |
-| CodeBuddy クレジットが低すぎる（36.20） | 各ターンで最大のモデル呼び出しのみを採用し、同ターンの再試行や追加呼び出しを漏らしていた | 全呼び出しの `rawUsage.credit` を合計 | `bin/lib/transcript.mjs` |
-| CodeBuddy クレジットが高すぎる（724.32） | 無料枠の `original_credit` は割引前の参考値だが、公式サイトでは 0 と記録される | `original_credit` を 0 として記録し、実際の消費に含めない | `bin/lib/transcript.mjs` |
-| セッション カードの最後のメッセージが空 | ユーザー本文は `system-reminder` の終了タグの後ろにあり、旧ロジックは `user_query` しか認識しなかった | 終了タグ後の本文を認識し `lastUser` を出力 | `bin/lib/transcript.mjs`、`bin/collect.mjs` |
-| 日本語・中国語パスのタスクが 80070002 を報告 | VBS が BOM なし UTF-8 で書かれ、WSH が ANSI として解釈してパスを壊す | BOM 付き UTF-16LE で書き込む | `bin/lib/autostart.mjs` |
-| タスク登録失敗時のメッセージが文字化け | 中国語 Windows の `schtasks` は GBK を出力するが UTF-8 として解釈していた | Buffer を GBK として読みアクセス拒否を正規化 | `bin/lib/autostart.mjs` |
-| PowerShell が繰り返しポップアップ | Cookie 復号の子プロセスがウィンドウを隠していなかった | 子プロセスに `windowsHide: true` を追加 | `bin/lib/browser-cookie.mjs` |
-| 更新チェックが誤ってオフラインと報告 | GitHub API の単回 6 秒タイムアウトが脆弱だった | 1 回再試行し releases/latest ページに降格、自前ソースも追加 | `bin/lib/update-check.mjs` |
-| 修正済みデータが古い値のまま | 詳細キャッシュが無効化されていなかった | `collect --full` で詳細キャッシュを強制再構築 | `bin/cli.mjs` |
-
-バージョンの口径：製品バージョンは `package.json` の `version` を唯一の情報源とし、UI のバッジ、`SKILL.md` frontmatter、ドキュメントの動的バージョン バッジはすべてそこから派生します。本文に具体的な数字を書き込まず、アップストリーム dsh-context のリリースに同期します。下の表の一部のケースに登場する `v` 付きバージョン番号は、その時点の問題の実際の記録であり、現象を説明するためだけのもので、現在のバージョンを示すものではありません。移植対象は dsh-context プロジェクト自体であり、特定バージョンのスナップショットではありません。文中の具体的なアップストリーム バージョンは、`upstream/` ファイルの出所時点と Apache-2.0 署名を説明するだけのものです。`upstream/` の 217 個のファイルは異なる時点のもので、いかなる単一のアップストリーム tag ともバイト単位で一致しません。ツリー ハッシュの権威ある値と検証コマンドは [PUBLISHING_ja.md](./PUBLISHING_ja.md) を参照してください。
-
 ## 一、実行環境と配布
 
 | エッジケース | 原因 | 解決策 | 落とし所 |
@@ -37,6 +20,9 @@
 | ビルドを重ねるとポータブル パッケージに古い hash の JS/CSS が残る | ビルドがディレクトリを消去しない | ビルド終了時に `index.html` とメイン bundle の動的 import からホワイトリストを作り、リスト外の古い成果物を 1 つずつ削除。Shiki 言語パックは参照があれば保持 | `vite.config.mjs`、PUBLISHING チェックリスト |
 | アップストリーム更新後にビルド時 transform が黙って失効する | transform が文字列と正規表現による照合に依存 | 27 本の transform がヒット数を一括記録し、ビルド終了時に必須リストと照合、ヒット 0 は即エラー。`upstream/` はバイト単位で変更しない | `vite.config.mjs`、UPSTREAM |
 | macOS、Linux、純ブラウザー デプロイ | コード パスが Windows プロセス、レジストリ風ディレクトリ、システム プログラムに依存 | 明示的に非対応とし、クロスプラットフォームを装わない | README サポート範囲 |
+
+- 更新チェックが誤ってオフラインと報告: GitHub API の単回 6 秒タイムアウトが脆弱だった; 1 回再試行し releases/latest ページに降格、自前ソースも追加; `bin/lib/update-check.mjs`
+
 
 ## 二、起動、サービス、常駐
 
@@ -62,6 +48,13 @@
 | 自リポジトリにバージョンがないのに `v0.88.0` と表示される | 自リポジトリに切り替えた後、本機キャッシュにアップストリーム dsh-context の `latest=0.88.0` が残っていた。古いキャッシュはリポジトリ出所を記録せず、404 格下げ経路で再利用され続けた | キャッシュに `repo` フィールドを書き込み、読み取り時にリポジトリが一致しなければ無効化。404 未公開時はキャッシュを削除し、古い latest を再利用せず、`updateAvailable:false` かつ `failed:false` を返してバッジを非表示に | `bin/lib/update-check.mjs` |
 | バッジをクリックしても GitHub に飛ばない | アップストリームの `openPluginSettings` が宿主の `openBundle` に命中し、`<a>` リンクを `preventDefault` していた | ビルド時にこのクリック傍受を削除し、バッジが GitHub のリリース ページを直接開く | `vite.config.mjs`、`app/main.jsx` |
 | 制御された更新のアップストリーム タイムラインが未同期 | アップストリーム 0.87.2/0.88.0 はホイール ズーム、常駐スクロール バー、タイムライン アニメーションの再再生を追加したが、本移植版はクリーンなアップストリームではなく、多数のビルド時書き換えと WorkBuddy クレジットのカスタマイズがあるため、パッケージ全体を上書きできない | `wheel.ts`、`timelineZoom.ts`、`overscroll.ts`、`tip.tsx`、2 つのタイムライン コンポーネント、`timelineChart.css` のみを取得。各言語は `timeline.overviewTip`/`zoomReset` だけをマージする。`overviewPanel.tsx`、残高コンポーネントと文言はローカルを維持し、2 出所のドロップダウンを避ける | `upstream/client/`、`dist/web/` |
+
+- 日本語・中国語パスのタスクが 80070002 を報告: VBS が BOM なし UTF-8 で書かれ、WSH が ANSI として解釈してパスを壊す; BOM 付き UTF-16LE で書き込む; `bin/lib/autostart.mjs`
+
+- タスク登録失敗時のメッセージが文字化け: 中国語 Windows の `schtasks` は GBK を出力するが UTF-8 として解釈していた; Buffer を GBK として読みアクセス拒否を正規化; `bin/lib/autostart.mjs`
+
+- PowerShell が繰り返しポップアップ: Cookie 復号の子プロセスがウィンドウを隠していなかった; 子プロセスに `windowsHide: true` を追加; `bin/lib/browser-cookie.mjs`
+
 
 ## 三、セッション ディレクトリと出力ファイル
 
@@ -96,6 +89,11 @@
 | フッターに DeepSeek Harness tokenMeter と書かれている | アップストリーム i18n の `footer` 原文が内蔵 tokenMeter と事業者報告を説明しており、本移植版のデータ ソースと一致しない。ビルド時に書き換えていなかった | `native-token-footer-transform` を追加し、8 言語すべてをローカルの固定密度推定とセッション保存済み使用量に書き換え。README も同じ口径に同期 | `vite.config.mjs`、`README.md` |
 | WorkBuddy のアーカイブ セッションを認識できない | アーカイブ セッションの本文 JSONL は `~/.workbuddy/projects` 配下で通常どおり収集されるが、「アーカイブ済み」状態はセッション データベースの `status='archived'` にしかなく、ダッシュボードは `archived:false`、アーカイブ数 0、「アーカイブのみ表示」が空を返すようハードコードしていた | 収集時にデータベースを読み取り専用で照会してアーカイブ id の集合を取得し、`toTimeline` がセッションに `archived` フラグを付与。shim がフラグで絞り込みとカウントを行い、概要カードに「アーカイブ済み」を表示 | `bin/lib/transcript.mjs`、`bin/collect.mjs`、`app/api-shim.js` |
 | アーカイブが 6 件なのに 2 件と表示される | 概要の既定時間ウィンドウが直近 30 日で、アップストリームが `archivedScoped` を「アーカイブを含む N 件」のサブタイトルとして扱っていた。6 件のうち 2 件だけがそのウィンドウに該当し、状態自体は正しかった | アーカイブ数を全アーカイブ セッション数に変更し、ウィンドウ内の件数は `archivedInRange` として保持。「アーカイブのみ表示」が既定時間ウィンドウで切られないようにし、明示的に選んだ日付やカレンダーは引き続き有効 | `app/api-shim.js` の `rowMatchesScope`、`summaryValue` |
+
+- セッション カードの最後のメッセージが空: ユーザー本文は `system-reminder` の終了タグの後ろにあり、旧ロジックは `user_query` しか認識しなかった; 終了タグ後の本文を認識し `lastUser` を出力; `bin/lib/transcript.mjs`、`bin/collect.mjs`
+
+- 修正済みデータが古い値のまま: 詳細キャッシュが無効化されていなかった; `collect --full` で詳細キャッシュを強制再構築; `bin/cli.mjs`
+
 
 ## 五、インターフェース、幾何、システム操作
 
@@ -147,6 +145,11 @@
 | 自動資格情報はセンシティブな実装 | 通常の資格情報入力画面をバイパス | 2 経路とも SECURITY/COMPLIANCE に記載し、`WORKBUDDY_NO_AUTO_CREDENTIALS=1` でワンクリック無効化を提供 | SECURITY、COMPLIANCE |
 | クレジットが通貨として扱われる | 単位の意味が異なる | クレジットであることを明記し、DeepSeek のモデル価格で bdy の費用数値を説明しない | README、DIFFERENCES |
 | トラブルシューティングで誤ったコマンドを打ち収集が走る | 未知のパラメーターが `all` 分岐に落ちていた | 読み取り専用の `status` を追加し、未知のパラメーターは即エラー終了として暗黙の収集を止めた | `bin/cli.mjs` |
+
+- CodeBuddy クレジットが低すぎる（36.20）: 各ターンで最大のモデル呼び出しのみを採用し、同ターンの再試行や追加呼び出しを漏らしていた; 全呼び出しの `rawUsage.credit` を合計; `bin/lib/transcript.mjs`
+
+- CodeBuddy クレジットが高すぎる（724.32）: 無料枠の `original_credit` は割引前の参考値だが、公式サイトでは 0 と記録される; `original_credit` を 0 として記録し、実際の消費に含めない; `bin/lib/transcript.mjs`
+
 
 ## 七、コンプライアンス、署名、リリース
 

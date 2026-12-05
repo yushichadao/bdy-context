@@ -5,15 +5,11 @@
 Ce document décrit, sur la base du code réel, les mécanismes de démarrage, de maintien en vie, d'arrêt, de dépannage, de collecte, d'identifiants de crédits et d'ouverture système ; il en constitue la référence unique. Les capacités du produit figurent dans [README_fr.md](../README_fr.md), les différences avec la version d'origine dans [DIFFERENCES_fr.md](./DIFFERENCES_fr.md) et les causes des cas limites dans [EDGE-CASES_fr.md](./EDGE-CASES_fr.md).
 
 
-## 2026-12-05 Modifications
-
-- Vérification des mises à jour : `bin/lib/update-check.mjs` lit d'abord la version depuis la page de téléchargement autohébergée `cub3d-editor.cn/bdy-context/`, puis replie sur GitHub releases/latest si elle est inaccessible ; les délais d'API sont réessayés avant de dégrader vers la page des releases. Un échec propose toujours une mise à jour manuelle.
-- Maintien en vie et permissions : les cinq `.bat` utilisent CRLF et `chcp 65001`, vérifient les droits administrateur au démarrage et demandent l'élévation, signalant clairement un accès refusé ; `bin/lib/autostart.mjs` écrit `keepalive.vbs` en UTF-16LE avec BOM et décode `schtasks` en GBK, donc les chemins chinois ne déclenchent plus 80070002 ; le processus de déchiffrement des cookies ajoute `windowsHide` et n'ouvre plus PowerShell en boucle.
-- Crédits et sessions : les sessions CodeBuddy additionnent la dépense réelle issue de `rawUsage.credit` avec `original_credit` du quota gratuit consigné à 0 ; les messages utilisateur reconnaissent le texte après la balise fermante `system-reminder` et restaurent l'aperçu du dernier message ; `bin/lib/live-credits.py` analyse `WorkBuddy-app.exe`, `WorkBuddy.exe` et `CodeBuddy CN`. Les données corrigées sont immédiatement reproductibles avec `collect --full`.
-
 ## Autorisations
 
 Sous Windows, les cinq scripts `.bat` nécessitent les droits administrateur, car le maintien en vie enregistre une tâche planifiée. Un double-clic vérifie le niveau de privilège et demande l’élévation ; confirmez l’invite UAC. En cas de refus, `install` et `keepalive on` signalent un accès refusé, mais le tableau de bord reste ouvrable avec `open`. La sortie GBK de `schtasks.exe` sur Windows chinois est décodée et normalisée au lieu d’afficher des caractères illisibles.
+
+
 
 ## Démarrage
 
@@ -52,6 +48,9 @@ Le paquet de publication ne contient que des données factices. La première ouv
 Paramètres communs : `--days 365`, `--limit 600`, `--max-steps 400`, `--session ID`, `--project PATH`, `--port 4178`. Dans le paquet portable, toutes les commandes s'exécutent avec `bin/runtime/node.exe` et ne dépendent pas du PATH système ; l'assistant de crédits est exécuté par `bin/runtime/python/python.exe`.
 
 Une commande inconnue ne retombe plus sur la branche `all` : elle affiche la liste des commandes valides et se termine avec le code de sortie 2. Seules les commandes explicites `all` ou `collect` déclenchent une collecte ; pour le dépannage, privilégiez `status`.
+
+- Vérification des mises à jour : `bin/lib/update-check.mjs` lit d'abord la version depuis la page de téléchargement autohébergée `cub3d-editor.cn/bdy-context/`, puis replie sur GitHub releases/latest si elle est inaccessible ; les délais d'API sont réessayés avant de dégrader vers la page des releases. Un échec propose toujours une mise à jour manuelle.
+
 
 ## Maintien en vie
 
@@ -122,6 +121,9 @@ Les crédits ne sont pas une monnaie. La consommation historique provient toujou
 La vérification d'identité repose sur le compte et non sur la machine : les identifiants des deux côtés sont convertis en clé SHA-256 dont seuls les quatre derniers chiffres sont conservés ; si les clés diffèrent, le solde et la consommation locale ne sont pas présentés côte à côte. Pour un même compte, un changement de machine permet de réutiliser l'instantané réel ; pour des comptes différents sur une même machine, la réutilisation est refusée, et tout ancien instantané sans clé est rejeté. Un rafraîchissement en échec n'écrase pas un instantané réel existant ; seule une réponse d'API réelle est enregistrée comme source temps réel.
 
 `WORKBUDDY_NO_AUTO_CREDENTIALS=1` désactive à la fois la lecture automatique du jeton en mémoire et celle du Cookie du navigateur. L'adresse de l'interface peut être remplacée via `WORKBUDDY_ENDPOINT`. Ces deux chemins d'identifiants automatiques sont des implémentations sensibles dont l'utilisateur doit être informé ; leurs contraintes et leur désactivation sont décrites dans [SECURITY_fr.md](../SECURITY_fr.md) et [COMPLIANCE_fr.md](../COMPLIANCE_fr.md).
+
+- Crédits et sessions : les sessions CodeBuddy additionnent la dépense réelle issue de `rawUsage.credit` avec `original_credit` du quota gratuit consigné à 0 ; les messages utilisateur reconnaissent le texte après la balise fermante `system-reminder` et restaurent l'aperçu du dernier message ; `bin/lib/live-credits.py` analyse `WorkBuddy-app.exe`, `WorkBuddy.exe` et `CodeBuddy CN`. Les données corrigées sont immédiatement reproductibles avec `collect --full`.
+
 
 ## Dépannage
 

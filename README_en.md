@@ -13,12 +13,6 @@ A local context dashboard for WorkBuddy / CodeBuddy on Windows. It turns the JSO
 The interface is available in eight languages: Simplified Chinese, English, Japanese, Spanish, French, German, Russian and Portuguese. Session parsing is done entirely on your machine, no account is needed, and session content is never uploaded to an external server.
 
 
-## 2026-12-05 Update
-
-- Two downloads: portable package `bdy-context-v0.90.1.zip` and skill package `bdy-context-skill-bootstrap-v0.90.5.zip`, both available from the repo home, GitHub Pages and the official site. The project version stays 0.90.1 and the skill package is 0.90.5.
-- Credit basis: CodeBuddy now sums `rawUsage.credit` across all model calls in a turn, and records `original_credit` of free quota as 0 per the official usage detail; a 21.9M-token session is corrected from 36.20 to 578.15, symmetric with WorkBuddy reading `session_usage.credit_json` directly.
-- Update check adds a self-hosted source and falls back to GitHub when unreachable; all five `.bat` files must run as administrator; the keepalive script now uses UTF-16LE so Chinese paths no longer fail. See [TIMELINE](./docs/TIMELINE_en.md).
-
 ## What the dashboard shows
 
 | Card | Question it answers |
@@ -48,15 +42,20 @@ The portable package works after extraction, with no separate installation of No
 
 Once the service starts, the browser opens the local page automatically. The first run generates a session snapshot on your machine; later runs reuse it. If the port is occupied, a free one is chosen automatically.
 
+
+
+
 ## Sessions and credits
 
 By default the dashboard reads the last 365 days and up to 600 sessions; the range can be adjusted at startup. It only reads local transcripts and never modifies the original session files.
 
 The prompt / output values recorded in a session are shown as recorded; composition items are rebuilt with local estimation. The two are labeled separately and never mixed.
 
-Credits come in two parts: historical usage from the local database, attributed by request; account balance from the official read-only API. When the balance cannot be retrieved, the interface shows it as unavailable. See [SECURITY_en.md](./SECURITY_en.md) for how to disable automatic credential reading.
+Credits come in two parts: historical usage from the local database, attributed by request; account balance from the official read-only API. When the balance cannot be retrieved, the interface shows it as unavailable. For CodeBuddy, historical usage sums `rawUsage.credit` across all model calls in a turn and records `original_credit` of free quota as 0 per the official detail; a 21.9M-token session is corrected from 36.20 to 578.15, symmetric with WorkBuddy reading `session_usage.credit_json` directly. See [SECURITY_en.md](./SECURITY_en.md) for how to disable automatic credential reading.
 
 Files and directories in a session can be opened with local programs: directories in File Explorer, text and code in Notepad, and other files with the system default program.
+
+
 
 ## Documentation
 

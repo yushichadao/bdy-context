@@ -6,24 +6,6 @@ Este documento responde a uma única pergunta: em comparação com a versão ori
 
 Data da revisão: 2026-12-05. O objeto de comparação é o snapshot do código-fonte `upstream/` do projeto dsh-context (incluindo os arquivos de interação da linha do tempo com atualização controlada), bem como o código-fonte atual do bdy-context e os produtos em `dist/web`.
 
-## 2026-12-05 Alterações substanciais
-
-Esta seção registra as alterações de 12.5 conforme implementadas no pacote portátil atual `bdy-context-v0.90.1.zip`, para que cada item possa ser verificado no código ao comparar com o upstream. A versão do projeto continua 0.90.1 e o pacote de skill é 0.90.5.
-
-| Alteração | Implementação no pacote | Efeito para o usuário |
-| --- | --- | --- |
-| Base de créditos do CodeBuddy | `bin/lib/transcript.mjs` soma `providerData.rawUsage.credit` de todas as chamadas de modelo em cada turno; `original_credit` da cota gratuita é registrado como 0 conforme o detalhe oficial de consumo | Uma sessão de 21,9 M de tokens passa de 36,20 para 578,15 créditos, igual a plans-usage; o WorkBuddy continua lendo `session_usage.credit_json` diretamente, então os dois produtos usam a mesma base |
-| Última mensagem do CodeBuddy | O mesmo arquivo reconhece o texto do usuário após a tag de fechamento `system-reminder` e emite `lastUser` | Os cartões de sessão voltam a mostrar a última pergunta real |
-| Verificação de atualizações | `bin/lib/update-check.mjs` lê primeiro a fonte própria `cub3d-editor.cn/bdy-context/`, recai para GitHub releases/latest, repete em caso de timeout de API e degrada para a página de releases | Qualquer uma das fontes permite detectar novas versões; o acesso doméstico não depende mais do GitHub |
-| Codificação do script de keepalive | `bin/lib/autostart.mjs` grava `keepalive.vbs` como UTF-16LE com BOM e decodifica a saída de `schtasks` como GBK para reconhecer acesso negado | Caminhos em chinês não geram mais 80070002 pela decodificação ANSI do WSH; falhas de permissão ficam legíveis |
-| Console e permissões | Os cinco `.bat` usam CRLF e `chcp 65001`, verificam direitos de administrador ao iniciar e solicitam elevação; `bin/lib/browser-cookie.mjs` adiciona `windowsHide` aos processos filhos | Sem mais texto chinês corrompido, razões claras quando o registro de tarefa falha e sem pop-ups repetidos do PowerShell |
-| Adaptação de nomes de processo | `bin/lib/live-credits.py` examina `WorkBuddy-app.exe`, `WorkBuddy.exe` e `CodeBuddy CN` | Após a renomeação do processo desktop, os créditos continuam vindo da API real |
-| Alinhamento da interrogação | `.lc-stat-q` em `upstream/client/styles/stats.css` é deslocado 1px para baixo | O círculo da interrogação fica centralizado verticalmente com o texto (microajuste de interface, não listado no TIMELINE) |
-| Cache de detalhes | `collect --full` em `bin/cli.mjs` força a reconstrução do cache de detalhes | Dados corrigidos podem ser reproduzidos imediatamente, sem ficar ocultos por cache antigo |
-| Entradas de download | Pacote portátil e pacote de skill `bdy-context-skill-bootstrap-v0.90.5.zip` como dois anexos com duas entradas de download | Ambos os pacotes podem ser baixados da página inicial do repositório, GitHub Pages e site oficial |
-
-Em resumo: o bdy-context preserva a estrutura da interface e os nomes de classe do dsh-context, mas substitui o host, a fonte de dados, a semântica de custos, a interação com o sistema e a cadeia de manutenção ativa por implementações locais para Windows + WorkBuddy / CodeBuddy. Os arquivos de código-fonte upstream permanecem intactos em disco; as alterações efetivas em tempo de execução vêm de `app/`, `bin/`, `shims/` e das transformações em tempo de construção.
-
 ## Quadro geral de comparação
 
 | Módulo | Versão original do dsh-context | Versão adaptada do bdy-context | Impacto para o usuário |
@@ -84,6 +66,15 @@ O cache de análise fica em `~/.workbuddy/cache/bdy-context-analysis-v2`, com ac
 
 A entrada síncrona da descoberta de diretórios-raiz serve ao watcher, e a assíncrona à coleta; ambas compartilham a normalização e a deduplicação em `bin/lib/transcript.mjs`. Não escreva duas versões separadas. No uso comum, não é necessário chamar `collect` manualmente em sessões de IA: a primeira coleta é disparada por `open`, e depois é mantida pelo serviço e pela cadeia de manutenção ativa.
 
+- Base de créditos do CodeBuddy: `bin/lib/transcript.mjs` soma `providerData.rawUsage.credit` de todas as chamadas de modelo em cada turno; `original_credit` da cota gratuita é registrado como 0 conforme o detalhe oficial de consumo; Uma sessão de 21,9 M de tokens passa de 36,20 para 578,15 créditos, igual a plans-usage; o WorkBuddy continua lendo `session_usage.credit_json` diretamente, então os dois produtos usam a mesma base
+
+- Última mensagem do CodeBuddy: O mesmo arquivo reconhece o texto do usuário após a tag de fechamento `system-reminder` e emite `lastUser`; Os cartões de sessão voltam a mostrar a última pergunta real
+
+- Adaptação de nomes de processo: `bin/lib/live-credits.py` examina `WorkBuddy-app.exe`, `WorkBuddy.exe` e `CodeBuddy CN`; Após a renomeação do processo desktop, os créditos continuam vindo da API real
+
+- Cache de detalhes: `collect --full` em `bin/cli.mjs` força a reconstrução do cache de detalhes; Dados corrigidos podem ser reproduzidos imediatamente, sem ficar ocultos por cache antigo
+
+
 ## Diferenças na camada de interface
 
 A estrutura da interface upstream é preservada: cabeçalho de estatísticas, Token e estatísticas de duração na mesma linha, `lc-cols-main` com linha do tempo à esquerda e navegador à direita, eventos e atividade de arquivos em belowFold e execução de comandos em linha separada. As alterações se concentram nos seguintes pontos:
@@ -98,6 +89,9 @@ A estrutura da interface upstream é preservada: cabeçalho de estatísticas, To
 | Textos e tooltips | Dicas de hora, fuso horário, textos de pré-visualização da barra lateral e explicações de outras despesas reescritos conforme a semântica local |
 
 A geometria dos cartões é uma camada separada. Eventos, arquivos, comandos, programas e navegador têm cada um altura de viewport fixa, com rolagem interna da própria lista; cartões na mesma linha usam flex stretch para igualar alturas, e o excedente é absorvido pelo viewport da lista. O paginador fica fixo na base do cartão, com apenas 6px entre o fim da lista e o paginador. O alinhamento da base entre a coluna do navegador e a linha do tempo ainda depende de o front-end ler a diferença de `bottom` entre ambos e gravá-la em uma variável CSS; isso deve ser verificado novamente após grandes mudanças na estrutura dos cartões.
+
+- Alinhamento da interrogação: `.lc-stat-q` em `upstream/client/styles/stats.css` é deslocado 1px para baixo; O círculo da interrogação fica centralizado verticalmente com o texto (microajuste de interface, não listado no TIMELINE)
+
 
 ## Diferenças na interação com o sistema
 
@@ -120,6 +114,11 @@ O dsh-context acompanha o processo do host. O bdy-context usa a tarefa agendada 
 
 `stop` para apenas o serviço atual e mantém a tarefa agendada; somente `keepalive off` encerra tudo. O registro da tarefa agendada depende das permissões do usuário atual; se falhar, a CLI imprime o motivo e o painel ainda pode ser aberto manualmente. Políticas corporativas que desabilitam `schtasks.exe` ou `wscript.exe`, serviço do Agendador de Tarefas desabilitado, usuário não autenticado e bloqueio por software de segurança tornam a manutenção ativa ineficaz; este projeto não garante permanência absoluta em qualquer computador.
 
+- Codificação do script de keepalive: `bin/lib/autostart.mjs` grava `keepalive.vbs` como UTF-16LE com BOM e decodifica a saída de `schtasks` como GBK para reconhecer acesso negado; Caminhos em chinês não geram mais 80070002 pela decodificação ANSI do WSH; falhas de permissão ficam legíveis
+
+- Console e permissões: Os cinco `.bat` usam CRLF e `chcp 65001`, verificam direitos de administrador ao iniciar e solicitam elevação; `bin/lib/browser-cookie.mjs` adiciona `windowsHide` aos processos filhos; Sem mais texto chinês corrompido, razões claras quando o registro de tarefa falha e sem pop-ups repetidos do PowerShell
+
+
 ## Diferenças de build e publicação
 
 O snapshot do código-fonte upstream fica em `upstream/` e não é editado diretamente. As alterações de adaptação ficam na camada de host, nos shims, na CLI e nas transformações em tempo de construção:
@@ -136,6 +135,11 @@ O snapshot do código-fonte upstream fica em `upstream/` e não é editado diret
 | `app/data/` | Não entra no repositório | Contém apenas snapshots locais; repositório e pacote de lançamento portátil não podem incluir sessões reais |
 
 O snapshot atual tem 217 arquivos de código-fonte upstream (incluindo os arquivos de interação da linha do tempo com atualização controlada). Antes de atualizar o upstream, registre o hash da árvore conforme [PUBLISHING_pt.md](./PUBLISHING_pt.md); após a atualização, recalcule e atualize lá o valor autoritativo.
+
+- Verificação de atualizações: `bin/lib/update-check.mjs` lê primeiro a fonte própria `cub3d-editor.cn/bdy-context/`, recai para GitHub releases/latest, repete em caso de timeout de API e degrada para a página de releases; Qualquer uma das fontes permite detectar novas versões; o acesso doméstico não depende mais do GitHub
+
+- Entradas de download: Pacote portátil e pacote de skill `bdy-context-skill-bootstrap-v0.90.5.zip` como dois anexos com duas entradas de download; Ambos os pacotes podem ser baixados da página inicial do repositório, GitHub Pages e site oficial
+
 
 ## Itens conhecidos de não equivalência
 

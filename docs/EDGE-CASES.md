@@ -6,23 +6,6 @@
 
 校对日期：2026-12-05。适配版本以 `package.json` 为准。
 
-## 2026-12-05 新解决的边界情况
-
-下表是绿色包 `bdy-context-v0.90.1.zip` 内已修复的边界，按“现象 / 原因 / 处理方式 / 落点”记录，可按包内代码复查。
-
-| 现象 | 原因 | 处理方式 | 落点 |
-| --- | --- | --- | --- |
-| CodeBuddy 积分偏低（36.20） | 每轮只取最大的一次模型调用，漏掉同轮重试与额外调用 | 汇总全部调用的 `rawUsage.credit` | `bin/lib/transcript.mjs` |
-| CodeBuddy 积分偏高（724.32） | free 额度的 `original_credit` 是折扣前参考值，官网实际记 0 | `original_credit` 记 0，不计入实际扣费 | `bin/lib/transcript.mjs` |
-| 会话卡片最后消息为空 | 用户正文在 `system-reminder` 结束标签后，旧逻辑只认 `user_query` | 识别结束标签后的正文并输出 `lastUser` | `bin/lib/transcript.mjs`、`bin/collect.mjs` |
-| 中文路径计划任务报 80070002 | VBS 以 UTF-8 无 BOM 写入，WSH 按 ANSI 解码把路径读乱 | 改 UTF-16LE 带 BOM | `bin/lib/autostart.mjs` |
-| 计划任务失败提示乱码 | `schtasks` 在中文 Windows 输出 GBK，按 UTF-8 解码成乱码 | 按 GBK 读 Buffer，归一化“拒绝访问” | `bin/lib/autostart.mjs` |
-| 反复弹出 PowerShell | Cookie 解密子进程未隐藏窗口 | 子进程加 `windowsHide: true` | `bin/lib/browser-cookie.mjs` |
-| 联网更新误报离线 | GitHub API 单次 6s 超时过脆 | 重试一次再降级 releases/latest 页面，并增加自有服务器源 | `bin/lib/update-check.mjs` |
-| 修好的数据仍显示旧值 | 详情缓存未失效 | `collect --full` 强制重建详情缓存 | `bin/cli.mjs` |
-
-版本口径：产品版本以 `package.json` 的 `version` 为唯一来源，界面角标、`SKILL.md` frontmatter 与文档的动态版本徽章都从它派生，正文不写死具体数字，随上游 dsh-context 发布同步。下表个别案例里出现的带 `v` 版本号是当时问题的真实记录，只用于说明现象，不代表当前版本。移植对象是 dsh-context 项目本身，不是某个固定版本的快照；文中的具体上游版本只说明 `upstream/` 文件的来源时点与 Apache-2.0 署名。`upstream/` 的 217 个文件来自不同时点，不与任何单一上游 tag 逐字节一致，树哈希权威值与核验命令见 [PUBLISHING.md](./PUBLISHING.md)。
-
 ## 一、运行环境与分发
 
 | 边界情况 | 原因 | 解决方案 | 落点 |
@@ -37,6 +20,9 @@
 | 多次构建后绿色包残留旧 hash 的 JS/CSS | 构建不清目录 | 构建结束按 `index.html` 与主 bundle 的动态 import 建白名单，逐个清掉名单外的旧产物；Shiki 语言包按引用保留 | `vite.config.mjs`、PUBLISHING 检查清单 |
 | 上游升级后构建期 transform 静默失效 | transform 靠字符串和正则匹配 | 27 条 transform 统一记录命中数，构建结束核对必需清单，命中为 0 直接报错；`upstream/` 仍逐字节不动 | `vite.config.mjs`、UPSTREAM |
 | macOS、Linux、纯浏览器部署 | 代码路径依赖 Windows 进程、注册表式目录和系统程序 | 明确不支持，不假装跨平台 | README 支持范围 |
+
+- 联网更新误报离线：GitHub API 单次 6s 超时过脆；重试一次再降级 releases/latest 页面，并增加自有服务器源；`bin/lib/update-check.mjs`
+
 
 ## 二、启动、服务与保活
 
@@ -62,6 +48,13 @@
 | 自有仓库没有版本却显示 `v0.88.0` | 切换到自有仓库后，本机缓存里还留着上游 dsh-context 的 `latest=0.88.0`；旧缓存不记仓库来源，又被 404 降级路径继续复用 | 缓存写入 `repo` 字段，读取时仓库不匹配直接作废；404 未发布时删掉缓存、不复用旧 latest，返回 `updateAvailable:false` 且 `failed:false`，角标不显示 | `bin/lib/update-check.mjs` |
 | 点角标不跳 GitHub | 上游 `openPluginSettings` 命中宿主的 `openBundle`，`preventDefault` 掉了<a>链接 | 构建期移除该点击拦截，角标直接打开 GitHub 发布页 | `vite.config.mjs`、`app/main.jsx` |
 | 受控更新上游时间线未同步 | 上游 0.87.2/0.88.0 加了滚轮缩放、常驻滚动条和时间线动画重播，但本移植版不是干净上游、还有大量构建期改写和 WorkBuddy 积分定制，不能整包覆盖 | 只取 `wheel.ts`、`timelineZoom.ts`、`overscroll.ts`、`tip.tsx`、两个时间线组件、`timelineChart.css`；各语言只合并 `timeline.overviewTip`/`zoomReset`；`overviewPanel.tsx`、余额组件与文案保持本地，避免引入两源下拉 | `upstream/client/`、`dist/web/` |
+
+- 中文路径计划任务报 80070002：VBS 以 UTF-8 无 BOM 写入，WSH 按 ANSI 解码把路径读乱；改 UTF-16LE 带 BOM；`bin/lib/autostart.mjs`
+
+- 计划任务失败提示乱码：`schtasks` 在中文 Windows 输出 GBK，按 UTF-8 解码成乱码；按 GBK 读 Buffer，归一化“拒绝访问”；`bin/lib/autostart.mjs`
+
+- 反复弹出 PowerShell：Cookie 解密子进程未隐藏窗口；子进程加 `windowsHide: true`；`bin/lib/browser-cookie.mjs`
+
 
 ## 三、会话目录与输出文件
 
@@ -96,6 +89,11 @@
 | 页脚仍写 DeepSeek Harness tokenMeter | 上游 i18n 的 `footer` 原文描述内置 tokenMeter 与供应商上报，与本移植版的数据来源不符，构建期此前没有改写它 | 新增 `native-token-footer-transform`，八种语言统一改写为本地固定密度估算与会话落盘用量；README 同步同一口径 | `vite.config.mjs`、`README.md` |
 | WorkBuddy 归档会话无法识别 | 归档会话正文 JSONL 仍在 `~/.workbuddy/projects` 下照常采集，但“已归档”状态只存在会话库的 `status='archived'`，看板原来是写死 `archived:false`、归档计数 0、“仅看归档”直接返回空 | 采集时只读查会话库取归档 id 集合，`toTimeline` 给会话打 `archived` 标记；shim 按标记筛选与计数，概览卡显示“已归档” | `bin/lib/transcript.mjs`、`bin/collect.mjs`、`app/api-shim.js` |
 | 归档 6 个却显示 2 个 | 概览默认时间窗是最近 30 天，上游把 `archivedScoped` 当成“含归档 N”副标题；6 个归档里只有 2 个落在该窗口，状态本身没错 | 归档计数改为全量归档会话数，同时保留 `archivedInRange` 记录窗口内数量；“仅看归档”不再被默认时间窗截断，显式选的某一天/日历仍然生效 | `app/api-shim.js` 的 `rowMatchesScope`、`summaryValue` |
+
+- 会话卡片最后消息为空：用户正文在 `system-reminder` 结束标签后，旧逻辑只认 `user_query`；识别结束标签后的正文并输出 `lastUser`；`bin/lib/transcript.mjs`、`bin/collect.mjs`
+
+- 修好的数据仍显示旧值：详情缓存未失效；`collect --full` 强制重建详情缓存；`bin/cli.mjs`
+
 
 ## 五、界面、几何与系统交互
 
@@ -147,6 +145,11 @@
 | 自动凭证属于敏感实现 | 绕过常规凭证输入界面 | 两条路径都写进 SECURITY/COMPLIANCE，提供 `WORKBUDDY_NO_AUTO_CREDENTIALS=1` 一键关闭 | SECURITY、COMPLIANCE |
 | 积分被当成货币 | 单位含义不同 | 明确是积分，不用 DeepSeek 模型价格解释 bdy 费用数字 | README、DIFFERENCES |
 | 排错时误敲命令触发采集 | 未知参数曾落到 `all` 分支 | 新增只读 `status`，未知参数直接报错退出，不再隐式采集 | `bin/cli.mjs` |
+
+- CodeBuddy 积分偏低（36.20）：每轮只取最大的一次模型调用，漏掉同轮重试与额外调用；汇总全部调用的 `rawUsage.credit`；`bin/lib/transcript.mjs`
+
+- CodeBuddy 积分偏高（724.32）：free 额度的 `original_credit` 是折扣前参考值，官网实际记 0；`original_credit` 记 0，不计入实际扣费；`bin/lib/transcript.mjs`
+
 
 ## 七、合规、署名与发布
 

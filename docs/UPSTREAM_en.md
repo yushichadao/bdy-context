@@ -5,10 +5,6 @@
 This document covers only the upstream: who it is, in what form it is placed in this repository, what attribution obligations we bear when distributing, and what to re-check when upgrading. For differences from the current implementation see [DIFFERENCES_en.md](./DIFFERENCES_en.md), for release checks and the authoritative tree hash see [PUBLISHING_en.md](./PUBLISHING_en.md), and for the attribution and change list see [NOTICE_en.md](../NOTICE_en.md).
 
 
-## 2026-12-05 Upstream comparison status
-
-The upstream identity, Apache-2.0 attribution and the principle of keeping `upstream/` byte-for-byte unchanged remain. No new upstream file was synchronized in a controlled way in 12.5; all changes are in local layers: `bin/lib/transcript.mjs` credits and last message, `bin/lib/update-check.mjs` dual update source, `bin/lib/autostart.mjs` VBS encoding, `bin/lib/browser-cookie.mjs` window hiding, `bin/lib/live-credits.py` process names, `upstream/client/styles/stats.css` question mark 1px and `bin/cli.mjs` forced rebuild. Only `stats.css` inside `upstream/` saw a UI micro-adjustment; no new upstream version was introduced. Tree hash and upgrade verification follow [PUBLISHING.md](./PUBLISHING_en.md).
-
 ## Identity
 
 | Item | Content |
@@ -35,6 +31,9 @@ The upstream README promotes itself through three guiding questions, uses a card
 - There are 217 source files, not byte-for-byte identical to any single upstream tag. The authoritative tree hash and verification command are in [PUBLISHING_en.md](./PUBLISHING_en.md).
 - The upstream private package boundary is pointed by aliases in `vite.config.mjs` to minimal substitutes under `shims/`; other interface and wording differences are injected into `dist/web` by build-time transforms and are not written back to `upstream/`.
 - The plugin info card, settings page hero and [NOTICE_en.md](../NOTICE_en.md) preserve the original author's attribution, the upstream repository link and the license description; display fields in frontmatter are not adjusted with ordinary changes.
+
+The upstream identity, Apache-2.0 attribution and the principle of keeping `upstream/` byte-for-byte unchanged remain. No new upstream file was synchronized in a controlled way in 12.5; all changes are in local layers: `bin/lib/transcript.mjs` credits and last message, `bin/lib/update-check.mjs` dual update source, `bin/lib/autostart.mjs` VBS encoding, `bin/lib/browser-cookie.mjs` window hiding, `bin/lib/live-credits.py` process names, `upstream/client/styles/stats.css` question mark 1px and `bin/cli.mjs` forced rebuild. Only `stats.css` inside `upstream/` saw a UI micro-adjustment; no new upstream version was introduced. Tree hash and upgrade verification follow [PUBLISHING.md](./PUBLISHING_en.md).
+
 
 ## Licensing and attribution obligations
 

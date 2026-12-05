@@ -5,10 +5,6 @@
 本文只讲上游：它是谁、以什么形式放在本仓库、分发时我们承担哪些署名义务、升级时要复查什么。与当前实现的差异见 [DIFFERENCES.md](./DIFFERENCES.md)，发布检查与树哈希权威值见 [PUBLISHING.md](./PUBLISHING.md)，署名与改动清单见 [NOTICE.md](../NOTICE.md)。
 
 
-## 2026-12-05 上游对照状态
-
-上游身份、Apache-2.0 署名与 `upstream/` 逐字节保留的原则不变。12.5 没有受控同步新的上游文件，改动都在本地层：`bin/lib/transcript.mjs` 的积分与最后消息、`bin/lib/update-check.mjs` 的双更新源、`bin/lib/autostart.mjs` 的 VBS 编码、`bin/lib/browser-cookie.mjs` 的窗口隐藏、`bin/lib/live-credits.py` 的进程名、`upstream/client/styles/stats.css` 的问号 1px 与 `bin/cli.mjs` 的强制重建。`upstream/` 中只有 `stats.css` 这一处界面微调，未引入新上游版本；树哈希与升级核验口径见 [PUBLISHING.md](./PUBLISHING.md)。
-
 ## 身份
 
 | 项目 | 内容 |
@@ -35,6 +31,9 @@ dsh-context 运行在 DeepSeek Harness 客户端内部，以插件形式挂载�
 - 源文件规模为 217 个，不与任何单一上游 tag 逐字节一致。树哈希权威值与核验命令见 [PUBLISHING.md](./PUBLISHING.md)。
 - 上游私有包边界由 `vite.config.mjs` 的 alias 指到 `shims/` 下的最小替身；其余界面与文案差异由构建期 transform 注入 `dist/web`，不写回 `upstream/`。
 - 插件信息卡、设置页 hero 与 [NOTICE.md](../NOTICE.md) 保留原作者署名、上游仓库链接和许可证说明；frontmatter 里的展示字段不随普通改动调整。
+
+上游身份、Apache-2.0 署名与 `upstream/` 逐字节保留的原则不变。12.5 没有受控同步新的上游文件，改动都在本地层：`bin/lib/transcript.mjs` 的积分与最后消息、`bin/lib/update-check.mjs` 的双更新源、`bin/lib/autostart.mjs` 的 VBS 编码、`bin/lib/browser-cookie.mjs` 的窗口隐藏、`bin/lib/live-credits.py` 的进程名、`upstream/client/styles/stats.css` 的问号 1px 与 `bin/cli.mjs` 的强制重建。`upstream/` 中只有 `stats.css` 这一处界面微调，未引入新上游版本；树哈希与升级核验口径见 [PUBLISHING.md](./PUBLISHING.md)。
+
 
 ## 许可与署名义务
 

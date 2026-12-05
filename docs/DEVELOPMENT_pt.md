@@ -4,10 +4,6 @@
 Aqui registramos por que este projeto foi feito, como foi feito e onde o tempo foi realmente gasto ao longo do caminho. As alterações detalhadas por data estão em [Registro de atualizações](./TIMELINE_pt.md), os limites de capacidade em [EDGE-CASES](./EDGE-CASES_pt.md) e as diferenças de interface em relação ao upstream em [DIFFERENCES](./DIFFERENCES_pt.md).
 
 
-## 2026-12-05 Notas de desenvolvimento
-
-A investigação e as correções de 12.5 concentram-se em três direções, todas incluídas no pacote portátil e verificáveis no código: base de créditos — o CodeBuddy passou de tomar apenas a maior chamada de cada turno para somar todo `rawUsage.credit`, com `original_credit` da cota gratuita registrado como 0 conforme o site oficial, eliminando subestimação e superestimação; codificação — VBS usa UTF-16LE com BOM para corrigir 80070002 em caminhos chineses, a saída de `schtasks` é decodificada como GBK para que acesso negado fique legível, e os cinco `.bat` usam CRLF e página de código UTF-8; fiabilidade de fontes — a verificação de atualizações usa duas fontes com repetição e recuo, e a varredura de nomes de processo cobre `WorkBuddy-app.exe` e `CodeBuddy CN`. Mensagens do usuário reconhecem o texto após a tag de fechamento `system-reminder` e `collect --full` força a reconstrução da cache. Lição: o detalhe oficial de consumo e o código real do pacote são a referência, não deduzir de capturas da interface, e reproduzir com `collect --full` após cada alteração.
-
 ## Por que fazer a portabilidade
 
 No início, vi um colega usando o DeepSeek Harness, cujo plugin dsh-context consegue dividir o contexto para que se veja quanto cada item ocupa — prompt do sistema, definições de ferramentas e mensagens históricas —, como ele cresce de uma solicitação para a seguinte e o que os sub-Agents estão fazendo. Essas coisas sempre foram uma caixa-preta no meu dia a dia, e ele transformou essa caixa-preta em um painel que pode ser conferido item por item.
@@ -41,6 +37,9 @@ O processo deve ser gerenciado pelo próprio projeto. Serviços em segundo plano
 "Não bate" — primeiro pergunte qual cartão está errado. Certa vez, fomos investigar o gráfico de tempo mais visível na captura e, depois de corrigir, descobrimos que o usuário se referia ao uso de contexto inconsistente com a interface do WorkBuddy. Algo semelhante acontece com a base dos créditos: "estimado" não é um dado informado pelo fornecedor, e "real" também não é — é o uso já gravado em disco nas sessões locais. Antes de alinhar as bases, a investigação técnica pode facilmente sair do caminho.
 
 Os dados devem degradar com honestidade. Quando não for possível obter o saldo, não se deve escrever "não conectado", porque o código nunca detectou de fato o estado de login; mudamos para "saldo da conta temporariamente indisponível" e colocamos o motivo real em failureReason. Um 401 entre máquinas também não pode ser encoberto pelo cache — é preciso encontrar a causa raiz.
+
+A investigação e as correções de 12.5 concentram-se em três direções, todas incluídas no pacote portátil e verificáveis no código: base de créditos — o CodeBuddy passou de tomar apenas a maior chamada de cada turno para somar todo `rawUsage.credit`, com `original_credit` da cota gratuita registrado como 0 conforme o site oficial, eliminando subestimação e superestimação; codificação — VBS usa UTF-16LE com BOM para corrigir 80070002 em caminhos chineses, a saída de `schtasks` é decodificada como GBK para que acesso negado fique legível, e os cinco `.bat` usam CRLF e página de código UTF-8; fiabilidade de fontes — a verificação de atualizações usa duas fontes com repetição e recuo, e a varredura de nomes de processo cobre `WorkBuddy-app.exe` e `CodeBuddy CN`. Mensagens do usuário reconhecem o texto após a tag de fechamento `system-reminder` e `collect --full` força a reconstrução da cache. Lição: o detalhe oficial de consumo e o código real do pacote são a referência, não deduzir de capturas da interface, e reproduzir com `collect --full` após cada alteração.
+
 
 ## Dificuldades encontradas
 

@@ -13,12 +13,6 @@ Panel de contexto local para WorkBuddy / CodeBuddy en el escritorio de Windows. 
 La interfaz está disponible en ocho idiomas: chino simplificado, inglés, japonés, español, francés, alemán, ruso y portugués. El análisis de las sesiones se realiza íntegramente en tu equipo, no se necesita una cuenta y el contenido de las sesiones nunca se sube a un servidor externo.
 
 
-## 2026-12-05 Actualización
-
-- Dos descargas: paquete portable `bdy-context-v0.90.1.zip` y paquete de skill `bdy-context-skill-bootstrap-v0.90.5.zip`, ambos en el inicio del repositorio, GitHub Pages y el sitio oficial. La versión del proyecto sigue siendo 0.90.1 y el paquete de skill es 0.90.5.
-- Base de créditos: CodeBuddy ahora suma `rawUsage.credit` de todas las llamadas al modelo en cada turno y registra `original_credit` de la cuota gratuita como 0 según el detalle oficial; una sesión de 21,9 M de tokens pasa de 36,20 a 578,15, simétrica con WorkBuddy, que lee `session_usage.credit_json` directamente.
-- La comprobación de actualizaciones añade una fuente propia y recurre a GitHub si no está disponible; los cinco `.bat` deben ejecutarse como administrador; el script de keepalive usa ahora UTF-16LE, así que las rutas chinas ya no fallan. Ver [TIMELINE](./docs/TIMELINE_es.md).
-
 ## Qué muestra el panel
 
 | Tarjeta | Pregunta que responde |
@@ -48,15 +42,20 @@ El paquete portable funciona nada más descomprimirlo, sin necesidad de instalar
 
 Una vez iniciado el servicio, el navegador abre automáticamente la página local. La primera ejecución genera una instantánea de sesión en tu equipo; las ejecuciones posteriores la reutilizan. Si el puerto está ocupado, se elige automáticamente otro libre.
 
+
+
+
 ## Sesiones y créditos
 
 Por defecto se leen los últimos 365 días y un máximo de 600 sesiones; el rango se puede ajustar al iniciar. El panel solo lee los transcripts locales y no modifica los archivos de sesión originales.
 
 Los valores de prompt / output registrados en una sesión se muestran tal como están registrados; los componentes se reconstruyen con estimaciones locales. Ambas mediciones se indican por separado y nunca se mezclan.
 
-Los créditos constan de dos partes: el consumo histórico, que proviene de la base de datos local y se atribuye por solicitud, y el saldo de la cuenta, que proviene de la interfaz oficial de solo lectura. Cuando no se puede obtener el saldo, la interfaz lo muestra como no disponible. Consulta [SECURITY_es.md](./SECURITY_es.md) para saber cómo desactivar la lectura automática de credenciales.
+Los créditos constan de dos partes: el consumo histórico, que proviene de la base de datos local y se atribuye por solicitud, y el saldo de la cuenta, que proviene de la interfaz oficial de solo lectura. Cuando no se puede obtener el saldo, la interfaz lo muestra como no disponible. Consulta [SECURITY_es.md](./SECURITY_es.md) para saber cómo desactivar la lectura automática de credenciales. Para CodeBuddy, el consumo suma `rawUsage.credit` de todas las llamadas al modelo en cada turno y registra `original_credit` de la cuota gratuita como 0 según el detalle oficial; una sesión de 21,9 M de tokens pasa de 36,20 a 578,15, igual que la base de WorkBuddy desde `session_usage.credit_json`.
 
 Los archivos y directorios de una sesión se pueden abrir con programas locales: los directorios con el Explorador de archivos, el texto y el código con el Bloc de notas, y los demás archivos con el programa predeterminado del sistema.
+
+
 
 ## Documentación
 

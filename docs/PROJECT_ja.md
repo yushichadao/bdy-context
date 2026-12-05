@@ -5,10 +5,6 @@
 本文は bdy-context の位置づけ、身分、中核能力、境界、ライセンスの概要を説明します。動作機序は [OPERATIONS_ja.md](./OPERATIONS_ja.md)、原版との差異は [DIFFERENCES_ja.md](./DIFFERENCES_ja.md)、アップストリーム情報は [UPSTREAM_ja.md](./UPSTREAM_ja.md)、コンプライアンスの境界は [COMPLIANCE_ja.md](../COMPLIANCE_ja.md) を参照してください。
 
 
-## 2026-12-05 ステータス更新
-
-ここで述べる位置づけ、能力の境界、ライセンス署名は変わりません。12.5 の変更は既存能力内の実装修正だけです：CodeBuddy クレジットは全 `rawUsage.credit` を合計し無料枠の `original_credit` を 0 として記録、`session_usage.credit_json` を直接読む WorkBuddy と基準が対称です。更新チェックに自前ソースを追加し、5 つの `.bat` は管理者権限を要求、保活スクリプトは UTF-16LE になりました。バージョンは 0.90.1、スキル パッケージは 0.90.5 のままです。[DIFFERENCES.md](./DIFFERENCES_ja.md) と [EDGE-CASES.md](./EDGE-CASES_ja.md) を参照。
-
 ## 身分
 
 | 項目 | 内容 |
@@ -39,6 +35,9 @@
 ポータブルでインストール不要：Release パッケージには Node 22 と縮小 Python 3.14 ランタイム、収集器、クレジット アシスタント、ビルド済みダッシュボードが内蔵されています。ソース リポジトリは npm でフロントエンドを再構築できます。
 
 運用：`open` で収集・サービス起動・ブラウザー起動を一括実行、`stop` でサービス停止、`keepalive` で Windows タスク スケジューラによる常駐を管理します。コマンドとトラブルシューティングは [OPERATIONS_ja.md](./OPERATIONS_ja.md) を参照してください。
+
+ここで述べる位置づけ、能力の境界、ライセンス署名は変わりません。12.5 の変更は既存能力内の実装修正だけです：CodeBuddy クレジットは全 `rawUsage.credit` を合計し無料枠の `original_credit` を 0 として記録、`session_usage.credit_json` を直接読む WorkBuddy と基準が対称です。更新チェックに自前ソースを追加し、5 つの `.bat` は管理者権限を要求、保活スクリプトは UTF-16LE になりました。バージョンは 0.90.1、スキル パッケージは 0.90.5 のままです。[DIFFERENCES.md](./DIFFERENCES_ja.md) と [EDGE-CASES.md](./EDGE-CASES_ja.md) を参照。
+
 
 ## 使用上の境界
 

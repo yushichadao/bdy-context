@@ -13,12 +13,6 @@ Tableau de bord du contexte local pour WorkBuddy / CodeBuddy sur Windows. Il tra
 L'interface est disponible en huit langues : chinois simplifié, anglais, japonais, espagnol, français, allemand, russe et portugais. L'analyse des sessions est entièrement effectuée sur votre machine, aucun compte n'est nécessaire et le contenu des sessions n'est jamais envoyé à un serveur externe.
 
 
-## 2026-12-05 Mise à jour
-
-- Deux téléchargements : paquet portable `bdy-context-v0.90.1.zip` et paquet de compétence `bdy-context-skill-bootstrap-v0.90.5.zip`, tous deux sur l'accueil du dépôt, GitHub Pages et le site officiel. La version du projet reste 0.90.1 et le paquet de compétence est en 0.90.5.
-- Base des crédits : CodeBuddy additionne désormais `rawUsage.credit` de tous les appels de modèle d'un tour et consigne `original_credit` du quota gratuit à 0 selon le détail officiel ; une session de 21,9 M de jetons passe de 36,20 à 578,15, symétrique avec WorkBuddy qui lit `session_usage.credit_json` directement.
-- La vérification des mises à jour ajoute une source autohébergée et replie sur GitHub si elle est inaccessible ; les cinq `.bat` doivent s'exécuter en administrateur ; le script de maintien en vie utilise maintenant UTF-16LE, donc les chemins chinois ne posent plus de problème. Voir [TIMELINE](./docs/TIMELINE_fr.md).
-
 ## Contenu du tableau de bord
 
 | Carte | Question à laquelle elle répond |
@@ -48,15 +42,20 @@ Le paquet portable fonctionne dès l'extraction, sans installation supplémentai
 
 Une fois le service démarré, le navigateur ouvre automatiquement la page locale. La première exécution génère un instantané des sessions sur votre machine ; les ouvertures suivantes le réutilisent directement. Si le port est occupé, un port libre est choisi automatiquement.
 
+
+
+
 ## Sessions et crédits
 
 Par défaut, le tableau de bord lit les 365 derniers jours et jusqu'à 600 sessions ; la plage peut être ajustée au démarrage. Il ne lit que les transcripts locaux et ne modifie pas les fichiers de session d'origine.
 
 Les valeurs prompt / output enregistrées dans une session sont affichées telles quelles ; les éléments constitutifs sont reconstruits par estimation locale. Les deux approches sont étiquetées séparément et jamais mélangées.
 
-Les crédits se composent de deux parties : la consommation historique provient de la base de données locale, attribuée par requête ; le solde du compte provient de l'interface officielle en lecture seule. Lorsque le solde ne peut pas être récupéré, l'interface affiche « indisponible ». Pour désactiver la lecture automatique des identifiants, voir [SECURITY_fr.md](./SECURITY_fr.md).
+Les crédits se composent de deux parties : la consommation historique provient de la base de données locale, attribuée par requête ; le solde du compte provient de l'interface officielle en lecture seule. Lorsque le solde ne peut pas être récupéré, l'interface affiche « indisponible ». Pour désactiver la lecture automatique des identifiants, voir [SECURITY_fr.md](./SECURITY_fr.md). Pour CodeBuddy, la consommation additionne `rawUsage.credit` de tous les appels de modèle d'un tour et consigne `original_credit` du quota gratuit à 0 selon le détail officiel ; une session de 21,9 M de jetons passe de 36,20 à 578,15, comme la base WorkBuddy lue depuis `session_usage.credit_json`.
 
 Les fichiers et répertoires d'une session peuvent être ouverts avec des programmes locaux : les répertoires avec l'Explorateur de fichiers, le texte et le code avec le Bloc-notes, et les autres fichiers avec le programme par défaut du système.
+
+
 
 ## Navigation dans la documentation
 

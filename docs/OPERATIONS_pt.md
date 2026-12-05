@@ -5,15 +5,11 @@
 Este documento descreve, com base no código real, os mecanismos de inicialização, manutenção ativa, parada, solução de problemas, coleta, credenciais de créditos e abertura pelo sistema, sendo a única fonte autoritativa sobre esses temas. As capacidades do produto estão em [README_pt.md](../README_pt.md), as diferenças em relação à versão original em [DIFFERENCES_pt.md](./DIFFERENCES_pt.md) e as causas dos limites em [EDGE-CASES_pt.md](./EDGE-CASES_pt.md).
 
 
-## 2026-12-05 Alterações
-
-- Verificação de atualizações: `bin/lib/update-check.mjs` lê primeiro a versão na página de download própria `cub3d-editor.cn/bdy-context/` e recai para GitHub releases/latest se indisponível; timeouts de API são repetidos antes de degradar para a página de releases. Uma falha ainda oferece um caminho de atualização manual.
-- Keepalive e permissões: os cinco `.bat` usam CRLF e `chcp 65001`, verificam direitos de administrador ao iniciar e solicitam elevação, informando claramente acesso negado; `bin/lib/autostart.mjs` grava `keepalive.vbs` como UTF-16LE com BOM e decodifica `schtasks` como GBK, então caminhos chineses não geram mais 80070002; o processo filho de decifração de Cookie adiciona `windowsHide` e para de abrir o PowerShell repetidamente.
-- Créditos e sessões: sessões do CodeBuddy somam o gasto real de `rawUsage.credit` com `original_credit` da cota gratuita registrado como 0; mensagens do usuário reconhecem o texto após a tag de fechamento `system-reminder` e restauram a prévia da última mensagem; `bin/lib/live-credits.py` examina `WorkBuddy-app.exe`, `WorkBuddy.exe` e `CodeBuddy CN`. Dados corrigidos são reproduzidos imediatamente com `collect --full`.
-
 ## Permissões
 
 No Windows, os cinco scripts `.bat` exigem direitos de administrador porque a manutenção ativa registra uma tarefa agendada. Ao dar dois cliques, o script verifica o privilégio e solicita elevação; confirme o aviso do UAC. Se recusar, `install` e `keepalive on` retornam acesso negado, mas o painel continua abrindo manualmente com `open`. A saída GBK do `schtasks.exe` no Windows em chinês é decodificada e normalizada, em vez de aparecer ilegível.
+
+
 
 ## Inicialização
 
@@ -52,6 +48,9 @@ O pacote de lançamento contém apenas dados fictícios vazios. A primeira abert
 Parâmetros comuns: `--days 365`, `--limit 600`, `--max-steps 400`, `--session ID`, `--project PATH`, `--port 4178`. No pacote portátil, todos os comandos são executados com `bin/runtime/node.exe`, sem depender do PATH do sistema; o assistente de créditos é executado por `bin/runtime/python/python.exe`.
 
 Comandos desconhecidos não caem mais no ramo `all`; em vez disso, imprimem a lista de comandos válidos e terminam com código de saída 2. A coleta ocorre apenas com a execução explícita de `all` ou `collect`; ao solucionar problemas, prefira `status`.
+
+- Verificação de atualizações: `bin/lib/update-check.mjs` lê primeiro a versão na página de download própria `cub3d-editor.cn/bdy-context/` e recai para GitHub releases/latest se indisponível; timeouts de API são repetidos antes de degradar para a página de releases. Uma falha ainda oferece um caminho de atualização manual.
+
 
 ## Manutenção ativa
 
@@ -122,6 +121,9 @@ Créditos não são moeda. O consumo histórico vem sempre de `session_usage.cre
 A verificação de mesma pessoa é feita por conta, e não por máquina: as contas dos dois lados são convertidas em chave SHA-256, mantendo apenas os últimos quatro dígitos; se as chaves divergirem, saldo e consumo local não são apresentados lado a lado. A mesma conta em outra máquina pode reutilizar um snapshot real; contas diferentes na mesma máquina têm a reutilização recusada, e snapshots antigos sem chave são sempre recusados. Uma atualização falha não sobrescreve um snapshot real existente; somente respostas reais da API são gravadas como origem em tempo real.
 
 `WORKBUDDY_NO_AUTO_CREDENTIALS=1` desativa simultaneamente a leitura automática de tokens da memória do processo e de Cookies do navegador. O endereço da interface pode ser substituído por `WORKBUDDY_ENDPOINT`. Essas duas rotas automáticas de credenciais são implementações sensíveis das quais o usuário deve estar ciente; restrições e formas de desativação estão em [SECURITY_pt.md](../SECURITY_pt.md) e [COMPLIANCE_pt.md](../COMPLIANCE_pt.md).
+
+- Créditos e sessões: sessões do CodeBuddy somam o gasto real de `rawUsage.credit` com `original_credit` da cota gratuita registrado como 0; mensagens do usuário reconhecem o texto após a tag de fechamento `system-reminder` e restauram a prévia da última mensagem; `bin/lib/live-credits.py` examina `WorkBuddy-app.exe`, `WorkBuddy.exe` e `CodeBuddy CN`. Dados corrigidos são reproduzidos imediatamente com `collect --full`.
+
 
 ## Solução de problemas
 

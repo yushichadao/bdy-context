@@ -6,23 +6,6 @@ This document is the master table of edge cases: it covers only problems already
 
 Review date: 2026-12-05. The adapted version follows `package.json`.
 
-## 2026-12-05 Newly resolved edge cases
-
-The following edge cases are already fixed in the portable package `bdy-context-v0.90.1.zip`, recorded as symptom / cause / handling / location and recheckable against the code in the package.
-
-| Symptom | Cause | Handling | Location |
-| --- | --- | --- | --- |
-| CodeBuddy credits too low (36.20) | Only the largest model call per turn was taken, missing retries and extra calls in the same turn | Sum `rawUsage.credit` across all calls | `bin/lib/transcript.mjs` |
-| CodeBuddy credits too high (724.32) | `original_credit` of free quota is a pre-discount reference value, recorded as 0 on the official site | Record `original_credit` as 0, exclude from actual spend | `bin/lib/transcript.mjs` |
-| Empty last message on session card | User text is after the closing `system-reminder` tag; the old logic only recognized `user_query` | Recognize text after the closing tag and emit `lastUser` | `bin/lib/transcript.mjs`, `bin/collect.mjs` |
-| Scheduled task on a Chinese path reports 80070002 | VBS written as UTF-8 without BOM; WSH decodes it as ANSI and garbles the path | Write UTF-16LE with BOM | `bin/lib/autostart.mjs` |
-| Garbled message when task registration fails | `schtasks` outputs GBK on Chinese Windows, decoded as UTF-8 | Read Buffer as GBK and normalize access denied | `bin/lib/autostart.mjs` |
-| Repeated PowerShell popups | Cookie decryption child process did not hide its window | Add `windowsHide: true` to the child process | `bin/lib/browser-cookie.mjs` |
-| Update check falsely reports offline | A single 6s timeout on the GitHub API was too brittle | Retry once, degrade to the releases/latest page, and add a self-hosted source | `bin/lib/update-check.mjs` |
-| Fixed data still shows the old value | Detail cache was not invalidated | `collect --full` forces a rebuild of the detail cache | `bin/cli.mjs` |
-
-Version policy: the product version has `package.json`'s `version` as its single source; the interface badge, `SKILL.md` frontmatter and the documentation's dynamic version badge all derive from it, with no hard-coded number in body text, synchronized with upstream dsh-context releases. The `v`-prefixed version numbers appearing in a few cases below are real records of the issue at the time, used only to illustrate the symptom and not representing the current version. The porting target is the dsh-context project itself, not a snapshot of any fixed version; specific upstream versions in the text only indicate the time point from which `upstream/` files originated and the Apache-2.0 attribution. The 217 files in `upstream/` come from different time points and are not byte-for-byte identical to any single upstream tag; the authoritative tree hash and verification command are in [PUBLISHING_en.md](./PUBLISHING_en.md).
-
 ## I. Runtime environment and distribution
 
 | Edge case | Cause | Solution | Location |
@@ -37,6 +20,9 @@ Version policy: the product version has `package.json`'s `version` as its single
 | Stale-hash JS/CSS remains in the portable package after multiple builds | The build does not clean the directory | At the end of the build, build a whitelist from `index.html` and the main bundle's dynamic imports and remove old artifacts outside the list one by one; Shiki language packs are kept by reference | `vite.config.mjs`, PUBLISHING checklist |
 | Build-time transforms silently fail after an upstream upgrade | Transforms rely on string and regex matching | All 27 transforms record hit counts, and at the end of the build the required list is checked; a zero hit count raises an error; `upstream/` remains byte-for-byte unchanged | `vite.config.mjs`, UPSTREAM |
 | macOS, Linux, pure browser deployment | Code paths depend on Windows processes, registry-like directories and system programs | Explicitly unsupported, no pretense of cross-platform support | README supported scope |
+
+- Update check falsely reports offline: A single 6s timeout on the GitHub API was too brittle; Retry once, degrade to the releases/latest page, and add a self-hosted source; `bin/lib/update-check.mjs`
+
 
 ## II. Startup, service and keep-alive
 
@@ -62,6 +48,13 @@ Version policy: the product version has `package.json`'s `version` as its single
 | Project's own repository has no version but `v0.88.0` is displayed | After switching to the project's own repository, the local cache still held upstream dsh-context's `latest=0.88.0`; the old cache did not record the repository source and continued to be reused via the 404 fallback path | Write a `repo` field into the cache and invalidate it on a repository mismatch at read time; on a 404 (unpublished) delete the cache, do not reuse the old latest, return `updateAvailable:false` and `failed:false`, and the badge is not shown | `bin/lib/update-check.mjs` |
 | Clicking the badge does not go to GitHub | Upstream `openPluginSettings` hits the host's `openBundle` and `preventDefault`s the <a> link | Remove that click interception at build time so the badge opens the GitHub release page directly | `vite.config.mjs`, `app/main.jsx` |
 | Controlled upstream timeline update not synchronized | Upstream 0.87.2/0.88.0 added wheel zoom, a persistent scrollbar and timeline animation replay, but this port is not clean upstream and has many build-time rewrites and WorkBuddy credit customizations, so it cannot be overwritten wholesale | Take only `wheel.ts`, `timelineZoom.ts`, `overscroll.ts`, `tip.tsx`, the two timeline components and `timelineChart.css`; merge only `timeline.overviewTip`/`zoomReset` in each language; keep `overviewPanel.tsx`, the balance component and wording local to avoid introducing a two-source dropdown | `upstream/client/`, `dist/web/` |
+
+- Scheduled task on a Chinese path reports 80070002: VBS written as UTF-8 without BOM; WSH decodes it as ANSI and garbles the path; Write UTF-16LE with BOM; `bin/lib/autostart.mjs`
+
+- Garbled message when task registration fails: `schtasks` outputs GBK on Chinese Windows, decoded as UTF-8; Read Buffer as GBK and normalize access denied; `bin/lib/autostart.mjs`
+
+- Repeated PowerShell popups: Cookie decryption child process did not hide its window; Add `windowsHide: true` to the child process; `bin/lib/browser-cookie.mjs`
+
 
 ## III. Session directories and output files
 
@@ -96,6 +89,11 @@ Version policy: the product version has `package.json`'s `version` as its single
 | Footer still says DeepSeek Harness tokenMeter | The upstream i18n `footer` text describes the built-in tokenMeter and provider reporting, which does not match this port's data source, and the build had not rewritten it | Add `native-token-footer-transform` to rewrite all eight languages uniformly to local fixed-density estimation and session-persisted usage; the README is synchronized to the same semantics | `vite.config.mjs`, README_en.md |
 | Archived WorkBuddy sessions cannot be recognized | Archived session body JSONL is still collected normally under `~/.workbuddy/projects`, but the "archived" status exists only as `status='archived'` in the session database; the dashboard originally hard-coded `archived:false`, an archived count of 0, and "archived only" returned empty | During collection, query the session database read-only for the set of archived ids and have `toTimeline` mark sessions with `archived`; the shim filters and counts by the marker, and the overview card shows "Archived" | `bin/lib/transcript.mjs`, `bin/collect.mjs`, `app/api-shim.js` |
 | 6 archived but 2 shown | The overview's default time window is the last 30 days and upstream treats `archivedScoped` as an "includes N archived" subtitle; only 2 of the 6 archived fall in that window, and the status itself is correct | Change the archived count to the total number of archived sessions while keeping `archivedInRange` for the in-window count; "archived only" is no longer truncated by the default time window, while an explicitly selected day/calendar still applies | `rowMatchesScope` and `summaryValue` in `app/api-shim.js` |
+
+- Empty last message on session card: User text is after the closing `system-reminder` tag; the old logic only recognized `user_query`; Recognize text after the closing tag and emit `lastUser`; `bin/lib/transcript.mjs`, `bin/collect.mjs`
+
+- Fixed data still shows the old value: Detail cache was not invalidated; `collect --full` forces a rebuild of the detail cache; `bin/cli.mjs`
+
 
 ## V. Interface, geometry and system interaction
 
@@ -147,6 +145,11 @@ Version policy: the product version has `package.json`'s `version` as its single
 | Automatic credentials are a sensitive implementation | They bypass the normal credential input interface | Document both paths in SECURITY/COMPLIANCE and provide `WORKBUDDY_NO_AUTO_CREDENTIALS=1` for one-step disabling | SECURITY, COMPLIANCE |
 | Credits mistaken for currency | The units have different meanings | State clearly that they are credits and do not use DeepSeek model prices to explain bdy's cost numbers | README, DIFFERENCES |
 | A mistyped command during troubleshooting triggers collection | Unknown arguments once fell through to the `all` branch | Add a read-only `status`, and make unknown arguments error out directly with no implicit collection | `bin/cli.mjs` |
+
+- CodeBuddy credits too low (36.20): Only the largest model call per turn was taken, missing retries and extra calls in the same turn; Sum `rawUsage.credit` across all calls; `bin/lib/transcript.mjs`
+
+- CodeBuddy credits too high (724.32): `original_credit` of free quota is a pre-discount reference value, recorded as 0 on the official site; Record `original_credit` as 0, exclude from actual spend; `bin/lib/transcript.mjs`
+
 
 ## VII. Compliance, attribution and publishing
 

@@ -6,23 +6,6 @@ Este documento es la tabla general de casos límite: solo describe los problemas
 
 Fecha de revisión: 2026-12-05. La versión adaptada se rige por `package.json`.
 
-## 2026-12-05 Casos límite recién resueltos
-
-Los siguientes casos límite ya están corregidos en el paquete portable `bdy-context-v0.90.1.zip`, registrados como síntoma / causa / tratamiento / ubicación y verificables contra el código del paquete.
-
-| Síntoma | Causa | Tratamiento | Ubicación |
-| --- | --- | --- | --- |
-| Créditos de CodeBuddy demasiado bajos (36,20) | Solo se tomaba la llamada al modelo más grande de cada turno, omitiendo reintentos y llamadas adicionales del mismo turno | Sumar `rawUsage.credit` de todas las llamadas | `bin/lib/transcript.mjs` |
-| Créditos de CodeBuddy demasiado altos (724,32) | `original_credit` de la cuota gratuita es un valor de referencia previo al descuento, pero en el sitio oficial se registra como 0 | Registrar `original_credit` como 0 y excluirlo del gasto real | `bin/lib/transcript.mjs` |
-| Último mensaje vacío en la tarjeta de sesión | El texto del usuario está tras la etiqueta de cierre `system-reminder`; la lógica anterior solo reconocía `user_query` | Reconocer el texto tras la etiqueta de cierre y emitir `lastUser` | `bin/lib/transcript.mjs`, `bin/collect.mjs` |
-| Tarea programada en ruta china informa 80070002 | VBS escrito como UTF-8 sin BOM; WSH lo decodifica como ANSI y corrompe la ruta | Escribir UTF-16LE con BOM | `bin/lib/autostart.mjs` |
-| Mensaje ilegible cuando falla el registro de la tarea | `schtasks` emite GBK en Windows en chino, decodificado como UTF-8 | Leer el Buffer como GBK y normalizar acceso denegado | `bin/lib/autostart.mjs` |
-| Ventanas emergentes repetidas de PowerShell | El proceso hijo de descifrado de Cookie no ocultaba su ventana | Añadir `windowsHide: true` al proceso hijo | `bin/lib/browser-cookie.mjs` |
-| La comprobación de actualizaciones informa falsamente de desconexión | Un único timeout de 6s en la API de GitHub era demasiado frágil | Reintentar una vez, degradar a la página releases/latest y añadir una fuente propia | `bin/lib/update-check.mjs` |
-| Los datos corregidos siguen mostrando el valor antiguo | La caché de detalles no se invalidó | `collect --full` fuerza la reconstrucción de la caché | `bin/cli.mjs` |
-
-Criterio de versión: la versión del producto tiene como única fuente el campo `version` de `package.json`; la insignia de la interfaz, el frontmatter de `SKILL.md` y las insignias de versión dinámicas de los documentos derivan de él. El texto no fija cifras concretas y sigue sincronizado con los lanzamientos del upstream dsh-context. Los números de versión con `v` que aparecen en algún caso de la tabla son registros reales del problema de aquel momento y sirven solo para ilustrar el síntoma, no representan la versión actual. El objeto de la portación es el proyecto dsh-context en sí, no una instantánea de una versión fija; las versiones concretas del upstream mencionadas solo indican el momento de procedencia de los archivos de `upstream/` y la atribución Apache-2.0. Los 217 archivos de `upstream/` proceden de momentos distintos y no son byte a byte idénticos a ningún tag único del upstream; el valor autorizado del hash del árbol y el comando de verificación están en [PUBLISHING_es.md](./PUBLISHING_es.md).
-
 ## I. Entorno de ejecución y distribución
 
 | Caso límite | Causa | Solución | Ubicación |
@@ -37,6 +20,9 @@ Criterio de versión: la versión del producto tiene como única fuente el campo
 | Tras varias compilaciones quedan JS/CSS antiguos con hashes obsoletos | La compilación no limpia el directorio | Al terminar, se crea una lista blanca a partir de `index.html` y de las importaciones dinámicas del bundle principal, y se eliminan uno a uno los productos fuera de la lista; los paquetes de idioma de Shiki se conservan por referencia | `vite.config.mjs`, lista de comprobación de PUBLISHING |
 | Tras actualizar el upstream, una transformación en tiempo de compilación falla silenciosamente | Las transformaciones dependen de cadenas y expresiones regulares | Las 27 transformaciones registran de forma uniforme el número de coincidencias; al terminar la compilación se verifica la lista obligatoria y si alguna coincide 0 veces se produce un error; `upstream/` sigue intacto byte a byte | `vite.config.mjs`, UPSTREAM |
 | Despliegue en macOS, Linux o solo en navegador | Las rutas del código dependen de procesos de Windows, directorios de estilo de registro y programas del sistema | Se declara explícitamente como no compatible, sin fingir multiplataforma | Alcance de soporte de README |
+
+- La comprobación de actualizaciones informa falsamente de desconexión: Un único timeout de 6s en la API de GitHub era demasiado frágil; Reintentar una vez, degradar a la página releases/latest y añadir una fuente propia; `bin/lib/update-check.mjs`
+
 
 ## II. Inicio, servicio y mantenimiento activo
 
@@ -62,6 +48,13 @@ Criterio de versión: la versión del producto tiene como única fuente el campo
 | El repositorio propio no tiene versión pero se muestra `v0.88.0` | Tras cambiar al repositorio propio, la caché local conservaba `latest=0.88.0` del upstream dsh-context; la caché antigua no registraba el repositorio y la ruta de degradación por 404 seguía reutilizándola | La caché escribe el campo `repo` y al leerla se descarta si el repositorio no coincide; con un 404 sin publicación se elimina la caché y no se reutiliza el latest antiguo, devolviendo `updateAvailable:false` y `failed:false`, sin mostrar la insignia | `bin/lib/update-check.mjs` |
 | Al pulsar la insignia no se abre GitHub | El `openPluginSettings` del upstream alcanza el `openBundle` del host y hace `preventDefault` sobre el enlace <a> | Se elimina esa interceptación del clic en tiempo de compilación y la insignia abre directamente la página de lanzamiento de GitHub | `vite.config.mjs`, `app/main.jsx` |
 | La actualización controlada de la línea de tiempo del upstream no se sincronizó | Los upstream 0.87.2/0.88.0 añadieron zoom con rueda, barra de desplazamiento persistente y repetición de la animación de la línea de tiempo, pero esta portación no es un upstream limpio y tiene muchas reescrituras en tiempo de compilación y personalizaciones de créditos de WorkBuddy, así que no se puede sobrescribir el paquete completo | Se toman solo `wheel.ts`, `timelineZoom.ts`, `overscroll.ts`, `tip.tsx`, dos componentes de la línea de tiempo y `timelineChart.css`; en cada idioma solo se fusionan `timeline.overviewTip`/`zoomReset`; `overviewPanel.tsx`, el componente de saldo y los textos se mantienen locales para evitar introducir dos desplegables de fuente | `upstream/client/`, `dist/web/` |
+
+- Tarea programada en ruta china informa 80070002: VBS escrito como UTF-8 sin BOM; WSH lo decodifica como ANSI y corrompe la ruta; Escribir UTF-16LE con BOM; `bin/lib/autostart.mjs`
+
+- Mensaje ilegible cuando falla el registro de la tarea: `schtasks` emite GBK en Windows en chino, decodificado como UTF-8; Leer el Buffer como GBK y normalizar acceso denegado; `bin/lib/autostart.mjs`
+
+- Ventanas emergentes repetidas de PowerShell: El proceso hijo de descifrado de Cookie no ocultaba su ventana; Añadir `windowsHide: true` al proceso hijo; `bin/lib/browser-cookie.mjs`
+
 
 ## III. Directorios de sesión y archivos de salida
 
@@ -96,6 +89,11 @@ Criterio de versión: la versión del producto tiene como única fuente el campo
 | El pie de página sigue indicando el tokenMeter de DeepSeek Harness | El texto original del `footer` en la i18n del upstream describe el tokenMeter integrado y el reporte del proveedor, lo cual no coincide con la fuente de datos de esta portación, y antes la compilación no lo reescribía | Se añade `native-token-footer-transform` para reescribirlo en los ocho idiomas como estimación de densidad fija local y consumo guardado en la sesión; README usa el mismo criterio | `vite.config.mjs`, `README.md` |
 | No se reconocen las sesiones archivadas de WorkBuddy | El JSONL del contenido de las sesiones archivadas sigue en `~/.workbuddy/projects` y se recoge con normalidad, pero el estado «archivada» solo existe en la base de datos como `status='archived'`; el panel tenía fijado `archived:false`, contador de archivadas 0 y «solo archivadas» devolvía vacío | Durante la recolección se consulta en solo lectura la base de datos para obtener el conjunto de ids archivados y `toTimeline` marca la sesión con `archived`; el shim filtra y cuenta según la marca y la tarjeta de resumen muestra «archivadas» | `bin/lib/transcript.mjs`, `bin/collect.mjs`, `app/api-shim.js` |
 | Hay 6 archivadas pero se muestran 2 | La ventana temporal predeterminada del resumen es de los últimos 30 días y el upstream trata `archivedScoped` como subtítulo «N archivadas incluidas»; solo 2 de las 6 caen en esa ventana y el estado en sí es correcto | El contador de archivadas pasa a ser el total de sesiones archivadas, conservando `archivedInRange` para las de la ventana; «solo archivadas» ya no se trunca con la ventana predeterminada, pero un día o calendario elegido explícitamente sigue aplicando | `rowMatchesScope` y `summaryValue` de `app/api-shim.js` |
+
+- Último mensaje vacío en la tarjeta de sesión: El texto del usuario está tras la etiqueta de cierre `system-reminder`; la lógica anterior solo reconocía `user_query`; Reconocer el texto tras la etiqueta de cierre y emitir `lastUser`; `bin/lib/transcript.mjs`, `bin/collect.mjs`
+
+- Los datos corregidos siguen mostrando el valor antiguo: La caché de detalles no se invalidó; `collect --full` fuerza la reconstrucción de la caché; `bin/cli.mjs`
+
 
 ## V. Interfaz, geometría e interacción con el sistema
 
@@ -147,6 +145,11 @@ Criterio de versión: la versión del producto tiene como única fuente el campo
 | Las credenciales automáticas son una implementación sensible | Omiten la interfaz habitual de entrada de credenciales | Las dos rutas se documentan en SECURITY/COMPLIANCE y se ofrece `WORKBUDDY_NO_AUTO_CREDENTIALS=1` para desactivarlas con un solo paso | SECURITY, COMPLIANCE |
 | Los créditos se confunden con dinero | El significado de la unidad es distinto | Se indica claramente que son créditos y no se explican las cifras de bdy con los precios de los modelos de DeepSeek | README, DIFFERENCES |
 | Al resolver problemas, teclear mal un comando dispara la recolección | Los parámetros desconocidos caían en la rama `all` | Se añade `status` de solo lectura y los parámetros desconocidos producen un error y salen, sin recolección implícita | `bin/cli.mjs` |
+
+- Créditos de CodeBuddy demasiado bajos (36,20): Solo se tomaba la llamada al modelo más grande de cada turno, omitiendo reintentos y llamadas adicionales del mismo turno; Sumar `rawUsage.credit` de todas las llamadas; `bin/lib/transcript.mjs`
+
+- Créditos de CodeBuddy demasiado altos (724,32): `original_credit` de la cuota gratuita es un valor de referencia previo al descuento, pero en el sitio oficial se registra como 0; Registrar `original_credit` como 0 y excluirlo del gasto real; `bin/lib/transcript.mjs`
+
 
 ## VII. Cumplimiento, atribución y publicación
 

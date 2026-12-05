@@ -5,10 +5,6 @@
 Dieser Text beschreibt Positionierung, Identität, Kernfunktionen, Grenzen und Lizenzüberblick von bdy-context. Die Funktionsweise siehe [OPERATIONS_de.md](./OPERATIONS_de.md), die Unterschiede zum Original [DIFFERENCES_de.md](./DIFFERENCES_de.md), Informationen zum Upstream [UPSTREAM_de.md](./UPSTREAM_de.md) und die Compliance-Grenzen [COMPLIANCE_de.md](../COMPLIANCE_de.md).
 
 
-## 2026-12-05 Statusaktualisierung
-
-Positionierung, Fähigkeitsgrenzen und Lizenzvermerk bleiben unverändert. Die 12.5-Änderungen korrigieren nur Implementierungen innerhalb bestehender Fähigkeiten: CodeBuddy-Credits summieren alle `rawUsage.credit`, `original_credit` des Free-Kontingents wird mit 0 erfasst, symmetrisch zu WorkBuddy direkter `session_usage.credit_json`-Lese; die Update-Prüfung erhält eine eigene Quelle; alle fünf `.bat` benötigen Administratorrechte und das Keepalive-Skript nutzt UTF-16LE. Projektversion bleibt 0.90.1, Skill-Paket 0.90.5. Siehe [DIFFERENCES.md](./DIFFERENCES_de.md) und [EDGE-CASES.md](./EDGE-CASES_de.md).
-
 ## Identität
 
 | Aspekt | Inhalt |
@@ -39,6 +35,9 @@ Lokalität: Sitzungen, Dateien, Befehle und Zugangsdaten werden ausschließlich 
 Tragbar und installationsfrei: Das Release-Paket enthält Node 22, eine verschlankte Python-3.14-Laufzeitumgebung, den Collector, den Credit-Assistenten und ein vorgebautes Dashboard; das Quellcode-Repository kann das Frontend mit npm neu bauen.
 
 Betrieb: `open` erfasst mit einem Klick, startet den Dienst und öffnet den Browser; `stop` beendet den Dienst; `keepalive` verwaltet die Persistenz über Windows-Aufgaben. Befehle und Fehlerbehebung siehe [OPERATIONS_de.md](./OPERATIONS_de.md).
+
+Positionierung, Fähigkeitsgrenzen und Lizenzvermerk bleiben unverändert. Die 12.5-Änderungen korrigieren nur Implementierungen innerhalb bestehender Fähigkeiten: CodeBuddy-Credits summieren alle `rawUsage.credit`, `original_credit` des Free-Kontingents wird mit 0 erfasst, symmetrisch zu WorkBuddy direkter `session_usage.credit_json`-Lese; die Update-Prüfung erhält eine eigene Quelle; alle fünf `.bat` benötigen Administratorrechte und das Keepalive-Skript nutzt UTF-16LE. Projektversion bleibt 0.90.1, Skill-Paket 0.90.5. Siehe [DIFFERENCES.md](./DIFFERENCES_de.md) und [EDGE-CASES.md](./EDGE-CASES_de.md).
+
 
 ## Nutzungsgrenzen
 

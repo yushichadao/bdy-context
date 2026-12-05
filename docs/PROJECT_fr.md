@@ -5,10 +5,6 @@
 Ce document présente le positionnement, l'identité, les capacités principales, les limites et un aperçu de la licence de bdy-context. Les mécanismes d'exécution figurent dans [OPERATIONS_fr.md](./OPERATIONS_fr.md), les différences avec la version d'origine dans [DIFFERENCES_fr.md](./DIFFERENCES_fr.md), les informations amont dans [UPSTREAM_fr.md](./UPSTREAM_fr.md) et les limites de conformité dans [COMPLIANCE_fr.md](../COMPLIANCE_fr.md).
 
 
-## 2026-12-05 Mise à jour du statut
-
-Le positionnement, les limites de capacité et l'attribution de licence décrits ici ne changent pas. Les modifications du 12.5 ne corrigent que des implémentations dans des capacités existantes : les crédits CodeBuddy additionnent tous les `rawUsage.credit` avec `original_credit` du quota gratuit consigné à 0, symétrique avec la lecture directe de `session_usage.credit_json` par WorkBuddy ; la vérification des mises à jour ajoute une source autohébergée ; les cinq `.bat` exigent les droits administrateur et le script de maintien en vie utilise UTF-16LE. La version du projet reste 0.90.1 et le paquet de compétence est en 0.90.5. Voir [DIFFERENCES.md](./DIFFERENCES_fr.md) et [EDGE-CASES.md](./EDGE-CASES_fr.md).
-
 ## Identité
 
 | Élément | Contenu |
@@ -39,6 +35,9 @@ Caractère local : sessions, fichiers, commandes et identifiants ne sont traité
 Portable sans installation : le paquet Release intègre Node 22, le runtime Python 3.14 allégé, le collecteur, l'assistant de crédits et le tableau de bord préconstruit ; le dépôt source permet de reconstruire le front-end avec npm.
 
 Exploitation : `open` collecte, démarre le service et ouvre le navigateur en une seule commande ; `stop` arrête le service ; `keepalive` gère le maintien en vie par tâche planifiée Windows. Les commandes et le dépannage figurent dans [OPERATIONS_fr.md](./OPERATIONS_fr.md).
+
+Le positionnement, les limites de capacité et l'attribution de licence décrits ici ne changent pas. Les modifications du 12.5 ne corrigent que des implémentations dans des capacités existantes : les crédits CodeBuddy additionnent tous les `rawUsage.credit` avec `original_credit` du quota gratuit consigné à 0, symétrique avec la lecture directe de `session_usage.credit_json` par WorkBuddy ; la vérification des mises à jour ajoute une source autohébergée ; les cinq `.bat` exigent les droits administrateur et le script de maintien en vie utilise UTF-16LE. La version du projet reste 0.90.1 et le paquet de compétence est en 0.90.5. Voir [DIFFERENCES.md](./DIFFERENCES_fr.md) et [EDGE-CASES.md](./EDGE-CASES_fr.md).
+
 
 ## Limites d'utilisation
 

@@ -5,10 +5,6 @@
 Dieser Text behandelt ausschließlich den Upstream: wer er ist, in welcher Form er in diesem Repository vorliegt, welche Nennungspflichten wir bei der Verteilung tragen und was beim Upgrade zu prüfen ist. Die Unterschiede zur aktuellen Implementierung siehe [DIFFERENCES_de.md](./DIFFERENCES_de.md), Veröffentlichungsprüfung und maßgeblicher Baum-Hash [PUBLISHING_de.md](./PUBLISHING_de.md), Nennung und Änderungsliste [NOTICE_de.md](../NOTICE_de.md).
 
 
-## 2026-12-05 Status des Upstream-Vergleichs
-
-Upstream-Identität, Apache-2.0-Vermerk und das Prinzip, `upstream/` byteweise unverändert zu halten, bleiben bestehen. In 12.5 wurde keine neue Upstream-Datei kontrolliert synchronisiert; alle Änderungen liegen in lokalen Schichten: `bin/lib/transcript.mjs` Credits und letzte Nachricht, `bin/lib/update-check.mjs` zwei Quellen, `bin/lib/autostart.mjs` VBS-Kodierung, `bin/lib/browser-cookie.mjs` Fenster verbergen, `bin/lib/live-credits.py` Prozessnamen, `upstream/client/styles/stats.css` Fragezeichen 1px und `bin/cli.mjs` Neuaufbau. Nur `stats.css` in `upstream/` erhielt eine UI-Feinjustierung; keine neue Upstream-Version wurde eingeführt. Baum-Hash und Upgrade-Prüfung siehe [PUBLISHING.md](./PUBLISHING_de.md).
-
 ## Identität
 
 | Aspekt | Inhalt |
@@ -35,6 +31,9 @@ Die Werbeweise der Upstream-README folgt drei Leitfragen, erklärt anhand einer 
 - Der Umfang beträgt 217 Quelldateien und stimmt nicht bytegenau mit einem einzigen Upstream-Tag überein. Maßgeblicher Baum-Hash und Prüfbefehl siehe [PUBLISHING_de.md](./PUBLISHING_de.md).
 - Die Grenze der privaten Upstream-Pakete wird über Aliase in `vite.config.mjs` auf minimale Ersatzmodule unter `shims/` umgeleitet; alle übrigen Unterschiede in Oberfläche und Texten werden per Build-Zeit-Transform in `dist/web` injiziert und nicht nach `upstream/` zurückgeschrieben.
 - Plugin-Infokarte, Hero der Einstellungsseite und [NOTICE_de.md](../NOTICE_de.md) bewahren die Nennung des ursprünglichen Autors, den Upstream-Repository-Link und die Lizenzangaben; die Anzeigefelder im frontmatter werden bei gewöhnlichen Änderungen nicht angepasst.
+
+Upstream-Identität, Apache-2.0-Vermerk und das Prinzip, `upstream/` byteweise unverändert zu halten, bleiben bestehen. In 12.5 wurde keine neue Upstream-Datei kontrolliert synchronisiert; alle Änderungen liegen in lokalen Schichten: `bin/lib/transcript.mjs` Credits und letzte Nachricht, `bin/lib/update-check.mjs` zwei Quellen, `bin/lib/autostart.mjs` VBS-Kodierung, `bin/lib/browser-cookie.mjs` Fenster verbergen, `bin/lib/live-credits.py` Prozessnamen, `upstream/client/styles/stats.css` Fragezeichen 1px und `bin/cli.mjs` Neuaufbau. Nur `stats.css` in `upstream/` erhielt eine UI-Feinjustierung; keine neue Upstream-Version wurde eingeführt. Baum-Hash und Upgrade-Prüfung siehe [PUBLISHING.md](./PUBLISHING_de.md).
+
 
 ## Lizenz- und Nennungspflichten
 

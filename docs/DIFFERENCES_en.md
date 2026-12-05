@@ -6,24 +6,6 @@ This document answers one question: relative to the original dsh-context, what e
 
 Review date: 2026-12-05. The comparison targets the `upstream/` source snapshot of the dsh-context project (including the controlled-update timeline interaction files), as well as the current bdy-context source and `dist/web` artifacts.
 
-## 2026-12-05 Substantive change landmarks
-
-This section records the 12.5 changes as actually implemented in the current portable package `bdy-context-v0.90.1.zip`, so each item can be rechecked against the code when comparing with upstream. The project version stays 0.90.1 and the skill package is 0.90.5.
-
-| Change | Implementation in the package | Effect for the user |
-| --- | --- | --- |
-| CodeBuddy credit basis | `bin/lib/transcript.mjs` sums `providerData.rawUsage.credit` across every model call in a turn; `original_credit` of free quota is recorded as 0 per the official usage detail | A 21.9M-token session is corrected from 36.20 to 578.15 credits, matching plans-usage; WorkBuddy still reads `session_usage.credit_json` directly, so both products use the same basis |
-| CodeBuddy last message | The same file recognizes the user text after the closing `system-reminder` tag and emits `lastUser` | Session cards show the last real question again |
-| Update check | `bin/lib/update-check.mjs` reads the self-hosted source `cub3d-editor.cn/bdy-context/` first, falls back to GitHub releases/latest, retries on API timeout and degrades to the release page | Either source can reveal a new version; domestic access no longer depends on GitHub |
-| Keepalive script encoding | `bin/lib/autostart.mjs` writes `keepalive.vbs` as UTF-16LE with BOM and decodes `schtasks` output as GBK to recognize access denied | Chinese paths no longer trigger 80070002 from WSH ANSI decoding; permission failures are readable |
-| Console and permissions | All five `.bat` files use CRLF and `chcp 65001`, check administrator rights on launch and request elevation; `bin/lib/browser-cookie.mjs` adds `windowsHide` to child processes | No more garbled Chinese, clear reasons when task registration fails, and no repeated PowerShell popups |
-| Process-name adaptation | `bin/lib/live-credits.py` scans `WorkBuddy-app.exe`, `WorkBuddy.exe` and `CodeBuddy CN` | Credits still come from the real API after the desktop process was renamed |
-| Statistics question-mark alignment | `.lc-stat-q` in `upstream/client/styles/stats.css` moves down 1px | The question-mark circle is vertically centered with adjacent text (UI micro-adjustment, not listed in TIMELINE) |
-| Detail cache | `collect --full` in `bin/cli.mjs` forces a rebuild of the detail cache | Fixed data can be reproduced immediately instead of being hidden by a stale cache |
-| Distribution entries | Portable package and skill package `bdy-context-skill-bootstrap-v0.90.5.zip` ship as two attachments with two download entries | Both packages can be downloaded from the repo home, GitHub Pages and the official site |
-
-In short: bdy-context preserves dsh-context's interface skeleton and class names, replacing the host, data source, cost semantics, system interactions and keep-alive chain entirely with Windows + WorkBuddy / CodeBuddy local implementations. The upstream source files remain unchanged on disk; the changes that actually take effect at runtime come from `app/`, `bin/`, `shims/` and build-time transforms.
-
 ## Comparison overview
 
 | Module | Original dsh-context | Adapted bdy-context | Impact on users |
@@ -84,6 +66,15 @@ The parse cache lives at `~/.workbuddy/cache/bdy-context-analysis-v2`, appending
 
 The synchronous entry for root directory discovery is for the watcher, the asynchronous entry is for collection, and both share the normalization and deduplication in `bin/lib/transcript.mjs`. Do not write a copy in each place. Normal use requires no manual `collect` call inside an AI session: the first collection is triggered by `open`, and afterwards it is maintained by the service and keep-alive chain.
 
+- CodeBuddy credit basis: `bin/lib/transcript.mjs` sums `providerData.rawUsage.credit` across every model call in a turn; `original_credit` of free quota is recorded as 0 per the official usage detail; A 21.9M-token session is corrected from 36.20 to 578.15 credits, matching plans-usage; WorkBuddy still reads `session_usage.credit_json` directly, so both products use the same basis
+
+- CodeBuddy last message: The same file recognizes the user text after the closing `system-reminder` tag and emits `lastUser`; Session cards show the last real question again
+
+- Process-name adaptation: `bin/lib/live-credits.py` scans `WorkBuddy-app.exe`, `WorkBuddy.exe` and `CodeBuddy CN`; Credits still come from the real API after the desktop process was renamed
+
+- Detail cache: `collect --full` in `bin/cli.mjs` forces a rebuild of the detail cache; Fixed data can be reproduced immediately instead of being hidden by a stale cache
+
+
 ## Interface layer differences
 
 The upstream interface skeleton is preserved: the statistics header, Token and duration statistics on the same row, `lc-cols-main` with the timeline on the left and the browser on the right, events and file activity below the fold, and command execution on its own row. Changes are concentrated in the following places:
@@ -98,6 +89,9 @@ The upstream interface skeleton is preserved: the statistics header, Token and d
 | Wording and tooltips | Time tooltips, time zone, sidebar preview wording and other overhead explanations rewritten according to local semantics |
 
 Card geometry is a separate layer. Events, files, commands, programs and the browser each have a fixed viewport height, with the list scrolling internally; same-row cards use flex stretch for equal height, and the extra height is absorbed by the list viewport. The paginator is pinned to the card bottom with only 6px between the list bottom and the paginator. Bottom alignment of the browser column and the timeline still relies on the frontend reading the difference between their bottom values and writing it to a CSS variable, which must be re-checked when the card structure changes significantly.
+
+- Statistics question-mark alignment: `.lc-stat-q` in `upstream/client/styles/stats.css` moves down 1px; The question-mark circle is vertically centered with adjacent text (UI micro-adjustment, not listed in TIMELINE)
+
 
 ## System interaction differences
 
@@ -120,6 +114,11 @@ dsh-context follows the host process. bdy-context uses the Windows scheduled tas
 
 `stop` only stops the current service and keeps the scheduled task; only `keepalive off` fully shuts it down. Scheduled task registration depends on the current user's permissions; when registration fails the CLI prints the reason and the dashboard can still be opened manually. Corporate policies disabling `schtasks.exe` or `wscript.exe`, a disabled Task Scheduler service, the user not being logged in, or security software blocking it will all disable keep-alive; this project does not promise absolute persistence on any computer.
 
+- Keepalive script encoding: `bin/lib/autostart.mjs` writes `keepalive.vbs` as UTF-16LE with BOM and decodes `schtasks` output as GBK to recognize access denied; Chinese paths no longer trigger 80070002 from WSH ANSI decoding; permission failures are readable
+
+- Console and permissions: All five `.bat` files use CRLF and `chcp 65001`, check administrator rights on launch and request elevation; `bin/lib/browser-cookie.mjs` adds `windowsHide` to child processes; No more garbled Chinese, clear reasons when task registration fails, and no repeated PowerShell popups
+
+
 ## Build and publishing differences
 
 The upstream source snapshot is placed in `upstream/` and is not edited directly. Adaptation changes are placed in the host layer, shims, CLI and build-time transforms:
@@ -136,6 +135,11 @@ The upstream source snapshot is placed in `upstream/` and is not edited directly
 | `app/data/` | Not version-controlled | Holds only local snapshots; the repository and portable Release must not contain real sessions |
 
 The current snapshot has 217 upstream source files (including the controlled-update timeline interaction files). Before upgrading upstream, record the tree hash as described in [PUBLISHING_en.md](./PUBLISHING_en.md), then recompute it after the upgrade and update the authoritative value there.
+
+- Update check: `bin/lib/update-check.mjs` reads the self-hosted source `cub3d-editor.cn/bdy-context/` first, falls back to GitHub releases/latest, retries on API timeout and degrades to the release page; Either source can reveal a new version; domestic access no longer depends on GitHub
+
+- Distribution entries: Portable package and skill package `bdy-context-skill-bootstrap-v0.90.5.zip` ship as two attachments with two download entries; Both packages can be downloaded from the repo home, GitHub Pages and the official site
+
 
 ## Known non-equivalences
 

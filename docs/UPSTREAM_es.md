@@ -5,10 +5,6 @@
 Este documento trata solo del upstream: quién es, en qué forma se incluye en este repositorio, qué obligaciones de atribución asumimos al distribuirlo y qué hay que revisar al actualizarlo. Las diferencias respecto a la implementación actual están en [DIFFERENCES_es.md](./DIFFERENCES_es.md), las comprobaciones de publicación y el valor autorizado del hash del árbol en [PUBLISHING_es.md](./PUBLISHING_es.md), y la lista de atribución y cambios en [NOTICE_es.md](../NOTICE_es.md).
 
 
-## 2026-12-05 Estado de comparación con el upstream
-
-La identidad del upstream, la atribución Apache-2.0 y el principio de conservar `upstream/` byte a byte no cambian. En 12.5 no se sincronizó ningún archivo nuevo del upstream de forma controlada; todos los cambios están en capas locales: `bin/lib/transcript.mjs` créditos y último mensaje, `bin/lib/update-check.mjs` doble fuente, `bin/lib/autostart.mjs` codificación VBS, `bin/lib/browser-cookie.mjs` ocultar ventana, `bin/lib/live-credits.py` nombres de proceso, `upstream/client/styles/stats.css` interrogación 1px y `bin/cli.mjs` reconstrucción forzada. Solo `stats.css` dentro de `upstream/` recibió un microajuste de interfaz; no se introdujo ninguna versión nueva del upstream. Hash del árbol y verificación en [PUBLISHING.md](./PUBLISHING_es.md).
-
 ## Identidad
 
 | Elemento | Contenido |
@@ -35,6 +31,9 @@ El README del upstream presenta la propaganda mediante tres preguntas como hilo 
 - El número de archivos fuente es 217 y no coincide byte a byte con ningún tag único del upstream. El valor autorizado del hash del árbol y el comando de verificación están en [PUBLISHING_es.md](./PUBLISHING_es.md).
 - El límite de los paquetes privados del upstream se redirige, mediante los alias de `vite.config.mjs`, a los sustitutos mínimos de `shims/`; el resto de las diferencias de interfaz y de textos se inyectan en `dist/web` mediante transformaciones en tiempo de compilación, sin escribir de vuelta en `upstream/`.
 - La tarjeta de información del plugin, la cabecera de la página de ajustes y [NOTICE_es.md](../NOTICE_es.md) conservan la atribución al autor original, el enlace al repositorio upstream y la explicación de la licencia; los campos de presentación del frontmatter no se modifican en cambios ordinarios.
+
+La identidad del upstream, la atribución Apache-2.0 y el principio de conservar `upstream/` byte a byte no cambian. En 12.5 no se sincronizó ningún archivo nuevo del upstream de forma controlada; todos los cambios están en capas locales: `bin/lib/transcript.mjs` créditos y último mensaje, `bin/lib/update-check.mjs` doble fuente, `bin/lib/autostart.mjs` codificación VBS, `bin/lib/browser-cookie.mjs` ocultar ventana, `bin/lib/live-credits.py` nombres de proceso, `upstream/client/styles/stats.css` interrogación 1px y `bin/cli.mjs` reconstrucción forzada. Solo `stats.css` dentro de `upstream/` recibió un microajuste de interfaz; no se introdujo ninguna versión nueva del upstream. Hash del árbol y verificación en [PUBLISHING.md](./PUBLISHING_es.md).
+
 
 ## Licencia y obligaciones de atribución
 

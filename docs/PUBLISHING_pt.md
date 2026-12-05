@@ -5,10 +5,6 @@
 Este documento é a única lista de verificação antes do lançamento e a fonte autoritativa do hash da árvore de `upstream/` — outros documentos que mencionam esse valor apontam para cá, evitando números inconsistentes em vários locais. Endereço do repositório: https://github.com/yushichadao/bdy-context; licença Apache-2.0. A identidade e as obrigações de atribuição do upstream estão em [UPSTREAM_pt.md](./UPSTREAM_pt.md), e as linhas vermelhas de conformidade em [COMPLIANCE_pt.md](../COMPLIANCE_pt.md).
 
 
-## 2026-12-05 Adendo de estado de publicação
-
-A versão do projeto continua v0.90.1 e o pacote de skill é 0.90.5. A Release v0.90.1 agora traz dois anexos: o pacote portátil `bdy-context-v0.90.1.zip` (SHA-256 `c99919d94f39e94c6fa5ec9dd00d238ffd4d5c4c45c173d4bc240a82383e9a49`) e o pacote de skill `bdy-context-skill-bootstrap-v0.90.5.zip` (SHA-256 `4eb088e8e3289d601e454afe9923ce2c226914d1dc0e385b6b0e2b766d1f4ae5`). Ambos os downloads aparecem nas duas páginas de destino, nos oito README e no corpo da Release; o hash esperado do instalador está sincronizado com o novo pacote portátil. As alterações substanciais de 12.5 dentro do pacote estão em `bin/lib/transcript.mjs` (base de créditos, última mensagem), `bin/lib/update-check.mjs` (dupla fonte), `bin/lib/autostart.mjs` (codificação VBS), `bin/lib/browser-cookie.mjs` (janela oculta), `bin/lib/live-credits.py` (nomes de processo), `upstream/client/styles/stats.css` (interrogação 1px) e `bin/cli.mjs` (`--full` reconstrução forçada).
-
 ## Estado atual
 
 | Item | Estado |
@@ -43,6 +39,9 @@ PY
 ```
 
 A saída esperada é `217 b4c651d49ba4843256549ebb8faba615c19c9eba5c8c44f5e04dee850643b1e2`.
+
+A versão do projeto continua v0.90.1 e o pacote de skill é 0.90.5. A Release v0.90.1 agora traz dois anexos: o pacote portátil `bdy-context-v0.90.1.zip` (SHA-256 `c99919d94f39e94c6fa5ec9dd00d238ffd4d5c4c45c173d4bc240a82383e9a49`) e o pacote de skill `bdy-context-skill-bootstrap-v0.90.5.zip` (SHA-256 `4eb088e8e3289d601e454afe9923ce2c226914d1dc0e385b6b0e2b766d1f4ae5`). Ambos os downloads aparecem nas duas páginas de destino, nos oito README e no corpo da Release; o hash esperado do instalador está sincronizado com o novo pacote portátil. As alterações substanciais de 12.5 dentro do pacote estão em `bin/lib/transcript.mjs` (base de créditos, última mensagem), `bin/lib/update-check.mjs` (dupla fonte), `bin/lib/autostart.mjs` (codificação VBS), `bin/lib/browser-cookie.mjs` (janela oculta), `bin/lib/live-credits.py` (nomes de processo), `upstream/client/styles/stats.css` (interrogação 1px) e `bin/cli.mjs` (`--full` reconstrução forçada).
+
 
 ## Limites entre repositório e Release
 

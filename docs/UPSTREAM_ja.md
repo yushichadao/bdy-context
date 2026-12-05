@@ -5,10 +5,6 @@
 本文が扱うのはアップストリームだけです：それは誰で、どの形式で本リポジトリに置かれ、配布時にどんな署名義務を負い、アップグレード時に何を再確認するか。現在の実装との差異は [DIFFERENCES_ja.md](./DIFFERENCES_ja.md)、リリース前チェックとツリー ハッシュの権威ある値は [PUBLISHING_ja.md](./PUBLISHING_ja.md)、署名と変更の一覧は [NOTICE_ja.md](../NOTICE_ja.md) を参照してください。
 
 
-## 2026-12-05 上流との比較状況
-
-上流の身元、Apache-2.0 署名、`upstream/` をバイト単位で保持する原則は変わりません。12.5 では新たな上流ファイルを制御同期していません。変更はすべてローカル層です：`bin/lib/transcript.mjs` のクレジットと最後のメッセージ、`bin/lib/update-check.mjs` の 2 ソース、`bin/lib/autostart.mjs` の VBS エンコーディング、`bin/lib/browser-cookie.mjs` のウィンドウ非表示、`bin/lib/live-credits.py` のプロセス名、`upstream/client/styles/stats.css` の疑問符 1px、`bin/cli.mjs` の強制再構築。`upstream/` 内で変更されたのは `stats.css` の UI 微調整のみで、新しい上流バージョンは導入していません。ツリー ハッシュと検証は [PUBLISHING.md](./PUBLISHING_ja.md) を参照。
-
 ## 身分
 
 | 項目 | 内容 |
@@ -35,6 +31,9 @@ dsh-context は DeepSeek Harness クライアント内部で動作し、宿主�
 - ソース ファイル数は 217 個で、いかなる単一のアップストリーム tag ともバイト単位で一致しません。ツリー ハッシュの権威ある値と検証コマンドは [PUBLISHING_ja.md](./PUBLISHING_ja.md) を参照してください。
 - アップストリームの私有パッケージ境界は、`vite.config.mjs` の alias が `shims/` 配下の最小替身を指すことで実現しています。その他のインターフェースと文言の差異はビルド時 transform によって `dist/web` に注入され、`upstream/` には書き戻しません。
 - プラグイン情報カード、設定ページの hero、[NOTICE_ja.md](../NOTICE_ja.md) には原作者の署名、アップストリーム リポジトリのリンク、ライセンスの説明が保持されています。frontmatter の表示フィールドは通常の変更に伴って調整しません。
+
+上流の身元、Apache-2.0 署名、`upstream/` をバイト単位で保持する原則は変わりません。12.5 では新たな上流ファイルを制御同期していません。変更はすべてローカル層です：`bin/lib/transcript.mjs` のクレジットと最後のメッセージ、`bin/lib/update-check.mjs` の 2 ソース、`bin/lib/autostart.mjs` の VBS エンコーディング、`bin/lib/browser-cookie.mjs` のウィンドウ非表示、`bin/lib/live-credits.py` のプロセス名、`upstream/client/styles/stats.css` の疑問符 1px、`bin/cli.mjs` の強制再構築。`upstream/` 内で変更されたのは `stats.css` の UI 微調整のみで、新しい上流バージョンは導入していません。ツリー ハッシュと検証は [PUBLISHING.md](./PUBLISHING_ja.md) を参照。
+
 
 ## ライセンスと署名義務
 

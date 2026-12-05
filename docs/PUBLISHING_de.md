@@ -5,10 +5,6 @@
 Dieser Text ist die einzige Prüfliste vor der Veröffentlichung und die maßgebliche Quelle für den `upstream/`-Baum-Hash — andere Dokumente verweisen bei diesem Wert hierher, um abweichende Zahlen an mehreren Stellen zu vermeiden. Repository-Adresse https://github.com/yushichadao/bdy-context , Lizenz Apache-2.0. Upstream-Identität und Nennungspflichten siehe [UPSTREAM_de.md](./UPSTREAM_de.md), Compliance-Richtlinien [COMPLIANCE_de.md](../COMPLIANCE_de.md).
 
 
-## 2026-12-05 Ergänzung zum Veröffentlichungsstatus
-
-Die Projektversion bleibt bei 0.90.1, das Skill-Paket trägt 0.90.5. Release v0.90.1 enthält jetzt zwei Anhänge: das tragbare Paket `bdy-context-v0.90.1.zip` (SHA-256 `c99919d94f39e94c6fa5ec9dd00d238ffd4d5c4c45c173d4bc240a82383e9a49`) und das Skill-Paket `bdy-context-skill-bootstrap-v0.90.5.zip` (SHA-256 `4eb088e8e3289d601e454afe9923ce2c226914d1dc0e385b6b0e2b766d1f4ae5`). Beide Downloads stehen auf den beiden Landingpages, in allen acht READMEs und im Release-Text; der erwartete Hash im Installer ist auf das neue tragbare Paket aktualisiert. Die wesentlichen 12.5-Änderungen im Paket liegen in `bin/lib/transcript.mjs` (Credit-Basis, letzte Nachricht), `bin/lib/update-check.mjs` (zwei Quellen), `bin/lib/autostart.mjs` (VBS-Kodierung), `bin/lib/browser-cookie.mjs` (verstecktes Fenster), `bin/lib/live-credits.py` (Prozessnamen), `upstream/client/styles/stats.css` (Fragezeichen 1px) und `bin/cli.mjs` (`--full` Neuaufbau).
-
 ## Aktueller Status
 
 | Aspekt | Status |
@@ -43,6 +39,9 @@ PY
 ```
 
 Erwartete Ausgabe: `217 b4c651d49ba4843256549ebb8faba615c19c9eba5c8c44f5e04dee850643b1e2`.
+
+Die Projektversion bleibt bei 0.90.1, das Skill-Paket trägt 0.90.5. Release v0.90.1 enthält jetzt zwei Anhänge: das tragbare Paket `bdy-context-v0.90.1.zip` (SHA-256 `c99919d94f39e94c6fa5ec9dd00d238ffd4d5c4c45c173d4bc240a82383e9a49`) und das Skill-Paket `bdy-context-skill-bootstrap-v0.90.5.zip` (SHA-256 `4eb088e8e3289d601e454afe9923ce2c226914d1dc0e385b6b0e2b766d1f4ae5`). Beide Downloads stehen auf den beiden Landingpages, in allen acht READMEs und im Release-Text; der erwartete Hash im Installer ist auf das neue tragbare Paket aktualisiert. Die wesentlichen 12.5-Änderungen im Paket liegen in `bin/lib/transcript.mjs` (Credit-Basis, letzte Nachricht), `bin/lib/update-check.mjs` (zwei Quellen), `bin/lib/autostart.mjs` (VBS-Kodierung), `bin/lib/browser-cookie.mjs` (verstecktes Fenster), `bin/lib/live-credits.py` (Prozessnamen), `upstream/client/styles/stats.css` (Fragezeichen 1px) und `bin/cli.mjs` (`--full` Neuaufbau).
+
 
 ## Grenze zwischen Repository und Release
 

@@ -5,15 +5,11 @@
 This document describes startup, keep-alive, shutdown, troubleshooting, collection, credit credentials and system-opening mechanisms according to the actual code, and is the single authoritative source for these topics. For product capabilities see [README_en.md](../README_en.md), for differences from the original version see [DIFFERENCES_en.md](./DIFFERENCES_en.md), and for the causes of boundaries see [EDGE-CASES_en.md](./EDGE-CASES_en.md).
 
 
-## 2026-12-05 Change landmarks
-
-- Update check: `bin/lib/update-check.mjs` first reads the version from the self-hosted download page `cub3d-editor.cn/bdy-context/`, then falls back to GitHub releases/latest when unreachable; API timeouts are retried before degrading to the release page. A failed check still offers a manual update path.
-- Keepalive and permissions: all five `.bat` files use CRLF and `chcp 65001`, check administrator rights on launch and request elevation, reporting access denied clearly when refused; `bin/lib/autostart.mjs` writes `keepalive.vbs` as UTF-16LE with BOM and decodes `schtasks` output as GBK, so Chinese paths no longer raise 80070002; the Cookie decryption child process adds `windowsHide` and no longer pops up PowerShell repeatedly.
-- Credits and sessions: CodeBuddy sessions sum actual spend from `rawUsage.credit` with free-quota `original_credit` recorded as 0; user messages recognize text after the closing `system-reminder` tag, restoring the last-message preview; `bin/lib/live-credits.py` scans `WorkBuddy-app.exe`, `WorkBuddy.exe` and `CodeBuddy CN`. Fixed data can be reproduced immediately with `collect --full` to force a detail-cache rebuild.
-
 ## Permissions
 
 On Windows, all five `.bat` scripts require administrator rights because keepalive registers a scheduled task. Double-clicking checks the current privilege and requests elevation; confirm the UAC prompt. If declined, `install` and `keepalive on` report access denied, while the dashboard still opens manually through `open`. GBK output from `schtasks.exe` on Chinese Windows is decoded and normalized instead of appearing as mojibake.
+
+
 
 ## Startup
 
@@ -52,6 +48,9 @@ The release package contains only stub data. The first open collects local sessi
 Common parameters: `--days 365`, `--limit 600`, `--max-steps 400`, `--session ID`, `--project PATH`, `--port 4178`. Commands in the portable package all run with `bin/runtime/node.exe` and do not depend on the system PATH; the credit helper is executed by `bin/runtime/python/python.exe`.
 
 Unknown commands no longer fall through to the `all` branch; instead, the valid command list is printed and the process exits with code 2. Collection occurs only when `all` or `collect` is explicitly run; prefer `status` when troubleshooting.
+
+- Update check: `bin/lib/update-check.mjs` first reads the version from the self-hosted download page `cub3d-editor.cn/bdy-context/`, then falls back to GitHub releases/latest when unreachable; API timeouts are retried before degrading to the release page. A failed check still offers a manual update path.
+
 
 ## Keep-alive
 
@@ -122,6 +121,9 @@ Credits are not currency. Historical consumption always comes from `session_usag
 Same-identity verification is by account rather than machine: accounts on both sides are converted to SHA-256 keys, keeping only the last four digits; if the keys differ, the balance and local consumption are not shown side by side. The same account on a different machine can reuse a real snapshot, different accounts on the same machine are refused reuse, and old snapshots without a key are always rejected. A failed refresh does not overwrite an existing real snapshot; only real API responses are written as real-time sources.
 
 `WORKBUDDY_NO_AUTO_CREDENTIALS=1` disables both process-memory token and browser Cookie automatic reading. The API address can be overridden with `WORKBUDDY_ENDPOINT`. These two automatic credential paths are sensitive implementations requiring user awareness; for constraints and how to disable them see [SECURITY_en.md](../SECURITY_en.md) and [COMPLIANCE_en.md](../COMPLIANCE_en.md).
+
+- Credits and sessions: CodeBuddy sessions sum actual spend from `rawUsage.credit` with free-quota `original_credit` recorded as 0; user messages recognize text after the closing `system-reminder` tag, restoring the last-message preview; `bin/lib/live-credits.py` scans `WorkBuddy-app.exe`, `WorkBuddy.exe` and `CodeBuddy CN`. Fixed data can be reproduced immediately with `collect --full` to force a detail-cache rebuild.
+
 
 ## Troubleshooting
 
