@@ -795,9 +795,10 @@ function matchesChild(child, key) {
     || (child.agentId && 'agent-' + child.agentId === key)
 }
 
-// Pair each spawn event with exactly one sub-agent session. WorkBuddy emits
-// task_id as "agent-<uuid>", which is the sub-agent session id; agent_id in
-// the tool result is only a short handle such as "Explore-1@_auto_...".
+// Pair each spawn event with exactly one sub-agent session. The collector now
+// writes a stable identity onto every matched spawn event (task_id = child
+// session id), using the child transcript's first-request timestamp when the
+// tool result has no name:/agent_id:/task_id: lines.
 function pairSpawns(parent, spawns = agentEventsOf(parent), children = childrenOf(parent.sessionId)) {
   const used = new Set()
   return spawns.map((ev, index) => {
@@ -808,9 +809,8 @@ function pairSpawns(parent, spawns = agentEventsOf(parent), children = childrenO
       child = children.find((item) => !used.has(item.sessionId) && matchesChild(item, key))
       if (child) break
     }
-    if (!child) {
-      child = children.find((item) => !used.has(item.sessionId)) || null
-    }
+    // No sequential fallback: an unmatched spawn must stay unmatched rather
+    // than steal an unrelated child and draw a misleading collaboration line.
     if (child) used.add(child.sessionId)
     return {
       ev,

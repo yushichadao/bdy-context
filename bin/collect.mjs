@@ -196,6 +196,64 @@ function shortIdOf(value) {
   return text.slice(0, 8) || 'agent'
 }
 
+// WorkBuddy/CodeBuddy spawn results often carry only the final reply text, so
+// delegationOfCall() cannot extract name:/agent_id:/task_id: lines. The child
+// transcript's first request timestamp, however, is emitted within milliseconds
+// of the spawn event. Link by that timestamp before any team projection runs,
+// and write the identity back onto the event so the API shim sees the same map.
+function spawnStartOf(child) {
+  return num(child?.requests?.[0]?.time)
+    || num(child?.nodes?.[0]?.time)
+    || num(child?.firstTime)
+    || num(child?.createdTime)
+    || num(child?.lastTime)
+}
+
+function linkSpawnsToChildren(sessions) {
+  const childrenByParent = new Map()
+  for (const s of sessions) {
+    if (!s?.isSubagent || !s.parentSessionId) continue
+    if (!childrenByParent.has(s.parentSessionId)) childrenByParent.set(s.parentSessionId, [])
+    childrenByParent.get(s.parentSessionId).push(s)
+  }
+  for (const parent of sessions) {
+    const spawns = (parent.events || []).filter((e) => e.kind === 'agent')
+    const children = childrenByParent.get(parent.sessionId) || []
+    if (!spawns.length || !children.length) continue
+    const candidates = children.map((child) => ({
+      child,
+      time: spawnStartOf(child),
+      text: String(child?.nodes?.[0]?.full || child?.systemPrompt || ''),
+    })).filter((item) => item.time > 0)
+    const used = new Set()
+    const ordered = spawns.slice().sort((a, b) => num(a.time) - num(b.time) || num(a.ord) - num(b.ord))
+    for (const ev of ordered) {
+      const eventTime = num(ev.time)
+      if (!eventTime) continue
+      const description = String(ev.description || ev.label || '')
+      let best = null
+      for (const item of candidates) {
+        if (used.has(item.child.sessionId)) continue
+        const delta = item.time - eventTime
+        // A child starts with the spawn; allow a little clock/order skew, but
+        // never bind a late teammate-message session to an old spawn.
+        if (delta < -60_000 || delta > 600_000) continue
+        const matchBonus = description && item.text.includes(description) ? 30_000 : 0
+        const score = Math.abs(delta) - matchBonus
+        if (!best || score < best.score) best = { ...item, score }
+      }
+      if (!best) continue
+      used.add(best.child.sessionId)
+      if (!ev.to) ev.to = best.child.sessionId
+      if (!ev.taskId) ev.taskId = best.child.sessionId
+      if (!ev.agentId && best.child.agentId) ev.agentId = best.child.agentId
+      best.child.agentDescription = description || best.child.agentDescription || ''
+      best.child.spawnSeq = num(ev.seq)
+      best.child.spawnTime = eventTime
+    }
+  }
+}
+
 function eventsOf(session) {
   const out = []
   const list = Array.isArray(session.timeline) ? session.timeline : []
@@ -821,10 +879,10 @@ async function main() {
   }
   sessions.sort((a, b) => num(b.lastTime) - num(a.lastTime) || b.requests.length - a.requests.length)
 
-  // Spawn events carry the real sub-agent name (e.g. "Explore-1") but the
-  // sub-agent's own transcript does not. Link them back by task id, and make
-  // repeated names unique so two different agents never collapse into one
-  // identity in the comms view.
+  linkSpawnsToChildren(sessions)
+
+  // Spawn events now carry a linked child id. Keep repeated names unique so
+  // two different agents never collapse into one identity in the comms view.
   const spawnByTask = new Map()
   const nameCounts = new Map()
   for (const s of sessions) {
@@ -833,7 +891,7 @@ async function main() {
       const key = ev.taskId || (ev.agentId ? 'agent-' + ev.agentId : ev.to)
       if (!key) continue
       const info = {
-        name: ev.name || '',
+        name: ev.description || ev.label || ev.name || '',
         description: ev.description || ev.label || '',
         to: ev.to || key,
         agentId: ev.agentId || '',
@@ -846,15 +904,16 @@ async function main() {
   }
   for (const s of sessions) {
     if (!s.isSubagent) continue
-    const key = s.agentId ? 'agent-' + s.agentId : s.sessionId
-    const hit = spawnByTask.get(key)
+    const keys = [s.sessionId]
+    if (s.agentId) keys.push('agent-' + s.agentId, 'agent-' + shortIdOf(s.agentId))
+    const hit = keys.map((key) => spawnByTask.get(key)).find(Boolean)
     const baseName = hit?.name || '子 Agent ' + shortIdOf(s.agentId || s.sessionId)
     const uniqueName = (nameCounts.get(baseName) || 0) > 1
       ? baseName + ' · ' + shortIdOf(s.agentId || s.sessionId)
       : baseName
     s.agentName = uniqueName
     s.title = uniqueName
-    s.agentDescription = hit?.description || ''
+    s.agentDescription = hit?.description || s.agentDescription || ''
   }
 
   // Feed the upstream agentTeam projection. Without members/tasks upstream

@@ -268,11 +268,11 @@ body > .lc-hovertip, body > .lc-dp-panel, body > .lc-skilltip { z-index: 400 !im
 }
 .native-shell .lc-pulse-tasks-skel.lc-pulse-loading-note { padding-top: 10px; }
 .native-shell .lc-pulse-timeline-loading .lc-pulse-loading-note { display: block; }
-/* 宽屏两列编队：左右列等高，避免左图卡与右列卡片底部错位。 */
+/* 宽屏两列编队：两列容器等高，但卡片按内容收缩，避免一条任务也把卡片撑满。 */
 .native-shell .lc-pulse-main-graph { align-items: stretch; }
 .native-shell .lc-pulse-main-graph > .lc-col-graph,
 .native-shell .lc-pulse-main-graph > .lc-pulse-boards { height: 100%; }
-.native-shell .lc-pulse-main-graph > .lc-pulse-boards > .lc-card { flex: 1 1 auto; }
+.native-shell .lc-pulse-main-graph > .lc-pulse-boards > .lc-card { flex: 0 1 auto; }
 .native-shell .lc-root,
 .native-shell .lc-pulse { max-width: 100%; }
 /* Selection pill must never spill past the rounded header. Upstream relies on

@@ -1189,8 +1189,9 @@ function agentJumpTransform() {
 // 构建期只改加载中间态的空态表达，不动 upstream/ 源文件。
 // 上游在 pending 时先渲染几乎没有可见内容的细骨架，且把所有尚未加载详情的
 // Agent 归到"安静 Agent"虚线框里，看起来像"数据缺失/布局坏掉"。这里：
-//   1) 任务列表在没有条目时直接显示空态，不被永久 pending 的骨架遮挡；
-//   2) 时间线骨架和任务骨架附一句可见的"正在载入编队详情"，让中间态可解释。
+//   1) 任务列表按 visibleItems 判断空态，筛选后没有条目时直接显示空态；
+//   2) pending 最多展示 8 秒骨架，防止 family.pending 永久挂起；
+//   3) 时间线骨架和任务骨架附一句可见的"正在载入编队详情"，让中间态可解释。
 function fleetLoadingStateTransform() {
   return {
     name: 'native-fleet-loading-state-transform',
@@ -1198,9 +1199,25 @@ function fleetLoadingStateTransform() {
     transform(code, id) {
       const file = String(id).replace(/\\/g, '/')
       if (file.endsWith('/upstream/client/components/missionPulse.tsx')) {
-        const out = code.replace(
+        let out = code.replace(
+          '  const pendingRevealRef = useRef<string | null>(null)\n',
+          `  const pendingRevealRef = useRef<string | null>(null)\n` +
+          `  const [pendingGrace, setPendingGrace] = useState(true)\n` +
+          `  useEffect(() => {\n` +
+          `    setPendingGrace(true)\n` +
+          `    if (props.pending !== true) return undefined\n` +
+          `    const timer = window.setTimeout(() => setPendingGrace(false), 8000)\n` +
+          `    return () => window.clearTimeout(timer)\n` +
+          `  }, [props.pending])\n`,
+        )
+        out = out.replace(
           ') : props.pending === true ? (\n        <SkeletonRows rows={5} className="lc-pulse-tasks-skel" />',
-          ') : props.pending === true && props.items.length > 0 ? (\n        <div className="lc-pulse-tasks-skel lc-pulse-loading-note">正在载入编队详情…<SkeletonRows rows={5} /></div>',
+          ') : props.pending === true && pendingGrace && props.visibleItems.length > 0 ? (\n' +
+          '        <div className="lc-pulse-tasks-skel lc-pulse-loading-note">正在载入编队详情…<SkeletonRows rows={5} /></div>',
+        )
+        out = out.replace(
+          "t('fleet.pulse.workSub', { shown: shownItems.length, total: props.items.length })",
+          "t('fleet.pulse.workSub', { shown: shownItems.length, total: props.visibleItems.length })",
         )
         return out === code ? null : out
       }
@@ -1285,7 +1302,146 @@ function columnFillTransform() {
   }
 }
 
-const PLUGINS = [identityTransform(), nativePopoverTransform(), agentJumpTransform(), sessionTimeTransform(), timingTipTransform(), overviewTimeTipTransform(), formatTimezoneTransform(), eventIconTransform(), sidebarPreviewLabelTransform(), tokenFooterTransform(), creditsTransform(), creditsTextTransform(), updateNoticeTransform(), workbuddyRecomTransform(), pluginCardIdentityTransform(), pluginCardProductNameTransform(), promptSettingsRemovalTransform(), fleetLoadingStateTransform(), tokenSplitTransform(), timingOtherTipTransform(), wbContextBreakdownTransform(), commandPagerTransform(), listPagerTransform(), browserPagerTransform(), filePagerTransform(), noAutoOverviewTransform(), fullNodeTransform(), pagedWindowTransform(), noScrollSnapBackTransform(), columnFillTransform(), react(), tailwindcss()]
+// The vendored upstream i18n still mentions DeepSeek Harness / dsh-context in
+// five help strings that remain reachable from the native shell. Replace them
+// by key at build time so upstream sources stay untouched.
+function upstreamBrandTransform() {
+  const TEXT = {
+    Zh: {
+      'fleet.membership': '会话关系',
+      'fleet.role.lead': '父会话',
+      'fleet.role.teammate': '子会话',
+      'fleet.tasks.ownerTip': '高亮该会话',
+      'fleet.tasks.agentBox': '任务负责人',
+      'balance.title': 'WorkBuddy / CodeBuddy 积分余额',
+      'gate.title': '请更新 WorkBuddy 或 CodeBuddy 版本',
+      'gate.body': '上下文看板支持 WorkBuddy / CodeBuddy v{minimum} 或更新版本。',
+      'stats.costTipDeepseek': 'Token 统计：“估算”由本地按约 4 字符 ≈ 1 token 推算；“实际”直接读取会话中记录的模型用量。',
+      'timing.tpsTip': '输出速度（TPS）：累计解码输出 tokens ÷ 累计解码时长，与会话统计同口径。',
+      'attach.imageTokensTip': '按本地图片尺寸换算（单图上限 {cap} tokens）估算的 token 消耗',
+      'ov.fold.unreadableTip': '这些会话日志暂不可读，补算已跳过；数据源恢复后会自动重试',
+    },
+    En: {
+      'fleet.membership': 'Session role',
+      'fleet.role.lead': 'Parent session',
+      'fleet.role.teammate': 'Subagent',
+      'fleet.tasks.ownerTip': 'Highlight this session',
+      'fleet.tasks.agentBox': 'Task owner',
+      'balance.title': 'WorkBuddy / CodeBuddy Credits',
+      'gate.title': 'Update WorkBuddy or CodeBuddy',
+      'gate.body': 'Context Board supports WorkBuddy / CodeBuddy v{minimum} or newer.',
+      'stats.costTipDeepseek': 'Token counts: “Estimated” is computed locally at about 4 characters per token; “Actual” is read directly from usage recorded in sessions.',
+      'timing.tpsTip': 'Output speed (TPS): summed decoded output tokens over summed decode time, using the same pairing as session stats.',
+      'attach.imageTokensTip': 'Estimated token cost from local image-size conversion ({cap}-token cap per image)',
+      'ov.fold.unreadableTip': 'These session logs are not readable right now, so folding skips them; they will be retried automatically once the data source recovers.',
+    },
+    Ja: {
+      'fleet.membership': 'セッション関係',
+      'fleet.role.lead': '親セッション',
+      'fleet.role.teammate': 'サブセッション',
+      'fleet.tasks.ownerTip': 'このセッションを強調',
+      'fleet.tasks.agentBox': 'タスク担当',
+      'balance.title': 'WorkBuddy / CodeBuddy 残高',
+      'gate.title': 'WorkBuddy または CodeBuddy を更新してください',
+      'gate.body': 'コンテキスト看板は WorkBuddy / CodeBuddy v{minimum} 以降をサポートします。',
+      'stats.costTipDeepseek': 'Token 集計：「推定」は約 4 文字 ≈ 1 Token としてローカルで算出し、「実測」はセッションに記録されたモデル使用量を読み取ります。',
+      'timing.tpsTip': '出力速度（TPS）：累計デコード出力 Token ÷ 累計デコード時間。セッション統計と同じ基準です。',
+      'attach.imageTokensTip': 'ローカルの画像サイズ換算（1 画像あたり上限 {cap} Token）による推定 Token 消費',
+      'ov.fold.unreadableTip': 'これらのセッションログは現在読み取れないため、補算をスキップしました。データソースが復旧すると自動で再試行されます。',
+    },
+    Es: {
+      'fleet.membership': 'Relación de sesión',
+      'fleet.role.lead': 'Sesión principal',
+      'fleet.role.teammate': 'Subsesión',
+      'fleet.tasks.ownerTip': 'Resaltar esta sesión',
+      'fleet.tasks.agentBox': 'Responsable de la tarea',
+      'balance.title': 'Saldo de WorkBuddy / CodeBuddy',
+      'gate.title': 'Actualiza WorkBuddy o CodeBuddy',
+      'gate.body': 'Context Board admite WorkBuddy / CodeBuddy v{minimum} o posterior.',
+      'stats.costTipDeepseek': 'Recuento de tokens: «Estimado» se calcula localmente a unos 4 caracteres ≈ 1 token; «Real» se lee del uso registrado en las sesiones.',
+      'timing.tpsTip': 'Velocidad de salida (TPS): tokens de salida decodificados acumulados divididos por el tiempo de decodificación acumulado, con la misma correspondencia que las estadísticas de sesión.',
+      'attach.imageTokensTip': 'Coste estimado en tokens según la conversión local de tamaño de imagen (límite de {cap} tokens por imagen)',
+      'ov.fold.unreadableTip': 'Estos registros de sesión no se pueden leer ahora, así que el cálculo los omite; se reintentarán automáticamente cuando la fuente de datos se recupere.',
+    },
+    Fr: {
+      'fleet.membership': 'Rôle de la session',
+      'fleet.role.lead': 'Session parente',
+      'fleet.role.teammate': 'Sous-session',
+      'fleet.tasks.ownerTip': 'Mettre cette session en évidence',
+      'fleet.tasks.agentBox': 'Responsable de la tâche',
+      'balance.title': 'Solde WorkBuddy / CodeBuddy',
+      'gate.title': 'Mettez à jour WorkBuddy ou CodeBuddy',
+      'gate.body': 'Context Board prend en charge WorkBuddy / CodeBuddy v{minimum} ou une version ultérieure.',
+      'stats.costTipDeepseek': 'Comptage des tokens : « Estimation » est calculé localement à environ 4 caractères ≈ 1 jeton ; « Réel » est lu directement dans l’utilisation enregistrée dans les sessions.',
+      'timing.tpsTip': 'Vitesse de sortie (TPS) : somme des tokens de sortie décodés divisée par la somme des temps de décodage, avec le même appariement que les statistiques de session.',
+      'attach.imageTokensTip': 'Coût estimé en tokens selon la conversion locale de la taille de l’image (plafond de {cap} tokens par image)',
+      'ov.fold.unreadableTip': 'Ces journaux de session ne sont pas lisibles pour le moment ; le calcul les ignore et les réessaiera automatiquement lorsque la source de données sera rétablie.',
+    },
+    De: {
+      'fleet.membership': 'Sitzungsrolle',
+      'fleet.role.lead': 'Übersitzung',
+      'fleet.role.teammate': 'Untersitzung',
+      'fleet.tasks.ownerTip': 'Diese Sitzung hervorheben',
+      'fleet.tasks.agentBox': 'Aufgabenverantwortlicher',
+      'balance.title': 'WorkBuddy / CodeBuddy Guthaben',
+      'gate.title': 'WorkBuddy oder CodeBuddy aktualisieren',
+      'gate.body': 'Context Board unterstützt WorkBuddy / CodeBuddy v{minimum} oder neuer.',
+      'stats.costTipDeepseek': 'Token-Zählung: „Geschätzt“ wird lokal mit etwa 4 Zeichen ≈ 1 Token berechnet; „Tatsächlich“ wird direkt aus der in Sitzungen gespeicherten Nutzung gelesen.',
+      'timing.tpsTip': 'Ausgabegeschwindigkeit (TPS): summierte dekodierte Ausgabe-Tokens dividiert durch summierte Dekodierzeit, mit derselben Paarung wie in den Sitzungsstatistiken.',
+      'attach.imageTokensTip': 'Geschätzte Token-Kosten durch lokale Bildgrößenumrechnung (max. {cap} Tokens pro Bild)',
+      'ov.fold.unreadableTip': 'Diese Sitzungsprotokolle sind derzeit nicht lesbar; die Berechnung überspringt sie und versucht es nach Wiederherstellung der Datenquelle automatisch erneut.',
+    },
+    Ru: {
+      'fleet.membership': 'Роль сеанса',
+      'fleet.role.lead': 'Родительский сеанс',
+      'fleet.role.teammate': 'Дочерняя сессия',
+      'fleet.tasks.ownerTip': 'Выделить этот сеанс',
+      'fleet.tasks.agentBox': 'Ответственный за задачу',
+      'balance.title': 'Баланс WorkBuddy / CodeBuddy',
+      'gate.title': 'Обновите WorkBuddy или CodeBuddy',
+      'gate.body': 'Context Board поддерживает WorkBuddy / CodeBuddy v{minimum} или новее.',
+      'stats.costTipDeepseek': 'Подсчёт токенов: «Оценка» вычисляется локально из расчёта примерно 4 символа ≈ 1 токен; «Фактически» читается из данных об использовании, записанных в сессиях.',
+      'timing.tpsTip': 'Скорость вывода (TPS): сумма декодированных выходных токенов, делённая на суммарное время декодирования, по той же схеме, что и в статистике сессий.',
+      'attach.imageTokensTip': 'Оценка стоимости токенов по локальному пересчёту размера изображения (не более {cap} токенов на изображение)',
+      'ov.fold.unreadableTip': 'Эти журналы сеансов сейчас недоступны для чтения, поэтому расчёт пропускает их; после восстановления источника данных попытка повторится автоматически.',
+    },
+    Pt: {
+      'fleet.membership': 'Relação da sessão',
+      'fleet.role.lead': 'Sessão principal',
+      'fleet.role.teammate': 'Subssessão',
+      'fleet.tasks.ownerTip': 'Destacar esta sessão',
+      'fleet.tasks.agentBox': 'Responsável pela tarefa',
+      'balance.title': 'Saldo WorkBuddy / CodeBuddy',
+      'gate.title': 'Atualize o WorkBuddy ou o CodeBuddy',
+      'gate.body': 'O Context Board é compatível com WorkBuddy / CodeBuddy v{minimum} ou mais recente.',
+      'stats.costTipDeepseek': 'Contagem de tokens: “Estimado” é calculado localmente a cerca de 4 caracteres ≈ 1 token; “Real” é lido diretamente do uso registrado nas sessões.',
+      'timing.tpsTip': 'Velocidade de saída (TPS): total de tokens de saída decodificados dividido pelo tempo total de decodificação, com o mesmo emparelhamento das estatísticas de sessão.',
+      'attach.imageTokensTip': 'Custo estimado de tokens pela conversão local de tamanho de imagem (limite de {cap} tokens por imagem)',
+      'ov.fold.unreadableTip': 'Estes registros de sessão não podem ser lidos agora, então o cálculo os ignora; eles serão tentados novamente automaticamente quando a fonte de dados for restaurada.',
+    },
+  }
+  const escapeRegExp = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return {
+    name: 'native-upstream-brand-transform',
+    enforce: 'pre',
+    transform(code, id) {
+      const m = /\/upstream\/client\/i18n(Zh|En|Ja|Es|Fr|De|Ru|Pt)\.ts$/.exec(String(id).replace(/\\/g, '/'))
+      if (!m) return null
+      const table = TEXT[m[1]]
+      if (!table) return null
+      let out = code
+      for (const [key, value] of Object.entries(table)) {
+        const re = new RegExp(`(^  '${escapeRegExp(key)}':\\s*)(['"])([^\\r\\n]*?)(\\2)(,?)$`, 'm')
+        if (!re.test(out)) throw new Error('native-upstream-brand-transform: i18n' + m[1] + ' ' + key + ' anchor missing')
+        const escaped = String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'")
+        out = out.replace(re, (_all, prefix, quote, _old, _quote, comma) => `${prefix}${quote}${escaped}${quote}${comma}`)
+      }
+      return out === code ? null : out
+    },
+  }
+}
+
+const PLUGINS = [identityTransform(), nativePopoverTransform(), agentJumpTransform(), sessionTimeTransform(), timingTipTransform(), overviewTimeTipTransform(), formatTimezoneTransform(), eventIconTransform(), sidebarPreviewLabelTransform(), tokenFooterTransform(), upstreamBrandTransform(), creditsTransform(), creditsTextTransform(), updateNoticeTransform(), workbuddyRecomTransform(), pluginCardIdentityTransform(), pluginCardProductNameTransform(), promptSettingsRemovalTransform(), fleetLoadingStateTransform(), tokenSplitTransform(), timingOtherTipTransform(), wbContextBreakdownTransform(), commandPagerTransform(), listPagerTransform(), browserPagerTransform(), filePagerTransform(), noAutoOverviewTransform(), fullNodeTransform(), pagedWindowTransform(), noScrollSnapBackTransform(), columnFillTransform(), react(), tailwindcss()]
 
 export default defineConfig({
   plugins: PLUGINS.map(tracked).concat([transformAudit(), staleAssetCleanup()]),

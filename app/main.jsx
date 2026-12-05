@@ -113,6 +113,7 @@ const ADAPT_TEXT = {
     'adapt.ofPages': '/ 共 {n} 页', 'adapt.jumpPage': '跳转到页码',
     'adapt.switchSession': '切换会话', 'adapt.session': '会话', 'adapt.searchSession': '搜索会话…',
     'adapt.sessionList': '会话列表', 'adapt.requests': '{n} 次请求',
+    'adapt.childLabel': '子会话', 'adapt.parentLabel': '父会话', 'adapt.returnParent': '返回父会话……',
     'adapt.totalSessions': '/ 共 {n} 页 · 共 {m} 个', 'adapt.systemInject': '系统注入',
     'adapt.system': '系统', 'adapt.tools': '工具', 'adapt.user': '用户', 'adapt.inject': '注入',
     'adapt.request': '请求 #{n}', 'adapt.command': '命令',
@@ -173,6 +174,7 @@ const ADAPT_TEXT = {
     'adapt.ofPages': '/ {n} pages', 'adapt.jumpPage': 'Jump to page',
     'adapt.switchSession': 'Switch session', 'adapt.session': 'Session', 'adapt.searchSession': 'Search sessions…',
     'adapt.sessionList': 'Sessions', 'adapt.requests': '{n} requests',
+    'adapt.childLabel': 'Subagent', 'adapt.parentLabel': 'Parent', 'adapt.returnParent': 'Back to parent session…',
     'adapt.totalSessions': '/ {n} pages · {m} sessions total', 'adapt.systemInject': 'System injection',
     'adapt.system': 'System', 'adapt.tools': 'Tools', 'adapt.user': 'User', 'adapt.inject': 'Injected',
     'adapt.request': 'Request #{n}', 'adapt.command': 'Command',
@@ -233,6 +235,7 @@ const ADAPT_TEXT = {
     'adapt.ofPages': '/ 全 {n} ページ', 'adapt.jumpPage': 'ページへ移動',
     'adapt.switchSession': 'セッションを切り替え', 'adapt.session': 'セッション', 'adapt.searchSession': 'セッションを検索…',
     'adapt.sessionList': 'セッション一覧', 'adapt.requests': '{n} 件のリクエスト',
+    'adapt.childLabel': 'サブセッション', 'adapt.parentLabel': '親セッション', 'adapt.returnParent': '親セッションに戻る…',
     'adapt.totalSessions': '/ 全 {n} ページ · 全 {m} 件', 'adapt.systemInject': 'システム注入',
     'adapt.system': 'システム', 'adapt.tools': 'ツール', 'adapt.user': 'ユーザー', 'adapt.inject': '注入',
     'adapt.request': 'リクエスト #{n}', 'adapt.command': 'コマンド',
@@ -293,6 +296,7 @@ const ADAPT_TEXT = {
     'adapt.ofPages': '/ {n} páginas', 'adapt.jumpPage': 'Ir a página',
     'adapt.switchSession': 'Cambiar sesión', 'adapt.session': 'Sesión', 'adapt.searchSession': 'Buscar sesiones…',
     'adapt.sessionList': 'Sesiones', 'adapt.requests': '{n} solicitudes',
+    'adapt.childLabel': 'Subsesión', 'adapt.parentLabel': 'Sesión principal', 'adapt.returnParent': 'Volver a la sesión principal…',
     'adapt.totalSessions': '/ {n} páginas · {m} sesiones', 'adapt.systemInject': 'Inyección del sistema',
     'adapt.system': 'Sistema', 'adapt.tools': 'Herramientas', 'adapt.user': 'Usuario', 'adapt.inject': 'Inyectado',
     'adapt.request': 'Solicitud #{n}', 'adapt.command': 'Comando',
@@ -353,6 +357,7 @@ const ADAPT_TEXT = {
     'adapt.ofPages': '/ {n} pages', 'adapt.jumpPage': 'Aller à la page',
     'adapt.switchSession': 'Changer de session', 'adapt.session': 'Session', 'adapt.searchSession': 'Rechercher des sessions…',
     'adapt.sessionList': 'Sessions', 'adapt.requests': '{n} requêtes',
+    'adapt.childLabel': 'Sous-session', 'adapt.parentLabel': 'Session parente', 'adapt.returnParent': 'Revenir à la session parente…',
     'adapt.totalSessions': '/ {n} pages · {m} sessions', 'adapt.systemInject': 'Injection système',
     'adapt.system': 'Système', 'adapt.tools': 'Outils', 'adapt.user': 'Utilisateur', 'adapt.inject': 'Injecté',
     'adapt.request': 'Requête #{n}', 'adapt.command': 'Commande',
@@ -413,6 +418,7 @@ const ADAPT_TEXT = {
     'adapt.ofPages': '/ {n} Seiten', 'adapt.jumpPage': 'Zur Seite springen',
     'adapt.switchSession': 'Sitzung wechseln', 'adapt.session': 'Sitzung', 'adapt.searchSession': 'Sitzungen suchen…',
     'adapt.sessionList': 'Sitzungen', 'adapt.requests': '{n} Anfragen',
+    'adapt.childLabel': 'Untersitzung', 'adapt.parentLabel': 'Übersitzung', 'adapt.returnParent': 'Zurück zur Übersitzung…',
     'adapt.totalSessions': '/ {n} Seiten · {m} Sitzungen', 'adapt.systemInject': 'System-Injektion',
     'adapt.system': 'System', 'adapt.tools': 'Werkzeuge', 'adapt.user': 'Benutzer', 'adapt.inject': 'Injiziert',
     'adapt.request': 'Anfrage #{n}', 'adapt.command': 'Befehl',
@@ -473,6 +479,7 @@ const ADAPT_TEXT = {
     'adapt.ofPages': '/ {n} стр.', 'adapt.jumpPage': 'Перейти к странице',
     'adapt.switchSession': 'Сменить сессию', 'adapt.session': 'Сессия', 'adapt.searchSession': 'Поиск сессий…',
     'adapt.sessionList': 'Сессии', 'adapt.requests': '{n} запросов',
+    'adapt.childLabel': 'Дочерняя сессия', 'adapt.parentLabel': 'Родительская сессия', 'adapt.returnParent': 'Вернуться к родительской сессии…',
     'adapt.totalSessions': '/ {n} стр. · всего {m}', 'adapt.systemInject': 'Системная вставка',
     'adapt.system': 'Система', 'adapt.tools': 'Инструменты', 'adapt.user': 'Пользователь', 'adapt.inject': 'Вставка',
     'adapt.request': 'Запрос #{n}', 'adapt.command': 'Команда',
@@ -533,6 +540,7 @@ const ADAPT_TEXT = {
     'adapt.ofPages': '/ {n} páginas', 'adapt.jumpPage': 'Ir para página',
     'adapt.switchSession': 'Trocar sessão', 'adapt.session': 'Sessão', 'adapt.searchSession': 'Pesquisar sessões…',
     'adapt.sessionList': 'Sessões', 'adapt.requests': '{n} requisições',
+    'adapt.childLabel': 'Subssessão', 'adapt.parentLabel': 'Sessão principal', 'adapt.returnParent': 'Voltar à sessão principal…',
     'adapt.totalSessions': '/ {n} páginas · {m} sessões', 'adapt.systemInject': 'Injeção do sistema',
     'adapt.system': 'Sistema', 'adapt.tools': 'Ferramentas', 'adapt.user': 'Usuário', 'adapt.inject': 'Injetado',
     'adapt.request': 'Requisição #{n}', 'adapt.command': 'Comando',
@@ -1151,7 +1159,7 @@ function NativePager({ page, pageCount, label, onJump, text }) {
 // Source-project-style session dropdown. Uses the same lc-dp-trigger /
 // lc-dp-panel / lc-dp-navbtn classes the upstream date picker uses, so it
 // reads as native to the source UI instead of an OS-level <select>.
-function SessionMenu({ list, value, onPick }) {
+function SessionMenu({ list, value, onPick, currentSession = null, parentSession = null }) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(0)
@@ -1172,6 +1180,12 @@ function SessionMenu({ list, value, onPick }) {
   const safe = Math.min(page, count - 1)
   const rows = matched.slice(safe * size, (safe + 1) * size)
   const current = list.find((s) => s.sessionId === value)
+  const active = currentSession || current
+  const activeTitle = active?.title || active?.sessionId || translate('adapt.session')
+  const parentTitle = parentSession?.title || parentSession?.sessionId || ''
+  const buttonLabel = active?.isSubagent
+    ? (parentTitle ? parentTitle + ' · ' : '') + translate('adapt.childLabel') + ' ' + activeTitle
+    : activeTitle
 
   useEffect(() => {
     const close = (e) => {
@@ -1192,9 +1206,9 @@ function SessionMenu({ list, value, onPick }) {
       ref: triggerRef, type: 'button',
       className: 'lc-dp-trigger' + (open ? ' lc-dp-trigger-on' : ''),
       'aria-haspopup': 'listbox', 'aria-expanded': open,
-      onClick: () => setOpen((v) => !v), title: translate('adapt.switchSession'),
+      onClick: () => setOpen((v) => !v), title: buttonLabel,
     },
-      h('span', { className: 'lc-dp-half' }, current?.title || current?.sessionId || translate('adapt.session')),
+      h('span', { className: 'lc-dp-half' }, buttonLabel),
       h('span', { className: 'lc-dp-sep' }, '▾'),
     ),
     open ? h('div', {
@@ -1208,6 +1222,19 @@ function SessionMenu({ list, value, onPick }) {
       },
     },
       h('div', { className: 'lc-dp-nav' },
+        active?.isSubagent && parentSession
+          ? h('button', {
+            type: 'button', className: 'bdy-menu-item bdy-menu-item-parent',
+            onClick: () => {
+              onPick(parentSession.sessionId)
+              setOpen(false)
+              requestAnimationFrame(() => triggerRef.current?.focus())
+            },
+          },
+            h('span', { className: 'bdy-menu-item-title' }, translate('adapt.returnParent')),
+            h('span', { className: 'bdy-menu-item-meta' }, parentTitle),
+          )
+          : null,
         h('input', {
           ref: searchRef, className: 'bdy-menu-search', type: 'search', value: query,
           placeholder: translate('adapt.searchSession'), 'aria-label': translate('adapt.searchSession'),
@@ -1817,7 +1844,13 @@ function Shell() {
           h('span', { className: 'native-refresh-icon' + (collecting ? ' on' : '') }, '\u21bb'),
           collecting ? collectProgressText(activeCollect) : translate('adapt.refresh'),
         ),
-        h(SessionMenu, { list, value: session?.sessionId || '', onPick: pickSession }),
+        h(SessionMenu, {
+          list,
+          value: session?.sessionId || '',
+          onPick: pickSession,
+          currentSession: session,
+          parentSession: session?.isSubagent ? byId(session.parentSessionId) : null,
+        }),
         h('button', { type: 'button', className: 'native-theme', onClick: () => setSettingsOpen(true) }, translate('adapt.settingsButton')),
       ),
     ),
