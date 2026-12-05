@@ -9,8 +9,8 @@ Organizado por data, do mais recente ao mais antigo. Cada data tem uma tabela, c
 <table>
 <tr><th>Tipo</th><th>Ação</th><th>Resultado</th></tr>
 <tr><td rowspan="2">Otimizado</td><td>Tornar o limite de contexto do CodeBuddy adaptável ao modelo real de cada sessão: ler os tamanhos de janela dos logs do IDE e agregar o uso nativo mais recente por sessão</td><td>Paridade de capacidade com o WorkBuddy; o limite acompanha o modelo da sessão</td></tr>
-<tr><td>Reconstruir os pacotes corrigidos 0.90.1 com hashes sincronizados e avançar o código do skill para 0.90.5</td><td>A versão do projeto permanece 0.90.1 como no upstream, enquanto a versão interna do skill corresponde à entrega</td></tr>
-<tr><td rowspan="10">Corrigido</td><td>Restaurar a inicialização do estado de settings do upstream e eliminar o erro <code>state is not defined</code> na primeira abertura de 0.90.0/0.90.1</td><td>A página de ajustes e a interface voltam a funcionar</td></tr>
+<tr><td>Reconstruir os pacotes corrigidos 0.90.1 com hashes sincronizados e avançar o código do skill para 0.90.6</td><td>A versão do projeto permanece 0.90.1 como no upstream, enquanto a versão interna do skill corresponde à entrega</td></tr>
+<tr><td rowspan="14">Corrigido</td><td>Restaurar a inicialização do estado de settings do upstream e eliminar o erro <code>state is not defined</code> na primeira abertura de 0.90.0/0.90.1</td><td>A página de ajustes e a interface voltam a funcionar</td></tr>
 <tr><td>Ocultar a janela do processo filho de descriptografia de Cookie para que o PowerShell não apareça repetidamente</td><td>Atualizações em segundo plano e reinícios do guardião não incomodam mais a área de trabalho</td></tr>
 <tr><td>Ler apenas o registro de uso nativo mais recente de cada sessão para não confundir texto antigo incorporado com o valor atual</td><td>O uso de contexto exibido corresponde ao texto original do CodeBuddy</td></tr>
 <tr><td>Incluir o processo desktop WorkBuddy renomeado (<code>WorkBuddy-app.exe</code>) e os nomes antigos de WorkBuddy e CodeBuddy CN na varredura de credenciais</td><td>Os créditos voltam a vir da API real em vez de mostrar apenas o consumo local</td></tr>
@@ -20,6 +20,10 @@ Organizado por data, do mais recente ao mais antigo. Cada data tem uma tabela, c
 <tr><td>Gravar o inicializador da manutenção ativa em UTF-16LE com BOM para que o WSH não decode caminhos chineses como ANSI, evitando o erro 80070002 (node.exe não encontrado)</td><td>A tarefa agendada inicia o processo mesmo em diretórios com nomes chineses</td></tr>
 <tr><td>Somar todas as chamadas de modelo de cada turno a partir de rawUsage.credit do CodeBuddy, em vez de apenas a maior chamada por etapa; o original_credit da cota gratuita conta como 0, como no detalhe oficial</td><td>Uma sessão de 21,9 M tokens passa de 36,20 para 578,15 créditos, de acordo com o detalhe oficial do CodeBuddy</td></tr>
 <tr><td>Reconhecer também as mensagens de usuário do CodeBuddy escritas após a tag de fechamento system-reminder, em vez de apenas tags user_query, restaurando a prévia da última mensagem e a categorização de mensagens do usuário</td><td>Os cartões de sessão do CodeBuddy voltam a mostrar a última pergunta real</td></tr>
+<tr><td>Associar cada spawn a uma sessão filha pelo horário da primeira requisição e usar o mesmo mapa para responsáveis, linhas pai-filho e estados</td><td>Fim de «Não atribuído», ligações falsas e 11/11 em «Em andamento»</td></tr>
+<tr><td>Contar e mostrar apenas itens visíveis em painéis vazios após filtro, com espera de 8 segundos para dados pendentes</td><td>Não aparece mais «Carregando detalhes da equipe...» com contador 0/11 contraditório</td></tr>
+<tr><td>Mostrar os títulos da sessão pai e filha no botão superior e adicionar o atalho «Voltar à sessão pai...»</td><td>Contexto claro e retorno com um clique</td></tr>
+<tr><td>Remover as strings de marca restantes em oito idiomas, unificar «Abrir no sistema» em «Abrir sessão» e ajustar os cartões ao conteúdo</td><td>Termos bdy consistentes e sem espaço vazio</td></tr>
 <tr><td>Documentação</td><td>Adicionar as correções e os dados de lançamento de 2026-12-05 e sincronizar as notas do Release e as duas páginas de destino</td><td>O registro de atualizações corresponde ao que foi realmente publicado</td></tr>
 </table>
 

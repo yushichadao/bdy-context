@@ -36,7 +36,7 @@
 
 运维：`open` 一键采集、起服务、开浏览器；`stop` 停服务；`keepalive` 管理 Windows 计划任务保活。命令与排错见 [OPERATIONS.md](./OPERATIONS.md)。
 
-本文所述定位、能力边界与许可署名不变。12.5 的变更都在既有能力内修实现：CodeBuddy 积分改为按 `rawUsage.credit` 全量汇总、free 额度 `original_credit` 记 0，与 WorkBuddy 的 `session_usage.credit_json` 直出口径对称；更新检查加自有服务器源；五个 `.bat` 要求管理员权限，保活脚本改 UTF-16LE。项目版本仍是 0.90.1，技能包代号 0.90.5。落点见 [DIFFERENCES.md](./DIFFERENCES.md) 与 [EDGE-CASES.md](./EDGE-CASES.md)。
+本文所述定位、能力边界与许可署名不变。12.5 的变更都在既有能力内修实现：CodeBuddy 积分改为按 `rawUsage.credit` 全量汇总、free 额度 `original_credit` 记 0，与 WorkBuddy 的 `session_usage.credit_json` 直出口径对称；更新检查加自有服务器源；五个 `.bat` 要求管理员权限，保活脚本改 UTF-16LE。项目版本仍是 0.90.1，技能包代号 0.90.6。落点见 [DIFFERENCES.md](./DIFFERENCES.md) 与 [EDGE-CASES.md](./EDGE-CASES.md)。
 
 
 ## 使用边界

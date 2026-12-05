@@ -34,7 +34,7 @@ Windows 桌面上 WorkBuddy / CodeBuddy 的本地上下文看板。它把两端�
 
 [下载最新绿色包](https://github.com/yushichadao/bdy-context/releases/latest)（始终指向最新版本），或从 [Releases 页面](https://github.com/yushichadao/bdy-context/releases) 查看历史版本。
 
-[下载技能包（v0.90.5）](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.5.zip)（给技能市场或本地 skills 目录使用，首次运行时自动下载并校验绿色包）。
+[下载技能包（v0.90.6）](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.6.zip)（给技能市场或本地 skills 目录使用，首次运行时自动下载并校验绿色包）。
 
 1. 让 AI 打开：把目录放到 WorkBuddy / CodeBuddy 的 skills 目录，说一句“打开上下文看板”。
 2. 手动打开：Windows 下双击 `打开看板.bat`。

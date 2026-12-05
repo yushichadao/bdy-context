@@ -138,7 +138,7 @@ The current snapshot has 217 upstream source files (including the controlled-upd
 
 - Update check: `bin/lib/update-check.mjs` reads the self-hosted source `cub3d-editor.cn/bdy-context/` first, falls back to GitHub releases/latest, retries on API timeout and degrades to the release page; Either source can reveal a new version; domestic access no longer depends on GitHub
 
-- Distribution entries: Portable package and skill package `bdy-context-skill-bootstrap-v0.90.5.zip` ship as two attachments with two download entries; Both packages can be downloaded from the repo home, GitHub Pages and the official site
+- Distribution entries: Portable package and skill package `bdy-context-skill-bootstrap-v0.90.6.zip` ship as two attachments with two download entries; Both packages can be downloaded from the repo home, GitHub Pages and the official site
 
 
 ## Known non-equivalences

@@ -138,7 +138,7 @@ dsh-context 跟随宿主进程。bdy-context 用 Windows 计划任务 `bdy-conte
 
 - 联网更新检查：`bin/lib/update-check.mjs` 先读自有服务器 `cub3d-editor.cn/bdy-context/`，不可达时回退 GitHub releases/latest，并对 API 超时重试、降级到发布页；任一源可用即可发现新版，国内直连不再依赖 GitHub
 
-- 分发入口：绿色包与技能包 `bdy-context-skill-bootstrap-v0.90.5.zip` 双附件、双下载入口；仓库首页、GitHub Pages 与官网均可下载两种包
+- 分发入口：绿色包与技能包 `bdy-context-skill-bootstrap-v0.90.6.zip` 双附件、双下载入口；仓库首页、GitHub Pages 与官网均可下载两种包
 
 
 ## 已知不等价项

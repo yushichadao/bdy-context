@@ -138,7 +138,7 @@ L'instantané actuel compte 217 fichiers source amont (y compris les fichiers d'
 
 - Vérification des mises à jour: `bin/lib/update-check.mjs` lit d'abord la source autohébergée `cub3d-editor.cn/bdy-context/`, replie sur GitHub releases/latest, réessaie en cas de délai API et dégrade vers la page des releases; L'une ou l'autre source suffit pour détecter une nouvelle version ; l'accès national ne dépend plus de GitHub
 
-- Entrées de téléchargement: Paquet portable et paquet de compétence `bdy-context-skill-bootstrap-v0.90.5.zip` en deux pièces jointes avec deux entrées de téléchargement; Les deux paquets sont téléchargeables depuis l'accueil du dépôt, GitHub Pages et le site officiel
+- Entrées de téléchargement: Paquet portable et paquet de compétence `bdy-context-skill-bootstrap-v0.90.6.zip` en deux pièces jointes avec deux entrées de téléchargement; Les deux paquets sont téléchargeables depuis l'accueil du dépôt, GitHub Pages et le site officiel
 
 
 ## Éléments connus non équivalents

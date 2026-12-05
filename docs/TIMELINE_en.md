@@ -9,8 +9,8 @@ Arranged by date from newest to oldest. One table per date, with the type cells 
 <table>
 <tr><th>Type</th><th>Action</th><th>Result</th></tr>
 <tr><td rowspan="2">Optimized</td><td>Make the CodeBuddy context window adaptive to the actual model of each session: read model window sizes from IDE logs and aggregate the latest native usage by session</td><td>Feature parity with WorkBuddy; the limit follows the session model</td></tr>
-<tr><td>Rebuild the corrected 0.90.1 packages with matching hashes and bump the skill code to 0.90.5</td><td>The project version stays at 0.90.1 with upstream while the internal skill version matches the deliverable</td></tr>
-<tr><td rowspan="10">Fixed</td><td>Restore the upstream settings state initialization, removing the <code>state is not defined</code> error on first launch in 0.90.0/0.90.1</td><td>The settings page and front end work again</td></tr>
+<tr><td>Rebuild the corrected 0.90.1 packages with matching hashes and bump the skill code to 0.90.6</td><td>The project version stays at 0.90.1 with upstream while the internal skill version matches the deliverable</td></tr>
+<tr><td rowspan="14">Fixed</td><td>Restore the upstream settings state initialization, removing the <code>state is not defined</code> error on first launch in 0.90.0/0.90.1</td><td>The settings page and front end work again</td></tr>
 <tr><td>Hide the Cookie decryption child process window so PowerShell no longer pops up repeatedly</td><td>Background refresh and guard restarts no longer disturb the desktop</td></tr>
 <tr><td>Read only the newest native usage record per session so embedded old usage text is not mistaken for the current value</td><td>Context usage matches the original CodeBuddy figures</td></tr>
 <tr><td>Cover the renamed WorkBuddy desktop process (<code>WorkBuddy-app.exe</code>) plus older WorkBuddy and CodeBuddy CN process names in the credential scan</td><td>Credits come from the real billing API again instead of showing only local consumption</td></tr>
@@ -20,6 +20,10 @@ Arranged by date from newest to oldest. One table per date, with the type cells 
 <tr><td>Write the keepalive launcher as UTF-16LE with a BOM so WSH no longer decodes Chinese paths as ANSI, avoiding error 80070002 when node.exe cannot be found</td><td>Scheduled tasks start the guard correctly even under Chinese directory names</td></tr>
 <tr><td>Sum every model call in a turn from CodeBuddy rawUsage.credit instead of only the largest call per step; free-quota original_credit stays 0 as in the official usage detail</td><td>A 21.9M-token session is corrected from 36.20 to 578.15 credits, matching CodeBuddy plans-usage</td></tr>
 <tr><td>Recognize CodeBuddy user prompts written after a system-reminder closing tag instead of only user_query tags, restoring the last-message preview and user-message attribution</td><td>CodeBuddy session cards show the last real question again</td></tr>
+<tr><td>Pair each spawn with one child session by first-request time and share the mapping with task owners, parent-child links and statuses</td><td>No more "unassigned" owners, pseudo links or 11/11 stuck in progress</td></tr>
+<tr><td>Count and render only visible items on empty filtered panels, with an 8-second fallback for pending state</td><td>No more "Loading fleet details..." on an empty panel or contradictory 0/11 counters</td></tr>
+<tr><td>Show parent and child titles in the top session button while viewing a child session, with a "Return to parent..." shortcut</td><td>Current context is clear and one click returns to the parent</td></tr>
+<tr><td>Remove remaining upstream brand strings in eight languages, merge the duplicate "Open in system" action into "Open session", and shrink fleet cards to content</td><td>bdy wording is consistent and empty space is gone</td></tr>
 <tr><td>Documentation</td><td>Add the 2026-12-05 fixes and release info, and align the Release notes and both landing pages</td><td>The update log matches what was actually shipped</td></tr>
 </table>
 

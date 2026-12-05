@@ -40,7 +40,7 @@ PY
 
 预期输出为 `217 b4c651d49ba4843256549ebb8faba615c19c9eba5c8c44f5e04dee850643b1e2`。
 
-12.5 的项目版本保持 v0.90.1，技能包代号为 0.90.5。Release v0.90.1 现带两个附件：绿色包 `bdy-context-v0.90.1.zip`（SHA-256 `c99919d94f39e94c6fa5ec9dd00d238ffd4d5c4c45c173d4bc240a82383e9a49`）与技能包 `bdy-context-skill-bootstrap-v0.90.5.zip`（SHA-256 `4eb088e8e3289d601e454afe9923ce2c226914d1dc0e385b6b0e2b766d1f4ae5`）。两处落地页、八语 README 与 Release 正文都提供这两个下载；安装器内预期哈希已同步为新绿色包。绿色包内 12.5 的实质改动落在 `bin/lib/transcript.mjs`（积分口径、最后消息）、`bin/lib/update-check.mjs`（双更新源）、`bin/lib/autostart.mjs`（VBS 编码）、`bin/lib/browser-cookie.mjs`（隐藏窗口）、`bin/lib/live-credits.py`（进程名）、`upstream/client/styles/stats.css`（问号 1px）与 `bin/cli.mjs`（`--full` 强制重建）。
+12.5 的项目版本保持 v0.90.1，技能包代号为 0.90.6。Release v0.90.1 现带两个附件：绿色包 `bdy-context-v0.90.1.zip`（SHA-256 `c45538b2f75867bbd3767994a27f58eadc8b8f4a5b25e5aae9eb87701a06f8a9`）与技能包 `bdy-context-skill-bootstrap-v0.90.6.zip`（SHA-256 `b527a12e2d397ddaf77ea220867633fad47d91158b0e12258246e42af5feaccc`）。两处落地页、八语 README 与 Release 正文都提供这两个下载；安装器内预期哈希已同步为新绿色包。绿色包内 12.5 的实质改动落在 `bin/lib/transcript.mjs`（积分口径、最后消息）、`bin/lib/update-check.mjs`（双更新源）、`bin/lib/autostart.mjs`（VBS 编码）、`bin/lib/browser-cookie.mjs`（隐藏窗口）、`bin/lib/live-credits.py`（进程名）、`upstream/client/styles/stats.css`（问号 1px）与 `bin/cli.mjs`（`--full` 强制重建）。 同日还修复了编队任务的父子映射、负责人与状态，空筛选态假加载、子会话标题提示、上游品牌残留与重复按钮，并让任务卡片按内容收缩。
 
 
 ## 仓库与 Release 的边界

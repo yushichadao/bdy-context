@@ -138,7 +138,7 @@ dsh-context は宿主プロセスに随伴します。bdy-context は Windows �
 
 - 更新チェック: `bin/lib/update-check.mjs` がまず自前サーバー `cub3d-editor.cn/bdy-context/` を読み、不可なら GitHub releases/latest にフォールバック；API タイムアウトは再試行し、リリース ページに降格; どちらかのソースが使えれば新バージョンを検出でき、国内接続が GitHub に依存しない
 
-- 配布エントリ: ポータブル パッケージとスキル パッケージ `bdy-context-skill-bootstrap-v0.90.5.zip` を 2 つの添付と 2 つのダウンロード導線で提供; リポジトリ ホーム、GitHub Pages、公式サイトのいずれからも両パッケージをダウンロードできる
+- 配布エントリ: ポータブル パッケージとスキル パッケージ `bdy-context-skill-bootstrap-v0.90.6.zip` を 2 つの添付と 2 つのダウンロード導線で提供; リポジトリ ホーム、GitHub Pages、公式サイトのいずれからも両パッケージをダウンロードできる
 
 
 ## 既知の非等価項目

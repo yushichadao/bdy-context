@@ -138,7 +138,7 @@ O snapshot atual tem 217 arquivos de código-fonte upstream (incluindo os arquiv
 
 - Verificação de atualizações: `bin/lib/update-check.mjs` lê primeiro a fonte própria `cub3d-editor.cn/bdy-context/`, recai para GitHub releases/latest, repete em caso de timeout de API e degrada para a página de releases; Qualquer uma das fontes permite detectar novas versões; o acesso doméstico não depende mais do GitHub
 
-- Entradas de download: Pacote portátil e pacote de skill `bdy-context-skill-bootstrap-v0.90.5.zip` como dois anexos com duas entradas de download; Ambos os pacotes podem ser baixados da página inicial do repositório, GitHub Pages e site oficial
+- Entradas de download: Pacote portátil e pacote de skill `bdy-context-skill-bootstrap-v0.90.6.zip` como dois anexos com duas entradas de download; Ambos os pacotes podem ser baixados da página inicial do repositório, GitHub Pages e site oficial
 
 
 ## Itens conhecidos de não equivalência

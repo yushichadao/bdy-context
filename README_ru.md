@@ -34,7 +34,7 @@
 
 [Скачать последнюю портативную версию](https://github.com/yushichadao/bdy-context/releases/latest) (ссылка всегда указывает на последнюю версию), либо посмотреть историю версий на [странице Releases](https://github.com/yushichadao/bdy-context/releases).
 
-[Скачать пакет навыка (v0.90.5)](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.5.zip) (для маркетплейса навыков или локальной папки skills; портативная версия скачивается и проверяется при первом запуске).
+[Скачать пакет навыка (v0.90.6)](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.6.zip) (для маркетплейса навыков или локальной папки skills; портативная версия скачивается и проверяется при первом запуске).
 
 1. Открыть через ИИ: поместите каталог в папку skills для WorkBuddy / CodeBuddy и скажите «Открой панель контекста».
 2. Открыть вручную: в Windows дважды щёлкните по `打开看板.bat`.

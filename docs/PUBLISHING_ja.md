@@ -40,7 +40,7 @@ PY
 
 期待される出力は `217 b4c651d49ba4843256549ebb8faba615c19c9eba5c8c44f5e04dee850643b1e2` です。
 
-プロジェクト バージョンは 0.90.1、スキル パッケージは 0.90.5 です。Release v0.90.1 には現在 2 つの添付があります：ポータブル パッケージ `bdy-context-v0.90.1.zip`（SHA-256 `c99919d94f39e94c6fa5ec9dd00d238ffd4d5c4c45c173d4bc240a82383e9a49`）とスキル パッケージ `bdy-context-skill-bootstrap-v0.90.5.zip`（SHA-256 `4eb088e8e3289d601e454afe9923ce2c226914d1dc0e385b6b0e2b766d1f4ae5`）です。両ダウンロードは 2 つのランディング ページ、8 言語の README、Release 本文に記載され、インストーラーの期待ハッシュも新しいポータブル パッケージに同期済みです。パッケージ内の 12.5 の実質変更は `bin/lib/transcript.mjs`（クレジット基準、最後のメッセージ）、`bin/lib/update-check.mjs`（2 ソース）、`bin/lib/autostart.mjs`（VBS エンコーディング）、`bin/lib/browser-cookie.mjs`（ウィンドウ非表示）、`bin/lib/live-credits.py`（プロセス名）、`upstream/client/styles/stats.css`（疑問符 1px）、`bin/cli.mjs`（`--full` 強制再構築）にあります。
+プロジェクト バージョンは 0.90.1、スキル パッケージは 0.90.6 です。Release v0.90.1 には現在 2 つの添付があります：ポータブル パッケージ `bdy-context-v0.90.1.zip`（SHA-256 `c45538b2f75867bbd3767994a27f58eadc8b8f4a5b25e5aae9eb87701a06f8a9`）とスキル パッケージ `bdy-context-skill-bootstrap-v0.90.6.zip`（SHA-256 `b527a12e2d397ddaf77ea220867633fad47d91158b0e12258246e42af5feaccc`）です。両ダウンロードは 2 つのランディング ページ、8 言語の README、Release 本文に記載され、インストーラーの期待ハッシュも新しいポータブル パッケージに同期済みです。パッケージ内の 12.5 の実質変更は `bin/lib/transcript.mjs`（クレジット基準、最後のメッセージ）、`bin/lib/update-check.mjs`（2 ソース）、`bin/lib/autostart.mjs`（VBS エンコーディング）、`bin/lib/browser-cookie.mjs`（ウィンドウ非表示）、`bin/lib/live-credits.py`（プロセス名）、`upstream/client/styles/stats.css`（疑問符 1px）、`bin/cli.mjs`（`--full` 強制再構築）にあります。 同日、編隊タスクの親子対応・担当者・状態、空フィルター時の誤ロード、子セッション名の表示、上流ブランド残存と重複ボタンも修正し、カードを内容に合わせて縮小した。
 
 
 ## リポジトリと Release の境界

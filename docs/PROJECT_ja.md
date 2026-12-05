@@ -36,7 +36,7 @@
 
 運用：`open` で収集・サービス起動・ブラウザー起動を一括実行、`stop` でサービス停止、`keepalive` で Windows タスク スケジューラによる常駐を管理します。コマンドとトラブルシューティングは [OPERATIONS_ja.md](./OPERATIONS_ja.md) を参照してください。
 
-ここで述べる位置づけ、能力の境界、ライセンス署名は変わりません。12.5 の変更は既存能力内の実装修正だけです：CodeBuddy クレジットは全 `rawUsage.credit` を合計し無料枠の `original_credit` を 0 として記録、`session_usage.credit_json` を直接読む WorkBuddy と基準が対称です。更新チェックに自前ソースを追加し、5 つの `.bat` は管理者権限を要求、保活スクリプトは UTF-16LE になりました。バージョンは 0.90.1、スキル パッケージは 0.90.5 のままです。[DIFFERENCES.md](./DIFFERENCES_ja.md) と [EDGE-CASES.md](./EDGE-CASES_ja.md) を参照。
+ここで述べる位置づけ、能力の境界、ライセンス署名は変わりません。12.5 の変更は既存能力内の実装修正だけです：CodeBuddy クレジットは全 `rawUsage.credit` を合計し無料枠の `original_credit` を 0 として記録、`session_usage.credit_json` を直接読む WorkBuddy と基準が対称です。更新チェックに自前ソースを追加し、5 つの `.bat` は管理者権限を要求、保活スクリプトは UTF-16LE になりました。バージョンは 0.90.1、スキル パッケージは 0.90.6 のままです。[DIFFERENCES.md](./DIFFERENCES_ja.md) と [EDGE-CASES.md](./EDGE-CASES_ja.md) を参照。
 
 
 ## 使用上の境界

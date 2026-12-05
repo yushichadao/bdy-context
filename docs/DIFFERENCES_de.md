@@ -138,7 +138,7 @@ Der aktuelle Snapshot umfasst 217 Upstream-Quelldateien (einschließlich der ger
 
 - Update-Prüfung: `bin/lib/update-check.mjs` liest zuerst die eigene Quelle `cub3d-editor.cn/bdy-context/`, fällt auf GitHub releases/latest zurück, wiederholt API-Timeouts und weicht auf die Releases-Seite aus; Eine der beiden Quellen genügt, um neue Versionen zu finden; der Zugriff im Inland hängt nicht mehr an GitHub
 
-- Download-Einträge: Tragbares Paket und Skill-Paket `bdy-context-skill-bootstrap-v0.90.5.zip` als zwei Anhänge mit zwei Download-Einträgen; Beide Pakete sind im Repository, auf GitHub Pages und auf der offiziellen Seite herunterladbar
+- Download-Einträge: Tragbares Paket und Skill-Paket `bdy-context-skill-bootstrap-v0.90.6.zip` als zwei Anhänge mit zwei Download-Einträgen; Beide Pakete sind im Repository, auf GitHub Pages und auf der offiziellen Seite herunterladbar
 
 
 ## Bekannte Nicht-Äquivalenzen

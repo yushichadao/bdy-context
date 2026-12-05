@@ -34,7 +34,7 @@ O pacote portátil funciona imediatamente após a extração, sem necessidade de
 
 [Baixar o pacote portátil mais recente](https://github.com/yushichadao/bdy-context/releases/latest) (sempre aponta para a versão mais recente), ou consulte a [página de Releases](https://github.com/yushichadao/bdy-context/releases) para versões anteriores.
 
-[Baixar o pacote de skill (v0.90.5)](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.5.zip) (para a loja de skills ou um diretório local de skills; o pacote portátil é baixado e verificado no primeiro uso).
+[Baixar o pacote de skill (v0.90.6)](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.6.zip) (para a loja de skills ou um diretório local de skills; o pacote portátil é baixado e verificado no primeiro uso).
 
 1. Abrir pela IA: coloque o diretório na pasta `skills` do WorkBuddy / CodeBuddy e diga algo como "abrir o painel de contexto".
 2. Abrir manualmente: no Windows, dê dois cliques em `打开看板.bat`.

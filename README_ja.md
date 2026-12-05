@@ -34,7 +34,7 @@ Windows デスクトップ上の WorkBuddy / CodeBuddy 向けローカル コン
 
 [最新のポータブル パッケージをダウンロード](https://github.com/yushichadao/bdy-context/releases/latest)（常に最新バージョンを指します）、または[Releases ページ](https://github.com/yushichadao/bdy-context/releases)で履歴を確認してください。
 
-[スキル パッケージをダウンロード (v0.90.5)](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.5.zip)（スキル マーケットまたはローカルの skills ディレクトリ用。初回実行時にポータブル パッケージをダウンロードして検証します）。
+[スキル パッケージをダウンロード (v0.90.6)](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.6.zip)（スキル マーケットまたはローカルの skills ディレクトリ用。初回実行時にポータブル パッケージをダウンロードして検証します）。
 
 1. AI に開かせる：ディレクトリを WorkBuddy / CodeBuddy の skills ディレクトリに置き、「コンテキストダッシュボードを開いて」と伝えます。
 2. 手動で開く：Windows で `打开看板.bat` をダブルクリックします。

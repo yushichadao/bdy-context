@@ -34,7 +34,7 @@ Das tragbare Paket funktioniert direkt nach dem Entpacken; Node, Python oder npm
 
 [Neuestes tragbares Paket herunterladen](https://github.com/yushichadao/bdy-context/releases/latest) (verweist immer auf die neueste Version), oder historische Versionen auf der [Releases-Seite](https://github.com/yushichadao/bdy-context/releases) ansehen.
 
-[Skill-Paket herunterladen (v0.90.5)](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.5.zip) (für den Skill-Marktplatz oder ein lokales Skills-Verzeichnis; das tragbare Paket wird beim ersten Lauf heruntergeladen und geprüft).
+[Skill-Paket herunterladen (v0.90.6)](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.6.zip) (für den Skill-Marktplatz oder ein lokales Skills-Verzeichnis; das tragbare Paket wird beim ersten Lauf heruntergeladen und geprüft).
 
 1. Von der KI öffnen lassen: Das Verzeichnis in den Skills-Ordner von WorkBuddy / CodeBuddy legen und sagen: „Kontext-Dashboard öffnen“.
 2. Manuell öffnen: Unter Windows auf `打开看板.bat` doppelklicken.
