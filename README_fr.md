@@ -33,6 +33,8 @@ Le paquet portable fonctionne dès l'extraction, sans installation supplémentai
 
 [Télécharger le dernier paquet portable](https://github.com/yushichadao/bdy-context/releases/latest) (pointe toujours vers la dernière version), ou consulter la [page des Releases](https://github.com/yushichadao/bdy-context/releases) pour l'historique des versions.
 
+[Télécharger le package de skill (v0.90.5)](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.5.zip) (pour la place de marché ou un répertoire skills local ; le paquet portable est téléchargé et vérifié au premier lancement).
+
 1. Laisser l'IA l'ouvrir : placez le répertoire dans le répertoire skills de WorkBuddy / CodeBuddy et dites « ouvre le tableau de bord du contexte ».
 2. Ouvrir manuellement : sur Windows, double-cliquez sur `打开看板.bat`.
    > Autorisations : les cinq fichiers `.bat` doivent être exécutés en tant qu’administrateur. Les scripts détectent le niveau de privilège et demandent l’élévation ; confirmez l’invite UAC. Un refus empêche l’installation et le maintien en vie, mais le tableau de bord reste ouvrable manuellement via la CLI.

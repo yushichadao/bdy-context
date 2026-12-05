@@ -33,6 +33,8 @@ El paquete portable funciona nada más descomprimirlo, sin necesidad de instalar
 
 [Descargar el paquete portable más reciente](https://github.com/yushichadao/bdy-context/releases/latest) (siempre apunta a la versión más reciente), o consulta la [página de Releases](https://github.com/yushichadao/bdy-context/releases) para ver el historial de versiones.
 
+[Descargar el paquete de skill (v0.90.5)](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.5.zip) (para el mercado de skills o un directorio local de skills; el paquete portable se descarga y verifica en el primer uso).
+
 1. Ábrelo con la IA: coloca el directorio en el directorio de skills de WorkBuddy / CodeBuddy y di «abrir el panel de contexto».
 2. Ábrelo manualmente: en Windows, haz doble clic en `打开看板.bat`.
    > Permisos: los cinco archivos `.bat` deben ejecutarse como administrador. Los scripts detectan el privilegio y solicitan la elevación; confirme el aviso de UAC. Si se rechaza, fallan la instalación y la tarea programada, pero el panel puede abrirse manualmente desde la CLI.

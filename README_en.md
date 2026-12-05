@@ -33,6 +33,8 @@ The portable package works after extraction, with no separate installation of No
 
 [Download the latest portable package](https://github.com/yushichadao/bdy-context/releases/latest) (always points to the latest version), or see the [Releases page](https://github.com/yushichadao/bdy-context/releases) for history.
 
+[Download the skill package (v0.90.5)](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.5.zip) (for the skill marketplace or a local skills directory; the portable package is downloaded and verified on first run).
+
 1. Let the AI open it: put the directory in the WorkBuddy / CodeBuddy skills directory and say "open the context dashboard".
 2. Open it manually: on Windows, double-click `打开看板.bat`.
    > Permissions: all five `.bat` files must be run as administrator (right-click, Run as administrator). The scripts detect this and request elevation; confirm the UAC prompt. Declining breaks install and keepalive, but the dashboard can still be opened from the CLI.
