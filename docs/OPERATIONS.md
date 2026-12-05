@@ -4,6 +4,13 @@
 
 本文按实际代码描述启动、保活、停止、排错、采集、积分凭证与系统打开机制，是这些内容的唯一权威出处。产品能力见 [README.md](../README.md)，与原版的差异见 [DIFFERENCES.md](./DIFFERENCES.md)，边界成因见 [EDGE-CASES.md](./EDGE-CASES.md)。
 
+
+## 2026-12-05 变更落点
+
+- 更新检查：`bin/lib/update-check.mjs` 先读自有服务器 `cub3d-editor.cn/bdy-context/` 的下载链接版本，服务器不可达时回退 GitHub releases/latest；API 超时先重试，再降级到发布页。角标失败提示仍能给出手动更新路径。
+- 保活与权限：五个 `.bat` 统一 CRLF 与 `chcp 65001`，启动即检查管理员权限并自动提权，拒绝提权时明确报“拒绝访问”；`bin/lib/autostart.mjs` 以 UTF-16LE 带 BOM 写 `keepalive.vbs`，按 GBK 解码 `schtasks` 输出，中文路径不再报 80070002；Cookie 解密子进程加 `windowsHide`，不再反复弹 PowerShell。
+- 积分与会话：CodeBuddy 会话按 `rawUsage.credit` 汇总实际扣费、free 额度 `original_credit` 记 0；用户消息识别 `system-reminder` 结束标签后的正文，恢复“最后消息”预览；`bin/lib/live-credits.py` 扫描 `WorkBuddy-app.exe`、`WorkBuddy.exe` 与 `CodeBuddy CN`。修复后数据可用 `collect --full` 强制重建详情缓存立即复现。
+
 ## 权限要求
 
 Windows 下五个 `.bat` 脚本都必须以管理员身份运行：注册计划任务保活需要管理员权限。双击时脚本先检测权限，非管理员会自动申请提权，需在 UAC 弹窗中确认。拒绝提权时 `install` 与 `keepalive on` 会返回“拒绝访问”，看板仍可用 `open` 手动打开。中文 Windows 的 `schtasks.exe` 输出按 GBK 解码并归一化，不再把权限错误显示成乱码。

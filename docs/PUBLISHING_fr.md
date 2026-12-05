@@ -4,6 +4,11 @@
 
 Ce document est la seule liste de contrôle avant publication et la source de référence du hachage de l'arborescence `upstream/` — les autres documents qui mentionnent cette valeur renvoient ici, afin d'éviter des incohérences entre plusieurs endroits. Adresse du dépôt : https://github.com/yushichadao/bdy-context , licence Apache-2.0. L'identité et les obligations d'attribution amont figurent dans [UPSTREAM_fr.md](./UPSTREAM_fr.md), les lignes rouges de conformité dans [COMPLIANCE_fr.md](../COMPLIANCE_fr.md).
 
+
+## 2026-12-05 Complément sur l'état de publication
+
+La version du projet reste v0.90.1 et le paquet de compétence est en 0.90.5. La Release v0.90.1 contient désormais deux pièces jointes : le paquet portable `bdy-context-v0.90.1.zip` (SHA-256 `c99919d94f39e94c6fa5ec9dd00d238ffd4d5c4c45c173d4bc240a82383e9a49`) et le paquet de compétence `bdy-context-skill-bootstrap-v0.90.5.zip` (SHA-256 `4eb088e8e3289d601e454afe9923ce2c226914d1dc0e385b6b0e2b766d1f4ae5`). Les deux téléchargements figurent sur les deux pages d'atterrissage, dans les huit README et dans le corps de la Release ; le hash attendu de l'installateur est synchronisé avec le nouveau paquet portable. Les modifications substantielles du 12.5 dans le paquet se trouvent dans `bin/lib/transcript.mjs` (base des crédits, dernier message), `bin/lib/update-check.mjs` (double source), `bin/lib/autostart.mjs` (encodage VBS), `bin/lib/browser-cookie.mjs` (fenêtre masquée), `bin/lib/live-credits.py` (noms de processus), `upstream/client/styles/stats.css` (point d'interrogation 1px) et `bin/cli.mjs` (`--full` reconstruction forcée).
+
 ## État actuel
 
 | Élément | État |

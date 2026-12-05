@@ -4,6 +4,11 @@
 
 Este documento trata solo del upstream: quién es, en qué forma se incluye en este repositorio, qué obligaciones de atribución asumimos al distribuirlo y qué hay que revisar al actualizarlo. Las diferencias respecto a la implementación actual están en [DIFFERENCES_es.md](./DIFFERENCES_es.md), las comprobaciones de publicación y el valor autorizado del hash del árbol en [PUBLISHING_es.md](./PUBLISHING_es.md), y la lista de atribución y cambios en [NOTICE_es.md](../NOTICE_es.md).
 
+
+## 2026-12-05 Estado de comparación con el upstream
+
+La identidad del upstream, la atribución Apache-2.0 y el principio de conservar `upstream/` byte a byte no cambian. En 12.5 no se sincronizó ningún archivo nuevo del upstream de forma controlada; todos los cambios están en capas locales: `bin/lib/transcript.mjs` créditos y último mensaje, `bin/lib/update-check.mjs` doble fuente, `bin/lib/autostart.mjs` codificación VBS, `bin/lib/browser-cookie.mjs` ocultar ventana, `bin/lib/live-credits.py` nombres de proceso, `upstream/client/styles/stats.css` interrogación 1px y `bin/cli.mjs` reconstrucción forzada. Solo `stats.css` dentro de `upstream/` recibió un microajuste de interfaz; no se introdujo ninguna versión nueva del upstream. Hash del árbol y verificación en [PUBLISHING.md](./PUBLISHING_es.md).
+
 ## Identidad
 
 | Elemento | Contenido |

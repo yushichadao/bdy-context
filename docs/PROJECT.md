@@ -4,6 +4,11 @@
 
 本文说明 bdy-context 的定位、身份、核心能力、边界与许可总览。运行机制见 [OPERATIONS.md](./OPERATIONS.md)，与原版的差异见 [DIFFERENCES.md](./DIFFERENCES.md)，上游信息见 [UPSTREAM.md](./UPSTREAM.md)，合规边界见 [COMPLIANCE.md](../COMPLIANCE.md)。
 
+
+## 2026-12-05 状态更新
+
+本文所述定位、能力边界与许可署名不变。12.5 的变更都在既有能力内修实现：CodeBuddy 积分改为按 `rawUsage.credit` 全量汇总、free 额度 `original_credit` 记 0，与 WorkBuddy 的 `session_usage.credit_json` 直出口径对称；更新检查加自有服务器源；五个 `.bat` 要求管理员权限，保活脚本改 UTF-16LE。项目版本仍是 0.90.1，技能包代号 0.90.5。落点见 [DIFFERENCES.md](./DIFFERENCES.md) 与 [EDGE-CASES.md](./EDGE-CASES.md)。
+
 ## 身份
 
 | 项目 | 内容 |

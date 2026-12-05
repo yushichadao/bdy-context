@@ -6,6 +6,21 @@ This document is the master table of edge cases: it covers only problems already
 
 Review date: 2026-12-05. The adapted version follows `package.json`.
 
+## 2026-12-05 Newly resolved edge cases
+
+The following edge cases are already fixed in the portable package `bdy-context-v0.90.1.zip`, recorded as symptom / cause / handling / location and recheckable against the code in the package.
+
+| Symptom | Cause | Handling | Location |
+| --- | --- | --- | --- |
+| CodeBuddy credits too low (36.20) | Only the largest model call per turn was taken, missing retries and extra calls in the same turn | Sum `rawUsage.credit` across all calls | `bin/lib/transcript.mjs` |
+| CodeBuddy credits too high (724.32) | `original_credit` of free quota is a pre-discount reference value, recorded as 0 on the official site | Record `original_credit` as 0, exclude from actual spend | `bin/lib/transcript.mjs` |
+| Empty last message on session card | User text is after the closing `system-reminder` tag; the old logic only recognized `user_query` | Recognize text after the closing tag and emit `lastUser` | `bin/lib/transcript.mjs`, `bin/collect.mjs` |
+| Scheduled task on a Chinese path reports 80070002 | VBS written as UTF-8 without BOM; WSH decodes it as ANSI and garbles the path | Write UTF-16LE with BOM | `bin/lib/autostart.mjs` |
+| Garbled message when task registration fails | `schtasks` outputs GBK on Chinese Windows, decoded as UTF-8 | Read Buffer as GBK and normalize access denied | `bin/lib/autostart.mjs` |
+| Repeated PowerShell popups | Cookie decryption child process did not hide its window | Add `windowsHide: true` to the child process | `bin/lib/browser-cookie.mjs` |
+| Update check falsely reports offline | A single 6s timeout on the GitHub API was too brittle | Retry once, degrade to the releases/latest page, and add a self-hosted source | `bin/lib/update-check.mjs` |
+| Fixed data still shows the old value | Detail cache was not invalidated | `collect --full` forces a rebuild of the detail cache | `bin/cli.mjs` |
+
 Version policy: the product version has `package.json`'s `version` as its single source; the interface badge, `SKILL.md` frontmatter and the documentation's dynamic version badge all derive from it, with no hard-coded number in body text, synchronized with upstream dsh-context releases. The `v`-prefixed version numbers appearing in a few cases below are real records of the issue at the time, used only to illustrate the symptom and not representing the current version. The porting target is the dsh-context project itself, not a snapshot of any fixed version; specific upstream versions in the text only indicate the time point from which `upstream/` files originated and the Apache-2.0 attribution. The 217 files in `upstream/` come from different time points and are not byte-for-byte identical to any single upstream tag; the authoritative tree hash and verification command are in [PUBLISHING_en.md](./PUBLISHING_en.md).
 
 ## I. Runtime environment and distribution

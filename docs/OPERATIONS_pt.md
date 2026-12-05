@@ -4,6 +4,13 @@
 
 Este documento descreve, com base no código real, os mecanismos de inicialização, manutenção ativa, parada, solução de problemas, coleta, credenciais de créditos e abertura pelo sistema, sendo a única fonte autoritativa sobre esses temas. As capacidades do produto estão em [README_pt.md](../README_pt.md), as diferenças em relação à versão original em [DIFFERENCES_pt.md](./DIFFERENCES_pt.md) e as causas dos limites em [EDGE-CASES_pt.md](./EDGE-CASES_pt.md).
 
+
+## 2026-12-05 Alterações
+
+- Verificação de atualizações: `bin/lib/update-check.mjs` lê primeiro a versão na página de download própria `cub3d-editor.cn/bdy-context/` e recai para GitHub releases/latest se indisponível; timeouts de API são repetidos antes de degradar para a página de releases. Uma falha ainda oferece um caminho de atualização manual.
+- Keepalive e permissões: os cinco `.bat` usam CRLF e `chcp 65001`, verificam direitos de administrador ao iniciar e solicitam elevação, informando claramente acesso negado; `bin/lib/autostart.mjs` grava `keepalive.vbs` como UTF-16LE com BOM e decodifica `schtasks` como GBK, então caminhos chineses não geram mais 80070002; o processo filho de decifração de Cookie adiciona `windowsHide` e para de abrir o PowerShell repetidamente.
+- Créditos e sessões: sessões do CodeBuddy somam o gasto real de `rawUsage.credit` com `original_credit` da cota gratuita registrado como 0; mensagens do usuário reconhecem o texto após a tag de fechamento `system-reminder` e restauram a prévia da última mensagem; `bin/lib/live-credits.py` examina `WorkBuddy-app.exe`, `WorkBuddy.exe` e `CodeBuddy CN`. Dados corrigidos são reproduzidos imediatamente com `collect --full`.
+
 ## Permissões
 
 No Windows, os cinco scripts `.bat` exigem direitos de administrador porque a manutenção ativa registra uma tarefa agendada. Ao dar dois cliques, o script verifica o privilégio e solicita elevação; confirme o aviso do UAC. Se recusar, `install` e `keepalive on` retornam acesso negado, mas o painel continua abrindo manualmente com `open`. A saída GBK do `schtasks.exe` no Windows em chinês é decodificada e normalizada, em vez de aparecer ilegível.

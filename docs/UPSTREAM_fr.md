@@ -4,6 +4,11 @@
 
 Ce document ne traite que de l'amont : qui il est, sous quelle forme il se trouve dans ce dépôt, quelles obligations d'attribution nous incombent lors de la distribution et que vérifier lors d'une mise à niveau. Les différences avec l'implémentation actuelle figurent dans [DIFFERENCES_fr.md](./DIFFERENCES_fr.md), les vérifications de publication et la valeur de référence du hachage de l'arborescence dans [PUBLISHING_fr.md](./PUBLISHING_fr.md), l'attribution et la liste des modifications dans [NOTICE_fr.md](../NOTICE_fr.md).
 
+
+## 2026-12-05 État de la comparaison amont
+
+L'identité de l'amont, l'attribution Apache-2.0 et le principe de conserver `upstream/` octet pour octet ne changent pas. Aucun nouveau fichier amont n'a été synchronisé de façon contrôlée en 12.5 ; toutes les modifications sont dans des couches locales : `bin/lib/transcript.mjs` crédits et dernier message, `bin/lib/update-check.mjs` double source, `bin/lib/autostart.mjs` encodage VBS, `bin/lib/browser-cookie.mjs` masquage de fenêtre, `bin/lib/live-credits.py` noms de processus, `upstream/client/styles/stats.css` point d'interrogation 1px et `bin/cli.mjs` reconstruction forcée. Seul `stats.css` dans `upstream/` a reçu un micro-ajustement d'interface ; aucune nouvelle version amont n'a été introduite. Hash de l'arbre et vérification dans [PUBLISHING.md](./PUBLISHING_fr.md).
+
 ## Identité
 
 | Élément | Contenu |

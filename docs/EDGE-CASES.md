@@ -6,6 +6,21 @@
 
 校对日期：2026-12-05。适配版本以 `package.json` 为准。
 
+## 2026-12-05 新解决的边界情况
+
+下表是绿色包 `bdy-context-v0.90.1.zip` 内已修复的边界，按“现象 / 原因 / 处理方式 / 落点”记录，可按包内代码复查。
+
+| 现象 | 原因 | 处理方式 | 落点 |
+| --- | --- | --- | --- |
+| CodeBuddy 积分偏低（36.20） | 每轮只取最大的一次模型调用，漏掉同轮重试与额外调用 | 汇总全部调用的 `rawUsage.credit` | `bin/lib/transcript.mjs` |
+| CodeBuddy 积分偏高（724.32） | free 额度的 `original_credit` 是折扣前参考值，官网实际记 0 | `original_credit` 记 0，不计入实际扣费 | `bin/lib/transcript.mjs` |
+| 会话卡片最后消息为空 | 用户正文在 `system-reminder` 结束标签后，旧逻辑只认 `user_query` | 识别结束标签后的正文并输出 `lastUser` | `bin/lib/transcript.mjs`、`bin/collect.mjs` |
+| 中文路径计划任务报 80070002 | VBS 以 UTF-8 无 BOM 写入，WSH 按 ANSI 解码把路径读乱 | 改 UTF-16LE 带 BOM | `bin/lib/autostart.mjs` |
+| 计划任务失败提示乱码 | `schtasks` 在中文 Windows 输出 GBK，按 UTF-8 解码成乱码 | 按 GBK 读 Buffer，归一化“拒绝访问” | `bin/lib/autostart.mjs` |
+| 反复弹出 PowerShell | Cookie 解密子进程未隐藏窗口 | 子进程加 `windowsHide: true` | `bin/lib/browser-cookie.mjs` |
+| 联网更新误报离线 | GitHub API 单次 6s 超时过脆 | 重试一次再降级 releases/latest 页面，并增加自有服务器源 | `bin/lib/update-check.mjs` |
+| 修好的数据仍显示旧值 | 详情缓存未失效 | `collect --full` 强制重建详情缓存 | `bin/cli.mjs` |
+
 版本口径：产品版本以 `package.json` 的 `version` 为唯一来源，界面角标、`SKILL.md` frontmatter 与文档的动态版本徽章都从它派生，正文不写死具体数字，随上游 dsh-context 发布同步。下表个别案例里出现的带 `v` 版本号是当时问题的真实记录，只用于说明现象，不代表当前版本。移植对象是 dsh-context 项目本身，不是某个固定版本的快照；文中的具体上游版本只说明 `upstream/` 文件的来源时点与 Apache-2.0 署名。`upstream/` 的 217 个文件来自不同时点，不与任何单一上游 tag 逐字节一致，树哈希权威值与核验命令见 [PUBLISHING.md](./PUBLISHING.md)。
 
 ## 一、运行环境与分发

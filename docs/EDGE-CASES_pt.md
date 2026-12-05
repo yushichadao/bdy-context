@@ -6,6 +6,21 @@ Este documento é o quadro geral dos casos limítrofes: abrange apenas problemas
 
 Data da revisão: 2026-12-05. A versão adaptada segue `package.json`.
 
+## 2026-12-05 Casos limitados recém-resolvidos
+
+Os seguintes casos limitados já estão corrigidos no pacote portátil `bdy-context-v0.90.1.zip`, registados como sintoma / causa / tratamento / local e verificáveis no código do pacote.
+
+| Sintoma | Causa | Tratamento | Local |
+| --- | --- | --- | --- |
+| Créditos do CodeBuddy muito baixos (36,20) | Apenas a maior chamada de modelo de cada turno era considerada, omitindo repetições e chamadas adicionais do mesmo turno | Somar `rawUsage.credit` de todas as chamadas | `bin/lib/transcript.mjs` |
+| Créditos do CodeBuddy muito altos (724,32) | `original_credit` da cota gratuita é um valor de referência antes do desconto, mas o site oficial registra 0 | Registar `original_credit` como 0 e excluí-lo do gasto real | `bin/lib/transcript.mjs` |
+| Última mensagem vazia no cartão de sessão | O texto do usuário está após a tag de fechamento `system-reminder`; a lógica antiga só reconhecia `user_query` | Reconhecer o texto após a tag de fechamento e emitir `lastUser` | `bin/lib/transcript.mjs`, `bin/collect.mjs` |
+| Tarefa agendada em caminho chinês informa 80070002 | VBS gravado como UTF-8 sem BOM; o WSH decodifica como ANSI e corrompe o caminho | Gravar UTF-16LE com BOM | `bin/lib/autostart.mjs` |
+| Mensagem ilegível quando o registro da tarefa falha | `schtasks` emite GBK no Windows em chinês, decodificado como UTF-8 | Ler o Buffer como GBK e normalizar acesso negado | `bin/lib/autostart.mjs` |
+| Pop-ups repetidos do PowerShell | O processo filho de decifração de Cookie não ocultava a janela | Adicionar `windowsHide: true` ao processo filho | `bin/lib/browser-cookie.mjs` |
+| Verificação de atualizações informa falsamente desconexão | Um único timeout de 6s na API do GitHub era demasiado frágil | Tentar novamente uma vez, degradar para a página releases/latest e adicionar fonte própria | `bin/lib/update-check.mjs` |
+| Dados corrigidos ainda mostram o valor antigo | A cache de detalhes não foi invalidada | `collect --full` força a reconstrução da cache | `bin/cli.mjs` |
+
 Critério de versão: a versão do produto tem como única fonte `version` em `package.json`; o selo da interface, o frontmatter de `SKILL.md` e os selos dinâmicos de versão na documentação derivam dele. Números específicos não são escritos no texto, e a versão é sincronizada com os lançamentos do dsh-context upstream. Números de versão com `v` que aparecem em alguns casos da tabela abaixo são registros reais de problemas da época, usados apenas para ilustrar o sintoma e não representam a versão atual. O alvo da portação é o projeto dsh-context em si, não um snapshot de versão fixa; as versões upstream específicas mencionadas no texto apenas indicam o momento de origem dos arquivos `upstream/` e a atribuição Apache-2.0. Os 217 arquivos em `upstream/` vêm de momentos diferentes e não são byte a byte idênticos a nenhuma tag upstream única; o valor autoritativo do hash da árvore e o comando de verificação estão em [PUBLISHING_pt.md](./PUBLISHING_pt.md).
 
 ## I. Ambiente de execução e distribuição

@@ -3,6 +3,11 @@
 
 Aquí se registra por qué se hizo este proyecto, cómo se llevó a cabo y dónde se invirtió realmente el tiempo. Los cambios detallados por fecha están en [Registro de actualizaciones](./TIMELINE_es.md); los límites de las capacidades, en [EDGE-CASES](./EDGE-CASES_es.md); y las diferencias de interfaz con upstream, en [DIFFERENCES](./DIFFERENCES_es.md).
 
+
+## 2026-12-05 Notas de desarrollo
+
+La investigación y las correcciones del 12.5 se concentran en tres direcciones, todas incluidas en el paquete portable y verificables en el código: base de créditos — CodeBuddy pasó de tomar solo la llamada más grande de cada turno a sumar todo `rawUsage.credit`, con `original_credit` de la cuota gratuita registrado como 0 según el sitio oficial, eliminando la subestimación y la sobreestimación; codificación — VBS usa UTF-16LE con BOM para corregir 80070002 en rutas chinas, la salida de `schtasks` se decodifica como GBK para que acceso denegado sea legible, y los cinco `.bat` usan CRLF y la página de códigos UTF-8; fiabilidad de fuentes — la comprobación de actualizaciones usa dos fuentes con reintento y respaldo, y el análisis de nombres de proceso cubre `WorkBuddy-app.exe` y `CodeBuddy CN`. Los mensajes de usuario reconocen el texto tras la etiqueta de cierre `system-reminder` y `collect --full` fuerza la reconstrucción de la caché. Lección: el detalle oficial de consumo y el código real del paquete son la referencia, no deducir de capturas de la interfaz, y reproducir con `collect --full` tras cada cambio.
+
 ## Por qué se adaptó
 
 Todo empezó al ver a un compañero usar DeepSeek Harness, cuyo plugin dsh-context permitía desglosar el contexto: cuánto ocupaban el prompt del sistema, las definiciones de herramientas y los mensajes históricos, cómo crecía solicitud tras solicitud y qué hacían los subagentes. Esas cosas siempre habían sido una caja negra en mi día a día, y él la convirtió en un panel que se puede verificar elemento por elemento.

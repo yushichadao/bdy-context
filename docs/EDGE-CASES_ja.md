@@ -6,6 +6,21 @@
 
 校正日：2026-12-05。適応バージョンは `package.json` を参照してください。
 
+## 2026-12-05 新たに解決したエッジケース
+
+以下のエッジケースは現在のポータブル パッケージ `bdy-context-v0.90.1.zip` 内で修正済みです。現象 / 原因 / 処理 / 箇所で記録し、パッケージ内のコードで再確認できます。
+
+| 現象 | 原因 | 処理 | 箇所 |
+| --- | --- | --- | --- |
+| CodeBuddy クレジットが低すぎる（36.20） | 各ターンで最大のモデル呼び出しのみを採用し、同ターンの再試行や追加呼び出しを漏らしていた | 全呼び出しの `rawUsage.credit` を合計 | `bin/lib/transcript.mjs` |
+| CodeBuddy クレジットが高すぎる（724.32） | 無料枠の `original_credit` は割引前の参考値だが、公式サイトでは 0 と記録される | `original_credit` を 0 として記録し、実際の消費に含めない | `bin/lib/transcript.mjs` |
+| セッション カードの最後のメッセージが空 | ユーザー本文は `system-reminder` の終了タグの後ろにあり、旧ロジックは `user_query` しか認識しなかった | 終了タグ後の本文を認識し `lastUser` を出力 | `bin/lib/transcript.mjs`、`bin/collect.mjs` |
+| 日本語・中国語パスのタスクが 80070002 を報告 | VBS が BOM なし UTF-8 で書かれ、WSH が ANSI として解釈してパスを壊す | BOM 付き UTF-16LE で書き込む | `bin/lib/autostart.mjs` |
+| タスク登録失敗時のメッセージが文字化け | 中国語 Windows の `schtasks` は GBK を出力するが UTF-8 として解釈していた | Buffer を GBK として読みアクセス拒否を正規化 | `bin/lib/autostart.mjs` |
+| PowerShell が繰り返しポップアップ | Cookie 復号の子プロセスがウィンドウを隠していなかった | 子プロセスに `windowsHide: true` を追加 | `bin/lib/browser-cookie.mjs` |
+| 更新チェックが誤ってオフラインと報告 | GitHub API の単回 6 秒タイムアウトが脆弱だった | 1 回再試行し releases/latest ページに降格、自前ソースも追加 | `bin/lib/update-check.mjs` |
+| 修正済みデータが古い値のまま | 詳細キャッシュが無効化されていなかった | `collect --full` で詳細キャッシュを強制再構築 | `bin/cli.mjs` |
+
 バージョンの口径：製品バージョンは `package.json` の `version` を唯一の情報源とし、UI のバッジ、`SKILL.md` frontmatter、ドキュメントの動的バージョン バッジはすべてそこから派生します。本文に具体的な数字を書き込まず、アップストリーム dsh-context のリリースに同期します。下の表の一部のケースに登場する `v` 付きバージョン番号は、その時点の問題の実際の記録であり、現象を説明するためだけのもので、現在のバージョンを示すものではありません。移植対象は dsh-context プロジェクト自体であり、特定バージョンのスナップショットではありません。文中の具体的なアップストリーム バージョンは、`upstream/` ファイルの出所時点と Apache-2.0 署名を説明するだけのものです。`upstream/` の 217 個のファイルは異なる時点のもので、いかなる単一のアップストリーム tag ともバイト単位で一致しません。ツリー ハッシュの権威ある値と検証コマンドは [PUBLISHING_ja.md](./PUBLISHING_ja.md) を参照してください。
 
 ## 一、実行環境と配布

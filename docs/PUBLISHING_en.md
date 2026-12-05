@@ -4,6 +4,11 @@
 
 This document is the sole checklist before release and the authoritative source for the `upstream/` tree hash — other documents refer here for that value to avoid inconsistent numbers. Repository: https://github.com/yushichadao/bdy-context , license Apache-2.0. For upstream identity and attribution obligations see [UPSTREAM_en.md](./UPSTREAM_en.md), and for compliance red lines see [COMPLIANCE_en.md](../COMPLIANCE_en.md).
 
+
+## 2026-12-05 Publishing status addendum
+
+The 12.5 project version stays v0.90.1 and the skill package is 0.90.5. Release v0.90.1 now carries two attachments: the portable package `bdy-context-v0.90.1.zip` (SHA-256 `c99919d94f39e94c6fa5ec9dd00d238ffd4d5c4c45c173d4bc240a82383e9a49`) and the skill package `bdy-context-skill-bootstrap-v0.90.5.zip` (SHA-256 `4eb088e8e3289d601e454afe9923ce2c226914d1dc0e385b6b0e2b766d1f4ae5`). Both downloads appear on the two landing pages, in all eight READMEs and in the Release body; the installer's expected hash is synced to the new portable package. The 12.5 substantive changes inside the package land in `bin/lib/transcript.mjs` (credit basis, last message), `bin/lib/update-check.mjs` (dual update source), `bin/lib/autostart.mjs` (VBS encoding), `bin/lib/browser-cookie.mjs` (hidden window), `bin/lib/live-credits.py` (process names), `upstream/client/styles/stats.css` (question mark 1px) and `bin/cli.mjs` (`--full` forced rebuild).
+
 ## Current status
 
 | Item | Status |

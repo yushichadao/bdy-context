@@ -4,6 +4,11 @@
 
 本文只讲上游：它是谁、以什么形式放在本仓库、分发时我们承担哪些署名义务、升级时要复查什么。与当前实现的差异见 [DIFFERENCES.md](./DIFFERENCES.md)，发布检查与树哈希权威值见 [PUBLISHING.md](./PUBLISHING.md)，署名与改动清单见 [NOTICE.md](../NOTICE.md)。
 
+
+## 2026-12-05 上游对照状态
+
+上游身份、Apache-2.0 署名与 `upstream/` 逐字节保留的原则不变。12.5 没有受控同步新的上游文件，改动都在本地层：`bin/lib/transcript.mjs` 的积分与最后消息、`bin/lib/update-check.mjs` 的双更新源、`bin/lib/autostart.mjs` 的 VBS 编码、`bin/lib/browser-cookie.mjs` 的窗口隐藏、`bin/lib/live-credits.py` 的进程名、`upstream/client/styles/stats.css` 的问号 1px 与 `bin/cli.mjs` 的强制重建。`upstream/` 中只有 `stats.css` 这一处界面微调，未引入新上游版本；树哈希与升级核验口径见 [PUBLISHING.md](./PUBLISHING.md)。
+
 ## 身份
 
 | 项目 | 内容 |

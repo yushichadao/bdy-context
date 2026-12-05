@@ -12,6 +12,13 @@ Windows 桌面上 WorkBuddy / CodeBuddy 的本地上下文看板。它把两端�
 
 界面提供简体中文、英语、日语、西班牙语、法语、德语、俄语与葡萄牙语八种语言。会话解析都在本机完成，无需账号，会话正文不上传外部服务器。
 
+
+## 2026-12-05 更新
+
+- 两种下载：绿色包 `bdy-context-v0.90.1.zip` 与技能包 `bdy-context-skill-bootstrap-v0.90.5.zip`，仓库首页、GitHub Pages 与官网均可获取。项目版本仍为 0.90.1，技能包代号 0.90.5。
+- 积分口径：CodeBuddy 汇总一轮内所有模型调用的 `rawUsage.credit`，free 额度的 `original_credit` 按官网明细记 0；一次 21.9M 令牌会话从 36.20 修正为 578.15，与 WorkBuddy 直接读取 `session_usage.credit_json` 的口径对称。
+- 联网更新检查增加自有服务器源，服务器不可达时回退 GitHub；五个 `.bat` 须以管理员身份运行；保活脚本改用 UTF-16LE 编码，中文路径不再报错。详见 [更新记录](./docs/TIMELINE.md)。
+
 ## 看板内容
 
 | 卡片 | 解答的问题 |

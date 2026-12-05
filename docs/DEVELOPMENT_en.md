@@ -3,6 +3,11 @@
 
 This records why this project was made, how it was built, and where the time was really spent along the way. For the day-by-day list of changes see the [Update log](./TIMELINE_en.md), for capability boundaries see [EDGE-CASES](./EDGE-CASES_en.md), and for interface differences from upstream see [DIFFERENCES](./DIFFERENCES_en.md).
 
+
+## 2026-12-05 Development notes
+
+The 12.5 investigation and fixes fall in three directions, all landed in the portable package and recheckable against the code: credit basis — CodeBuddy moved from taking only the largest call per turn to summing all `rawUsage.credit`, with free-quota `original_credit` recorded as 0 per the official site, removing both underestimation and overestimation; encoding — VBS moved to UTF-16LE with BOM to fix 80070002 on Chinese paths, `schtasks` output is decoded as GBK so access denied is readable, and all five `.bat` use CRLF plus UTF-8 code page; data-source reliability — update check uses two sources with retry and fallback, and process-name scanning covers `WorkBuddy-app.exe` and `CodeBuddy CN`. User messages recognize text after the closing `system-reminder` tag and `collect --full` forces a detail-cache rebuild. Lesson: treat the official usage detail and the actual code in the package as authoritative, never infer from UI snapshots, and reproduce with `collect --full` after each change.
+
 ## Why port it
 
 It started with seeing a classmate using DeepSeek Harness, whose dsh-context plugin can split the context open for people to see: how much is taken by the system prompt, tool definitions and history messages, how it grows request by request, and what subagents are doing. Those things had always been a black box in my daily work, and it turned that black box into a panel that can be checked item by item.

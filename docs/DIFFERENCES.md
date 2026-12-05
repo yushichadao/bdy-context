@@ -6,6 +6,22 @@
 
 校对日期：2026-12-05。对照对象是 dsh-context 项目的 `upstream/` 源码快照（含受控更新的时间线交互文件），以及当前 bdy-context 源码和 `dist/web` 产物。
 
+## 2026-12-05 实质变更落点
+
+本节按当前绿色包 `bdy-context-v0.90.1.zip` 内的实际代码记录 12.5 的变更，供对照上游时按实现复查。项目版本保持 0.90.1，技能包代号为 0.90.5。
+
+| 变更 | 包内实现 | 对使用者的意义 |
+| --- | --- | --- |
+| CodeBuddy 积分口径 | `bin/lib/transcript.mjs` 汇总每轮全部模型调用的 `providerData.rawUsage.credit`；free 额度的 `original_credit` 按官网明细记 0 | 21.9M 令牌会话从 36.20 修正为 578.15，与 plans-usage 一致；WorkBuddy 侧仍走 `session_usage.credit_json` 直出，两端口径对称 |
+| CodeBuddy 最后消息 | 同一文件识别 `system-reminder` 结束标签后的用户正文，输出 `lastUser` | 会话卡片恢复显示最后一条真实提问 |
+| 联网更新检查 | `bin/lib/update-check.mjs` 先读自有服务器 `cub3d-editor.cn/bdy-context/`，不可达时回退 GitHub releases/latest，并对 API 超时重试、降级到发布页 | 任一源可用即可发现新版，国内直连不再依赖 GitHub |
+| 保活脚本编码 | `bin/lib/autostart.mjs` 以 UTF-16LE 带 BOM 写 `keepalive.vbs`，`schtasks` 输出按 GBK 识别“拒绝访问” | 中文路径不再因 WSH 按 ANSI 解码报 80070002，权限失败原因可读 |
+| 控制台与权限 | 五个 `.bat` 统一 CRLF 与 `chcp 65001`，启动时检查管理员权限并申请提权；`bin/lib/browser-cookie.mjs` 子进程加 `windowsHide` | 中文不再乱码，计划任务注册失败原因明确，后台刷新不再弹出 PowerShell |
+| 进程名适配 | `bin/lib/live-credits.py` 扫描 `WorkBuddy-app.exe`、`WorkBuddy.exe` 与 `CodeBuddy CN` | 桌面主进程改名后积分仍取真实接口余额 |
+| 统计问号对齐 | `upstream/client/styles/stats.css` 的 `.lc-stat-q` 下移 1px | 问号圈与相邻文本垂直居中（界面微调，未列入 TIMELINE） |
+| 详情缓存 | `bin/cli.mjs` 的 `collect --full` 强制重建详情缓存 | 修好的数据可立即复现，不被旧缓存掩盖 |
+| 分发入口 | 绿色包与技能包 `bdy-context-skill-bootstrap-v0.90.5.zip` 双附件、双下载入口 | 仓库首页、GitHub Pages 与官网均可下载两种包 |
+
 一句话概括：bdy-context 保留了 dsh-context 的界面骨架和类名，把宿主、数据源、费用语义、系统交互和保活链路全部换成了 Windows + WorkBuddy / CodeBuddy 本地实现。上游源码文件在磁盘上保持原样，真正运行时生效的改动来自 `app/`、`bin/`、`shims/` 和构建期 transform。
 
 ## 对照总表

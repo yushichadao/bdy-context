@@ -4,6 +4,13 @@
 
 本文は実際のコードに基づき、起動、常駐、停止、トラブルシューティング、収集、クレジット資格情報、システムで開く、の各機序を説明します。これらに関する唯一の権威ある出所です。製品の能力は [README_ja.md](../README_ja.md)、原版との差異は [DIFFERENCES_ja.md](./DIFFERENCES_ja.md)、境界の成因は [EDGE-CASES_ja.md](./EDGE-CASES_ja.md) を参照してください。
 
+
+## 2026-12-05 変更点
+
+- 更新チェック：`bin/lib/update-check.mjs` はまず自前のダウンロード ページ `cub3d-editor.cn/bdy-context/` からバージョンを読み、不可なら GitHub releases/latest にフォールバックします。API タイムアウトは再試行し、その後リリース ページに降格します。失敗時も手動更新の導線を表示します。
+- 保活と権限：5 つの `.bat` を CRLF と `chcp 65001` に統一し、起動時に管理者権限を確認して昇格を要求、拒否時はアクセス拒否を明確に表示します。`bin/lib/autostart.mjs` は `keepalive.vbs` を BOM 付き UTF-16LE で書き、`schtasks` 出力を GBK として解釈するため日本語・中国語パスで 80070002 が出ません。Cookie 復号の子プロセスに `windowsHide` を追加し、PowerShell の繰り返しポップアップも解消しました。
+- クレジットとセッション：CodeBuddy セッションは `rawUsage.credit` から実際の消費を合計し、無料枠の `original_credit` は 0 として記録します。ユーザー本文は `system-reminder` 終了タグ後のテキストを認識し「最後のメッセージ」プレビューが復活しました。`bin/lib/live-credits.py` は `WorkBuddy-app.exe`、`WorkBuddy.exe`、`CodeBuddy CN` をスキャンします。修正済みデータは `collect --full` で詳細キャッシュを再構築すれば即座に再現できます。
+
 ## 権限要件
 
 Windows では 5 つの `.bat` スクリプトすべてを管理者として実行する必要があります。常駐用のタスク登録に管理者権限が必要なためです。ダブルクリック時に権限を確認し、必要なら昇格を要求しますので UAC で承認してください。拒否すると `install` と `keepalive on` はアクセス拒否を返しますが、`open` で手動起動は可能です。中国語 Windows の `schtasks.exe` 出力は GBK として解釈され、文字化けせずに表示されます。

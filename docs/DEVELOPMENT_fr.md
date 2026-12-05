@@ -3,6 +3,11 @@
 
 Ci-après sont consignés le pourquoi et le comment de ce projet, ainsi que les endroits qui ont réellement pris du temps en chemin. Les modifications détaillées par date figurent dans [Journal des mises à jour](./TIMELINE_fr.md), les limites fonctionnelles dans [EDGE-CASES](./EDGE-CASES_fr.md) et les différences d'interface avec l'amont dans [DIFFERENCES](./DIFFERENCES_fr.md).
 
+
+## 2026-12-05 Notes de développement
+
+L'analyse et les corrections du 12.5 portent sur trois axes, tous intégrés au paquet portable et vérifiables dans le code : base des crédits — CodeBuddy est passé du seul appel le plus important par tour à la somme de tous les `rawUsage.credit`, avec `original_credit` du quota gratuit consigné à 0 selon le site officiel, supprimant ainsi sous-estimation et surestimation ; encodage — VBS utilise UTF-16LE avec BOM pour corriger 80070002 sur les chemins chinois, la sortie de `schtasks` est décodée en GBK afin qu'accès refusé soit lisible, et les cinq `.bat` utilisent CRLF et la page de code UTF-8 ; fiabilité des sources — la vérification des mises à jour utilise deux sources avec réessai et repli, et l'analyse des noms de processus couvre `WorkBuddy-app.exe` et `CodeBuddy CN`. Les messages utilisateur reconnaissent le texte après la balise fermante `system-reminder` et `collect --full` force la reconstruction du cache. Leçon : le détail officiel de consommation et le code réel du paquet font autorité, sans déduire des captures d'écran, et reproduire avec `collect --full` après chaque modification.
+
 ## Pourquoi le portage
 
 Au départ, j'ai vu un camarade utiliser DeepSeek Harness, dont le plugin dsh-context permet de décomposer le contexte pour l'afficher : quelle part occupent le prompt système, les définitions d'outils et les messages historiques, comment il grandit requête après requête, et ce que font les sous-agents. Ces éléments étaient une boîte noire dans mon quotidien, et il les a transformés en un panneau vérifiable point par point.

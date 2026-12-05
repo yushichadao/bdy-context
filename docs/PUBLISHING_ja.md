@@ -4,6 +4,11 @@
 
 本文はリリース前の唯一のチェックリストであり、`upstream/` ツリー ハッシュの権威ある出所でもあります。他のドキュメントがこの値に言及するときはすべてここを指し、複数の箇所で数字が食い違うのを防ぎます。リポジトリ URL は https://github.com/yushichadao/bdy-context 、ライセンスは Apache-2.0 です。アップストリームの身分と署名義務は [UPSTREAM_ja.md](./UPSTREAM_ja.md)、コンプライアンスのレッドラインは [COMPLIANCE_ja.md](../COMPLIANCE_ja.md) を参照してください。
 
+
+## 2026-12-05 公開状況の補足
+
+プロジェクト バージョンは 0.90.1、スキル パッケージは 0.90.5 です。Release v0.90.1 には現在 2 つの添付があります：ポータブル パッケージ `bdy-context-v0.90.1.zip`（SHA-256 `c99919d94f39e94c6fa5ec9dd00d238ffd4d5c4c45c173d4bc240a82383e9a49`）とスキル パッケージ `bdy-context-skill-bootstrap-v0.90.5.zip`（SHA-256 `4eb088e8e3289d601e454afe9923ce2c226914d1dc0e385b6b0e2b766d1f4ae5`）です。両ダウンロードは 2 つのランディング ページ、8 言語の README、Release 本文に記載され、インストーラーの期待ハッシュも新しいポータブル パッケージに同期済みです。パッケージ内の 12.5 の実質変更は `bin/lib/transcript.mjs`（クレジット基準、最後のメッセージ）、`bin/lib/update-check.mjs`（2 ソース）、`bin/lib/autostart.mjs`（VBS エンコーディング）、`bin/lib/browser-cookie.mjs`（ウィンドウ非表示）、`bin/lib/live-credits.py`（プロセス名）、`upstream/client/styles/stats.css`（疑問符 1px）、`bin/cli.mjs`（`--full` 強制再構築）にあります。
+
 ## 現在の状態
 
 | 項目 | 状態 |

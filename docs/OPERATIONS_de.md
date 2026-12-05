@@ -4,6 +4,13 @@
 
 Dieser Text beschreibt anhand des tatsächlichen Codes Start, Persistenz, Stopp, Fehlerbehebung, Erfassung, Credit-Zugangsdaten und den System-Öffnen-Mechanismus; er ist die alleinige autoritative Quelle dafür. Produktfunktionen siehe [README_de.md](../README_de.md), die Unterschiede zum Original [DIFFERENCES_de.md](./DIFFERENCES_de.md) und die Ursachen von Grenzfällen [EDGE-CASES_de.md](./EDGE-CASES_de.md).
 
+
+## 2026-12-05 Änderungen
+
+- Update-Prüfung: `bin/lib/update-check.mjs` liest zuerst die Version von der eigenen Download-Seite `cub3d-editor.cn/bdy-context/` und fällt bei Nichtverfügbarkeit auf GitHub releases/latest zurück; API-Timeouts werden wiederholt, bevor auf die Releases-Seite ausgewichen wird. Bei Fehlern bleibt ein manueller Update-Hinweis.
+- Keepalive und Berechtigungen: alle fünf `.bat` nutzen CRLF und `chcp 65001`, prüfen beim Start Administratorrechte und fordern Erhöhung an, melden verweigerten Zugriff klar; `bin/lib/autostart.mjs` schreibt `keepalive.vbs` als UTF-16LE mit BOM und dekodiert `schtasks` als GBK, sodass chinesische Pfade kein 80070002 mehr auslösen; der Cookie-Entschlüsselungsprozess nutzt `windowsHide` und öffnet kein PowerShell mehr.
+- Credits und Sitzungen: CodeBuddy-Sitzungen summieren die tatsächlichen Kosten aus `rawUsage.credit`, `original_credit` des Free-Kontingents wird mit 0 erfasst; Benutzernachrichten erkennen Text nach dem schließenden `system-reminder`-Tag und stellen die Vorschau der letzten Nachricht wieder her; `bin/lib/live-credits.py` durchsucht `WorkBuddy-app.exe`, `WorkBuddy.exe` und `CodeBuddy CN`. Behobene Daten lassen sich mit `collect --full` sofort reproduzieren.
+
 ## Berechtigungen
 
 Unter Windows erfordern alle fünf `.bat`-Skripte Administratorrechte, da die Persistenz eine geplante Aufgabe registriert. Ein Doppelklick prüft die Rechte und fordert die Erhöhung an; bitte die UAC-Abfrage bestätigen. Bei Ablehnung melden `install` und `keepalive on` Zugriff verweigert, das Dashboard lässt sich aber weiterhin mit `open` manuell starten. Die GBK-Ausgabe von `schtasks.exe` unter chinesischem Windows wird dekodiert und normalisiert statt als Zeichenmüll angezeigt.

@@ -3,6 +3,11 @@
 
 这里记录这个项目为什么做、怎么做成，以及一路上真正花时间的地方。按日期的逐条改动见 [更新记录](./TIMELINE.md)，能力边界见 [EDGE-CASES](./EDGE-CASES.md)，与上游的界面差异见 [DIFFERENCES](./DIFFERENCES.md)。
 
+
+## 2026-12-05 开发补记
+
+12.5 的排查与修复集中在三个方向，均已落到绿色包并可对照代码复查：积分口径——CodeBuddy 从每轮只取最大一次调用改为汇总全部 `rawUsage.credit`，free 额度 `original_credit` 按官网记 0，避免同时出现的低估与高估；编码问题——VBS 改 UTF-16LE 带 BOM 解决中文路径 80070002，`schtasks` 输出按 GBK 解码让“拒绝访问”可读，五个 `.bat` 统一 CRLF 与 UTF-8 代码页；数据源可靠性——更新检查改双源重试降级，进程名扫描覆盖 `WorkBuddy-app.exe` 与 `CodeBuddy CN`。用户消息识别 `system-reminder` 结束标签后的正文，`collect --full` 强制重建详情缓存。经验是：以官网消耗明细与包内实际代码为权威口径，不靠界面快照推断，改完用 `collect --full` 复现。
+
 ## 为什么移植
 
 最初是看到同学在用 DeepSeek Harness，里面的 dsh-context 插件能把上下文拆开给人看：系统提示词、工具定义、历史消息各占多少，一次请求接一次请求是怎么长起来的，子 Agent 又在做什么。那些东西在我的日常里一直是黑箱，而它把黑箱变成了可以逐条核对的面板。

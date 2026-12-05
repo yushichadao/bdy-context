@@ -12,6 +12,13 @@ Um painel de contexto local para WorkBuddy / CodeBuddy no Windows. Ele converte 
 
 A interface está disponível em oito idiomas: chinês simplificado, inglês, japonês, espanhol, francês, alemão, russo e português. A análise das sessões é feita inteiramente no local, sem necessidade de conta, e o conteúdo das sessões não é enviado a servidores externos.
 
+
+## 2026-12-05 Atualização
+
+- Dois downloads: pacote portátil `bdy-context-v0.90.1.zip` e pacote de skill `bdy-context-skill-bootstrap-v0.90.5.zip`, ambos na página inicial do repositório, GitHub Pages e site oficial. A versão do projeto continua 0.90.1 e o pacote de skill é 0.90.5.
+- Base de créditos: o CodeBuddy agora soma `providerData.rawUsage.credit` de todas as chamadas de modelo em cada turno e registra `original_credit` da cota gratuita como 0 conforme o detalhe oficial; uma sessão de 21,9 M de tokens passa de 36,20 para 578,15, simétrica com o WorkBuddy que lê `session_usage.credit_json` diretamente.
+- A verificação de atualizações adiciona uma fonte própria e recai para o GitHub se indisponível; os cinco `.bat` devem executar como administrador; o script de keepalive usa agora UTF-16LE, então caminhos chineses não falham mais. Ver [TIMELINE](./docs/TIMELINE_pt.md).
+
 ## Conteúdo do painel
 
 | Cartão | Pergunta respondida |

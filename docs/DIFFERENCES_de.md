@@ -6,6 +6,22 @@ Dieser Text beantwortet nur eine Frage: Was wurde an dieser Portierung gegenübe
 
 Prüfdatum: 2026-12-05. Vergleichsobjekte sind der Quellcode-Snapshot des dsh-context-Projekts unter `upstream/` (einschließlich der geregelt aktualisierten Interaktionsdateien der Zeitleiste) sowie der aktuelle bdy-context-Quellcode und die Artefakte unter `dist/web`.
 
+## 2026-12-05 Wesentliche Änderungen
+
+Dieser Abschnitt dokumentiert die 12.5-Änderungen so, wie sie im aktuellen tragbaren Paket `bdy-context-v0.90.1.zip` tatsächlich umgesetzt sind, damit beim Vergleich mit dem Upstream alles anhand des Codes nachgeprüft werden kann. Die Projektversion bleibt 0.90.1, das Skill-Paket trägt die Nummer 0.90.5.
+
+| Änderung | Umsetzung im Paket | Wirkung für den Nutzer |
+| --- | --- | --- |
+| CodeBuddy-Credit-Basis | `bin/lib/transcript.mjs` summiert `providerData.rawUsage.credit` über alle Modellaufrufe einer Runde; `original_credit` des Free-Kontingents wird laut offizieller Verbrauchsübersicht mit 0 erfasst | Eine Sitzung mit 21,9 Mio. Tokens wird von 36,20 auf 578,15 Credits korrigiert und entspricht damit plans-usage; WorkBuddy liest weiterhin direkt `session_usage.credit_json`, beide Seiten nutzen also dieselbe Basis |
+| Letzte CodeBuddy-Nachricht | Dieselbe Datei erkennt den Benutzertext nach dem schließenden `system-reminder`-Tag und gibt `lastUser` aus | Sitzungskarten zeigen wieder die letzte echte Frage |
+| Update-Prüfung | `bin/lib/update-check.mjs` liest zuerst die eigene Quelle `cub3d-editor.cn/bdy-context/`, fällt auf GitHub releases/latest zurück, wiederholt API-Timeouts und weicht auf die Releases-Seite aus | Eine der beiden Quellen genügt, um neue Versionen zu finden; der Zugriff im Inland hängt nicht mehr an GitHub |
+| Kodierung des Keepalive-Skripts | `bin/lib/autostart.mjs` schreibt `keepalive.vbs` als UTF-16LE mit BOM und dekodiert `schtasks`-Ausgaben als GBK, um Zugriff verweigert zu erkennen | Chinesische Pfade führen nicht mehr zu 80070002 durch WSH-ANSI-Dekodierung; Berechtigungsfehler sind lesbar |
+| Konsole und Berechtigungen | Alle fünf `.bat`-Dateien nutzen CRLF und `chcp 65001`, prüfen beim Start Administratorrechte und fordern die Erhöhung an; `bin/lib/browser-cookie.mjs` setzt `windowsHide` für Kindprozesse | Kein verstümmeltes Chinesisch mehr, klare Gründe bei fehlgeschlagener Task-Registrierung und keine wiederholten PowerShell-Fenster |
+| Prozessnamen-Anpassung | `bin/lib/live-credits.py` durchsucht `WorkBuddy-app.exe`, `WorkBuddy.exe` und `CodeBuddy CN` | Nach der Umbenennung des Desktop-Prozesses stammen die Credits weiterhin aus der echten API |
+| Ausrichtung des Fragezeichens | `.lc-stat-q` in `upstream/client/styles/stats.css` wird um 1px nach unten verschoben | Der Fragezeichen-Kreis ist senkrecht zum Text zentriert (UI-Feinjustierung, nicht in TIMELINE geführt) |
+| Detail-Cache | `collect --full` in `bin/cli.mjs` baut den Detail-Cache zwangsweise neu | Behobene Daten sind sofort sichtbar statt von einem alten Cache verdeckt zu werden |
+| Download-Einträge | Tragbares Paket und Skill-Paket `bdy-context-skill-bootstrap-v0.90.5.zip` als zwei Anhänge mit zwei Download-Einträgen | Beide Pakete sind im Repository, auf GitHub Pages und auf der offiziellen Seite herunterladbar |
+
 Kurz gesagt: bdy-context behält das Oberflächengerüst und die Klassennamen von dsh-context, ersetzt aber Host, Datenquelle, Kosten-Semantik, Systeminteraktion und Persistenzkette vollständig durch lokale Implementierungen für Windows + WorkBuddy / CodeBuddy. Die Upstream-Quelldateien bleiben auf der Festplatte unverändert; die zur Laufzeit wirksamen Änderungen stammen aus `app/`, `bin/`, `shims/` und den Build-Zeit-Transforms.
 
 ## Vergleichsübersicht

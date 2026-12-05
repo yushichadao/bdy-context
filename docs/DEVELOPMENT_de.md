@@ -3,6 +3,11 @@
 
 Hier ist festgehalten, warum dieses Projekt entstanden ist, wie es umgesetzt wurde und wo unterwegs tatsächlich die meiste Zeit floss. Die chronologische Liste der Änderungen findet sich im [Änderungsverlauf](./TIMELINE_de.md), die Grenzen der Funktionen in [EDGE-CASES](./EDGE-CASES_de.md) und die Unterschiede zur Oberfläche des Upstream in [DIFFERENCES](./DIFFERENCES_de.md).
 
+
+## 2026-12-05 Entwicklungsnotizen
+
+Die Untersuchung und Fixes vom 12.5 betreffen drei Richtungen, alle im tragbaren Paket enthalten und am Code überprüfbar: Credit-Basis — CodeBuddy summiert nun alle `rawUsage.credit` statt nur des größten Aufrufs pro Runde, `original_credit` des Free-Kontingents wird laut offizieller Seite mit 0 erfasst, womit Unter- und Überschätzung entfallen; Kodierung — VBS nutzt UTF-16LE mit BOM gegen 80070002 bei chinesischen Pfaden, `schtasks`-Ausgaben werden als GBK dekodiert, damit Zugriff verweigert lesbar ist, und alle fünf `.bat` nutzen CRLF sowie UTF-8-Codepage; Datenquellen-Zuverlässigkeit — die Update-Prüfung nutzt zwei Quellen mit Wiederholung und Fallback, die Prozessnamenssuche deckt `WorkBuddy-app.exe` und `CodeBuddy CN` ab. Benutzernachrichten erkennen Text nach dem schließenden `system-reminder`-Tag, und `collect --full` baut den Detail-Cache neu. Erkenntnis: offizielle Verbrauchsübersicht und tatsächlicher Code im Paket sind autoritativ, keine Rückschlüsse aus UI-Snapshots, und nach jeder Änderung mit `collect --full` reproduzieren.
+
 ## Warum portiert
 
 Der Anlass war, dass ich Kollegen mit DeepSeek Harness arbeiten sah: Dessen dsh-context-Plugin kann den Kontext aufschlüsseln und zeigen, wie viel System-Prompt, Tool-Definitionen und Verlaufsnachrichten jeweils belegen, wie eine Anfrage nach der anderen wächst und was untergeordnete Agenten tun. Diese Dinge waren in meinem Alltag stets eine Blackbox, und das Plugin machte sie zu einem Panel, in dem man Punkt für Punkt nachprüfen kann.

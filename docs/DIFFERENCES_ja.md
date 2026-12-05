@@ -6,6 +6,22 @@
 
 校正日：2026-12-05。対照対象は dsh-context プロジェクトの `upstream/` ソース スナップショット（制御された更新によるタイムライン操作ファイルを含む）と、現在の bdy-context ソースおよび `dist/web` 成果物です。
 
+## 2026-12-05 実質的な変更点
+
+この節では、現在のポータブル パッケージ `bdy-context-v0.90.1.zip` 内に実際に実装された 12.5 の変更を記録します。上流との比較時にコードで再確認できるようにしています。プロジェクト バージョンは 0.90.1 のまま、スキル パッケージは 0.90.5 です。
+
+| 変更 | パッケージ内の実装 | 利用者への影響 |
+| --- | --- | --- |
+| CodeBuddy クレジット基準 | `bin/lib/transcript.mjs` が各ターンの全モデル呼び出しの `providerData.rawUsage.credit` を合計；無料枠の `original_credit` は公式消費明細に従い 0 として記録 | 2190 万トークンのセッションが 36.20 から 578.15 クレジットに修正され plans-usage と一致；WorkBuddy は引き続き `session_usage.credit_json` を直接読み、両製品で基準が対称 |
+| CodeBuddy 最後のメッセージ | 同じファイルが `system-reminder` の終了タグ後のユーザー本文を認識し `lastUser` を出力 | セッション カードに最後の実際の質問が再表示される |
+| 更新チェック | `bin/lib/update-check.mjs` がまず自前サーバー `cub3d-editor.cn/bdy-context/` を読み、不可なら GitHub releases/latest にフォールバック；API タイムアウトは再試行し、リリース ページに降格 | どちらかのソースが使えれば新バージョンを検出でき、国内接続が GitHub に依存しない |
+| 保活スクリプトのエンコーディング | `bin/lib/autostart.mjs` が `keepalive.vbs` を BOM 付き UTF-16LE で書き、`schtasks` 出力を GBK として解釈しアクセス拒否を認識 | 日本語・中国語パスで WSH の ANSI 解釈による 80070002 が発生せず、権限エラーの理由が読める |
+| コンソールと権限 | 5 つの `.bat` を CRLF と `chcp 65001` に統一し、起動時に管理者権限を確認して昇格を要求；`bin/lib/browser-cookie.mjs` の子プロセスに `windowsHide` を追加 | 文字化けせず、タスク登録失敗の理由が明確になり、PowerShell の繰り返しポップアップもない |
+| プロセス名の適応 | `bin/lib/live-credits.py` が `WorkBuddy-app.exe`、`WorkBuddy.exe`、`CodeBuddy CN` をスキャン | デスクトップ プロセスの改名後もクレジットは実際の API から取得 |
+| 統計の疑問符の配置 | `upstream/client/styles/stats.css` の `.lc-stat-q` を 1px 下げた | 疑問符の丸が隣のテキストと縦方向に中央揃え（UI の微調整、TIMELINE には記載しない） |
+| 詳細キャッシュ | `bin/cli.mjs` の `collect --full` が詳細キャッシュを強制再構築 | 修正済みデータを古いキャッシュに隠されず即座に再現できる |
+| 配布エントリ | ポータブル パッケージとスキル パッケージ `bdy-context-skill-bootstrap-v0.90.5.zip` を 2 つの添付と 2 つのダウンロード導線で提供 | リポジトリ ホーム、GitHub Pages、公式サイトのいずれからも両パッケージをダウンロードできる |
+
 一言で言えば：bdy-context は dsh-context のインターフェースの骨格とクラス名を保持し、宿主、データ ソース、費用の意味、システム操作、常駐の経路をすべて Windows + WorkBuddy / CodeBuddy のローカル実装に置き換えました。アップストリームのソース ファイルはディスク上でそのまま保持され、実際の実行時に効く変更は `app/`、`bin/`、`shims/`、ビルド時 transform によるものです。
 
 ## 対照総表

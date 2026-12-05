@@ -12,6 +12,13 @@ A local context dashboard for WorkBuddy / CodeBuddy on Windows. It turns the JSO
 
 The interface is available in eight languages: Simplified Chinese, English, Japanese, Spanish, French, German, Russian and Portuguese. Session parsing is done entirely on your machine, no account is needed, and session content is never uploaded to an external server.
 
+
+## 2026-12-05 Update
+
+- Two downloads: portable package `bdy-context-v0.90.1.zip` and skill package `bdy-context-skill-bootstrap-v0.90.5.zip`, both available from the repo home, GitHub Pages and the official site. The project version stays 0.90.1 and the skill package is 0.90.5.
+- Credit basis: CodeBuddy now sums `rawUsage.credit` across all model calls in a turn, and records `original_credit` of free quota as 0 per the official usage detail; a 21.9M-token session is corrected from 36.20 to 578.15, symmetric with WorkBuddy reading `session_usage.credit_json` directly.
+- Update check adds a self-hosted source and falls back to GitHub when unreachable; all five `.bat` files must run as administrator; the keepalive script now uses UTF-16LE so Chinese paths no longer fail. See [TIMELINE](./docs/TIMELINE_en.md).
+
 ## What the dashboard shows
 
 | Card | Question it answers |

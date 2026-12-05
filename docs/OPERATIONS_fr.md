@@ -4,6 +4,13 @@
 
 Ce document décrit, sur la base du code réel, les mécanismes de démarrage, de maintien en vie, d'arrêt, de dépannage, de collecte, d'identifiants de crédits et d'ouverture système ; il en constitue la référence unique. Les capacités du produit figurent dans [README_fr.md](../README_fr.md), les différences avec la version d'origine dans [DIFFERENCES_fr.md](./DIFFERENCES_fr.md) et les causes des cas limites dans [EDGE-CASES_fr.md](./EDGE-CASES_fr.md).
 
+
+## 2026-12-05 Modifications
+
+- Vérification des mises à jour : `bin/lib/update-check.mjs` lit d'abord la version depuis la page de téléchargement autohébergée `cub3d-editor.cn/bdy-context/`, puis replie sur GitHub releases/latest si elle est inaccessible ; les délais d'API sont réessayés avant de dégrader vers la page des releases. Un échec propose toujours une mise à jour manuelle.
+- Maintien en vie et permissions : les cinq `.bat` utilisent CRLF et `chcp 65001`, vérifient les droits administrateur au démarrage et demandent l'élévation, signalant clairement un accès refusé ; `bin/lib/autostart.mjs` écrit `keepalive.vbs` en UTF-16LE avec BOM et décode `schtasks` en GBK, donc les chemins chinois ne déclenchent plus 80070002 ; le processus de déchiffrement des cookies ajoute `windowsHide` et n'ouvre plus PowerShell en boucle.
+- Crédits et sessions : les sessions CodeBuddy additionnent la dépense réelle issue de `rawUsage.credit` avec `original_credit` du quota gratuit consigné à 0 ; les messages utilisateur reconnaissent le texte après la balise fermante `system-reminder` et restaurent l'aperçu du dernier message ; `bin/lib/live-credits.py` analyse `WorkBuddy-app.exe`, `WorkBuddy.exe` et `CodeBuddy CN`. Les données corrigées sont immédiatement reproductibles avec `collect --full`.
+
 ## Autorisations
 
 Sous Windows, les cinq scripts `.bat` nécessitent les droits administrateur, car le maintien en vie enregistre une tâche planifiée. Un double-clic vérifie le niveau de privilège et demande l’élévation ; confirmez l’invite UAC. En cas de refus, `install` et `keepalive on` signalent un accès refusé, mais le tableau de bord reste ouvrable avec `open`. La sortie GBK de `schtasks.exe` sur Windows chinois est décodée et normalisée au lieu d’afficher des caractères illisibles.

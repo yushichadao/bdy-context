@@ -12,6 +12,13 @@ Ein lokales Kontext-Dashboard für WorkBuddy / CodeBuddy auf Windows-Desktops. E
 
 Die Oberfläche ist in acht Sprachen verfügbar: Vereinfachtes Chinesisch, Englisch, Japanisch, Spanisch, Französisch, Deutsch, Russisch und Portugiesisch. Die Sitzungsanalyse erfolgt vollständig auf dem lokalen Rechner, es ist kein Konto erforderlich und Sitzungsinhalte werden nie auf externe Server hochgeladen.
 
+
+## 2026-12-05 Aktualisierung
+
+- Zwei Downloads: tragbares Paket `bdy-context-v0.90.1.zip` und Skill-Paket `bdy-context-skill-bootstrap-v0.90.5.zip`, beide im Repository, auf GitHub Pages und auf der offiziellen Seite. Die Projektversion bleibt 0.90.1, das Skill-Paket ist 0.90.5.
+- Credit-Basis: CodeBuddy summiert nun `rawUsage.credit` über alle Modellaufrufe einer Runde und erfasst `original_credit` des Free-Kontingents laut offizieller Übersicht mit 0; eine Sitzung mit 21,9 Mio. Tokens wird von 36,20 auf 578,15 korrigiert, symmetrisch zu WorkBuddy, das direkt `session_usage.credit_json` liest.
+- Die Update-Prüfung hat eine eigene Quelle und fällt bei Nichtverfügbarkeit auf GitHub zurück; alle fünf `.bat` müssen als Administrator laufen; das Keepalive-Skript nutzt jetzt UTF-16LE, sodass chinesische Pfade keine Fehler mehr verursachen. Siehe [TIMELINE](./docs/TIMELINE_de.md).
+
 ## Dashboard-Inhalte
 
 | Karte | Frage, die sie beantwortet |

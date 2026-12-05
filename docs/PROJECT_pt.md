@@ -4,6 +4,11 @@
 
 Este documento apresenta a proposta, a identidade, as capacidades essenciais, os limites e a visão geral do licenciamento do bdy-context. O mecanismo de funcionamento está em [OPERATIONS_pt.md](./OPERATIONS_pt.md), as diferenças em relação à versão original em [DIFFERENCES_pt.md](./DIFFERENCES_pt.md), as informações do upstream em [UPSTREAM_pt.md](./UPSTREAM_pt.md) e os limites de conformidade em [COMPLIANCE_pt.md](../COMPLIANCE_pt.md).
 
+
+## 2026-12-05 Atualização de estado
+
+O posicionamento, os limites de capacidade e a atribuição de licença descritos aqui não mudam. As alterações de 12.5 apenas corrigem implementações dentro de capacidades existentes: os créditos do CodeBuddy somam todo `rawUsage.credit` com `original_credit` da cota gratuita registrado como 0, simétrico com a leitura direta de `session_usage.credit_json` do WorkBuddy; a verificação de atualizações adiciona uma fonte própria; os cinco `.bat` exigem administrador e o script de keepalive usa UTF-16LE. A versão continua 0.90.1 e o pacote de skill é 0.90.5. Ver [DIFFERENCES.md](./DIFFERENCES_pt.md) e [EDGE-CASES.md](./EDGE-CASES_pt.md).
+
 ## Identidade
 
 | Item | Conteúdo |

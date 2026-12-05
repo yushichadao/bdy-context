@@ -4,6 +4,11 @@
 
 本文是发布前的唯一检查清单，也是 `upstream/` 树哈希的权威出处——其他文档提到该值时都指向这里，避免多处数字不一致。仓库地址 https://github.com/yushichadao/bdy-context ，许可证 Apache-2.0。上游身份与署名义务见 [UPSTREAM.md](./UPSTREAM.md)，合规红线见 [COMPLIANCE.md](../COMPLIANCE.md)。
 
+
+## 2026-12-05 发布状态补充
+
+12.5 的项目版本保持 v0.90.1，技能包代号为 0.90.5。Release v0.90.1 现带两个附件：绿色包 `bdy-context-v0.90.1.zip`（SHA-256 `c99919d94f39e94c6fa5ec9dd00d238ffd4d5c4c45c173d4bc240a82383e9a49`）与技能包 `bdy-context-skill-bootstrap-v0.90.5.zip`（SHA-256 `4eb088e8e3289d601e454afe9923ce2c226914d1dc0e385b6b0e2b766d1f4ae5`）。两处落地页、八语 README 与 Release 正文都提供这两个下载；安装器内预期哈希已同步为新绿色包。绿色包内 12.5 的实质改动落在 `bin/lib/transcript.mjs`（积分口径、最后消息）、`bin/lib/update-check.mjs`（双更新源）、`bin/lib/autostart.mjs`（VBS 编码）、`bin/lib/browser-cookie.mjs`（隐藏窗口）、`bin/lib/live-credits.py`（进程名）、`upstream/client/styles/stats.css`（问号 1px）与 `bin/cli.mjs`（`--full` 强制重建）。
+
 ## 当前状态
 
 | 项目 | 状态 |

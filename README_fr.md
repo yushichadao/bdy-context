@@ -12,6 +12,13 @@ Tableau de bord du contexte local pour WorkBuddy / CodeBuddy sur Windows. Il tra
 
 L'interface est disponible en huit langues : chinois simplifié, anglais, japonais, espagnol, français, allemand, russe et portugais. L'analyse des sessions est entièrement effectuée sur votre machine, aucun compte n'est nécessaire et le contenu des sessions n'est jamais envoyé à un serveur externe.
 
+
+## 2026-12-05 Mise à jour
+
+- Deux téléchargements : paquet portable `bdy-context-v0.90.1.zip` et paquet de compétence `bdy-context-skill-bootstrap-v0.90.5.zip`, tous deux sur l'accueil du dépôt, GitHub Pages et le site officiel. La version du projet reste 0.90.1 et le paquet de compétence est en 0.90.5.
+- Base des crédits : CodeBuddy additionne désormais `rawUsage.credit` de tous les appels de modèle d'un tour et consigne `original_credit` du quota gratuit à 0 selon le détail officiel ; une session de 21,9 M de jetons passe de 36,20 à 578,15, symétrique avec WorkBuddy qui lit `session_usage.credit_json` directement.
+- La vérification des mises à jour ajoute une source autohébergée et replie sur GitHub si elle est inaccessible ; les cinq `.bat` doivent s'exécuter en administrateur ; le script de maintien en vie utilise maintenant UTF-16LE, donc les chemins chinois ne posent plus de problème. Voir [TIMELINE](./docs/TIMELINE_fr.md).
+
 ## Contenu du tableau de bord
 
 | Carte | Question à laquelle elle répond |

@@ -6,6 +6,21 @@ Dieser Text ist die Gesamttabelle der Grenzfälle: Er behandelt nur bereits aufg
 
 Prüfdatum: 2026-12-05. Die angepasste Version richtet sich nach `package.json`.
 
+## 2026-12-05 Neu gelöste Randfälle
+
+Die folgenden Randfälle sind im tragbaren Paket `bdy-context-v0.90.1.zip` bereits behoben, erfasst als Erscheinung / Ursache / Lösung / Ort und anhand des Codes im Paket nachprüfbar.
+
+| Erscheinung | Ursache | Lösung | Ort |
+| --- | --- | --- | --- |
+| CodeBuddy-Credits zu niedrig (36,20) | Pro Runde wurde nur der größte Modellaufruf berücksichtigt; Wiederholungen und zusätzliche Aufrufe fehlten | `rawUsage.credit` aller Aufrufe summieren | `bin/lib/transcript.mjs` |
+| CodeBuddy-Credits zu hoch (724,32) | `original_credit` des Free-Kontingents ist ein Referenzwert vor Rabatt, auf der offiziellen Seite jedoch 0 | `original_credit` mit 0 erfassen, nicht in die tatsächlichen Kosten einrechnen | `bin/lib/transcript.mjs` |
+| Letzte Nachricht auf der Sitzungskarte leer | Benutzertext steht nach dem schließenden `system-reminder`-Tag; alte Logik erkannte nur `user_query` | Text nach dem schließenden Tag erkennen und `lastUser` ausgeben | `bin/lib/transcript.mjs`, `bin/collect.mjs` |
+| Geplante Aufgabe auf chinesischem Pfad meldet 80070002 | VBS ohne BOM als UTF-8 geschrieben; WSH dekodiert als ANSI und verstümmelt den Pfad | UTF-16LE mit BOM schreiben | `bin/lib/autostart.mjs` |
+| Verstümmelte Meldung bei fehlgeschlagener Aufgabenregistrierung | `schtasks` gibt unter chinesischem Windows GBK aus, dekodiert als UTF-8 | Buffer als GBK lesen und Zugriff verweigert normalisieren | `bin/lib/autostart.mjs` |
+| Wiederholte PowerShell-Fenster | Kindprozess zur Cookie-Entschlüsselung verbarg sein Fenster nicht | `windowsHide: true` für den Kindprozess | `bin/lib/browser-cookie.mjs` |
+| Update-Prüfung meldet fälschlich offline | Ein einzelnes 6-Sekunden-Timeout der GitHub-API war zu spröde | Einmal wiederholen, auf releases/latest-Seite ausweichen und eigene Quelle hinzufügen | `bin/lib/update-check.mjs` |
+| Behobene Daten zeigen weiterhin alte Werte | Detail-Cache wurde nicht invalidiert | `collect --full` baut den Detail-Cache zwangsweise neu | `bin/cli.mjs` |
+
 Versionsbezugsgröße: Die Produktversion hat `version` in `package.json` als einzige Quelle; das Abzeichen in der Oberfläche, der frontmatter von `SKILL.md` und die dynamischen Versionsabzeichen in den Dokumenten leiten sich daraus ab, im Fließtext werden keine konkreten Zahlen festgeschrieben, und die Synchronisierung erfolgt mit den Veröffentlichungen des Upstream-Projekts dsh-context. Die in einzelnen Fällen unten mit `v` versehenen Versionsnummern sind echte Aufzeichnungen des damaligen Problems und dienen nur der Erläuterung der Erscheinung, nicht der Angabe der aktuellen Version. Portiert wird das dsh-context-Projekt selbst, nicht ein Snapshot einer festen Version; konkrete Upstream-Versionen im Text erklären nur den Zeitpunkt der Herkunft der `upstream/`-Dateien und die Apache-2.0-Nennung. Die 217 Dateien unter `upstream/` stammen aus unterschiedlichen Zeitpunkten und stimmen nicht bytegenau mit einem einzigen Upstream-Tag überein; maßgeblicher Baum-Hash und Prüfbefehl finden sich in [PUBLISHING_de.md](./PUBLISHING_de.md).
 
 ## I. Laufzeitumgebung und Verteilung

@@ -4,6 +4,11 @@
 
 Dieser Text behandelt ausschließlich den Upstream: wer er ist, in welcher Form er in diesem Repository vorliegt, welche Nennungspflichten wir bei der Verteilung tragen und was beim Upgrade zu prüfen ist. Die Unterschiede zur aktuellen Implementierung siehe [DIFFERENCES_de.md](./DIFFERENCES_de.md), Veröffentlichungsprüfung und maßgeblicher Baum-Hash [PUBLISHING_de.md](./PUBLISHING_de.md), Nennung und Änderungsliste [NOTICE_de.md](../NOTICE_de.md).
 
+
+## 2026-12-05 Status des Upstream-Vergleichs
+
+Upstream-Identität, Apache-2.0-Vermerk und das Prinzip, `upstream/` byteweise unverändert zu halten, bleiben bestehen. In 12.5 wurde keine neue Upstream-Datei kontrolliert synchronisiert; alle Änderungen liegen in lokalen Schichten: `bin/lib/transcript.mjs` Credits und letzte Nachricht, `bin/lib/update-check.mjs` zwei Quellen, `bin/lib/autostart.mjs` VBS-Kodierung, `bin/lib/browser-cookie.mjs` Fenster verbergen, `bin/lib/live-credits.py` Prozessnamen, `upstream/client/styles/stats.css` Fragezeichen 1px und `bin/cli.mjs` Neuaufbau. Nur `stats.css` in `upstream/` erhielt eine UI-Feinjustierung; keine neue Upstream-Version wurde eingeführt. Baum-Hash und Upgrade-Prüfung siehe [PUBLISHING.md](./PUBLISHING_de.md).
+
 ## Identität
 
 | Aspekt | Inhalt |

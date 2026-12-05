@@ -6,6 +6,21 @@ Ce document est le tableau général des cas limites : il ne traite que des prob
 
 Date de relecture : 2026-12-05. La version adaptée est définie par `package.json`.
 
+## 2026-12-05 Nouveaux cas limites résolus
+
+Les cas limites suivants sont déjà corrigés dans le paquet portable `bdy-context-v0.90.1.zip`, consignés comme symptôme / cause / traitement / emplacement et vérifiables dans le code du paquet.
+
+| Symptôme | Cause | Traitement | Emplacement |
+| --- | --- | --- | --- |
+| Crédits CodeBuddy trop bas (36,20) | Seul l'appel de modèle le plus important de chaque tour était retenu, sans les reprises ni appels supplémentaires du même tour | Additionner `rawUsage.credit` de tous les appels | `bin/lib/transcript.mjs` |
+| Crédits CodeBuddy trop élevés (724,32) | `original_credit` du quota gratuit est une valeur de référence avant remise, mais le site officiel le consigne à 0 | Consigner `original_credit` à 0 et l'exclure de la dépense réelle | `bin/lib/transcript.mjs` |
+| Dernier message vide sur la carte de session | Le texte utilisateur se trouve après la balise fermante `system-reminder` ; l'ancienne logique ne reconnaissait que `user_query` | Reconnaître le texte après la balise fermante et produire `lastUser` | `bin/lib/transcript.mjs`, `bin/collect.mjs` |
+| Tâche planifiée sur un chemin chinois signale 80070002 | VBS écrit en UTF-8 sans BOM ; WSH le décode en ANSI et corrompt le chemin | Écrire en UTF-16LE avec BOM | `bin/lib/autostart.mjs` |
+| Message illisible lors de l'échec de l'enregistrement de tâche | `schtasks` émet en GBK sous Windows chinois, décodé en UTF-8 | Lire le Buffer en GBK et normaliser accès refusé | `bin/lib/autostart.mjs` |
+| Fenêtres PowerShell répétées | Le processus enfant de déchiffrement des cookies ne masquait pas sa fenêtre | Ajouter `windowsHide: true` au processus enfant | `bin/lib/browser-cookie.mjs` |
+| La vérification des mises à jour signale à tort une déconnexion | Un seul délai de 6s sur l'API GitHub était trop fragile | Réessayer une fois, dégrader vers la page releases/latest et ajouter une source autohébergée | `bin/lib/update-check.mjs` |
+| Les données corrigées affichent toujours l'ancienne valeur | Le cache des détails n'a pas été invalidé | `collect --full` force la reconstruction du cache | `bin/cli.mjs` |
+
 Critère de version : la version du produit a pour seule source le champ `version` de `package.json` ; le badge de l'interface, le frontmatter de `SKILL.md` et le badge de version dynamique de la documentation en dérivent, sans chiffre écrit en dur dans le texte, et suivent les publications amont de dsh-context. Les numéros de version précédés de `v` apparaissant dans quelques cas du tableau ci-dessous sont des relevés réels de l'époque : ils servent uniquement à illustrer le symptôme et ne représentent pas la version actuelle. L'objet du portage est le projet dsh-context lui-même, et non un instantané de version fixe ; les versions amont précises mentionnées dans le texte indiquent uniquement le moment d'origine des fichiers `upstream/` et l'attribution Apache-2.0. Les 217 fichiers de `upstream/` proviennent de moments différents et ne sont pas octet pour octet identiques à un seul tag amont ; la valeur de référence du hachage de l'arborescence et la commande de vérification figurent dans [PUBLISHING_fr.md](./PUBLISHING_fr.md).
 
 ## I. Environnement d'exécution et distribution
