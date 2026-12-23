@@ -914,7 +914,7 @@ async function backupOnce(file) {
 }
 
 async function deprecateLegacy() {
-  const notice = `---\nname: dsh-context-deprecated\ndescription: 已迁移到 bdy-context。此条目只作为历史记录保留，不再维护或使用。\n---\n\n# dsh-context 已迁移\n\n该旧插件已被 bdy-context 替代。请使用技能 bdy-context，或 CodeBuddy 命令 /bdy-context。\n\n原插件内容已备份为 SKILL.md.bdy-backup；维护者 yushichadao，上游 dsh-context 版权归 bowenliang123（Apache-2.0）。\n`
+  const notice = `---\nname: dsh-context-deprecated\ndescription: 已迁移到 bdy-context。此条目只作为历史记录保留，不再维护或使用。\n---\n\n# dsh-context 已迁移\n\n该旧插件已被 bdy-context 替代。请使用技能 bdy-context，或 WorkBuddy Code 命令 /bdy-context。\n\n原插件内容已备份为 SKILL.md.bdy-backup；维护者 yushichadao，上游 dsh-context 版权归 bowenliang123（Apache-2.0）。\n`
   const commandNotice = `<!-- 已迁移到 /bdy-context；此文件仅保留历史记录。 -->\n\n请使用 /bdy-context。\n`
   const roots = [
     path.join(HOME, '.workbuddy', 'skills', 'dsh-context'),

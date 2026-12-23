@@ -24,10 +24,10 @@ const REQUEST_TIMEOUT_MS = 8000
 
 // 角标由上游 updatePill 渲染，它自己会补 "v"。这里统一输出纯数字版本号，
 // 任何入口（网络、缓存、失败降级）都不再带前导 v，避免显示成 vv<version>。
-const MANUAL_TIP = '点击角标可打开自有仓库的 GitHub 发布页；也可在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能'
-const OFFLINE_TIP = '更新检查失败：服务器与 GitHub 两个更新源都不可达；可在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能'
-const CACHED_TIP = '两个更新源暂不可达，下面是上次检查结果；可在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能'
-const NOT_PUBLISHED_TIP = '自有仓库尚未发布 releases，暂无可比较的版本号；发布后角标会自动显示新版（也可在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能）'
+const MANUAL_TIP = '点击角标可打开自有仓库的 GitHub 发布页；也可在 WorkBuddy 或 WorkBuddy Code 对话中让我自行更新此技能'
+const OFFLINE_TIP = '更新检查失败：服务器与 GitHub 两个更新源都不可达；可在 WorkBuddy 或 WorkBuddy Code 对话中让我自行更新此技能'
+const CACHED_TIP = '两个更新源暂不可达，下面是上次检查结果；可在 WorkBuddy 或 WorkBuddy Code 对话中让我自行更新此技能'
+const NOT_PUBLISHED_TIP = '自有仓库尚未发布 releases，暂无可比较的版本号；发布后角标会自动显示新版（也可在 WorkBuddy 或 WorkBuddy Code 对话中让我自行更新此技能）'
 
 function normalizeVersion(value) {
   return String(value || '').trim().replace(/^v(?=\d)/i, '')

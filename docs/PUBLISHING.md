@@ -40,7 +40,7 @@ PY
 
 预期输出为 `217 b4c651d49ba4843256549ebb8faba615c19c9eba5c8c44f5e04dee850643b1e2`。
 
-12.5 的项目版本保持 v0.99.0，技能包代号为 0.99.0。Release v0.99.0 现带两个附件：绿色包 `bdy-context-v0.99.0.zip`（SHA-256 `0bb68d74635df3ca1182f640711b74fa2539f3e1c2ec5aeba931b745630292f4`）与技能包 `bdy-context-skill-bootstrap-v0.99.0.zip`（SHA-256 `8bc74fe389de09bdd03df76af38a71999c188b2c3bc35c07ffcda925984abce2`）。两处落地页、八语 README 与 Release 正文都提供这两个下载；安装器内预期哈希已同步为新绿色包。绿色包内 12.5 的实质改动落在 `bin/lib/transcript.mjs`（积分口径、最后消息）、`bin/lib/update-check.mjs`（双更新源）、`bin/lib/autostart.mjs`（VBS 编码）、`bin/lib/browser-cookie.mjs`（隐藏窗口）、`bin/lib/live-credits.py`（进程名）、`upstream/client/styles/stats.css`（问号 1px）与 `bin/cli.mjs`（`--full` 强制重建）。 同日还修复了编队任务的父子映射、负责人与状态，空筛选态假加载、子会话标题提示、上游品牌残留与重复按钮，并让任务卡片按内容收缩。 12.23 随上游同步到 v0.99.0，对外名称统一为 WorkBuddy Code，采集器 writeAtomic 临时文件名加自增序号消除并发 rename 竞态；绿色包与技能包代号均为 0.99.0，两处落地页与安装器哈希同步。
+12.5 的项目版本保持 v0.99.0，技能包代号为 0.99.0。Release v0.99.0 现带两个附件：绿色包 `bdy-context-v0.99.0.zip`（SHA-256 `08324adeb25ac04ae7f85b100771e6351714c782fffd72117d1c6f011cecfe58`）与技能包 `bdy-context-skill-bootstrap-v0.99.0.zip`（SHA-256 `fcb769ca78588ba9e9839dcec06175934deea8f0eafd5cb6e789c513cdac3ca6`）。两处落地页、八语 README 与 Release 正文都提供这两个下载；安装器内预期哈希已同步为新绿色包。绿色包内 12.5 的实质改动落在 `bin/lib/transcript.mjs`（积分口径、最后消息）、`bin/lib/update-check.mjs`（双更新源）、`bin/lib/autostart.mjs`（VBS 编码）、`bin/lib/browser-cookie.mjs`（隐藏窗口）、`bin/lib/live-credits.py`（进程名）、`upstream/client/styles/stats.css`（问号 1px）与 `bin/cli.mjs`（`--full` 强制重建）。 同日还修复了编队任务的父子映射、负责人与状态，空筛选态假加载、子会话标题提示、上游品牌残留与重复按钮，并让任务卡片按内容收缩。 12.23 随上游同步到 v0.99.0，对外名称统一为 WorkBuddy Code，采集器 writeAtomic 临时文件名加自增序号消除并发 rename 竞态；绿色包与技能包代号均为 0.99.0，两处落地页与安装器哈希同步。
 
 
 ## 仓库与 Release 的边界

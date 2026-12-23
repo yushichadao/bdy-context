@@ -337,7 +337,7 @@ export async function discoverCloudSessions(options = {}) {
     if (cutoff && time < cutoff) continue;
     if (needle && !id.toLowerCase().includes(needle) && !String(row.title || "").toLowerCase().includes(needle)) continue;
     const origin = String(row.conversation_origin || "workbuddy-app");
-    const project = /codebuddy/i.test(origin) ? "CodeBuddy" : "WorkBuddy";
+    const project = /codebuddy/i.test(origin) ? "WorkBuddy Code" : "WorkBuddy";
     if (projectNeedle && !project.toLowerCase().includes(projectNeedle)) continue;
     const title = String(row.custom_title || row.title || id);
     items.push({
@@ -649,7 +649,7 @@ function schemaFromCall(name, argsRaw) {
   }
   return {
     name,
-    description: "WorkBuddy / CodeBuddy 工具：" + name + "。参数结构由实际调用记录重建。",
+    description: "WorkBuddy / WorkBuddy Code 工具：" + name + "。参数结构由实际调用记录重建。",
     parameters: {
       type: "object",
       properties,
@@ -956,7 +956,7 @@ function friendlyTitleOf(project, basename, cwd) {
     if (parts.length >= 2) {
       const parent = parts[parts.length - 2];
       if (/^[0-9a-f-]{8,}$/i.test(parent) === false && !/^\d{1,4}$/.test(parent)) {
-        if (/^codebuddy$/i.test(parent)) return "CodeBuddy";
+        if (/^codebuddy$/i.test(parent)) return "WorkBuddy Code";
         if (/^workbuddy$/i.test(parent)) return "WorkBuddy";
       }
     }
@@ -966,7 +966,7 @@ function friendlyTitleOf(project, basename, cwd) {
   // "WorkBuddy-2026-11-17-00-34-07" when cwd is absent. Reduce them to the
   // stable product prefix so grouping never shows a timestamped workspace.
   const product = name.match(/^(workbuddy|codebuddy)(?:-\d{4}-\d{2}-\d{2}-\d{2}-\d{2}-\d{2})?$/i);
-  if (product) return product[1].toLowerCase() === "codebuddy" ? "CodeBuddy" : "WorkBuddy";
+  if (product) return product[1].toLowerCase() === "codebuddy" ? "WorkBuddy Code" : "WorkBuddy";
   if (name && !/^[0-9a-f-]{8,}$/i.test(name) && name !== "subagents") return name;
   if (cwd) {
     const leaf = String(cwd).replace(/\\/g, "/").split("/").filter(Boolean).at(-1);
