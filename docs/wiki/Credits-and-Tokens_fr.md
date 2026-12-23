@@ -4,7 +4,7 @@
 ## Les deux conventions pour les Token
 
 - Estimé : localement, environ 4 caractères ≈ 1 token, avec un surcoût fixe par message et par bloc de texte, pour reconstruire la composition du contexte à partir du transcript.
-- Réel : l'usage du modèle déjà enregistré dans les sessions WorkBuddy / CodeBuddy, lu directement par le tableau de bord, sans requête vers le fournisseur.
+- Réel : l'usage du modèle déjà enregistré dans les sessions WorkBuddy / WorkBuddy Code, lu directement par le tableau de bord, sans requête vers le fournisseur.
 
 Les deux sont affichés séparément, sans mélange. Le texte du pied de page n'inclut pas de convention remontée par le fournisseur.
 

@@ -16,9 +16,9 @@ Este documento explica el posicionamiento, la identidad, las capacidades princip
 | Repositorio | https://github.com/yushichadao/bdy-context |
 | Licencia | Apache License 2.0, Copyright 2026 yushichadao |
 | Upstream | Proyecto dsh-context de bowenliang123, Apache-2.0 |
-| Alcance de soporte | WorkBuddy / CodeBuddy en el escritorio de Windows |
+| Alcance de soporte | WorkBuddy / WorkBuddy Code en el escritorio de Windows |
 
-Este proyecto es un panel de contexto local que funciona de forma independiente y lee directamente los archivos de sesión que WorkBuddy / CodeBuddy generan en el equipo. El paquete portable incluye los componentes de ejecución necesarios: se puede abrir nada más descomprimirlo, sin instalar por separado un entorno de desarrollo.
+Este proyecto es un panel de contexto local que funciona de forma independiente y lee directamente los archivos de sesión que WorkBuddy / WorkBuddy Code generan en el equipo. El paquete portable incluye los componentes de ejecución necesarios: se puede abrir nada más descomprimirlo, sin instalar por separado un entorno de desarrollo.
 
 La interfaz proviene del proyecto de código abierto dsh-context; el origen y la atribución están en [UPSTREAM_es.md](./UPSTREAM_es.md).
 
@@ -36,12 +36,12 @@ Portable sin instalación: el paquete de Release incluye los runtimes de Node 22
 
 Operaciones: `open` recoge los datos, inicia el servicio y abre el navegador con un solo comando; `stop` detiene el servicio; `keepalive` gestiona el mantenimiento activo mediante tarea programada de Windows. Los comandos y la resolución de problemas están en [OPERATIONS_es.md](./OPERATIONS_es.md).
 
-La posición, los límites de capacidad y la atribución de licencia descritos aquí no cambian. Los cambios del 12.5 solo corrigen implementaciones dentro de capacidades existentes: los créditos de CodeBuddy suman todo `rawUsage.credit` con `original_credit` de la cuota gratuita registrado como 0, simétrico con la lectura directa de `session_usage.credit_json` de WorkBuddy; la comprobación de actualizaciones añade una fuente propia; los cinco `.bat` requieren administrador y el script de keepalive usa UTF-16LE. La versión sigue siendo 0.90.1 y el paquete de skill es 0.90.6. Ver [DIFFERENCES.md](./DIFFERENCES_es.md) y [EDGE-CASES.md](./EDGE-CASES_es.md).
+La posición, los límites de capacidad y la atribución de licencia descritos aquí no cambian. Los cambios del 12.5 solo corrigen implementaciones dentro de capacidades existentes: los créditos de WorkBuddy Code suman todo `rawUsage.credit` con `original_credit` de la cuota gratuita registrado como 0, simétrico con la lectura directa de `session_usage.credit_json` de WorkBuddy; la comprobación de actualizaciones añade una fuente propia; los cinco `.bat` requieren administrador y el script de keepalive usa UTF-16LE. La versión sigue siendo 0.99.0 y el paquete de skill es 0.99.0. Ver [DIFFERENCES.md](./DIFFERENCES_es.md) y [EDGE-CASES.md](./EDGE-CASES_es.md).
 
 
 ## Límites de uso
 
-El panel está pensado para WorkBuddy / CodeBuddy en el escritorio de Windows. La primera apertura requiere leer las sesiones locales; la consulta del saldo está desactivada por defecto y solo accede a la interfaz oficial de solo lectura una vez activada. El mantenimiento activo mediante tarea programada depende de los permisos del usuario actual; si el registro falla, la interfaz muestra un aviso.
+El panel está pensado para WorkBuddy / WorkBuddy Code en el escritorio de Windows. La primera apertura requiere leer las sesiones locales; la consulta del saldo está desactivada por defecto y solo accede a la interfaz oficial de solo lectura una vez activada. El mantenimiento activo mediante tarea programada depende de los permisos del usuario actual; si el registro falla, la interfaz muestra un aviso.
 
 Más casos límite y sus causas en [EDGE-CASES_es.md](./EDGE-CASES_es.md).
 
@@ -52,7 +52,7 @@ Más casos límite y sus causas en [EDGE-CASES_es.md](./EDGE-CASES_es.md).
 | `upstream/` | Instantánea del código fuente del proyecto dsh-context, conservada tal cual y sin editar directamente; hash del árbol en [PUBLISHING_es.md](./PUBLISHING_es.md) |
 | `shims/` | Sustitutos mínimos de las dependencias privadas del upstream y asignación de formas de datos |
 | `app/` | Contenedor host, inyección de datos, respuestas de API dentro de la página y variables de diseño |
-| `adapters/` | Skills y comandos nativos de WorkBuddy / CodeBuddy; `install` copia desde aquí SKILL.md y los archivos de comandos |
+| `adapters/` | Skills y comandos nativos de WorkBuddy / WorkBuddy Code; `install` copia desde aquí SKILL.md y los archivos de comandos |
 | `commands/` | Plantillas de comandos de origen, con contenido distinto de `adapters/codebuddy/commands/`; la instalación real usa lo que hay en adapters |
 | `bin/` | Recolector, CLI, guardián y apertura del sistema; `bin/runtime/` contiene los runtimes de Node y Python incluidos |
 | `dist/web/` | Entrada estática; el bundle se genera en la compilación y se incluye en el Release |
@@ -70,4 +70,4 @@ Más casos límite y sus causas en [EDGE-CASES_es.md](./EDGE-CASES_es.md).
 - Runtime de Node.js 22: `bin/runtime/node.exe` se incluye en el repositorio y en el Release; licencia en `bin/runtime/NODE-LICENSE`.
 - Runtime reducido de Python 3.14: `bin/runtime/python/` se incluye en el repositorio y en el Release; solo contiene la biblioteca estándar y la extensión pywin32 que usa el asistente de créditos; licencias en `LICENSE.txt` y `site-packages/win32/License.txt` dentro de ese directorio.
 - Dependencias de compilación: React, Vite, Tailwind CSS, Shiki, etc., solo se necesitan al modificar el frontend y recompilar; `node_modules` no se distribuye con el paquete portable.
-- Recursos de iconos: las marcas de WorkBuddy / CodeBuddy / Tencent Cloud son materiales para visualización local; la chica ballena del upstream se conserva con la obra upstream y no es una marca propia de este proyecto. Las restricciones de imagen y textos están en [COMPLIANCE_es.md](../COMPLIANCE_es.md).
+- Recursos de iconos: las marcas de WorkBuddy / WorkBuddy Code / Tencent Cloud son materiales para visualización local; la chica ballena del upstream se conserva con la obra upstream y no es una marca propia de este proyecto. Las restricciones de imagen y textos están en [COMPLIANCE_es.md](../COMPLIANCE_es.md).

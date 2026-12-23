@@ -8,7 +8,7 @@
 
 [Echte Bedienungsdemonstration ansehen](https://cub3d-editor.cn/bdy-context/#demo)
 
-Ein lokales Kontext-Dashboard für WorkBuddy / CodeBuddy auf Windows-Desktops. Es wandelt die von beiden Tools lokal erzeugten JSONL-Sitzungen in ein lesbares Panel um und beantwortet drei Fragen: Was trägt der Agent gerade mit sich, woher stammen diese Inhalte und wie werden sie verwendet.
+Ein lokales Kontext-Dashboard für WorkBuddy / WorkBuddy Code auf Windows-Desktops. Es wandelt die von beiden Tools lokal erzeugten JSONL-Sitzungen in ein lesbares Panel um und beantwortet drei Fragen: Was trägt der Agent gerade mit sich, woher stammen diese Inhalte und wie werden sie verwendet.
 
 Die Oberfläche ist in acht Sprachen verfügbar: Vereinfachtes Chinesisch, Englisch, Japanisch, Spanisch, Französisch, Deutsch, Russisch und Portugiesisch. Die Sitzungsanalyse erfolgt vollständig auf dem lokalen Rechner, es ist kein Konto erforderlich und Sitzungsinhalte werden nie auf externe Server hochgeladen.
 
@@ -24,9 +24,9 @@ Die Oberfläche ist in acht Sprachen verfügbar: Vereinfachtes Chinesisch, Engli
 | Ereignisse / Dateiaktivität / Befehlsausführung | Welche Dateien der Agent gelesen oder geschrieben hat, welche Befehle er ausgeführt hat und was die Ergebnisse waren. |
 | Flotte und Erkenntnisse | Das Verhältnis zwischen dem aktuellen Agenten, seinem übergeordneten und den untergeordneten Agenten; wie sich der Kontext bei gemeinsamer Betrachtung mehrerer Sitzungen verändert. |
 
-Im Dashboard kann man zwischen WorkBuddy, CodeBuddy oder der gemeinsamen Ansicht wechseln. Sitzungstitel und Pfade stammen aus lokalen Aufzeichnungen, und untergeordnete Agenten werden in Zeitachse, Statistik und Flottenansicht vollständig erhalten.
+Im Dashboard kann man zwischen WorkBuddy, WorkBuddy Code oder der gemeinsamen Ansicht wechseln. Sitzungstitel und Pfade stammen aus lokalen Aufzeichnungen, und untergeordnete Agenten werden in Zeitachse, Statistik und Flottenansicht vollständig erhalten.
 
-Der aktuelle Kontext bevorzugt den von WorkBuddy / CodeBuddy selbst aufgezeichneten echten Verbrauch; in neueren CodeBuddy-Sitzungen werden skills-Token als eigene Kategorie gezählt.
+Der aktuelle Kontext bevorzugt den von WorkBuddy / WorkBuddy Code selbst aufgezeichneten echten Verbrauch; in neueren WorkBuddy Code-Sitzungen werden skills-Token als eigene Kategorie gezählt.
 
 ## Schnellstart
 
@@ -34,9 +34,9 @@ Das tragbare Paket funktioniert direkt nach dem Entpacken; Node, Python oder npm
 
 [Neuestes tragbares Paket herunterladen](https://github.com/yushichadao/bdy-context/releases/latest) (verweist immer auf die neueste Version), oder historische Versionen auf der [Releases-Seite](https://github.com/yushichadao/bdy-context/releases) ansehen.
 
-[Skill-Paket herunterladen (v0.90.6)](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.6.zip) (für den Skill-Marktplatz oder ein lokales Skills-Verzeichnis; das tragbare Paket wird beim ersten Lauf heruntergeladen und geprüft).
+[Skill-Paket herunterladen (v0.99.0)](https://github.com/yushichadao/bdy-context/releases/download/v0.99.0/bdy-context-skill-bootstrap-v0.99.0.zip) (für den Skill-Marktplatz oder ein lokales Skills-Verzeichnis; das tragbare Paket wird beim ersten Lauf heruntergeladen und geprüft).
 
-1. Von der KI öffnen lassen: Das Verzeichnis in den Skills-Ordner von WorkBuddy / CodeBuddy legen und sagen: „Kontext-Dashboard öffnen“.
+1. Von der KI öffnen lassen: Das Verzeichnis in den Skills-Ordner von WorkBuddy / WorkBuddy Code legen und sagen: „Kontext-Dashboard öffnen“.
 2. Manuell öffnen: Unter Windows auf `打开看板.bat` doppelklicken.
    > Berechtigungen: Alle fünf `.bat`-Dateien müssen als Administrator ausgeführt werden. Die Skripte erkennen die Rechte und fordern die Erhöhung an; bitte die UAC-Abfrage bestätigen. Ohne Erhöhung schlagen Installation und Persistenz fehl, das Dashboard lässt sich aber weiterhin per CLI manuell öffnen.
 
@@ -51,7 +51,7 @@ Standardmäßig werden die letzten 365 Tage und höchstens 600 Sitzungen gelesen
 
 Die in einer Sitzung aufgezeichneten prompt-/output-Werte werden als tatsächliche Werte angezeigt; die Bestandteile werden durch lokale Schätzung rekonstruiert. Beide Bezugsgrößen sind getrennt gekennzeichnet und werden nie vermischt.
 
-Credits bestehen aus zwei Teilen: Der historische Verbrauch stammt aus der lokalen Datenbank und wird pro Anfrage zugeordnet; das Kontoguthaben stammt aus dem offiziellen schreibgeschützten API-Endpunkt. Wenn das Guthaben nicht abgerufen werden kann, zeigt die Oberfläche es als nicht verfügbar an. Wie man das automatische Auslesen von Zugangsdaten deaktiviert, siehe [SECURITY_de.md](./SECURITY_de.md). Für CodeBuddy wird der Verbrauch aus `rawUsage.credit` aller Modellaufrufe einer Runde summiert und `original_credit` des Freikontingents laut offizieller Übersicht mit 0 erfasst; eine Sitzung mit 21,9 Mio. Tokens wird von 36,20 auf 578,15 korrigiert und entspricht damit der WorkBuddy-Basis aus `session_usage.credit_json`.
+Credits bestehen aus zwei Teilen: Der historische Verbrauch stammt aus der lokalen Datenbank und wird pro Anfrage zugeordnet; das Kontoguthaben stammt aus dem offiziellen schreibgeschützten API-Endpunkt. Wenn das Guthaben nicht abgerufen werden kann, zeigt die Oberfläche es als nicht verfügbar an. Wie man das automatische Auslesen von Zugangsdaten deaktiviert, siehe [SECURITY_de.md](./SECURITY_de.md). Für WorkBuddy Code wird der Verbrauch aus `rawUsage.credit` aller Modellaufrufe einer Runde summiert und `original_credit` des Freikontingents laut offizieller Übersicht mit 0 erfasst; eine Sitzung mit 21,9 Mio. Tokens wird von 36,20 auf 578,15 korrigiert und entspricht damit der WorkBuddy-Basis aus `session_usage.credit_json`.
 
 Dateien und Verzeichnisse in einer Sitzung können mit lokalen Programmen geöffnet werden: Verzeichnisse im Datei-Explorer, Text und Code im Notepad, andere Dateien mit dem Systemstandardprogramm.
 

@@ -12,7 +12,7 @@
 
 ## Detalhes de leitura
 
-- No painel, é possível alternar entre WorkBuddy, CodeBuddy ou ambos.
+- No painel, é possível alternar entre WorkBuddy, WorkBuddy Code ou ambos.
 - Os títulos e caminhos das sessões vêm dos valores reais do transcript, com as barras invertidas do Windows preservadas integralmente.
 - Os sub-Agents não são listados como sessões separadas, mas são preservados integralmente na linha do tempo, nas estatísticas e na formação.
 - Listas longas têm 50 itens por página; a janela da lista é fixa conforme a altura da viewport e rola internamente, com o paginador fixado na parte inferior do cartão.

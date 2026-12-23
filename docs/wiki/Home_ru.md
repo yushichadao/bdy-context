@@ -1,7 +1,7 @@
 # Вики «Панель контекста»
 [简体中文](https://github.com/yushichadao/bdy-context/blob/main/README.md) · [English](https://github.com/yushichadao/bdy-context/blob/main/README_en.md) · [日本語](https://github.com/yushichadao/bdy-context/blob/main/README_ja.md) · [Español](https://github.com/yushichadao/bdy-context/blob/main/README_es.md) · [Français](https://github.com/yushichadao/bdy-context/blob/main/README_fr.md) · [Deutsch](https://github.com/yushichadao/bdy-context/blob/main/README_de.md) · [Русский](https://github.com/yushichadao/bdy-context/blob/main/README_ru.md) · [Português](https://github.com/yushichadao/bdy-context/blob/main/README_pt.md)
 
-Панель контекста — локальная панель для WorkBuddy / CodeBuddy на рабочем столе Windows, портированная из проекта dsh-context авторства bowenliang123. Внешнее название продукта — «Панель контекста»; интерфейс показывает перевод на восьми языках: упрощённом китайском, английском, японском, испанском, французском, немецком, русском и португальском. Кодовое имя bdy-context — технический идентификатор, на любом языке оно остаётся на английском и используется как имя навыка, имя каталога и имя команды. Текущая версия — v0.90.1, номер синхронизируется с выпусками upstream dsh-context; этот проект не является официальной версией dsh-context и не означает одобрения со стороны upstream.
+Панель контекста — локальная панель для WorkBuddy / WorkBuddy Code на рабочем столе Windows, портированная из проекта dsh-context авторства bowenliang123. Внешнее название продукта — «Панель контекста»; интерфейс показывает перевод на восьми языках: упрощённом китайском, английском, японском, испанском, французском, немецком, русском и португальском. Кодовое имя bdy-context — технический идентификатор, на любом языке оно остаётся на английском и используется как имя навыка, имя каталога и имя команды. Текущая версия — v0.99.0, номер синхронизируется с выпусками upstream dsh-context; этот проект не является официальной версией dsh-context и не означает одобрения со стороны upstream.
 
 ## Быстрые ссылки
 
@@ -28,4 +28,4 @@
 
 ## Поддерживаемые среды
 
-Поддерживаются только WorkBuddy / CodeBuddy на рабочем столе Windows. macOS, Linux и чисто браузерное развёртывание не поддерживаются; веб-развёртывание также не позволяет открывать локальные пути системными программами.
+Поддерживаются только WorkBuddy / WorkBuddy Code на рабочем столе Windows. macOS, Linux и чисто браузерное развёртывание не поддерживаются; веб-развёртывание также не позволяет открывать локальные пути системными программами.

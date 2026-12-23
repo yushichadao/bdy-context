@@ -7,7 +7,7 @@ Non. C'est une version portée du projet dsh-context, maintenue par yushichadao.
 
 ## Quels systèmes sont pris en charge ?
 
-Uniquement Windows desktop avec WorkBuddy / CodeBuddy. macOS, Linux et un déploiement purement navigateur ne sont pas pris en charge.
+Uniquement Windows desktop avec WorkBuddy / WorkBuddy Code. macOS, Linux et un déploiement purement navigateur ne sont pas pris en charge.
 
 ## Les données sont-elles téléversées ?
 

@@ -4,22 +4,31 @@
 按日期从新到旧排列。每个日期一张表格，类型格合并，后面按行为逐行列出。类型合并为六类：新增（含新增能力与交付物）、删除、优化（含改进、重构与本地化）、修复、安全（含合规边界）、文档。仓库迁移、改名、fork、备份、仓库设置重建不列入，反复打包、界面微调、环境折腾、临时脚本也不列入。当前能力看 [README](../README.md)，与上游的设计差异看 [DIFFERENCES](./DIFFERENCES.md)，边界与已知限制看 [EDGE-CASES](./EDGE-CASES.md)。
 
 
+## 2026-12-23
+
+<table>
+<tr><th>类型</th><th>行为</th><th>结果</th></tr>
+<tr><td rowspan="2">优化</td><td>项目版本随上游同步到 v0.99.0，技能包代号同步到 0.99.0；对外名称统一为 WorkBuddy Code，目录、进程名、环境变量与日志路径等固定技术键值保持兼容</td><td>与上游客户端 5.1.0 的品牌一致，已有会话与采集路径不受影响</td></tr>
+<tr><td>八语界面、文档、落地页、Wiki 与发布说明同步新名称与版本，重新生成绿色包与技能包哈希</td><td>两处下载入口与安装器校验值一致</td></tr>
+<tr><td>修复</td><td>采集器 writeAtomic 的临时文件名加入自增序号，并发写详情时不再共用同一临时名</td><td>消除重复详情项引发的 rename ENOENT 竞态，主快照不再中断</td></tr>
+</table>
+
 ## 2026-12-05
 
 <table>
 <tr><th>类型</th><th>行为</th><th>结果</th></tr>
-<tr><td rowspan="2">优化</td><td>CodeBuddy 上下文上限改为按会话实际模型自适应，从 IDE 日志读取模型窗口档位，并按会话聚合最新原生用量</td><td>与 WorkBuddy 的能力口径对称，上限随会话模型变化</td></tr>
+<tr><td rowspan="2">优化</td><td>WorkBuddy Code 上下文上限改为按会话实际模型自适应，从 IDE 日志读取模型窗口档位，并按会话聚合最新原生用量</td><td>与 WorkBuddy 的能力口径对称，上限随会话模型变化</td></tr>
 <tr><td>重建修复后的 0.90.1 包并同步哈希，技能包代号递增到 0.90.6</td><td>项目版本继续随上游保持 0.90.1，技能内部版本与交付物一一对应</td></tr>
 <tr><td rowspan="14">修复</td><td>恢复上游 settings 状态初始化，消除 0.90.0/0.90.1 首次打开时的 <code>state is not defined</code> 报错</td><td>设置页与前端界面恢复正常</td></tr>
 <tr><td>Cookie 解密子进程改为隐藏窗口，不再反复弹出 PowerShell</td><td>后台刷新与守护重启时桌面不再被打扰</td></tr>
-<tr><td>原生用量按会话只取最新记录，避免把嵌入的旧用量文本误判为当前值</td><td>上下文占用显示与 CodeBuddy 原文一致</td></tr>
+<tr><td>原生用量按会话只取最新记录，避免把嵌入的旧用量文本误判为当前值</td><td>上下文占用显示与 WorkBuddy Code 原文一致</td></tr>
 <tr><td>WorkBuddy 桌面主进程改名为 <code>WorkBuddy-app.exe</code> 后，凭证扫描覆盖新旧 WorkBuddy 与 CodeBuddy CN 进程名</td><td>积分恢复为真实接口余额，不再只显示本机累计消耗</td></tr>
 <tr><td>更新检查在 GitHub API 偶发超时时先重试一次，再降级到 releases/latest 页面，不再直接报离线</td><td>短暂网络抖动不再误报无法连接，离线与未发布状态仍如实提示</td></tr>
 <tr><td>更新检查增加自有服务器更新源，优先从官网下载页读取版本，服务器不可达时回退 GitHub</td><td>两个源任一可用即可发现新版，国内直连不再依赖 GitHub</td></tr>
 <tr><td>绿色包五个 .bat 统一 UTF-8 控制台代码页与 CRLF 换行，中文输出不再乱码；启动时检测管理员权限并自动提权，手册写明必须以管理员身份运行</td><td>计划任务注册失败原因可读，权限不足有明确指引</td></tr>
 <tr><td>保活启动脚本改为 UTF-16LE 带 BOM 编码，中文路径不再被 WSH 按 ANSI 解成乱码，避免 80070002 找不到 node.exe</td><td>中文目录下的计划任务也能正常拉起巡检</td></tr>
-<tr><td>CodeBuddy 会话积分改为汇总每轮所有模型调用的 rawUsage.credit，不再只取每次轮次中最大的一次调用；free 额度的 original_credit 按官网消耗明细记 0，不计入实际扣费</td><td>21.9M 令牌会话从 36.20 积分修正为 578.15 积分，与 CodeBuddy 官网消耗明细口径一致</td></tr>
-<tr><td>CodeBuddy 用户消息改为识别 system-reminder 结束标签后的正文，不再只认 user_query 标签，恢复“最后消息”预览与用户消息归类</td><td>CodeBuddy 会话卡片重新显示最后一条真实提问</td></tr>
+<tr><td>WorkBuddy Code 会话积分改为汇总每轮所有模型调用的 rawUsage.credit，不再只取每次轮次中最大的一次调用；free 额度的 original_credit 按官网消耗明细记 0，不计入实际扣费</td><td>21.9M 令牌会话从 36.20 积分修正为 578.15 积分，与 WorkBuddy Code 官网消耗明细口径一致</td></tr>
+<tr><td>WorkBuddy Code 用户消息改为识别 system-reminder 结束标签后的正文，不再只认 user_query 标签，恢复“最后消息”预览与用户消息归类</td><td>WorkBuddy Code 会话卡片重新显示最后一条真实提问</td></tr>
 <tr><td>采集端按子会话首请求时间与 spawn 时间建立一对一映射，任务负责人、父子连线与状态共用同一份结果</td><td>不再出现“未分配”、按未配对顺序虚配或 11/11 全“进行中”</td></tr>
 <tr><td>协作任务空筛选态按可见项计数与显示，并为 pending 加 8 秒兜底</td><td>空面板不再显示“正在载入编队详情…”和自相矛盾的 0/11</td></tr>
 <tr><td>顶栏会话按钮在看子会话时显示父会话与子会话标题，下拉加“返回父会话……”快捷项</td><td>能看清当前所在会话并一键返回父会话</td></tr>
@@ -43,9 +52,9 @@
 <table>
 <tr><th>类型</th><th>行为</th><th>结果</th></tr>
 <tr><td rowspan="2">新增</td><td>受控同步上游 0.90.0，合入上下文区块折叠、子智能体数量、步骤里程碑标记与 Delta 整行按钮</td><td>会话面板行为与上游 0.90.0 对齐，宿主适配保持最小</td></tr>
-<tr><td>读取 CodeBuddy 原生 context-usage 记录，纳入其中的 skills 技能 token 占比与真实上下文占用</td><td>CodeBuddy 会话显示自身记录的用量与技能占比，不再只靠文本长度估算</td></tr>
+<tr><td>读取 WorkBuddy Code 原生 context-usage 记录，纳入其中的 skills 技能 token 占比与真实上下文占用</td><td>WorkBuddy Code 会话显示自身记录的用量与技能占比，不再只靠文本长度估算</td></tr>
 <tr><td>优化</td><td>版本号统一升级到 0.90.0，构建宏、文档与发布包口径一致</td><td>本地版本继续与上游同步</td></tr>
-<tr><td>修复</td><td>修正更新提示与边界文档中关于 CodeBuddy 技能支持的过时表述，改为 WorkBuddy / CodeBuddy 均可更新技能</td><td>对外口径与实际支持能力一致</td></tr>
+<tr><td>修复</td><td>修正更新提示与边界文档中关于 WorkBuddy Code 技能支持的过时表述，改为 WorkBuddy / WorkBuddy Code 均可更新技能</td><td>对外口径与实际支持能力一致</td></tr>
 </table>
 
 ## 2026-11-30
@@ -146,7 +155,7 @@
 <tr><td rowspan="6">新增</td><td>在命令、事件、文件三处加入统一分页器，每页 50 条</td><td>长列表可翻页，短页不产生空白</td></tr>
 <tr><td>加入后台增量采集与断点续传</td><td>打开看板先监听端口，再在后台采集，页面不再长时间等待</td></tr>
 <tr><td>加入头像与媒体附件读取：图片缩略图、视频附件卡、本机媒体路由</td><td>会话里的输出内容可直接预览</td></tr>
-<tr><td>加入产品筛选：两者、仅 WorkBuddy、仅 CodeBuddy</td><td>按会话真实存储位置判定产品，不按工作目录猜测</td></tr>
+<tr><td>加入产品筛选：两者、仅 WorkBuddy、仅 WorkBuddy Code</td><td>按会话真实存储位置判定产品，不按工作目录猜测</td></tr>
 <tr><td>在顶部加入采集进度显示，空闲时恢复刷新按钮</td><td>用户能看出是在刷新还是已同步</td></tr>
 <tr><td>加入命令语法高亮，修正命令返回值与模型名称</td><td>展开命令能看到真实输出、退出码与耗时，不再显示 unknown</td></tr>
 <tr><td rowspan="2">优化</td><td>生成本地加载页，消除首屏空白闪烁</td><td>加载期间显示进度，挂载后自动移除</td></tr>
@@ -178,7 +187,7 @@
 <table>
 <tr><th>类型</th><th>行为</th><th>结果</th></tr>
 <tr><td rowspan="2">新增</td><td>确定绿色包形态：内置 Node、空数据桩、三个批处理入口</td><td>解压即用，不需要用户安装环境</td></tr>
-<tr><td>补齐技能发布元信息、图标与版本描述</td><td>可安装为 WorkBuddy / CodeBuddy 技能</td></tr>
+<tr><td>补齐技能发布元信息、图标与版本描述</td><td>可安装为 WorkBuddy / WorkBuddy Code 技能</td></tr>
 <tr><td rowspan="2">删除</td><td>删除适配层自加的时区设置</td><td>原版没有该功能，改为始终使用本机时区</td></tr>
 <tr><td>停止插件调研，删除相关调研目录与候选清单</td><td>后续只打磨本看板</td></tr>
 <tr><td rowspan="2">优化</td><td>覆盖主题滚动条</td><td>深色主题下不再出现粗亮系统滚动条</td></tr>
@@ -188,7 +197,7 @@
 <tr><td>修复三个入口开关能保存但不生效</td><td>在宿主层同步可见性，隐藏后自动落到可见页</td></tr>
 <tr><td rowspan="3">安全</td><td>加入凭证自动读取开关</td><td>关闭后零自动凭证访问</td></tr>
 <tr><td>新增 COMPLIANCE.md 明确功能红线、数据边界、凭证路径与一票否决清单</td><td>后续任何改造先过合规闸</td></tr>
-<tr><td>去掉插件信息卡中“最佳”“⭐”等极限词，保留上游署名与原版图标</td><td>既是 WorkBuddy / CodeBuddy 技能，不再挂 DSH 宣传语</td></tr>
+<tr><td>去掉插件信息卡中“最佳”“⭐”等极限词，保留上游署名与原版图标</td><td>既是 WorkBuddy / WorkBuddy Code 技能，不再挂 DSH 宣传语</td></tr>
 </table>
 
 ## 2026-11-22
@@ -216,7 +225,7 @@
 <tr><td>加入一键打开、停止与健康检查</td><td>本地浏览器可直接打开看板</td></tr>
 <tr><td>删除</td><td>废弃自绘单文件看板方案</td><td>改为原样保留上游界面文件，通过宿主层适配数据</td></tr>
 <tr><td rowspan="2">优化</td><td>把动画与滚动条恢复上游默认</td><td>交互行为与原版一致</td></tr>
-<tr><td>从 dsh-context 插件改造为 WorkBuddy / CodeBuddy 本地上下文看板</td><td>保留上游界面骨架，替换宿主、数据源、费用语义和系统交互</td></tr>
+<tr><td>从 dsh-context 插件改造为 WorkBuddy / WorkBuddy Code 本地上下文看板</td><td>保留上游界面骨架，替换宿主、数据源、费用语义和系统交互</td></tr>
 <tr><td rowspan="3">修复</td><td>修复会话标题异常、子 Agent 全部合并、反斜杠路径丢失、请求数截断</td><td>默认范围扩大到 365 天与 600 会话，标题与路径正常</td></tr>
 <tr><td>修复模型切换全是问号、事件面板为空、统计卡全零</td><td>从原始记录还原注入、切换、耗时与工具统计</td></tr>
 <tr><td>修复步骤详情空白、趋势图模式切不回</td><td>修正 seq 契约与默认总览开关</td></tr>

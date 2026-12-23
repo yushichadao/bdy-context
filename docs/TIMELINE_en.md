@@ -4,22 +4,31 @@
 Arranged by date from newest to oldest. One table per date, with the type cells merged and the rest listed row by row by action. Types are merged into six categories: Added (including new capabilities and deliverables), Removed, Optimized (including improvements, refactoring and localization), Fixed, Security (including compliance boundaries) and Documentation. Repository migrations, renames, forks, backups and repository-setting rebuilds are not listed, nor are repeated packaging, minor interface tweaks, environment tinkering or temporary scripts. For current capabilities see [README](../README_en.md), for design differences from upstream see [DIFFERENCES](./DIFFERENCES_en.md), and for boundaries and known limitations see [EDGE-CASES](./EDGE-CASES_en.md).
 
 
+## 2026-12-23
+
+<table>
+<tr><th>Type</th><th>Action</th><th>Result</th></tr>
+<tr><td rowspan="2">Optimized</td><td>Sync the project version with upstream v0.99.0 and the skill package to 0.99.0; use WorkBuddy Code as the public name while keeping fixed technical keys such as folders, process names, env vars and log paths compatible</td><td>Matches the upstream 5.1.0 client branding without breaking existing sessions or collection paths</td></tr>
+<tr><td>Update eight-language UI, docs, landing pages, Wiki and release notes to the new name and version, and regenerate both package hashes</td><td>Both download entries and installer checksums agree</td></tr>
+<tr><td>Fixed</td><td>Add an incrementing sequence to writeAtomic temp names so concurrent detail writes never share one temp file</td><td>Removes the rename ENOENT race on duplicate detail items so the main snapshot no longer aborts</td></tr>
+</table>
+
 ## 2026-12-05
 
 <table>
 <tr><th>Type</th><th>Action</th><th>Result</th></tr>
-<tr><td rowspan="2">Optimized</td><td>Make the CodeBuddy context window adaptive to the actual model of each session: read model window sizes from IDE logs and aggregate the latest native usage by session</td><td>Feature parity with WorkBuddy; the limit follows the session model</td></tr>
+<tr><td rowspan="2">Optimized</td><td>Make the WorkBuddy Code context window adaptive to the actual model of each session: read model window sizes from IDE logs and aggregate the latest native usage by session</td><td>Feature parity with WorkBuddy; the limit follows the session model</td></tr>
 <tr><td>Rebuild the corrected 0.90.1 packages with matching hashes and bump the skill code to 0.90.6</td><td>The project version stays at 0.90.1 with upstream while the internal skill version matches the deliverable</td></tr>
 <tr><td rowspan="14">Fixed</td><td>Restore the upstream settings state initialization, removing the <code>state is not defined</code> error on first launch in 0.90.0/0.90.1</td><td>The settings page and front end work again</td></tr>
 <tr><td>Hide the Cookie decryption child process window so PowerShell no longer pops up repeatedly</td><td>Background refresh and guard restarts no longer disturb the desktop</td></tr>
-<tr><td>Read only the newest native usage record per session so embedded old usage text is not mistaken for the current value</td><td>Context usage matches the original CodeBuddy figures</td></tr>
+<tr><td>Read only the newest native usage record per session so embedded old usage text is not mistaken for the current value</td><td>Context usage matches the original WorkBuddy Code figures</td></tr>
 <tr><td>Cover the renamed WorkBuddy desktop process (<code>WorkBuddy-app.exe</code>) plus older WorkBuddy and CodeBuddy CN process names in the credential scan</td><td>Credits come from the real billing API again instead of showing only local consumption</td></tr>
 <tr><td>Retry the GitHub API once and fall back to the releases/latest page instead of reporting offline on a transient timeout</td><td>Brief network hiccups no longer show a false offline error; real offline and unpublished states still report honestly</td></tr>
 <tr><td>Add the self-hosted update source: read the version from the official download page first and fall back to GitHub when the server is unreachable</td><td>Either source can surface a new release, and domestic checks no longer depend on GitHub</td></tr>
 <tr><td>Set a UTF-8 console code page and CRLF line endings for all five .bat files so Chinese output is readable; detect administrator rights at startup and request elevation, with the requirement documented</td><td>Scheduled-task failures show readable reasons and clear guidance when rights are missing</td></tr>
 <tr><td>Write the keepalive launcher as UTF-16LE with a BOM so WSH no longer decodes Chinese paths as ANSI, avoiding error 80070002 when node.exe cannot be found</td><td>Scheduled tasks start the guard correctly even under Chinese directory names</td></tr>
-<tr><td>Sum every model call in a turn from CodeBuddy rawUsage.credit instead of only the largest call per step; free-quota original_credit stays 0 as in the official usage detail</td><td>A 21.9M-token session is corrected from 36.20 to 578.15 credits, matching CodeBuddy plans-usage</td></tr>
-<tr><td>Recognize CodeBuddy user prompts written after a system-reminder closing tag instead of only user_query tags, restoring the last-message preview and user-message attribution</td><td>CodeBuddy session cards show the last real question again</td></tr>
+<tr><td>Sum every model call in a turn from WorkBuddy Code rawUsage.credit instead of only the largest call per step; free-quota original_credit stays 0 as in the official usage detail</td><td>A 21.9M-token session is corrected from 36.20 to 578.15 credits, matching WorkBuddy Code plans-usage</td></tr>
+<tr><td>Recognize WorkBuddy Code user prompts written after a system-reminder closing tag instead of only user_query tags, restoring the last-message preview and user-message attribution</td><td>WorkBuddy Code session cards show the last real question again</td></tr>
 <tr><td>Pair each spawn with one child session by first-request time and share the mapping with task owners, parent-child links and statuses</td><td>No more "unassigned" owners, pseudo links or 11/11 stuck in progress</td></tr>
 <tr><td>Count and render only visible items on empty filtered panels, with an 8-second fallback for pending state</td><td>No more "Loading fleet details..." on an empty panel or contradictory 0/11 counters</td></tr>
 <tr><td>Show parent and child titles in the top session button while viewing a child session, with a "Return to parent..." shortcut</td><td>Current context is clear and one click returns to the parent</td></tr>
@@ -43,9 +52,9 @@ Arranged by date from newest to oldest. One table per date, with the type cells 
 <table>
 <tr><th>Type</th><th>Action</th><th>Result</th></tr>
 <tr><td rowspan="2">Added</td><td>Controlled sync with upstream 0.90.0, bringing in the foldable context section, subagent count, step milestone flags and the single whole-row Delta button</td><td>Session panel behavior matches upstream 0.90.0 while host-only adaptations stay minimal</td></tr>
-<tr><td>Read CodeBuddy's native context-usage rows, including the skills token share, for real occupancy and the five-bucket split</td><td>CodeBuddy sessions show their own recorded usage and skills share instead of a text-length estimate</td></tr>
+<tr><td>Read WorkBuddy Code's native context-usage rows, including the skills token share, for real occupancy and the five-bucket split</td><td>WorkBuddy Code sessions show their own recorded usage and skills share instead of a text-length estimate</td></tr>
 <tr><td>Optimized</td><td>Unify the version at 0.90.0 across build macros, documentation and release packages</td><td>The local version stays in step with upstream</td></tr>
-<tr><td>Fixed</td><td>Replace outdated wording about CodeBuddy skill support in update tips and edge-case docs with the current "both hosts can update the skill" wording</td><td>Public wording matches what both products actually support</td></tr>
+<tr><td>Fixed</td><td>Replace outdated wording about WorkBuddy Code skill support in update tips and edge-case docs with the current "both hosts can update the skill" wording</td><td>Public wording matches what both products actually support</td></tr>
 </table>
 
 ## 2026-11-30
@@ -146,7 +155,7 @@ Arranged by date from newest to oldest. One table per date, with the type cells 
 <tr><td rowspan="6">Added</td><td>Added a unified pager to commands, events and files, 50 items per page</td><td>Long lists can be paged, short pages produce no blank space</td></tr>
 <tr><td>Added background incremental collection and resumable transfer</td><td>The dashboard listens on the port first, then collects in the background, so the page no longer waits a long time</td></tr>
 <tr><td>Added avatar and media attachment reading: image thumbnails, video attachment cards and local media routes</td><td>Output content in sessions can be previewed directly</td></tr>
-<tr><td>Added product filtering: both, WorkBuddy only, CodeBuddy only</td><td>Product determined by the session's real storage location, not guessed from the working directory</td></tr>
+<tr><td>Added product filtering: both, WorkBuddy only, WorkBuddy Code only</td><td>Product determined by the session's real storage location, not guessed from the working directory</td></tr>
 <tr><td>Added collection progress at the top and restored the refresh button when idle</td><td>Users can tell whether it is refreshing or already synced</td></tr>
 <tr><td>Added command syntax highlighting and corrected command return values and model names</td><td>Expanding a command shows real output, exit code and duration, no more "unknown"</td></tr>
 <tr><td rowspan="2">Optimized</td><td>Generated a local loading page to eliminate first-screen blank flashing</td><td>Shows progress while loading, removed automatically after mounting</td></tr>
@@ -178,7 +187,7 @@ Arranged by date from newest to oldest. One table per date, with the type cells 
 <table>
 <tr><th>Type</th><th>Action</th><th>Result</th></tr>
 <tr><td rowspan="2">Added</td><td>Defined the portable package form: bundled Node, empty data stubs and three batch entry points</td><td>Works after extraction, no environment installation needed by the user</td></tr>
-<tr><td>Completed skill publishing metadata, icon and version description</td><td>Can be installed as a WorkBuddy / CodeBuddy skill</td></tr>
+<tr><td>Completed skill publishing metadata, icon and version description</td><td>Can be installed as a WorkBuddy / WorkBuddy Code skill</td></tr>
 <tr><td rowspan="2">Removed</td><td>Removed the timezone setting added by the adaptation layer</td><td>The original has no such feature, changed to always use the local timezone</td></tr>
 <tr><td>Stopped plugin research and deleted the related research directories and candidate lists</td><td>Going forward, only this dashboard is refined</td></tr>
 <tr><td rowspan="2">Optimized</td><td>Overrode the theme scrollbar</td><td>No more thick bright system scrollbars in the dark theme</td></tr>
@@ -188,7 +197,7 @@ Arranged by date from newest to oldest. One table per date, with the type cells 
 <tr><td>Fixed the three entry toggles being savable but ineffective</td><td>Synchronized visibility in the host layer, automatically returns to a visible page after hiding</td></tr>
 <tr><td rowspan="3">Security</td><td>Added the credential auto-read switch</td><td>Zero automatic credential access when disabled</td></tr>
 <tr><td>Added COMPLIANCE.md to clarify feature red lines, data boundaries, credential paths and the veto list</td><td>Any future modification must first pass the compliance gate</td></tr>
-<tr><td>Removed extreme words like "best" and "⭐" from the plugin info card, keeping upstream attribution and the original icon</td><td>As a WorkBuddy / CodeBuddy skill, it no longer carries DSH promotional slogans</td></tr>
+<tr><td>Removed extreme words like "best" and "⭐" from the plugin info card, keeping upstream attribution and the original icon</td><td>As a WorkBuddy / WorkBuddy Code skill, it no longer carries DSH promotional slogans</td></tr>
 </table>
 
 ## 2026-11-22
@@ -216,7 +225,7 @@ Arranged by date from newest to oldest. One table per date, with the type cells 
 <tr><td>Added one-click open, stop and health check</td><td>The local browser can open the dashboard directly</td></tr>
 <tr><td>Removed</td><td>Abandoned the self-drawn single-file dashboard approach</td><td>Changed to keeping upstream interface files verbatim and adapting data through the host layer</td></tr>
 <tr><td rowspan="2">Optimized</td><td>Restored upstream defaults for animations and scrollbars</td><td>Interaction behavior consistent with the original</td></tr>
-<tr><td>Converted from a dsh-context plugin to a WorkBuddy / CodeBuddy local context dashboard</td><td>Kept the upstream interface skeleton, replaced the host, data source, cost semantics and system interactions</td></tr>
+<tr><td>Converted from a dsh-context plugin to a WorkBuddy / WorkBuddy Code local context dashboard</td><td>Kept the upstream interface skeleton, replaced the host, data source, cost semantics and system interactions</td></tr>
 <tr><td rowspan="3">Fixed</td><td>Fixed abnormal session titles, all subagents merged, lost backslash paths and truncated request counts</td><td>Default range expanded to 365 days and 600 sessions, titles and paths normal</td></tr>
 <tr><td>Fixed model switches all showing question marks, an empty events panel and all-zero statistics cards</td><td>Restored injections, switches, durations and tool statistics from the raw records</td></tr>
 <tr><td>Fixed blank step details and the trend chart mode not switching back</td><td>Corrected the seq contract and the default overview toggle</td></tr>

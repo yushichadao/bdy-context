@@ -11,21 +11,21 @@ Prüfdatum: 2026-12-05. Vergleichsobjekte sind der Quellcode-Snapshot des dsh-co
 | Modul | dsh-context Original | bdy-context Anpassung | Auswirkung für Anwender |
 | --- | --- | --- | --- |
 | Betriebsform | Plugin im DSH-Client, mit dem Host geladen | Lokaler Node-Dienst plus eigenständige Web-Hülle | `open` oder `serve` muss zuerst gestartet werden; ein statischer Server zeigt nur eine leere Hülle |
-| Zielumgebung | DeepSeek-Harness-Client | WorkBuddy / CodeBuddy auf Windows-Desktops | Kein macOS, Linux oder reiner Browser-Betrieb unterstützt |
-| Datenquelle | Vom DSH-Host bereitgestellte Sitzungsprojektion, Ereignisse, usage und Anhänge | Lokale WorkBuddy / CodeBuddy-JSONL plus lokale WorkBuddy-Datenbank | Beim ersten Lauf müssen lokale Daten erfasst werden, danach inkrementelle Aktualisierung während des Dienstbetriebs |
+| Zielumgebung | DeepSeek-Harness-Client | WorkBuddy / WorkBuddy Code auf Windows-Desktops | Kein macOS, Linux oder reiner Browser-Betrieb unterstützt |
+| Datenquelle | Vom DSH-Host bereitgestellte Sitzungsprojektion, Ereignisse, usage und Anhänge | Lokale WorkBuddy / WorkBuddy Code-JSONL plus lokale WorkBuddy-Datenbank | Beim ersten Lauf müssen lokale Daten erfasst werden, danach inkrementelle Aktualisierung während des Dienstbetriebs |
 | Sitzungs-Stammverzeichnisse | Host stellt Sitzungslokalisierung bereit | Das Programm folgt Produktkonfigurationsverzeichnis, konfiguriertem Arbeitsbereich, cwd der Sitzungsdatenbank, lokalem Verlauf und expliziter Konfiguration | Kein Erraten von Verzeichnissen, keine Suche auf der gesamten Festplatte; alte Positionen können nach Konfigurationsänderungen weiterhin gescannt werden |
 | Sitzungszuordnung | Host liefert Sitzungsliste und Titel | Echte Titel und echtes cwd aus dem transcript; untergeordnete Agenten werden in die übergeordnete Sitzung einbezogen | Untergeordnete Agenten erscheinen nicht separat, bleiben aber in Zeitachse, Statistik und Flottenansicht vollständig erhalten |
 | Seitenhülle | Host stellt Sitzungsauswahl, Theme, Sprache und Einstellungsdialog bereit | Eigene `native-shell`, SessionMenu, Vor/Zurück und ganzseitige Einstellungen | Die Oberfläche sieht dem Original ähnlich, aber die Bedienelemente stammen aus der Hülle dieses Projekts |
 | Seiteneinstieg | Einstiege für Kontext, Flotte, Trajectory usw. vom Host bereitgestellt | Kontext, Flotte, Erkenntnisse; Trajectory-Seite entfernt | Der ungültig gewordene Trajectory-Einstieg wird nicht mehr gepflegt |
 | Datenaktualisierung | Host-Ereignis-getrieben | `/api/dsh-context/live` liefert zuerst einen leichten Index mit `tier=base`, ergänzt Details im Hintergrund, die Seite fragt alle 10 Sekunden ab | Schnellere erste Bildschirmseite, Details werden schrittweise ergänzt |
-| Kosten-Semantik | DeepSeek-Guthaben, Modellpreis-Schätzung, Währungssymbole | WorkBuddy/CodeBuddy-Credits; Guthaben über schreibgeschützten API-Endpunkt, historischer Verbrauch aus lokaler Datenbank | Ausgabe sind Credits, keine Währung; nicht abrufbares Guthaben wird als nicht verfügbar angezeigt |
+| Kosten-Semantik | DeepSeek-Guthaben, Modellpreis-Schätzung, Währungssymbole | WorkBuddy/WorkBuddy Code-Credits; Guthaben über schreibgeschützten API-Endpunkt, historischer Verbrauch aus lokaler Datenbank | Ausgabe sind Credits, keine Währung; nicht abrufbares Guthaben wird als nicht verfügbar angezeigt |
 | Ressourcen öffnen | Abhängig von Host-Vorschau oder Link-Verhalten | Verzeichnisse an den Datei-Explorer, Text und Code an Notepad, Binärdaten an das Systemstandardprogramm | Beliebige Dateiendungen können geöffnet werden, ohne dass ein «Programm auswählen»-Dialog hängen bleibt |
 | Paginierung | Upstream-natives virtuelles Fenster und Host-Scrolling, ohne den Zahlen-Paginator dieses Projekts | Ereignisse, Dateiaktivität, Browser-Kategorien und Befehlsausführung haben auf beiden Seiten einen Zahlen-Paginator, 50 Einträge pro Seite | Lange Listen können seitenweise angesehen werden, die Scrollfensterhöhe ist fest |
 | Karten-Geometrie | Eigene Höhe und Scroll-Strategie der Upstream-Komponenten | `vh`-fester Viewport, internes Scrollen, gleiche Höhe in einer Zeile via stretch, Paginator am unteren Kartenrand, 6px Abstand zwischen Liste und Paginator | Es entstehen keine großen Leerräume wegen des Paginators und die Liste wird nicht auf wenige Zeilen zusammengedrückt |
 | Zeitanzeige | Upstream-Standardformat und -Texte | Zeitstempel nach Browser-Sprache lokalisiert; aktive Dauer mit unbegrenztem `H:MM:SS`, Leerlauf über 30 Minuten wird nicht gezählt | Bei mehrtägigen und sehr langen Sitzungen erscheinen keine schwer lesbaren `94d` oder `2271:29:15` mehr |
 | Token-Bezugsgröße | Upstream-Slice toolCalls | Aufgeteilt in zwei Zeilen: toolResults und toolCalls | Bei agentenschweren Sitzungen ist besser erkennbar, wie viel Ergebnis und Aufruf jeweils belegen |
 | Kontext-Stapel | Upstream-Kategorisierung | Fünf Kategorien: System-Prompt, Tools und untergeordnete Agenten, Konversationsnachrichten, Connectors und MCP, Skills; Skalierung nach der größten-Rest-Methode | Gesamtsumme des gestapelten Balkens entspricht der Fenstersumme, die Kategorien passen besser zum aktuellen Host |
-| Prompt-Injektion | `promptPrefix` / `promptSuffix` injizieren in das DSH-Harness | WorkBuddy / CodeBuddy haben keine entsprechende Host-Schnittstelle; Einstellung entfernt | Die entsprechenden Konfigurationen erscheinen nicht und werden nicht vorgetäuscht |
+| Prompt-Injektion | `promptPrefix` / `promptSuffix` injizieren in das DSH-Harness | WorkBuddy / WorkBuddy Code haben keine entsprechende Host-Schnittstelle; Einstellung entfernt | Die entsprechenden Konfigurationen erscheinen nicht und werden nicht vorgetäuscht |
 | Persistenz | Besteht mit dem DSH-Host-Prozess | Windows-Aufgabe `bdy-context-keepalive` plus versteckter Wächterprozess | Der Dienst hängt nicht im Prozessbaum eines Terminals oder einer KI-Sitzung; bei Fehlschlagen der Registrierung wird nur der Grund ausgegeben |
 | Build-Verfahren | Plugin-Quellcode ist im Wesentlichen Laufzeit-Code | Umschreiben durch Vite-Aliase und Transforms, Ausgabe nach `dist/web` | Änderungen am Upstream-Quellcode wirken nicht direkt auf die Seite; es muss neu gebaut und das Artefakt synchronisiert werden |
 | Verteilungsform | Upstream-Plugin-Paket | Öffentliches Repository plus Release-Paket; das Repository enthält Node 22 und eine verschlankte Python-3.14-Laufzeitumgebung, das Paket zusätzlich ein vorgebautes Bundle | Im Alltag müssen Node, npm, Python oder `node_modules` nicht separat installiert werden |
@@ -37,7 +37,7 @@ dsh-context ist auf den DSH-Host angewiesen, der Sitzungsauswahl, Theme, Sprache
 
 | Fähigkeit | Implementationsort in bdy | Erläuterung |
 | --- | --- | --- |
-| Obere Markenleiste | `app/main.jsx` und `app/shell.css` | WorkBuddy-Icon, Produktname, Untertitel WorkBuddy / CodeBuddy |
+| Obere Markenleiste | `app/main.jsx` und `app/shell.css` | WorkBuddy-Icon, Produktname, Untertitel WorkBuddy / WorkBuddy Code |
 | Drei Haupteinstiege | `app/main.jsx` | Wechsel zwischen Kontext, Flotte und Erkenntnissen |
 | Sitzungsmenü | `app/main.jsx` | Zeilenhöhe und Positionierung selbst verwaltet |
 | Vor und zurück | `app/main.jsx` | Stellt die vom Host ursprünglich bereitgestellte Navigationshistorie wieder her |
@@ -56,7 +56,7 @@ Der Analyse-Cache liegt unter `~/.workbuddy/cache/bdy-context-analysis-v2` und h
 
 | Datenelement | dsh Original | bdy Anpassung |
 | --- | --- | --- |
-| Sitzungsinhalt | DSH-Host-Projektion | WorkBuddy / CodeBuddy-transcript |
+| Sitzungsinhalt | DSH-Host-Projektion | WorkBuddy / WorkBuddy Code-transcript |
 | Sitzungslokalisierung | Vom Host angegeben | Einheitliche Ermittlung aus fünf lokalen Quellen, historische Stammverzeichnisse in `.bdy-roots.json` |
 | Anfragewerte | Host-usage | Rekonstruierte Werte aus dem transcript und vom Anbieter gemeldete Werte getrennt angezeigt |
 | Zeitachse | Host-Ereignisse | Nach Analyse der lokalen JSONL abgebildet |
@@ -66,9 +66,9 @@ Der Analyse-Cache liegt unter `~/.workbuddy/cache/bdy-context-analysis-v2` und h
 
 Der synchrone Ausgang der Stammverzeichnis-Ermittlung dient dem Watcher, der asynchrone der Erfassung; beide teilen sich die Normierung und Deduplizierung in `bin/lib/transcript.mjs`. Die Stammverzeichnis-Logik nicht an zwei Orten jeweils neu schreiben. Im normalen Betrieb muss `collect` nicht manuell in einer KI-Sitzung aufgerufen werden: Die erste Erfassung wird von `open` ausgelöst, danach wird sie vom Dienst und der Persistenzkette unterhalten.
 
-- CodeBuddy-Credit-Basis: `bin/lib/transcript.mjs` summiert `providerData.rawUsage.credit` über alle Modellaufrufe einer Runde; `original_credit` des Free-Kontingents wird laut offizieller Verbrauchsübersicht mit 0 erfasst; Eine Sitzung mit 21,9 Mio. Tokens wird von 36,20 auf 578,15 Credits korrigiert und entspricht damit plans-usage; WorkBuddy liest weiterhin direkt `session_usage.credit_json`, beide Seiten nutzen also dieselbe Basis
+- WorkBuddy Code-Credit-Basis: `bin/lib/transcript.mjs` summiert `providerData.rawUsage.credit` über alle Modellaufrufe einer Runde; `original_credit` des Free-Kontingents wird laut offizieller Verbrauchsübersicht mit 0 erfasst; Eine Sitzung mit 21,9 Mio. Tokens wird von 36,20 auf 578,15 Credits korrigiert und entspricht damit plans-usage; WorkBuddy liest weiterhin direkt `session_usage.credit_json`, beide Seiten nutzen also dieselbe Basis
 
-- Letzte CodeBuddy-Nachricht: Dieselbe Datei erkennt den Benutzertext nach dem schließenden `system-reminder`-Tag und gibt `lastUser` aus; Sitzungskarten zeigen wieder die letzte echte Frage
+- Letzte WorkBuddy Code-Nachricht: Dieselbe Datei erkennt den Benutzertext nach dem schließenden `system-reminder`-Tag und gibt `lastUser` aus; Sitzungskarten zeigen wieder die letzte echte Frage
 
 - Prozessnamen-Anpassung: `bin/lib/live-credits.py` durchsucht `WorkBuddy-app.exe`, `WorkBuddy.exe` und `CodeBuddy CN`; Nach der Umbenennung des Desktop-Prozesses stammen die Credits weiterhin aus der echten API
 
@@ -138,7 +138,7 @@ Der aktuelle Snapshot umfasst 217 Upstream-Quelldateien (einschließlich der ger
 
 - Update-Prüfung: `bin/lib/update-check.mjs` liest zuerst die eigene Quelle `cub3d-editor.cn/bdy-context/`, fällt auf GitHub releases/latest zurück, wiederholt API-Timeouts und weicht auf die Releases-Seite aus; Eine der beiden Quellen genügt, um neue Versionen zu finden; der Zugriff im Inland hängt nicht mehr an GitHub
 
-- Download-Einträge: Tragbares Paket und Skill-Paket `bdy-context-skill-bootstrap-v0.90.6.zip` als zwei Anhänge mit zwei Download-Einträgen; Beide Pakete sind im Repository, auf GitHub Pages und auf der offiziellen Seite herunterladbar
+- Download-Einträge: Tragbares Paket und Skill-Paket `bdy-context-skill-bootstrap-v0.99.0.zip` als zwei Anhänge mit zwei Download-Einträgen; Beide Pakete sind im Repository, auf GitHub Pages und auf der offiziellen Seite herunterladbar
 
 
 ## Bekannte Nicht-Äquivalenzen

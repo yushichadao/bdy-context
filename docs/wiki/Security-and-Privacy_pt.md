@@ -5,7 +5,7 @@
 
 O Painel de Contexto é um painel local; a análise e a exibição acontecem no local. Ele lê apenas três tipos de dados:
 
-1. Arquivos de sessão JSONL gerados localmente pelo WorkBuddy / CodeBuddy, somente leitura, sem modificar o conteúdo original.
+1. Arquivos de sessão JSONL gerados localmente pelo WorkBuddy / WorkBuddy Code, somente leitura, sem modificar o conteúdo original.
 2. O consumo de créditos da tabela `session_usage` em `~/.workbuddy/workbuddy.db`, aberto somente para leitura.
 3. O saldo da própria conta conectada na interface oficial de créditos de workbuddy.cn, consultado somente para leitura.
 

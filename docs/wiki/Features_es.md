@@ -12,7 +12,7 @@
 
 ## Detalles de lectura
 
-- En el panel puedes alternar entre WorkBuddy, CodeBuddy o ver ambos combinados.
+- En el panel puedes alternar entre WorkBuddy, WorkBuddy Code o ver ambos combinados.
 - Los títulos y las rutas de las sesiones provienen de los valores reales del transcript y las barras invertidas de Windows se conservan íntegramente.
 - Los subagentes no se enumeran como sesiones independientes, pero se conservan por completo en la línea de tiempo, las estadísticas y la vista de flota.
 - Las listas largas tienen 50 elementos por página; el área de la lista se fija según la altura de la ventana y se desplaza internamente, con el paginador pegado a la parte inferior de la tarjeta.

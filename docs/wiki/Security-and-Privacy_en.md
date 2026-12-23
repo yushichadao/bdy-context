@@ -5,7 +5,7 @@
 
 Context Dashboard is a local dashboard; parsing and display both happen on your machine. It reads only three kinds of data:
 
-1. The JSONL session files that WorkBuddy / CodeBuddy generate locally, read-only, without modifying the original text.
+1. The JSONL session files that WorkBuddy / WorkBuddy Code generate locally, read-only, without modifying the original text.
 2. The credit usage in the `session_usage` table of `~/.workbuddy/workbuddy.db`, opened read-only.
 3. The current logged-in account's own balance from the official workbuddy.cn credits API, queried read-only.
 

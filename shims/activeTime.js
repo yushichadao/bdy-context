@@ -1,7 +1,7 @@
 // Session-relative "active time" formatter for the native shell.
 //
 // Upstream fmtTime() renders a wall-clock HH:mm:ss from an absolute epoch
-// timestamp. WorkBuddy / CodeBuddy sessions commonly span days or weeks, so a
+// timestamp. WorkBuddy / WorkBuddy Code sessions commonly span days or weeks, so a
 // bare clock time ("07:35:21") is ambiguous and is not the time the user
 // actually spent in the conversation. The native shell instead shows a stopwatch
 // of ACTIVE time: the sum of gaps between real events, with idle gaps dropped.

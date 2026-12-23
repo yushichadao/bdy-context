@@ -5,13 +5,13 @@
 
 ポータブル パッケージはインストール不要で、対象マシンに Node、Python、npm、node_modules を別途インストールする必要はありません。Node 22 と軽量 Python 3.14 を内蔵し、システムの PATH を読まず、レジストリにも書き込みません。
 
-https://github.com/yushichadao/bdy-context/releases/latest から `bdy-context-v0.90.1.zip` をダウンロードして、任意のディレクトリに解凍してください。パッケージ内の `app/data/` には空のスタブしかなく、誰かのセッション本文は含まれていません。
+https://github.com/yushichadao/bdy-context/releases/latest から `bdy-context-v0.99.0.zip` をダウンロードして、任意のディレクトリに解凍してください。パッケージ内の `app/data/` には空のスタブしかなく、誰かのセッション本文は含まれていません。
 
 ## ダッシュボードを開く
 
 2 つの方法があります。
 
-1. ディレクトリを WorkBuddy / CodeBuddy の skills ディレクトリに置き、「コンテキストダッシュボードを開いて」と伝えます。AI は `SKILL.md` に従って実行します。
+1. ディレクトリを WorkBuddy / WorkBuddy Code の skills ディレクトリに置き、「コンテキストダッシュボードを開いて」と伝えます。AI は `SKILL.md` に従って実行します。
 2. Windows では `打开看板.bat` をダブルクリックします。
 
 同等のコマンドです。`SKILL_DIR` はスキルのルート ディレクトリです。

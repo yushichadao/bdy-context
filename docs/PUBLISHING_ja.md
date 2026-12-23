@@ -12,7 +12,7 @@
 | Git | ローカル リポジトリを初期化済みで連続したコミット履歴がある。リモートは origin / https://github.com/yushichadao/bdy-context.git |
 | ブランチ | ローカルでは main を使用。リリース時に `git push -u origin main` |
 | バージョン | 唯一の情報源は `package.json` の `version`。UI バッジとドキュメントはそこから派生し、本文に書き込まない |
-| サポート範囲 | Windows + WorkBuddy / CodeBuddy。クロスプラットフォームを主張しない |
+| サポート範囲 | Windows + WorkBuddy / WorkBuddy Code。クロスプラットフォームを主張しない |
 | セッション データ | `app/data/` が追跡するのは `sessions.js` の空の実行時シェルのみ。live-index、credits、details はない |
 | ビルド成果物 | `dist/web/assets/` はリポジトリに入れず、`npm run build` で生成する。ポータブル Release には現在の bundle を同梱する必要がある |
 | 内蔵ランタイム | `bin/runtime/node.exe` と `NODE-LICENSE`、および `bin/runtime/python/` の縮小 Python ランタイムはリポジトリで追跡され、Release でも提供される |
@@ -40,7 +40,7 @@ PY
 
 期待される出力は `217 b4c651d49ba4843256549ebb8faba615c19c9eba5c8c44f5e04dee850643b1e2` です。
 
-プロジェクト バージョンは 0.90.1、スキル パッケージは 0.90.6 です。Release v0.90.1 には現在 2 つの添付があります：ポータブル パッケージ `bdy-context-v0.90.1.zip`（SHA-256 `c45538b2f75867bbd3767994a27f58eadc8b8f4a5b25e5aae9eb87701a06f8a9`）とスキル パッケージ `bdy-context-skill-bootstrap-v0.90.6.zip`（SHA-256 `b527a12e2d397ddaf77ea220867633fad47d91158b0e12258246e42af5feaccc`）です。両ダウンロードは 2 つのランディング ページ、8 言語の README、Release 本文に記載され、インストーラーの期待ハッシュも新しいポータブル パッケージに同期済みです。パッケージ内の 12.5 の実質変更は `bin/lib/transcript.mjs`（クレジット基準、最後のメッセージ）、`bin/lib/update-check.mjs`（2 ソース）、`bin/lib/autostart.mjs`（VBS エンコーディング）、`bin/lib/browser-cookie.mjs`（ウィンドウ非表示）、`bin/lib/live-credits.py`（プロセス名）、`upstream/client/styles/stats.css`（疑問符 1px）、`bin/cli.mjs`（`--full` 強制再構築）にあります。 同日、編隊タスクの親子対応・担当者・状態、空フィルター時の誤ロード、子セッション名の表示、上流ブランド残存と重複ボタンも修正し、カードを内容に合わせて縮小した。
+プロジェクト バージョンは 0.99.0、スキル パッケージは 0.99.0 です。Release v0.99.0 には現在 2 つの添付があります：ポータブル パッケージ `bdy-context-v0.99.0.zip`（SHA-256 `da65c4e9769ab28582dc35cc2cfdc9fa070679a988f11276b9f923ae5e5f8e23`）とスキル パッケージ `bdy-context-skill-bootstrap-v0.99.0.zip`（SHA-256 `2416c4575e1d2335ae6a13069502fc3caec8e017028746488fef742f1d15d265`）です。両ダウンロードは 2 つのランディング ページ、8 言語の README、Release 本文に記載され、インストーラーの期待ハッシュも新しいポータブル パッケージに同期済みです。パッケージ内の 12.5 の実質変更は `bin/lib/transcript.mjs`（クレジット基準、最後のメッセージ）、`bin/lib/update-check.mjs`（2 ソース）、`bin/lib/autostart.mjs`（VBS エンコーディング）、`bin/lib/browser-cookie.mjs`（ウィンドウ非表示）、`bin/lib/live-credits.py`（プロセス名）、`upstream/client/styles/stats.css`（疑問符 1px）、`bin/cli.mjs`（`--full` 強制再構築）にあります。 同日、編隊タスクの親子対応・担当者・状態、空フィルター時の誤ロード、子セッション名の表示、上流ブランド残存と重複ボタンも修正し、カードを内容に合わせて縮小した。 12.23 にアップストリーム v0.99.0 へ同期し、対外名を WorkBuddy Code に統一、writeAtomic の一時ファイル名へ連番を追加して rename 競合を解消した。ポータブル パッケージとスキル パッケージはともに 0.99.0 で、ランディング ページとインストーラーのハッシュも同期済み。
 
 
 ## リポジトリと Release の境界
@@ -101,7 +101,7 @@ npm run build
 ### ドキュメントの整合性
 
 - [ ] 旧版の入口、旧版のリスト高さ、旧版の公開境界、「アップストリーム UI は完全に未変更」といった記述がすべて消えている。
-- [ ] ドキュメントが Windows + WorkBuddy / CodeBuddy のみに対応すると明記している。
+- [ ] ドキュメントが Windows + WorkBuddy / WorkBuddy Code のみに対応すると明記している。
 - [ ] ドキュメントが初回実行時に本機データの収集が必要であることを明記している。
 - [ ] 10 のドキュメントの相対リンクがすべて解決できる。
 

@@ -1,5 +1,5 @@
 // 在页面内应答上游 dsh-context 的 HTTP 路由，并补充 live / collect / detail
-// 等本地路由。upstream/ 源码不改动，数据来自 WorkBuddy / CodeBuddy 的会话。
+// 等本地路由。upstream/ 源码不改动，数据来自 WorkBuddy / WorkBuddy Code 的会话。
 import { DATA } from './data/sessions.js'
 import { LIST_PAGE_SIZE, setListPage } from './list-pager.js'
 import { filterByProduct } from './productFilter.js'
@@ -293,7 +293,7 @@ function lastTimeOf(s) {
 // to the cwd leaf so filtering chips and cards always show a readable name,
 // even against an older snapshot that still carries the broken value.
 // Project grouping should reflect the stable product directory one level above
-// the session workspace (CodeBuddy / WorkBuddy), not the timestamped workspace
+// the session workspace (WorkBuddy Code / WorkBuddy), not the timestamped workspace
 // folder itself (e.g. WorkBuddy-2026-11-17-00-54-39). cwd looks like
 // c:\Users\<user>\WorkBuddy\<workspace>; the parent of the leaf is the product.
 function projectParentOf(cwd) {
@@ -302,7 +302,7 @@ function projectParentOf(cwd) {
   const parent = parts[parts.length - 2]
   if (/^\d{1,4}$/.test(parent) || /^[0-9a-f-]{8,}$/i.test(parent)) return undefined
   return /^(workbuddy|codebuddy)$/i.test(parent)
-    ? (parent.toLowerCase() === 'codebuddy' ? 'CodeBuddy' : 'WorkBuddy')
+    ? (parent.toLowerCase() === 'codebuddy' ? 'WorkBuddy Code' : 'WorkBuddy')
     : parent
 }
 
@@ -567,7 +567,7 @@ function pageValue(body) {
       steps: rows.length,
       parts: partsOf([s]),
       // Prefer the app's own context occupancy (session_usage.used) so the
-      // session list matches WorkBuddy / CodeBuddy; fall back to the estimate.
+      // session list matches WorkBuddy / WorkBuddy Code; fall back to the estimate.
       total: (num(s.contextUsage?.used) > 0 ? num(s.contextUsage.used) : (last?.total || 0)),
       contextWindow: (num(s.contextUsage?.size) > 0 ? num(s.contextUsage.size) : s.contextWindow),
       maxOutputTokens: s.maxOutputTokens,
@@ -1056,13 +1056,13 @@ function skillsValue() {
   }
   const skills = [...names].map((name) => ({
     name,
-    description: '来自 WorkBuddy / CodeBuddy transcript 的技能调用记录',
+    description: '来自 WorkBuddy / WorkBuddy Code transcript 的技能调用记录',
     source: 'transcript',
   }))
   if (skills.length === 0) {
     skills.push({
       name: 'bdy-context',
-      description: 'WorkBuddy / CodeBuddy 原生上下文看板',
+      description: 'WorkBuddy / WorkBuddy Code 原生上下文看板',
       source: 'native',
     })
   }
@@ -1109,14 +1109,14 @@ function recomValue() {
       },
       {
         id: 'codebuddy',
-        name: 'CodeBuddy',
+        name: 'WorkBuddy Code',
         url: 'https://www.codebuddy.cn/',
         icon: '/codebuddy-logo.svg',
         slogan: { zh: 'AI 时代的智能编程伙伴。', en: 'Your AI coding companion.' },
-        promotion: { zh: '腾讯云代码助手 CodeBuddy 全新升级！', en: 'Tencent Cloud CodeBuddy is upgraded!' },
+        promotion: { zh: '腾讯云代码助手 WorkBuddy Code 全新升级！', en: 'Tencent Cloud WorkBuddy Code is upgraded!' },
         tooltip: {
-          zh: 'CodeBuddy 是腾讯云推出的 AI 编程助手，支持代码补全、智能问答与多文件协同编辑。',
-          en: 'CodeBuddy is an AI coding assistant from Tencent Cloud, with code completion, smart Q&A and multi-file editing.',
+          zh: 'WorkBuddy Code 是腾讯云推出的 AI 编程助手，支持代码补全、智能问答与多文件协同编辑。',
+          en: 'WorkBuddy Code is an AI coding assistant from Tencent Cloud, with code completion, smart Q&A and multi-file editing.',
         },
       },
       {
@@ -1196,7 +1196,7 @@ function routeValue(route, body) {
     return envelope({
       ready: true, failed: true, checkedAt: Date.now(),
       current: String(DATA.meta?.version || (typeof __BDY_VERSION__ === 'string' ? __BDY_VERSION__ : '')), updateAvailable: false,
-      note: '静态快照模式无法连接本地服务检查 GitHub 更新；可在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能',
+      note: '静态快照模式无法连接本地服务检查 GitHub 更新；可在 WorkBuddy 或 WorkBuddy Code 对话中让我自行更新此技能',
     })
   }
   if (r.endsWith('/attachment')) {

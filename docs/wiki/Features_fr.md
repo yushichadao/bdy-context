@@ -12,7 +12,7 @@
 
 ## Détails de lecture
 
-- Le tableau de bord permet de basculer entre WorkBuddy, CodeBuddy ou les deux combinés.
+- Le tableau de bord permet de basculer entre WorkBuddy, WorkBuddy Code ou les deux combinés.
 - Les titres et chemins des sessions proviennent des valeurs réelles du transcript ; les barres obliques inverses de Windows sont conservées intactes.
 - Les sous-agents ne sont pas listés comme des sessions distinctes, mais sont entièrement conservés dans la chronologie, les statistiques et la vue flotte.
 - Les longues listes affichent 50 éléments par page ; la fenêtre de liste est fixée à la hauteur du viewport avec défilement interne, et le paginateur est collé au bas de la carte.

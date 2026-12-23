@@ -5,13 +5,13 @@
 
 O pacote portátil não precisa de instalação: a máquina de destino não precisa instalar Node, Python, npm ou node_modules separadamente. Ele inclui Node 22 e Python 3.14 enxuto, não lê o PATH do sistema e não grava no registro.
 
-Baixe `bdy-context-v0.90.1.zip` em https://github.com/yushichadao/bdy-context/releases/latest e extraia em qualquer diretório. Dentro do pacote, `app/data/` contém apenas dados fictícios vazios, sem o conteúdo de sessão de ninguém.
+Baixe `bdy-context-v0.99.0.zip` em https://github.com/yushichadao/bdy-context/releases/latest e extraia em qualquer diretório. Dentro do pacote, `app/data/` contém apenas dados fictícios vazios, sem o conteúdo de sessão de ninguém.
 
 ## Abrir o painel
 
 Duas formas:
 
-1. Coloque o diretório na pasta `skills` do WorkBuddy / CodeBuddy e diga algo como "abrir o painel de contexto". A IA executa conforme `SKILL.md`.
+1. Coloque o diretório na pasta `skills` do WorkBuddy / WorkBuddy Code e diga algo como "abrir o painel de contexto". A IA executa conforme `SKILL.md`.
 2. No Windows, dê dois cliques em `打开看板.bat`.
 
 Comando equivalente; `SKILL_DIR` é o diretório raiz da habilidade:

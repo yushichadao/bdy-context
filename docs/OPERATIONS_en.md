@@ -77,7 +77,7 @@ All these files are excluded by `.gitignore` and do not enter the public reposit
 
 ## Data collection
 
-The collector runs WorkBuddy JSONL and CodeBuddy sessions sequentially in the same process, writing results atomically to a temporary file and then renaming it. A single transcript parse failure is simply skipped and does not interrupt the overall collection.
+The collector runs WorkBuddy JSONL and WorkBuddy Code sessions sequentially in the same process, writing results atomically to a temporary file and then renaming it. A single transcript parse failure is simply skipped and does not interrupt the overall collection.
 
 Root directory discovery is consolidated in `bin/lib/transcript.mjs`, with five categories of sources sharing one set of normalization and deduplication: the product config directory, the workspace configured there, the session database cwd, local history memory and explicit user configuration. Environment variables take precedence over default directories; the session database is opened read-only with a limit on the number of cwds, adding only `.workbuddy/sessions`, `.codebuddy/sessions` and `.codebuddy/logs`, with no full-disk search. Each collection writes the automatically resolved root directories to `.bdy-roots.json`, so old locations are still scanned after configuration changes. The product does not record old cache directories; if the user changed the configuration before installing the skill and the product left no trace, the old directory cannot be recovered automatically. Explicit configuration goes in `session-roots.txt`, one directory per line, with `~` supported; `BDY_CONTEXT_ROOTS` and `--roots` are separated by `path.delimiter`. `open`, `serve`, `collect` and the background guard read the same set of root directories. Output files are located by the absolute paths in transcripts, with no output directory configuration.
 
@@ -122,7 +122,7 @@ Same-identity verification is by account rather than machine: accounts on both s
 
 `WORKBUDDY_NO_AUTO_CREDENTIALS=1` disables both process-memory token and browser Cookie automatic reading. The API address can be overridden with `WORKBUDDY_ENDPOINT`. These two automatic credential paths are sensitive implementations requiring user awareness; for constraints and how to disable them see [SECURITY_en.md](../SECURITY_en.md) and [COMPLIANCE_en.md](../COMPLIANCE_en.md).
 
-- Credits and sessions: CodeBuddy sessions sum actual spend from `rawUsage.credit` with free-quota `original_credit` recorded as 0; user messages recognize text after the closing `system-reminder` tag, restoring the last-message preview; `bin/lib/live-credits.py` scans `WorkBuddy-app.exe`, `WorkBuddy.exe` and `CodeBuddy CN`. Fixed data can be reproduced immediately with `collect --full` to force a detail-cache rebuild.
+- Credits and sessions: WorkBuddy Code sessions sum actual spend from `rawUsage.credit` with free-quota `original_credit` recorded as 0; user messages recognize text after the closing `system-reminder` tag, restoring the last-message preview; `bin/lib/live-credits.py` scans `WorkBuddy-app.exe`, `WorkBuddy.exe` and `CodeBuddy CN`. Fixed data can be reproduced immediately with `collect --full` to force a detail-cache rebuild.
 
 
 ## Troubleshooting

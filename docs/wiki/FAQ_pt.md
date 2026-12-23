@@ -7,7 +7,7 @@ Não. É uma versão portada do projeto dsh-context, mantida por yushichadao. O 
 
 ## Quais sistemas são suportados?
 
-Apenas WorkBuddy / CodeBuddy na área de trabalho do Windows. Não há suporte para macOS, Linux nem para implantação puramente em navegador.
+Apenas WorkBuddy / WorkBuddy Code na área de trabalho do Windows. Não há suporte para macOS, Linux nem para implantação puramente em navegador.
 
 ## Os dados são enviados para algum servidor?
 

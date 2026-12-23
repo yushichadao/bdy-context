@@ -18,7 +18,7 @@
 
 ## 兼容性
 
-- 是否影响 Windows / WorkBuddy / CodeBuddy 支持范围？
+- 是否影响 Windows / WorkBuddy / WorkBuddy Code 支持范围？
 - 是否改变版本号或发布口径？本项目版本号随上游 dsh-context 同步。
 
 ## 隐私与合规

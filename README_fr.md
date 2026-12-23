@@ -8,7 +8,7 @@
 
 [Voir la démonstration réelle](https://cub3d-editor.cn/bdy-context/#demo)
 
-Tableau de bord du contexte local pour WorkBuddy / CodeBuddy sur Windows. Il transforme les sessions JSONL générées par ces deux outils sur votre machine en un panneau lisible, répondant à trois questions : que transporte actuellement l'Agent, d'où vient ce contenu et comment est-il utilisé.
+Tableau de bord du contexte local pour WorkBuddy / WorkBuddy Code sur Windows. Il transforme les sessions JSONL générées par ces deux outils sur votre machine en un panneau lisible, répondant à trois questions : que transporte actuellement l'Agent, d'où vient ce contenu et comment est-il utilisé.
 
 L'interface est disponible en huit langues : chinois simplifié, anglais, japonais, espagnol, français, allemand, russe et portugais. L'analyse des sessions est entièrement effectuée sur votre machine, aucun compte n'est nécessaire et le contenu des sessions n'est jamais envoyé à un serveur externe.
 
@@ -24,9 +24,9 @@ L'interface est disponible en huit langues : chinois simplifié, anglais, japona
 | Événements / Activité des fichiers / Exécution de commandes | Quels fichiers l'Agent a lus ou écrits, quelles commandes il a exécutées et quels en ont été les résultats. |
 | Flotte et analyses | Quelle est la relation entre l'Agent actuel, son parent et ses sous-agents ; comment le contexte évolue lorsque plusieurs sessions sont examinées ensemble. |
 
-Le tableau de bord permet de basculer entre WorkBuddy, CodeBuddy ou les deux combinés. Les titres et chemins des sessions proviennent des enregistrements locaux, et les sous-agents sont entièrement conservés dans la chronologie, les statistiques et la vue flotte.
+Le tableau de bord permet de basculer entre WorkBuddy, WorkBuddy Code ou les deux combinés. Les titres et chemins des sessions proviennent des enregistrements locaux, et les sous-agents sont entièrement conservés dans la chronologie, les statistiques et la vue flotte.
 
-Le contexte actuel privilégie l'utilisation réelle enregistrée par WorkBuddy / CodeBuddy ; dans les nouvelles sessions CodeBuddy, les jetons skills sont comptés dans leur propre catégorie.
+Le contexte actuel privilégie l'utilisation réelle enregistrée par WorkBuddy / WorkBuddy Code ; dans les nouvelles sessions WorkBuddy Code, les jetons skills sont comptés dans leur propre catégorie.
 
 ## Démarrage rapide
 
@@ -34,9 +34,9 @@ Le paquet portable fonctionne dès l'extraction, sans installation supplémentai
 
 [Télécharger le dernier paquet portable](https://github.com/yushichadao/bdy-context/releases/latest) (pointe toujours vers la dernière version), ou consulter la [page des Releases](https://github.com/yushichadao/bdy-context/releases) pour l'historique des versions.
 
-[Télécharger le package de skill (v0.90.6)](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.6.zip) (pour la place de marché ou un répertoire skills local ; le paquet portable est téléchargé et vérifié au premier lancement).
+[Télécharger le package de skill (v0.99.0)](https://github.com/yushichadao/bdy-context/releases/download/v0.99.0/bdy-context-skill-bootstrap-v0.99.0.zip) (pour la place de marché ou un répertoire skills local ; le paquet portable est téléchargé et vérifié au premier lancement).
 
-1. Laisser l'IA l'ouvrir : placez le répertoire dans le répertoire skills de WorkBuddy / CodeBuddy et dites « ouvre le tableau de bord du contexte ».
+1. Laisser l'IA l'ouvrir : placez le répertoire dans le répertoire skills de WorkBuddy / WorkBuddy Code et dites « ouvre le tableau de bord du contexte ».
 2. Ouvrir manuellement : sur Windows, double-cliquez sur `打开看板.bat`.
    > Autorisations : les cinq fichiers `.bat` doivent être exécutés en tant qu’administrateur. Les scripts détectent le niveau de privilège et demandent l’élévation ; confirmez l’invite UAC. Un refus empêche l’installation et le maintien en vie, mais le tableau de bord reste ouvrable manuellement via la CLI.
 
@@ -51,7 +51,7 @@ Par défaut, le tableau de bord lit les 365 derniers jours et jusqu'à 600 sessi
 
 Les valeurs prompt / output enregistrées dans une session sont affichées telles quelles ; les éléments constitutifs sont reconstruits par estimation locale. Les deux approches sont étiquetées séparément et jamais mélangées.
 
-Les crédits se composent de deux parties : la consommation historique provient de la base de données locale, attribuée par requête ; le solde du compte provient de l'interface officielle en lecture seule. Lorsque le solde ne peut pas être récupéré, l'interface affiche « indisponible ». Pour désactiver la lecture automatique des identifiants, voir [SECURITY_fr.md](./SECURITY_fr.md). Pour CodeBuddy, la consommation additionne `rawUsage.credit` de tous les appels de modèle d'un tour et consigne `original_credit` du quota gratuit à 0 selon le détail officiel ; une session de 21,9 M de jetons passe de 36,20 à 578,15, comme la base WorkBuddy lue depuis `session_usage.credit_json`.
+Les crédits se composent de deux parties : la consommation historique provient de la base de données locale, attribuée par requête ; le solde du compte provient de l'interface officielle en lecture seule. Lorsque le solde ne peut pas être récupéré, l'interface affiche « indisponible ». Pour désactiver la lecture automatique des identifiants, voir [SECURITY_fr.md](./SECURITY_fr.md). Pour WorkBuddy Code, la consommation additionne `rawUsage.credit` de tous les appels de modèle d'un tour et consigne `original_credit` du quota gratuit à 0 selon le détail officiel ; une session de 21,9 M de jetons passe de 36,20 à 578,15, comme la base WorkBuddy lue depuis `session_usage.credit_json`.
 
 Les fichiers et répertoires d'une session peuvent être ouverts avec des programmes locaux : les répertoires avec l'Explorateur de fichiers, le texte et le code avec le Bloc-notes, et les autres fichiers avec le programme par défaut du système.
 

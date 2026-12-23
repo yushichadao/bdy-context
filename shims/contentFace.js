@@ -1,7 +1,7 @@
 // 为上游客户端提供宿主侧接口。
 //
 // DeepSeek 客户端通过注入的 `remote.session` 历史页读取完整正文，
-// 通过 RPC 接口打开工作区路径。WorkBuddy / CodeBuddy 没有这些能力，
+// 通过 RPC 接口打开工作区路径。WorkBuddy / WorkBuddy Code 没有这些能力，
 // 这里用已采集的 JSONL 快照按上游期望的事件结构提供同等数据。
 // upstream/ 下的文件不会被写入。
 
@@ -57,7 +57,7 @@ function headerToolsOf(session, request) {
     tokens: raw > 0
       ? Math.max(1, Math.round(numOf(request?.tools) * numOf(tool.tokens) / raw))
       : 1,
-    description: tool.description || ('WorkBuddy / CodeBuddy 工具：' + tool.name),
+    description: tool.description || ('WorkBuddy / WorkBuddy Code 工具：' + tool.name),
     schema: tool.schema || {},
   }))
 }

@@ -5,13 +5,13 @@
 
 绿色包免安装，目标机器不需要另装 Node、Python、npm 或 node_modules。内置 Node 22 与精简 Python 3.14，不读系统 PATH、不写注册表。
 
-从 https://github.com/yushichadao/bdy-context/releases/latest 下载 `bdy-context-v0.90.1.zip`，解压到任意目录。包内 `app/data/` 只有空桩，不含任何人的会话正文。
+从 https://github.com/yushichadao/bdy-context/releases/latest 下载 `bdy-context-v0.99.0.zip`，解压到任意目录。包内 `app/data/` 只有空桩，不含任何人的会话正文。
 
 ## 打开看板
 
 两种方式：
 
-1. 把目录放到 WorkBuddy / CodeBuddy 的 skills 目录，说一句“打开上下文看板”。AI 按 `SKILL.md` 执行。
+1. 把目录放到 WorkBuddy / WorkBuddy Code 的 skills 目录，说一句“打开上下文看板”。AI 按 `SKILL.md` 执行。
 2. Windows 下双击 `打开看板.bat`。
 
 等价命令，`SKILL_DIR` 是技能根目录：

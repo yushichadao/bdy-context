@@ -5,13 +5,13 @@
 
 Das tragbare Paket ist installationsfrei; auf dem Zielrechner müssen Node, Python, npm oder node_modules nicht separat installiert werden. Node 22 und ein verschlanktes Python 3.14 sind integriert; der System-PATH wird nicht gelesen, die Registry nicht beschrieben.
 
-Laden Sie `bdy-context-v0.90.1.zip` von https://github.com/yushichadao/bdy-context/releases/latest herunter und entpacken Sie es in ein beliebiges Verzeichnis. `app/data/` im Paket enthält nur leere Stubs und keine Sitzungstexte irgendwelcher Personen.
+Laden Sie `bdy-context-v0.99.0.zip` von https://github.com/yushichadao/bdy-context/releases/latest herunter und entpacken Sie es in ein beliebiges Verzeichnis. `app/data/` im Paket enthält nur leere Stubs und keine Sitzungstexte irgendwelcher Personen.
 
 ## Dashboard öffnen
 
 Zwei Möglichkeiten:
 
-1. Das Verzeichnis in den skills-Ordner von WorkBuddy / CodeBuddy legen und sagen: „Kontext-Dashboard öffnen“. Die KI führt `SKILL.md` aus.
+1. Das Verzeichnis in den skills-Ordner von WorkBuddy / WorkBuddy Code legen und sagen: „Kontext-Dashboard öffnen“. Die KI führt `SKILL.md` aus.
 2. Unter Windows auf `打开看板.bat` doppelklicken.
 
 Äquivalentbefehl, `SKILL_DIR` ist das Skill-Stammverzeichnis:

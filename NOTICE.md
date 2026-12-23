@@ -17,7 +17,7 @@ COMPLIANCE.md，发布检查见 docs/PUBLISHING.md。
 docs/PUBLISHING.md。
 
 上下文看板是 dsh-context 项目的移植版，由 yushichadao 维护，用于 Windows 上的
-WorkBuddy / CodeBuddy 本地上下文可视化。移植对象是 dsh-context 项目本身，不是
+WorkBuddy / WorkBuddy Code 本地上下文可视化。移植对象是 dsh-context 项目本身，不是
 某个上游版本的完整快照；对外产品名是“上下文看板”，界面按八种语言显示对应
 翻译，版本号随上游 dsh-context 发布同步，当前值以 `package.json` 为准；“bdy-context”
 是代号，任何语言下都保留英文，用作内部技能名、目录名和命令名。
@@ -26,7 +26,7 @@ WorkBuddy / CodeBuddy 本地上下文可视化。移植对象是 dsh-context 项
 
 - 私有 UI 与工作区路径包在构建期用 shims/ 下的最小替身替换，upstream/ 里的
   import 语句和源码文件都不改。
-- bin/collect.mjs 把 WorkBuddy / CodeBuddy 的 JSONL 会话映射成上游 Timeline
+- bin/collect.mjs 把 WorkBuddy / WorkBuddy Code 的 JSONL 会话映射成上游 Timeline
   数据格式；会话名、子 Agent 归属、真实 cwd、命令与文件序号、积分消耗都在
   这一层适配。会话根目录由 bin/lib/transcript.mjs 统一发现，跟随产品保存的
   目录，并用本机 .bdy-roots.json 记住历史位置。
@@ -37,7 +37,7 @@ WorkBuddy / CodeBuddy 本地上下文可视化。移植对象是 dsh-context 项
   collect、ping、media、detail、open 等本地路由；空结果保留真实状态，
   不伪造数据。
 - app/host-vars.css 内置设计变量，独立运行不需要 DeepSeek Harness。
-- adapters/ 提供 WorkBuddy / CodeBuddy 的原生技能与命令。
+- adapters/ 提供 WorkBuddy / WorkBuddy Code 的原生技能与命令。
 - bin/ 提供采集器、CLI、巡检和 Windows 计划任务保活；计划任务由
   bin/lib/autostart.mjs 注册，注册失败时打印原因，不影响手动打开。
 - vite.config.mjs 在构建期从 `package.json` 读取版本号，把中文产品名对齐为

@@ -16,9 +16,9 @@ Este documento apresenta a proposta, a identidade, as capacidades essenciais, os
 | Repositório | https://github.com/yushichadao/bdy-context |
 | Licença | Apache License 2.0, Copyright 2026 yushichadao |
 | Upstream | Projeto dsh-context de bowenliang123, Apache-2.0 |
-| Escopo de suporte | WorkBuddy / CodeBuddy em desktop Windows |
+| Escopo de suporte | WorkBuddy / WorkBuddy Code em desktop Windows |
 
-Este projeto é um painel de contexto local que funciona de forma independente e lê diretamente os arquivos de sessão gerados pelo WorkBuddy / CodeBuddy no computador. O pacote portátil inclui os componentes de execução necessários e pode ser aberto logo após a extração, sem exigir a instalação separada de um ambiente de desenvolvimento.
+Este projeto é um painel de contexto local que funciona de forma independente e lê diretamente os arquivos de sessão gerados pelo WorkBuddy / WorkBuddy Code no computador. O pacote portátil inclui os componentes de execução necessários e pode ser aberto logo após a extração, sem exigir a instalação separada de um ambiente de desenvolvimento.
 
 A interface vem do projeto de código aberto dsh-context; a origem e a atribuição estão em [UPSTREAM_pt.md](./UPSTREAM_pt.md).
 
@@ -36,12 +36,12 @@ Portátil sem instalação: o pacote Release inclui runtimes Node 22 e Python 3.
 
 Operação: `open` coleta, inicia o serviço e abre o navegador com um único comando; `stop` para o serviço; `keepalive` gerencia a manutenção ativa por tarefa agendada do Windows. Comandos e solução de problemas estão em [OPERATIONS_pt.md](./OPERATIONS_pt.md).
 
-O posicionamento, os limites de capacidade e a atribuição de licença descritos aqui não mudam. As alterações de 12.5 apenas corrigem implementações dentro de capacidades existentes: os créditos do CodeBuddy somam todo `rawUsage.credit` com `original_credit` da cota gratuita registrado como 0, simétrico com a leitura direta de `session_usage.credit_json` do WorkBuddy; a verificação de atualizações adiciona uma fonte própria; os cinco `.bat` exigem administrador e o script de keepalive usa UTF-16LE. A versão continua 0.90.1 e o pacote de skill é 0.90.6. Ver [DIFFERENCES.md](./DIFFERENCES_pt.md) e [EDGE-CASES.md](./EDGE-CASES_pt.md).
+O posicionamento, os limites de capacidade e a atribuição de licença descritos aqui não mudam. As alterações de 12.5 apenas corrigem implementações dentro de capacidades existentes: os créditos do WorkBuddy Code somam todo `rawUsage.credit` com `original_credit` da cota gratuita registrado como 0, simétrico com a leitura direta de `session_usage.credit_json` do WorkBuddy; a verificação de atualizações adiciona uma fonte própria; os cinco `.bat` exigem administrador e o script de keepalive usa UTF-16LE. A versão continua 0.99.0 e o pacote de skill é 0.99.0. Ver [DIFFERENCES.md](./DIFFERENCES_pt.md) e [EDGE-CASES.md](./EDGE-CASES_pt.md).
 
 
 ## Limites de uso
 
-O painel é adequado para WorkBuddy / CodeBuddy em desktop Windows. A primeira abertura requer a leitura das sessões locais; a consulta de saldo vem desativada por padrão e só acessa a interface oficial somente para leitura após ser ativada. A manutenção ativa por tarefa agendada depende das permissões do usuário atual; se o registro falhar, a interface exibe um aviso.
+O painel é adequado para WorkBuddy / WorkBuddy Code em desktop Windows. A primeira abertura requer a leitura das sessões locais; a consulta de saldo vem desativada por padrão e só acessa a interface oficial somente para leitura após ser ativada. A manutenção ativa por tarefa agendada depende das permissões do usuário atual; se o registro falhar, a interface exibe um aviso.
 
 Mais casos limítrofes e suas causas estão em [EDGE-CASES_pt.md](./EDGE-CASES_pt.md).
 
@@ -52,7 +52,7 @@ Mais casos limítrofes e suas causas estão em [EDGE-CASES_pt.md](./EDGE-CASES_p
 | `upstream/` | Snapshot do código-fonte do projeto dsh-context, preservado integralmente, sem edição direta; hash da árvore em [PUBLISHING_pt.md](./PUBLISHING_pt.md) |
 | `shims/` | Substitutos mínimos das dependências privadas do upstream e mapeamento de formatos de dados |
 | `app/` | Shell do host, injeção de dados, respostas de API dentro da página e variáveis de design |
-| `adapters/` | Habilidades e comandos nativos de WorkBuddy / CodeBuddy; `install` copia SKILL.md e os arquivos de comando daqui |
+| `adapters/` | Habilidades e comandos nativos de WorkBuddy / WorkBuddy Code; `install` copia SKILL.md e os arquivos de comando daqui |
 | `commands/` | Fonte dos modelos de comando, com conteúdo diferente de `adapters/codebuddy/commands/`; a instalação real segue o que está em adapters |
 | `bin/` | Coletor, CLI, guardião, abertura pelo sistema; `bin/runtime/` contém os runtimes Node e Python internos |
 | `dist/web/` | Entrada estática; o bundle é gerado pelo build e fornecido no Release |
@@ -70,4 +70,4 @@ Mais casos limítrofes e suas causas estão em [EDGE-CASES_pt.md](./EDGE-CASES_p
 - Runtime Node.js 22: `bin/runtime/node.exe` fornecido com o repositório e o Release; licença em `bin/runtime/NODE-LICENSE`.
 - Runtime Python 3.14 reduzido: `bin/runtime/python/` fornecido com o repositório e o Release, contendo apenas a biblioteca padrão e a extensão pywin32 usadas pelo assistente de créditos; licenças em `LICENSE.txt` e `site-packages/win32/License.txt` nesse diretório.
 - Dependências de build: React, Vite, Tailwind CSS, Shiki etc. são necessárias apenas ao modificar o front-end e reconstruí-lo; `node_modules` não é distribuído com o pacote portátil.
-- Recursos de ícones: as marcas WorkBuddy / CodeBuddy / Tencent Cloud são materiais para exibição local; a baleia-garota do upstream é preservada com a obra upstream e não é considerada marca própria deste projeto. Restrições de imagem e textos em [COMPLIANCE_pt.md](../COMPLIANCE_pt.md).
+- Recursos de ícones: as marcas WorkBuddy / WorkBuddy Code / Tencent Cloud são materiais para exibição local; a baleia-garota do upstream é preservada com a obra upstream e não é considerada marca própria deste projeto. Restrições de imagem e textos em [COMPLIANCE_pt.md](../COMPLIANCE_pt.md).

@@ -11,21 +11,21 @@
 | 模块 | dsh-context 原版 | bdy-context 适配版 | 对使用者的影响 |
 | --- | --- | --- | --- |
 | 运行形态 | DSH 客户端内插件，随宿主加载 | 本地 Node 服务加独立网页外壳 | 必须先启动 `open` 或 `serve`，静态服务器只能看到空壳 |
-| 目标环境 | DeepSeek Harness 客户端 | Windows 桌面上的 WorkBuddy / CodeBuddy | 不支持 macOS、Linux 或纯浏览器部署 |
-| 数据来源 | DSH 宿主暴露的会话投影、事件、usage 与附件 | 本机 WorkBuddy / CodeBuddy JSONL，加 WorkBuddy 本地数据库 | 首次运行要采集本机数据，之后服务运行期间做增量刷新 |
+| 目标环境 | DeepSeek Harness 客户端 | Windows 桌面上的 WorkBuddy / WorkBuddy Code | 不支持 macOS、Linux 或纯浏览器部署 |
+| 数据来源 | DSH 宿主暴露的会话投影、事件、usage 与附件 | 本机 WorkBuddy / WorkBuddy Code JSONL，加 WorkBuddy 本地数据库 | 首次运行要采集本机数据，之后服务运行期间做增量刷新 |
 | 会话根目录 | 宿主提供会话定位 | 程序跟随产品配置目录、配置工作空间、会话库 cwd、本机历史记忆和显式配置 | 不靠 AI 猜目录、不全盘搜索；改过配置后旧位置仍可被扫描 |
 | 会话归属 | 宿主提供会话列表与标题 | 从 transcript 读取真实标题和真实 cwd；子 Agent 并入父会话 | 子 Agent 不单列，但在时间线、统计和编队里完整保留 |
 | 页面外壳 | 宿主提供会话选择、主题、语言、设置弹窗 | 自建 `native-shell`、SessionMenu、前进后退、整页设置 | 界面看起来接近原版，但操作入口由本项目的外壳提供 |
 | 页面入口 | 上下文、编队、轨迹等入口由宿主提供 | 上下文、编队、洞察；轨迹页删除 | 不再维护已失效的轨迹入口 |
 | 数据刷新 | 宿主事件驱动 | `/api/dsh-context/live` 先给 `tier=base` 轻量索引，后台补详情，页面每 10 秒轮询 | 首屏更快，详情逐步补齐 |
-| 费用语义 | DeepSeek 余额、模型价格估算、货币符号 | WorkBuddy/CodeBuddy 积分；余额走只读接口，历史消耗走本地数据库 | 输出是积分，不是货币；取不到余额时显示不可用 |
+| 费用语义 | DeepSeek 余额、模型价格估算、货币符号 | WorkBuddy/WorkBuddy Code 积分；余额走只读接口，历史消耗走本地数据库 | 输出是积分，不是货币；取不到余额时显示不可用 |
 | 资源打开 | 依赖宿主预览或链接行为 | 目录交给资源管理器，文本和代码交给记事本，二进制交给系统默认程序 | 任意后缀都能打开，不弹“选择程序”死框 |
 | 分页 | 上游虚拟窗口与宿主滚动为主，没有本项目的数字分页器 | 事件、文件活动、浏览器分类、命令执行两侧都有数字分页，每页 50 条 | 长列表可逐页查看，滚动窗口高度固定 |
 | 卡片几何 | 上游组件自身高度和滚动策略 | `vh` 固定视口、内部滚动、同行 stretch、翻页器贴卡片底，列表与翻页器之间留 6px | 不会为了分页器撑出大片空白，也不会把列表压成几行 |
 | 时间显示 | 上游默认格式与文案 | 时间戳按浏览器语言本地化；活跃时长用无限 `H:MM:SS`，空闲超过 30 分钟不计 | 跨日和超长会话不再出现难读的 `94d` 或 `2271:29:15` |
 | Token 口径 | 上游 toolCalls 分片 | 拆成 toolResults 与 toolCalls 两行 | agent 重会话里更能看清结果和调用各占多少 |
 | 上下文堆叠 | 上游分类口径 | 系统提示词、工具及子智能体、对话消息、连接器及 MCP、技能五类，按最大余数法缩放 | 堆叠条总量与窗口总量一致，分类更贴近当前宿主 |
-| 提示词注入 | `promptPrefix` / `promptSuffix` 注入 DSH harness | WorkBuddy / CodeBuddy 没有对应宿主接口，设置项移除 | 相关配置不会出现，也不会假装生效 |
+| 提示词注入 | `promptPrefix` / `promptSuffix` 注入 DSH harness | WorkBuddy / WorkBuddy Code 没有对应宿主接口，设置项移除 | 相关配置不会出现，也不会假装生效 |
 | 保活 | 随 DSH 宿主进程存在 | Windows 计划任务 `bdy-context-keepalive` 加隐藏巡检进程 | 服务不挂在某个终端或 AI 会话的进程树上；注册失败时只打印原因 |
 | 构建方式 | 插件源码基本就是运行时代码 | Vite alias 和 transform 改写后写入 `dist/web` | 改上游源码不等于改页面，必须重新构建并同步产物 |
 | 分发形态 | 上游插件分发包 | 公开仓库加 Release 绿色包；仓库自带 Node 22 与精简 Python 3.14 运行时，绿色包另带预构建 bundle | 日常使用不需要另装 Node、npm、Python 或 `node_modules` |
@@ -37,7 +37,7 @@ dsh-context 依赖 DSH 宿主提供会话选择、主题、语言、设置弹窗
 
 | 能力 | bdy 的实现位置 | 说明 |
 | --- | --- | --- |
-| 顶部品牌栏 | `app/main.jsx` 与 `app/shell.css` | WorkBuddy 图标、产品名、WorkBuddy / CodeBuddy 副标题 |
+| 顶部品牌栏 | `app/main.jsx` 与 `app/shell.css` | WorkBuddy 图标、产品名、WorkBuddy / WorkBuddy Code 副标题 |
 | 三个主入口 | `app/main.jsx` | 上下文、编队、洞察之间切换 |
 | 会话菜单 | `app/main.jsx` | 自行维护行高和定位 |
 | 前进后退 | `app/main.jsx` | 补回宿主原本提供的导航历史 |
@@ -56,7 +56,7 @@ dsh-context 依赖 DSH 宿主提供会话选择、主题、语言、设置弹窗
 
 | 数据项 | dsh 原版 | bdy 适配版 |
 | --- | --- | --- |
-| 会话正文 | DSH 宿主投影 | WorkBuddy / CodeBuddy transcript |
+| 会话正文 | DSH 宿主投影 | WorkBuddy / WorkBuddy Code transcript |
 | 会话定位 | 宿主给出 | 五类本机来源统一发现，历史根目录记在 `.bdy-roots.json` |
 | 请求数值 | 宿主 usage | transcript 重建值与服务商报告值分开显示 |
 | 时间线 | 宿主事件 | 本地 JSONL 解析后映射 |
@@ -66,9 +66,9 @@ dsh-context 依赖 DSH 宿主提供会话选择、主题、语言、设置弹窗
 
 根目录发现的同步入口给 watcher 用，异步入口给采集用，两者共用 `bin/lib/transcript.mjs` 里的规范化和去重。不要在两处各写一份。常规使用不需要在 AI 会话里手动调用 `collect`：首次由 `open` 触发采集，之后由服务和保活链路维护。
 
-- CodeBuddy 积分口径：`bin/lib/transcript.mjs` 汇总每轮全部模型调用的 `providerData.rawUsage.credit`；free 额度的 `original_credit` 按官网明细记 0；21.9M 令牌会话从 36.20 修正为 578.15，与 plans-usage 一致；WorkBuddy 侧仍走 `session_usage.credit_json` 直出，两端口径对称
+- WorkBuddy Code 积分口径：`bin/lib/transcript.mjs` 汇总每轮全部模型调用的 `providerData.rawUsage.credit`；free 额度的 `original_credit` 按官网明细记 0；21.9M 令牌会话从 36.20 修正为 578.15，与 plans-usage 一致；WorkBuddy 侧仍走 `session_usage.credit_json` 直出，两端口径对称
 
-- CodeBuddy 最后消息：同一文件识别 `system-reminder` 结束标签后的用户正文，输出 `lastUser`；会话卡片恢复显示最后一条真实提问
+- WorkBuddy Code 最后消息：同一文件识别 `system-reminder` 结束标签后的用户正文，输出 `lastUser`；会话卡片恢复显示最后一条真实提问
 
 - 进程名适配：`bin/lib/live-credits.py` 扫描 `WorkBuddy-app.exe`、`WorkBuddy.exe` 与 `CodeBuddy CN`；桌面主进程改名后积分仍取真实接口余额
 
@@ -138,7 +138,7 @@ dsh-context 跟随宿主进程。bdy-context 用 Windows 计划任务 `bdy-conte
 
 - 联网更新检查：`bin/lib/update-check.mjs` 先读自有服务器 `cub3d-editor.cn/bdy-context/`，不可达时回退 GitHub releases/latest，并对 API 超时重试、降级到发布页；任一源可用即可发现新版，国内直连不再依赖 GitHub
 
-- 分发入口：绿色包与技能包 `bdy-context-skill-bootstrap-v0.90.6.zip` 双附件、双下载入口；仓库首页、GitHub Pages 与官网均可下载两种包
+- 分发入口：绿色包与技能包 `bdy-context-skill-bootstrap-v0.99.0.zip` 双附件、双下载入口；仓库首页、GitHub Pages 与官网均可下载两种包
 
 
 ## 已知不等价项

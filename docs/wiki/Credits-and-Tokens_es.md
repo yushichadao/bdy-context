@@ -4,7 +4,7 @@
 ## Doble criterio de Token
 
 - Estimado: se reconstruye la composición del contexto a partir del transcript, usando aproximadamente 4 caracteres ≈ 1 token localmente, más una sobrecarga fija por mensaje y bloque de texto.
-- Real: el uso del modelo ya guardado en las sesiones de WorkBuddy / CodeBuddy, que el panel lee directamente sin hacer solicitudes al proveedor.
+- Real: el uso del modelo ya guardado en las sesiones de WorkBuddy / WorkBuddy Code, que el panel lee directamente sin hacer solicitudes al proveedor.
 
 Ambos se muestran por separado y no se mezclan. El texto del pie de página no incluye el criterio de datos informados por el proveedor.
 

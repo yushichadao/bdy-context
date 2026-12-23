@@ -42,12 +42,12 @@
 | `stop` 后残留巡检又把服务拉起 | 巡检读到了旧状态 | `stop` 写 `.bdy-stopped`，巡检本轮静默；下次 `open` 清除该标记 | `bin/cli.mjs`、`bin/guard.mjs` |
 | 任意电脑绝对常驻 | 属于外部权限和策略控制 | 明确不承诺，只承诺注册失败时如实打印 | SECURITY、README |
 | 更新角标永远不亮 | 上游客户端有 `/version` 检查和 updatePill，但绿色包本地服务没有该路由，shim 写死 `updateAvailable:false` | 服务端加 `/version`，用 Node 内置 https 查 releases latest，1 小时缓存；shim 转发到服务端，静态快照模式也给出可执行的更新提示 | `bin/lib/update-check.mjs`、`bin/cli.mjs`、`app/api-shim.js` |
-| 角标显示 `vv0.88.0` | 上游 updatePill 自己补 `v`，接口若返回带 `v` 的 tag 就会变成双前缀 | 服务端统一输出纯数字版本号，客户端解码时再剥一次前导 `v`；网络、缓存、失败降级三条路径都规范化 | `bin/lib/update-check.mjs`、`vite.config.mjs` |
-| GitHub 不可达 | 更新检查依赖 GitHub releases API；VM 或内网可能连不上 | 服务端返回 `failed=true` 和 `note`，角标显示“更新检查失败”并提供路径：可在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能；也可打开 GitHub 发布页手动下载 | `bin/lib/update-check.mjs`、`vite.config.mjs`、`app/api-shim.js` |
+| 角标显示 `vv0.99.0` | 上游 updatePill 自己补 `v`，接口若返回带 `v` 的 tag 就会变成双前缀 | 服务端统一输出纯数字版本号，客户端解码时再剥一次前导 `v`；网络、缓存、失败降级三条路径都规范化 | `bin/lib/update-check.mjs`、`vite.config.mjs` |
+| GitHub 不可达 | 更新检查依赖 GitHub releases API；VM 或内网可能连不上 | 服务端返回 `failed=true` 和 `note`，角标显示“更新检查失败”并提供路径：可在 WorkBuddy 或 WorkBuddy Code 对话中让我自行更新此技能；也可打开 GitHub 发布页手动下载 | `bin/lib/update-check.mjs`、`vite.config.mjs`、`app/api-shim.js` |
 | 更新提示只提示不安装 | 绿色包本地无插件市场；自有仓库尚未公开发布 releases | 检查与角标链接统一指向 `yushichadao/bdy-context` releases latest；未发布时不显示假版本号、不下载、不替换任何本地文件 | `bin/lib/update-check.mjs`、`vite.config.mjs` |
-| 自有仓库没有版本却显示 `v0.88.0` | 切换到自有仓库后，本机缓存里还留着上游 dsh-context 的 `latest=0.88.0`；旧缓存不记仓库来源，又被 404 降级路径继续复用 | 缓存写入 `repo` 字段，读取时仓库不匹配直接作废；404 未发布时删掉缓存、不复用旧 latest，返回 `updateAvailable:false` 且 `failed:false`，角标不显示 | `bin/lib/update-check.mjs` |
+| 自有仓库没有版本却显示 `v0.99.0` | 切换到自有仓库后，本机缓存里还留着上游 dsh-context 的 `latest=0.99.0`；旧缓存不记仓库来源，又被 404 降级路径继续复用 | 缓存写入 `repo` 字段，读取时仓库不匹配直接作废；404 未发布时删掉缓存、不复用旧 latest，返回 `updateAvailable:false` 且 `failed:false`，角标不显示 | `bin/lib/update-check.mjs` |
 | 点角标不跳 GitHub | 上游 `openPluginSettings` 命中宿主的 `openBundle`，`preventDefault` 掉了<a>链接 | 构建期移除该点击拦截，角标直接打开 GitHub 发布页 | `vite.config.mjs`、`app/main.jsx` |
-| 受控更新上游时间线未同步 | 上游 0.87.2/0.88.0 加了滚轮缩放、常驻滚动条和时间线动画重播，但本移植版不是干净上游、还有大量构建期改写和 WorkBuddy 积分定制，不能整包覆盖 | 只取 `wheel.ts`、`timelineZoom.ts`、`overscroll.ts`、`tip.tsx`、两个时间线组件、`timelineChart.css`；各语言只合并 `timeline.overviewTip`/`zoomReset`；`overviewPanel.tsx`、余额组件与文案保持本地，避免引入两源下拉 | `upstream/client/`、`dist/web/` |
+| 受控更新上游时间线未同步 | 上游 0.87.2/0.99.0 加了滚轮缩放、常驻滚动条和时间线动画重播，但本移植版不是干净上游、还有大量构建期改写和 WorkBuddy 积分定制，不能整包覆盖 | 只取 `wheel.ts`、`timelineZoom.ts`、`overscroll.ts`、`tip.tsx`、两个时间线组件、`timelineChart.css`；各语言只合并 `timeline.overviewTip`/`zoomReset`；`overviewPanel.tsx`、余额组件与文案保持本地，避免引入两源下拉 | `upstream/client/`、`dist/web/` |
 
 - 中文路径计划任务报 80070002：VBS 以 UTF-8 无 BOM 写入，WSH 按 ANSI 解码把路径读乱；改 UTF-16LE 带 BOM；`bin/lib/autostart.mjs`
 
@@ -109,7 +109,7 @@
 | Token 口径看不出结果和调用各占多少 | 上游 toolCalls 分片 | 拆成 toolResults 与 toolCalls 两行 | `app/main.jsx` |
 | 上下文堆叠条总量与窗口总量不符 | 分类缩放方式不一致 | 五类按最大余数法缩放 | `app/main.jsx` |
 | 轨迹页入口失效 | 上游依赖宿主能力 | 整页删除，bundle 不留入口残留 | `vite.config.mjs` |
-| 提示词前后缀设置无效 | WorkBuddy/CodeBuddy 没有对应宿主接口 | 设置项从八语言移除，构建期清理对应 key，上游源文件不改 | `app/main.jsx`、`vite.config.mjs` |
+| 提示词前后缀设置无效 | WorkBuddy/WorkBuddy Code 没有对应宿主接口 | 设置项从八语言移除，构建期清理对应 key，上游源文件不改 | `app/main.jsx`、`vite.config.mjs` |
 | 日历弹层随滚动漂移 | portal 挂在 body | 改成锚定触发器旁的 inline panel | `app/main.jsx` |
 | `.md` 等后缀点击无反应 | 系统弹隐藏的“选择程序”框 | 前 8KB 嗅探，纯文本走 `notepad.exe` | `bin/cli.mjs` |
 | 文件夹窗口不可见 | `windowsHide:true` 把 explorer 也隐藏了 | 打开目录时不传隐藏窗口参数 | `bin/cli.mjs` |
@@ -146,9 +146,9 @@
 | 积分被当成货币 | 单位含义不同 | 明确是积分，不用 DeepSeek 模型价格解释 bdy 费用数字 | README、DIFFERENCES |
 | 排错时误敲命令触发采集 | 未知参数曾落到 `all` 分支 | 新增只读 `status`，未知参数直接报错退出，不再隐式采集 | `bin/cli.mjs` |
 
-- CodeBuddy 积分偏低（36.20）：每轮只取最大的一次模型调用，漏掉同轮重试与额外调用；汇总全部调用的 `rawUsage.credit`；`bin/lib/transcript.mjs`
+- WorkBuddy Code 积分偏低（36.20）：每轮只取最大的一次模型调用，漏掉同轮重试与额外调用；汇总全部调用的 `rawUsage.credit`；`bin/lib/transcript.mjs`
 
-- CodeBuddy 积分偏高（724.32）：free 额度的 `original_credit` 是折扣前参考值，官网实际记 0；`original_credit` 记 0，不计入实际扣费；`bin/lib/transcript.mjs`
+- WorkBuddy Code 积分偏高（724.32）：free 额度的 `original_credit` 是折扣前参考值，官网实际记 0；`original_credit` 记 0，不计入实际扣费；`bin/lib/transcript.mjs`
 
 
 ## 七、合规、署名与发布
@@ -161,7 +161,7 @@
 | 隐蔽驻留或伪装系统组件 | 合规红线 | 计划任务显式注册，失败打印原因；`keepalive off` 可彻底删除 | `autostart.mjs`、COMPLIANCE |
 | 修改上游源码规避版权 | Apache-2.0 署名义务 | `upstream/` 逐字节保留，改动放在宿主层、shims 和构建期 transform | NOTICE、UPSTREAM |
 | 鲸鱼娘与腾讯 buddy 形象 | 前者来自上游 Apache-2.0，后者著作权归腾讯 | 保留鲸鱼娘并注明来源，不使用 buddy 美术素材 | COMPLIANCE、NOTICE |
-| 广告法极限词和失真宣传 | 沿用上游表述会失真 | 按 WorkBuddy/CodeBuddy 真实身份表述，不照搬上游背书文案 | README、COMPLIANCE |
+| 广告法极限词和失真宣传 | 沿用上游表述会失真 | 按 WorkBuddy/WorkBuddy Code 真实身份表述，不照搬上游背书文案 | README、COMPLIANCE |
 | 强传染性 license 的第三方插件 | 合规风险 | 移植前一票否决清单审查，通过才移植 | COMPLIANCE |
 | 真实会话/积分快照进公开仓库 | 发布包可能被误传 | `.gitignore` 排除 `app/data/` 真实数据、运行态文件和目录配置，发布前逐项检查 | `.gitignore`、PUBLISHING |
 | 绿色包与仓库边界不清 | 源码要小、绿包要全 | 仓库带源码、上游快照、两套运行时和空桩；绿色包额外带预构建 bundle | README、PUBLISHING |

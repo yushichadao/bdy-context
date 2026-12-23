@@ -1,7 +1,7 @@
 // Dependency-boundary shim for dsh-context's cost module.
 // Upstream cost.ts stays byte-for-byte unchanged. At build time all relative
 // imports of ../cost and ./cost are aliased here, so currency rendering becomes
-// WorkBuddy / CodeBuddy credits without touching upstream components or CSS.
+// WorkBuddy / WorkBuddy Code credits without touching upstream components or CSS.
 export * from '../upstream/shared/pricing.ts'
 
 export function toCurrency(amount) {

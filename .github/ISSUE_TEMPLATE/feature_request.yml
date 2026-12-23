@@ -27,7 +27,7 @@ body:
       label: 相关宿主
       options:
         - WorkBuddy
-        - CodeBuddy
+        - WorkBuddy Code
         - 两者
         - 不适用
     validations:

@@ -5,7 +5,7 @@
 
 上下文看板是本地看板，解析和展示都发生在本机。它只读三类数据：
 
-1. WorkBuddy / CodeBuddy 在本机生成的 JSONL 会话文件，只读，不修改原文。
+1. WorkBuddy / WorkBuddy Code 在本机生成的 JSONL 会话文件，只读，不修改原文。
 2. `~/.workbuddy/workbuddy.db` 中 `session_usage` 表的积分消耗，只读打开。
 3. workbuddy.cn 官方积分接口中当前登录账号本人的余额，只读查询。
 

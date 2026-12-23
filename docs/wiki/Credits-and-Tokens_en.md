@@ -4,7 +4,7 @@
 ## The two standards for tokens
 
 - Estimated: locally rebuilt context composition at roughly 4 characters ≈ 1 token, plus fixed overhead for messages and text blocks, reconstructed from the transcript.
-- Actual: the model usage already written to disk in WorkBuddy / CodeBuddy sessions, read directly by the dashboard without requesting it from the provider.
+- Actual: the model usage already written to disk in WorkBuddy / WorkBuddy Code sessions, read directly by the dashboard without requesting it from the provider.
 
 The two are shown separately and never mixed. The footer text does not include a provider-reported standard.
 

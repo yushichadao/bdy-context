@@ -12,7 +12,7 @@
 
 ## 阅读细节
 
-- 看板内可切换 WorkBuddy、CodeBuddy 或两者合看。
+- 看板内可切换 WorkBuddy、WorkBuddy Code 或两者合看。
 - 会话标题和路径取自 transcript 的真实值，Windows 反斜杠保持完整。
 - 子 Agent 不单列为会话，但在时间线、统计和编队里完整保留。
 - 长列表每页 50 条，列表窗口按视口高度固定并内部滚动，翻页器贴卡片底。

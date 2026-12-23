@@ -21,7 +21,7 @@
 
 bdy-context 只读取三类数据，全部只读、全部不出本机：
 
-1. 本机会话日志：WorkBuddy / CodeBuddy 生成的 JSONL 文件。根目录从产品配置、会话库和本机历史记录解析，不做全盘搜索。
+1. 本机会话日志：WorkBuddy / WorkBuddy Code 生成的 JSONL 文件。根目录从产品配置、会话库和本机历史记录解析，不做全盘搜索。
 2. 本机历史消耗库：`~/.workbuddy/workbuddy.db` 的 `session_usage` 表，只取积分消耗。
 3. 积分余额：workbuddy.cn 官方接口，只查询当前登录账号本人的余额，不做写操作。
 
@@ -46,7 +46,7 @@ bdy-context 只读取三类数据，全部只读、全部不出本机：
 - 不盗用他人代码。第三方插件移植必须看清 license，强传染性协议要单独评估并隔离。
 - 不违反平台服务条款做规模化滥用，不利用漏洞，不规避风控。
 - 不在用户不知情时新增联网、上传、常驻或权限提升行为。新增数据访问必须先过功能红线。计划任务保活在 `install` 和 `keepalive on` 时显式注册，注册失败要打印原因。
-- 文案按 WorkBuddy / CodeBuddy 真实身份表述，不用“最佳”“最强”“第一”“顶级”等极限词。
+- 文案按 WorkBuddy / WorkBuddy Code 真实身份表述，不用“最佳”“最强”“第一”“顶级”等极限词。
 
 ## 第三方插件移植一票否决
 
@@ -66,7 +66,7 @@ bdy-context 只读取三类数据，全部只读、全部不出本机：
 
 - 保留上游鲸鱼娘形象，不替换。它来自 Apache-2.0 上游项目，随原作者署名和许可原文保留，不作为本项目自有商标或原创形象宣称。这是用户明确决定，目的是减少无意义改造。
 - 腾讯 buddy 形象的著作权与商标权归腾讯所有。未经书面授权不得复制、描摹或分发其美术素材。本项目不使用 buddy 形象，只用原版鲸鱼娘和文字标识。
-- 插件信息卡、设置页、README 和看板文案一律按 WorkBuddy / CodeBuddy 的真实身份表述，不沿用上游失真宣传，不使用广告法极限词。插件 frontmatter 里的 `name`、`display_name`、`description`、`description_zh`、`description_en` 不随普通改动调整。
+- 插件信息卡、设置页、README 和看板文案一律按 WorkBuddy / WorkBuddy Code 的真实身份表述，不沿用上游失真宣传，不使用广告法极限词。插件 frontmatter 里的 `name`、`display_name`、`description`、`description_zh`、`description_en` 不随普通改动调整。
 
 ## 当前结论
 

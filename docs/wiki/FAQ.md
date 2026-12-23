@@ -7,7 +7,7 @@
 
 ## 支持哪些系统？
 
-只支持 Windows 桌面上的 WorkBuddy / CodeBuddy。不支持 macOS、Linux 或纯浏览器部署。
+只支持 Windows 桌面上的 WorkBuddy / WorkBuddy Code。不支持 macOS、Linux 或纯浏览器部署。
 
 ## 数据会上传吗？
 

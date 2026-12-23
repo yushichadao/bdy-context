@@ -4,22 +4,31 @@
 Ordenado por fecha, del más reciente al más antiguo. Cada fecha tiene una tabla, con la celda de tipo combinada, seguida de una fila por acción. Los tipos se agrupan en seis categorías: Nuevo (incluye nuevas capacidades y entregables), Eliminado, Optimizado (incluye mejoras, refactorizaciones y localización), Corregido, Seguridad (incluye límites de cumplimiento) y Documentación. No se incluyen migraciones de repositorio, cambios de nombre, forks, copias de seguridad ni reconstrucciones de la configuración del repositorio; tampoco se incluyen reempaquetados repetidos, ajustes menores de la interfaz, cambios de entorno ni scripts temporales. Para las capacidades actuales, consulta [README](../README_es.md); para las diferencias de diseño con upstream, consulta [DIFFERENCES](./DIFFERENCES_es.md); para los límites y las limitaciones conocidas, consulta [EDGE-CASES](./EDGE-CASES_es.md).
 
 
+## 2026-12-23
+
+<table>
+<tr><th>Tipo</th><th>Acción</th><th>Resultado</th></tr>
+<tr><td rowspan="2">Optimizado</td><td>Sincronizar la versión del proyecto con v0.99.0 del upstream y el paquete de skill a 0.99.0; usar WorkBuddy Code como nombre público manteniendo compatibles las claves técnicas fijas (carpetas, procesos, variables de entorno y rutas de registro)</td><td>Coincide con la marca del cliente 5.1.0 sin afectar sesiones ni rutas de recolección existentes</td></tr>
+<tr><td>Actualizar la interfaz en ocho idiomas, documentación, páginas de descarga, Wiki y notas de versión, y regenerar los hashes de ambos paquetes</td><td>Ambas entradas de descarga y las sumas del instalador coinciden</td></tr>
+<tr><td>Corregido</td><td>Añadir un número secuencial a los nombres temporales de writeAtomic para que las escrituras concurrentes no compartan un mismo archivo temporal</td><td>Elimina la carrera rename ENOENT en elementos de detalle duplicados y evita que se interrumpa la instantánea principal</td></tr>
+</table>
+
 ## 2026-12-05
 
 <table>
 <tr><th>Tipo</th><th>Acción</th><th>Resultado</th></tr>
-<tr><td rowspan="2">Optimizado</td><td>Adaptar el límite de contexto de CodeBuddy al modelo real de cada sesión: leer los tamaños de ventana de los registros del IDE y agregar el uso nativo más reciente por sesión</td><td>Paridad de capacidad con WorkBuddy; el límite sigue al modelo de la sesión</td></tr>
+<tr><td rowspan="2">Optimizado</td><td>Adaptar el límite de contexto de WorkBuddy Code al modelo real de cada sesión: leer los tamaños de ventana de los registros del IDE y agregar el uso nativo más reciente por sesión</td><td>Paridad de capacidad con WorkBuddy; el límite sigue al modelo de la sesión</td></tr>
 <tr><td>Reconstruir los paquetes corregidos 0.90.1 con hashes sincronizados y subir el código del skill a 0.90.6</td><td>La versión del proyecto sigue en 0.90.1 como upstream, mientras la versión interna del skill coincide con el entregable</td></tr>
 <tr><td rowspan="14">Corregido</td><td>Restaurar la inicialización del estado de settings del upstream y eliminar el error <code>state is not defined</code> al abrir 0.90.0/0.90.1</td><td>La página de ajustes y la interfaz vuelven a funcionar</td></tr>
 <tr><td>Ocultar la ventana del proceso hijo de descifrado de Cookie para que PowerShell no aparezca repetidamente</td><td>La actualización en segundo plano y los reinicios del guardia no interrumpen el escritorio</td></tr>
-<tr><td>Leer solo el registro de uso nativo más reciente de cada sesión para no confundir texto de uso antiguo incrustado con el valor actual</td><td>El uso de contexto mostrado coincide con el texto original de CodeBuddy</td></tr>
+<tr><td>Leer solo el registro de uso nativo más reciente de cada sesión para no confundir texto de uso antiguo incrustado con el valor actual</td><td>El uso de contexto mostrado coincide con el texto original de WorkBuddy Code</td></tr>
 <tr><td>Cubrir también el proceso de escritorio WorkBuddy renombrado (<code>WorkBuddy-app.exe</code>) y los nombres antiguos de WorkBuddy y CodeBuddy CN en el escaneo de credenciales</td><td>Los créditos vuelven a venir de la API real en lugar de mostrar solo el consumo local</td></tr>
 <tr><td>Reintentar una vez la API de GitHub y caer a la página releases/latest antes de informar de desconexión por un timeout pasajero</td><td>Los fallos breves de red ya no se muestran como error de conexión; los estados reales de desconexión y «sin publicar» siguen siendo honestos</td></tr>
 <tr><td>Añadir la fuente de actualización del servidor propio: leer primero la versión de la página oficial de descargas y caer a GitHub si el servidor no responde</td><td>Cualquiera de las dos fuentes detecta versiones nuevas y las conexiones nacionales ya no dependen de GitHub</td></tr>
 <tr><td>Unificar la página de códigos UTF-8 y los saltos CRLF en los cinco .bat para evitar texto ilegible, detectar derechos de administrador al iniciar y solicitar la elevación, documentando el requisito</td><td>Los errores de la tarea programada se muestran de forma legible y hay instrucciones claras si faltan permisos</td></tr>
 <tr><td>Grabar el lanzador de mantenimiento activo en UTF-16LE con BOM para que WSH no descodifique las rutas chinas como ANSI y evite el error 80070002 (no se encuentra node.exe)</td><td>La tarea programada inicia el proceso incluso en directorios con nombres chinos</td></tr>
-<tr><td>Contar todas las llamadas al modelo de cada turno desde rawUsage.credit de CodeBuddy, en lugar de solo la llamada mayor por paso; el original_credit de la cuota gratuita se registra como 0, como en el detalle oficial</td><td>Una sesión de 21,9 M tokens pasa de 36,20 a 578,15 créditos, acorde con el detalle oficial de CodeBuddy</td></tr>
-<tr><td>Reconocer también los mensajes de usuario de CodeBuddy escritos después de la etiqueta de cierre de system-reminder, en lugar de solo las etiquetas user_query, para restaurar la vista previa del último mensaje y la atribución de mensajes de usuario</td><td>Las tarjetas de sesión de CodeBuddy vuelven a mostrar la última pregunta real</td></tr>
+<tr><td>Contar todas las llamadas al modelo de cada turno desde rawUsage.credit de WorkBuddy Code, en lugar de solo la llamada mayor por paso; el original_credit de la cuota gratuita se registra como 0, como en el detalle oficial</td><td>Una sesión de 21,9 M tokens pasa de 36,20 a 578,15 créditos, acorde con el detalle oficial de WorkBuddy Code</td></tr>
+<tr><td>Reconocer también los mensajes de usuario de WorkBuddy Code escritos después de la etiqueta de cierre de system-reminder, en lugar de solo las etiquetas user_query, para restaurar la vista previa del último mensaje y la atribución de mensajes de usuario</td><td>Las tarjetas de sesión de WorkBuddy Code vuelven a mostrar la última pregunta real</td></tr>
 <tr><td>Emparejar cada spawn con una sesión hija por la hora de la primera petición y usar el mismo mapa para responsables, líneas padre-hijo y estados</td><td>Desaparecen «Sin asignar», las conexiones falsas y el 11/11 en «En curso»</td></tr>
 <tr><td>Contar y mostrar solo los elementos visibles en paneles vacíos tras filtrar, con una espera de 8 segundos para datos pendientes</td><td>Ya no aparece «Cargando detalles de la flota...» con un contador 0/11 contradictorio</td></tr>
 <tr><td>Mostrar los títulos de la sesión padre y la hija en el botón superior y añadir el acceso «Volver a la sesión padre...»</td><td>Se ve dónde está y se vuelve con un clic</td></tr>
@@ -43,9 +52,9 @@ Ordenado por fecha, del más reciente al más antiguo. Cada fecha tiene una tabl
 <table>
 <tr><th>Tipo</th><th>Acción</th><th>Resultado</th></tr>
 <tr><td rowspan="2">Añadido</td><td>Sincronización controlada con la versión 0.90.0 de upstream: sección de contexto plegable, recuento de subagentes, marcadores de hitos en los pasos y botón Delta que responde en toda la fila</td><td>El panel de sesión coincide con upstream 0.90.0 y la adaptación del anfitrión sigue siendo mínima</td></tr>
-<tr><td>Leer las filas nativas context-usage de CodeBuddy, incluida la parte de tokens de skills, para obtener el uso real y el desglose por categorías</td><td>Las sesiones de CodeBuddy muestran su uso registrado y su proporción de skills, en lugar de una estimación por longitud de texto</td></tr>
+<tr><td>Leer las filas nativas context-usage de WorkBuddy Code, incluida la parte de tokens de skills, para obtener el uso real y el desglose por categorías</td><td>Las sesiones de WorkBuddy Code muestran su uso registrado y su proporción de skills, en lugar de una estimación por longitud de texto</td></tr>
 <tr><td>Optimizado</td><td>Unificar la versión 0.90.0 en transformaciones de compilación, documentación y paquetes de lanzamiento</td><td>La versión local sigue sincronizada con upstream</td></tr>
-<tr><td>Corregido</td><td>Reemplazar en las notificaciones de actualización y los documentos de límites las formulaciones obsoletas sobre la compatibilidad con skills de CodeBuddy por la de que ambos productos pueden actualizar la skill</td><td>El texto público coincide con lo que ambos productos realmente admiten</td></tr>
+<tr><td>Corregido</td><td>Reemplazar en las notificaciones de actualización y los documentos de límites las formulaciones obsoletas sobre la compatibilidad con skills de WorkBuddy Code por la de que ambos productos pueden actualizar la skill</td><td>El texto público coincide con lo que ambos productos realmente admiten</td></tr>
 </table>
 
 ## 2026-11-30
@@ -146,7 +155,7 @@ Ordenado por fecha, del más reciente al más antiguo. Cada fecha tiene una tabl
 <tr><td rowspan="6">Nuevo</td><td>Añadir un paginador unificado en comandos, eventos y archivos, con 50 elementos por página</td><td>Las listas largas se pueden paginar y las páginas cortas no generan espacios vacíos</td></tr>
 <tr><td>Añadir recopilación incremental en segundo plano y reanudación desde el último punto</td><td>Al abrir el panel, primero se escucha el puerto y después se recopila en segundo plano; la página ya no espera tanto tiempo</td></tr>
 <tr><td>Añadir lectura de avatares y archivos adjuntos multimedia: miniaturas de imágenes, tarjetas de vídeo adjunto y ruta de medios local</td><td>El contenido generado en las sesiones se puede previsualizar directamente</td></tr>
-<tr><td>Añadir filtro de producto: ambos, solo WorkBuddy o solo CodeBuddy</td><td>El producto se determina por la ubicación real de almacenamiento de la sesión, no por el directorio de trabajo</td></tr>
+<tr><td>Añadir filtro de producto: ambos, solo WorkBuddy o solo WorkBuddy Code</td><td>El producto se determina por la ubicación real de almacenamiento de la sesión, no por el directorio de trabajo</td></tr>
 <tr><td>Mostrar el progreso de recopilación arriba y recuperar el botón de actualización cuando esté inactivo</td><td>El usuario puede distinguir si se está actualizando o ya está sincronizado</td></tr>
 <tr><td>Añadir resaltado de sintaxis para comandos y corregir los valores devueltos y los nombres de modelos</td><td>Al expandir un comando se ven la salida real, el código de salida y la duración, en lugar de unknown</td></tr>
 <tr><td rowspan="2">Optimizado</td><td>Generar una página de carga local para eliminar el parpadeo en blanco de la primera pantalla</td><td>Muestra el progreso durante la carga y se retira automáticamente una vez montado</td></tr>
@@ -178,7 +187,7 @@ Ordenado por fecha, del más reciente al más antiguo. Cada fecha tiene una tabl
 <table>
 <tr><th>Tipo</th><th>Acción</th><th>Resultado</th></tr>
 <tr><td rowspan="2">Nuevo</td><td>Definir el formato del paquete portable: Node integrado, datos ficticios vacíos y tres puntos de entrada por lotes</td><td>Funciona al descomprimirlo, sin que el usuario instale un entorno</td></tr>
-<tr><td>Completar los metadatos de publicación de la skill, el icono y la descripción de la versión</td><td>Se puede instalar como skill de WorkBuddy / CodeBuddy</td></tr>
+<tr><td>Completar los metadatos de publicación de la skill, el icono y la descripción de la versión</td><td>Se puede instalar como skill de WorkBuddy / WorkBuddy Code</td></tr>
 <tr><td rowspan="2">Eliminado</td><td>Eliminar la configuración de zona horaria añadida por la capa de adaptación</td><td>La versión original no tiene esa función; ahora se usa siempre la zona horaria local</td></tr>
 <tr><td>Detener la investigación de plugins y eliminar los directorios y listas de candidatos relacionados</td><td>En adelante solo se pulirá este panel</td></tr>
 <tr><td rowspan="2">Optimizado</td><td>Personalizar la barra de desplazamiento del tema</td><td>Con el tema oscuro ya no aparece una barra de desplazamiento del sistema gruesa y brillante</td></tr>
@@ -188,7 +197,7 @@ Ordenado por fecha, del más reciente al más antiguo. Cada fecha tiene una tabl
 <tr><td>Corregir que los tres interruptores de entrada se guardaran pero no surtieran efecto</td><td>Sincronizar la visibilidad en la capa del host; al ocultarlos, se vuelve automáticamente a una página visible</td></tr>
 <tr><td rowspan="3">Seguridad</td><td>Añadir un interruptor para la lectura automática de credenciales</td><td>Al desactivarlo, no se accede automáticamente a credenciales</td></tr>
 <tr><td>Añadir COMPLIANCE.md para definir las líneas rojas funcionales, los límites de datos, las rutas de credenciales y la lista de veto absoluto</td><td>Cualquier modificación posterior debe pasar primero el filtro de cumplimiento</td></tr>
-<tr><td>Eliminar de la tarjeta de información del plugin palabras extremas como «mejor» y «⭐», conservando la atribución a upstream y el icono original</td><td>Como es una skill de WorkBuddy / CodeBuddy, ya no muestra el eslogan promocional de DSH</td></tr>
+<tr><td>Eliminar de la tarjeta de información del plugin palabras extremas como «mejor» y «⭐», conservando la atribución a upstream y el icono original</td><td>Como es una skill de WorkBuddy / WorkBuddy Code, ya no muestra el eslogan promocional de DSH</td></tr>
 </table>
 
 ## 2026-11-22
@@ -216,7 +225,7 @@ Ordenado por fecha, del más reciente al más antiguo. Cada fecha tiene una tabl
 <tr><td>Añadir apertura y detención con un clic, además de una comprobación de estado</td><td>El panel se puede abrir directamente en el navegador local</td></tr>
 <tr><td>Eliminado</td><td>Descartar el enfoque de panel de un solo archivo dibujado a mano</td><td>Se conservan los archivos de la interfaz de upstream sin cambios y los datos se adaptan en la capa del host</td></tr>
 <tr><td rowspan="2">Optimizado</td><td>Restaurar las animaciones y la barra de desplazamiento a los valores predeterminados de upstream</td><td>El comportamiento de interacción coincide con la versión original</td></tr>
-<tr><td>Convertir el plugin de dsh-context en un panel de contexto local para WorkBuddy / CodeBuddy</td><td>Se conserva la estructura de la interfaz de upstream y se sustituyen el host, la fuente de datos, la semántica de coste y las interacciones del sistema</td></tr>
+<tr><td>Convertir el plugin de dsh-context en un panel de contexto local para WorkBuddy / WorkBuddy Code</td><td>Se conserva la estructura de la interfaz de upstream y se sustituyen el host, la fuente de datos, la semántica de coste y las interacciones del sistema</td></tr>
 <tr><td rowspan="3">Corregido</td><td>Corregir títulos de sesión anómalos, la fusión de todos los subagentes, la pérdida de rutas con barras invertidas y el truncamiento del número de solicitudes</td><td>El rango predeterminado se amplía a 365 días y 600 sesiones; los títulos y las rutas funcionan correctamente</td></tr>
 <tr><td>Corregir que el cambio de modelo mostrara solo signos de interrogación, el panel de eventos estuviera vacío y las tarjetas de estadísticas mostraran ceros</td><td>Recuperar de los registros originales la inyección, los cambios, la duración y las estadísticas de herramientas</td></tr>
 <tr><td>Corregir los detalles de pasos en blanco y la imposibilidad de volver al modo del gráfico de tendencias</td><td>Corregir el contrato seq y el interruptor predeterminado de la visión general</td></tr>

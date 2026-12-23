@@ -7,7 +7,7 @@ No. Es una adaptación del proyecto dsh-context, mantenida por yushichadao. El n
 
 ## ¿Qué sistemas son compatibles?
 
-Solo se admite WorkBuddy / CodeBuddy en el escritorio de Windows. No se admiten macOS, Linux ni despliegues puramente en navegador.
+Solo se admite WorkBuddy / WorkBuddy Code en el escritorio de Windows. No se admiten macOS, Linux ni despliegues puramente en navegador.
 
 ## ¿Se suben los datos?
 

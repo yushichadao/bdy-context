@@ -1,6 +1,6 @@
 ---
 name: bdy-context
-description: dsh-context 项目移植版的 WorkBuddy 上下文看板。把 WorkBuddy 与 CodeBuddy 的 JSONL 会话转成上游 Context 面板：上下文统计、Token 环形图、当前上下文堆叠条、上下文趋势、上下文浏览器、文件活动、命令执行、编队与洞察。用户提到上下文洞察、Token 花在哪里、上下文趋势、bdy-context、上下文看板时使用。
+description: dsh-context 项目移植版的 WorkBuddy 上下文看板。把 WorkBuddy 与 WorkBuddy Code 的 JSONL 会话转成上游 Context 面板：上下文统计、Token 环形图、当前上下文堆叠条、上下文趋势、上下文浏览器、文件活动、命令执行、编队与洞察。用户提到上下文洞察、Token 花在哪里、上下文趋势、bdy-context、上下文看板时使用。
 ---
 
 # 上下文看板（WorkBuddy 原生版，绿色开箱版）
@@ -72,7 +72,7 @@ Windows 用户也可以直接双击技能根目录的 `打开看板.bat`；它�
 ## 绿色与边界
 
 - 零依赖：内置 `bin/runtime/node.exe`（Node 22，随包附带许可证 `bin/runtime/NODE-LICENSE`），采集器只用 Node 内置模块，看板 `dist/web/` 已预构建。对方机器不需要 Node/npm/Python。
-- 首次采集：随包数据是空桩；第一次 `open` 会自动采集对方本机的 WorkBuddy / CodeBuddy 会话与积分，写入技能目录后即时显示，不上传。
+- 首次采集：随包数据是空桩；第一次 `open` 会自动采集对方本机的 WorkBuddy / WorkBuddy Code 会话与积分，写入技能目录后即时显示，不上传。
 - 可移植：所有路径相对技能自身计算，不依赖当前工作目录。整个目录复制到任意位置都能跑。
 - 服务以 detached 后台进程运行，`open` 会立即返回；状态写在技能根目录的 `.bdy-server.json`，`stop` 用于清理。
 - `open` 会启动 detached 本地服务并立即返回；保活由 Windows 计划任务 `bdy-context-keepalive` 承担，登录时隐藏拉起巡检，每分钟检查服务，挂了自动重启并按代码版本自愈。`stop` 只停当前服务，保留计划任务；`keepalive off` 才彻底关闭。计划任务注册依赖当前用户权限，失败时 CLI 会打印原因，手动 `open` 不受影响。采集带 byteOffset 断点续传，中断后只补读新增内容。

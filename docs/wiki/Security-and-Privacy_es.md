@@ -5,7 +5,7 @@
 
 El Panel de Contexto es un panel local: el análisis y la visualización ocurren en el equipo. Solo lee tres tipos de datos:
 
-1. Los archivos de sesión JSONL que WorkBuddy / CodeBuddy generan en el equipo; solo lectura, sin modificar el contenido original.
+1. Los archivos de sesión JSONL que WorkBuddy / WorkBuddy Code generan en el equipo; solo lectura, sin modificar el contenido original.
 2. El consumo de créditos en `~/.workbuddy/workbuddy.db`, de la tabla `session_usage`; apertura de solo lectura.
 3. El saldo de la cuenta actual del usuario en la interfaz oficial de créditos de workbuddy.cn; consulta de solo lectura.
 

@@ -8,7 +8,7 @@
 
 [Watch the real operation demo](https://cub3d-editor.cn/bdy-context/#demo)
 
-A local context dashboard for WorkBuddy / CodeBuddy on Windows. It turns the JSONL sessions these two tools generate on your machine into a readable panel, answering three questions: what the Agent is currently carrying, where that content came from, and how it is being used.
+A local context dashboard for WorkBuddy / WorkBuddy Code on Windows. It turns the JSONL sessions these two tools generate on your machine into a readable panel, answering three questions: what the Agent is currently carrying, where that content came from, and how it is being used.
 
 The interface is available in eight languages: Simplified Chinese, English, Japanese, Spanish, French, German, Russian and Portuguese. Session parsing is done entirely on your machine, no account is needed, and session content is never uploaded to an external server.
 
@@ -24,9 +24,9 @@ The interface is available in eight languages: Simplified Chinese, English, Japa
 | Events / File activity / Command execution | Which files the Agent read or wrote, which commands it ran, and what the results were. |
 | Fleet and insights | The relationship between the current Agent, its parent and subagents; how context changes when multiple sessions are viewed together. |
 
-The dashboard lets you switch between WorkBuddy, CodeBuddy, or both combined. Session titles and paths come from local records, and subagents are fully preserved in the timeline, statistics and fleet views.
+The dashboard lets you switch between WorkBuddy, WorkBuddy Code, or both combined. Session titles and paths come from local records, and subagents are fully preserved in the timeline, statistics and fleet views.
 
-Current context prefers the real usage recorded by WorkBuddy / CodeBuddy itself; in newer CodeBuddy transcripts the skills token share is counted in its own category.
+Current context prefers the real usage recorded by WorkBuddy / WorkBuddy Code itself; in newer WorkBuddy Code transcripts the skills token share is counted in its own category.
 
 ## Quick start
 
@@ -34,9 +34,9 @@ The portable package works after extraction, with no separate installation of No
 
 [Download the latest portable package](https://github.com/yushichadao/bdy-context/releases/latest) (always points to the latest version), or see the [Releases page](https://github.com/yushichadao/bdy-context/releases) for history.
 
-[Download the skill package (v0.90.6)](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.6.zip) (for the skill marketplace or a local skills directory; the portable package is downloaded and verified on first run).
+[Download the skill package (v0.99.0)](https://github.com/yushichadao/bdy-context/releases/download/v0.99.0/bdy-context-skill-bootstrap-v0.99.0.zip) (for the skill marketplace or a local skills directory; the portable package is downloaded and verified on first run).
 
-1. Let the AI open it: put the directory in the WorkBuddy / CodeBuddy skills directory and say "open the context dashboard".
+1. Let the AI open it: put the directory in the WorkBuddy / WorkBuddy Code skills directory and say "open the context dashboard".
 2. Open it manually: on Windows, double-click `打开看板.bat`.
    > Permissions: all five `.bat` files must be run as administrator (right-click, Run as administrator). The scripts detect this and request elevation; confirm the UAC prompt. Declining breaks install and keepalive, but the dashboard can still be opened from the CLI.
 
@@ -51,7 +51,7 @@ By default the dashboard reads the last 365 days and up to 600 sessions; the ran
 
 The prompt / output values recorded in a session are shown as recorded; composition items are rebuilt with local estimation. The two are labeled separately and never mixed.
 
-Credits come in two parts: historical usage from the local database, attributed by request; account balance from the official read-only API. When the balance cannot be retrieved, the interface shows it as unavailable. For CodeBuddy, historical usage sums `rawUsage.credit` across all model calls in a turn and records `original_credit` of free quota as 0 per the official detail; a 21.9M-token session is corrected from 36.20 to 578.15, symmetric with WorkBuddy reading `session_usage.credit_json` directly. See [SECURITY_en.md](./SECURITY_en.md) for how to disable automatic credential reading.
+Credits come in two parts: historical usage from the local database, attributed by request; account balance from the official read-only API. When the balance cannot be retrieved, the interface shows it as unavailable. For WorkBuddy Code, historical usage sums `rawUsage.credit` across all model calls in a turn and records `original_credit` of free quota as 0 per the official detail; a 21.9M-token session is corrected from 36.20 to 578.15, symmetric with WorkBuddy reading `session_usage.credit_json` directly. See [SECURITY_en.md](./SECURITY_en.md) for how to disable automatic credential reading.
 
 Files and directories in a session can be opened with local programs: directories in File Explorer, text and code in Notepad, and other files with the system default program.
 

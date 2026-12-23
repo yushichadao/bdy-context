@@ -77,7 +77,7 @@ Windows の常駐にはタスク スケジューラのタスク `bdy-context-kee
 
 ## データ収集
 
-収集器は同一プロセス内で WorkBuddy JSONL と CodeBuddy セッションを順番に実行し、結果を一時ファイルに原子的に書き込んでから rename します。個々の transcript の解析に失敗した場合はそのファイルをスキップするだけで、収集全体は中断しません。
+収集器は同一プロセス内で WorkBuddy JSONL と WorkBuddy Code セッションを順番に実行し、結果を一時ファイルに原子的に書き込んでから rename します。個々の transcript の解析に失敗した場合はそのファイルをスキップするだけで、収集全体は中断しません。
 
 ルート ディレクトリの検出は `bin/lib/transcript.mjs` に集約され、5 種類の情報源が同じ正規化と重複排除を共有します：製品設定ディレクトリ、設定内のワークスペース、セッション データベースの cwd、本機の履歴メモリ、ユーザーの明示的な設定。環境変数は既定ディレクトリより優先されます。セッション データベースは読み取り専用で、cwd の数を制限し、`.workbuddy/sessions`、`.codebuddy/sessions`、`.codebuddy/logs` のみを追加してディスク全体を検索しません。収集のたびに自動解析したルート ディレクトリを `.bdy-roots.json` に書き込み、設定を変更した後も古い位置がスキャンされます。製品が古いキャッシュ ディレクトリを記録しない場合、ユーザーがスキルをインストールする前に設定を変更し、製品が痕跡を残さなければ、古いディレクトリは自動復元できません。明示的な設定は `session-roots.txt` に 1 行 1 ディレクトリで書き、`~` に対応します。`BDY_CONTEXT_ROOTS` と `--roots` は `path.delimiter` で区切ります。`open`、`serve`、`collect`、バックグラウンド監視は同じルート ディレクトリのセットを読み込みます。出力ファイルは transcript の絶対パスで特定され、出力ディレクトリの設定項目はありません。
 
@@ -122,7 +122,7 @@ Windows の常駐にはタスク スケジューラのタスク `bdy-context-kee
 
 `WORKBUDDY_NO_AUTO_CREDENTIALS=1` は、プロセス メモリの token とブラウザー Cookie の自動読み取りを同時に無効にします。インターフェースのアドレスは `WORKBUDDY_ENDPOINT` で上書きできます。これら 2 つの自動資格情報経路はユーザーの知情が必要なセンシティブな実装であり、制約と無効化の方法は [SECURITY_ja.md](../SECURITY_ja.md) と [COMPLIANCE_ja.md](../COMPLIANCE_ja.md) を参照してください。
 
-- クレジットとセッション：CodeBuddy セッションは `rawUsage.credit` から実際の消費を合計し、無料枠の `original_credit` は 0 として記録します。ユーザー本文は `system-reminder` 終了タグ後のテキストを認識し「最後のメッセージ」プレビューが復活しました。`bin/lib/live-credits.py` は `WorkBuddy-app.exe`、`WorkBuddy.exe`、`CodeBuddy CN` をスキャンします。修正済みデータは `collect --full` で詳細キャッシュを再構築すれば即座に再現できます。
+- クレジットとセッション：WorkBuddy Code セッションは `rawUsage.credit` から実際の消費を合計し、無料枠の `original_credit` は 0 として記録します。ユーザー本文は `system-reminder` 終了タグ後のテキストを認識し「最後のメッセージ」プレビューが復活しました。`bin/lib/live-credits.py` は `WorkBuddy-app.exe`、`WorkBuddy.exe`、`CodeBuddy CN` をスキャンします。修正済みデータは `collect --full` で詳細キャッシュを再構築すれば即座に再現できます。
 
 
 ## トラブルシューティング

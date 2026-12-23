@@ -4,22 +4,31 @@
 Classé par date, du plus récent au plus ancien. Un tableau par date, les cellules de type sont fusionnées, puis les actions sont énumérées ligne par ligne. Les types sont regroupés en six catégories : Ajout (y compris nouvelles fonctionnalités et livrables), Suppression, Optimisation (y compris améliorations, refactorisations et localisation), Correction, Sécurité (y compris limites de conformité), Documentation. Les migrations de dépôt, renommages, forks, sauvegardes et reconstructions des paramètres du dépôt ne sont pas inclus ; les empaquetages répétés, les ajustements d'interface, les bricolages d'environnement et les scripts temporaires ne sont pas inclus non plus. Pour les capacités actuelles, voir [README](../README_fr.md) ; pour les différences de conception avec l'amont, voir [DIFFERENCES](./DIFFERENCES_fr.md) ; pour les limites et les restrictions connues, voir [EDGE-CASES](./EDGE-CASES_fr.md).
 
 
+## 2026-12-23
+
+<table>
+<tr><th>Type</th><th>Action</th><th>Résultat</th></tr>
+<tr><td rowspan="2">Optimisation</td><td>Aligner la version du projet sur v0.99.0 de l’amont et le paquet de compétence sur 0.99.0 ; utiliser WorkBuddy Code comme nom public tout en conservant la compatibilité des clés techniques fixes (dossiers, processus, variables d’environnement et chemins de journaux)</td><td>Correspond à la marque du client amont 5.1.0 sans toucher aux sessions ni aux chemins de collecte existants</td></tr>
+<tr><td>Mettre à jour l’interface en huit langues, la documentation, les pages de téléchargement, le Wiki et les notes de version, et régénérer les deux empreintes</td><td>Les deux entrées de téléchargement et les sommes de contrôle de l’installateur concordent</td></tr>
+<tr><td>Correction</td><td>Ajouter un numéro séquentiel aux noms temporaires de writeAtomic pour que les écritures concurrentes ne partagent plus un même fichier temporaire</td><td>Supprime la course rename ENOENT sur les éléments de détail dupliqués afin que l’instantané principal ne s’interrompe plus</td></tr>
+</table>
+
 ## 2026-12-05
 
 <table>
 <tr><th>Type</th><th>Action</th><th>Résultat</th></tr>
-<tr><td rowspan="2">Optimisation</td><td>Adapter la limite de contexte CodeBuddy au modèle réel de chaque session : lire les tailles de fenêtre depuis les journaux de l'IDE et agréger l'utilisation native la plus récente par session</td><td>Parité de capacités avec WorkBuddy ; la limite suit le modèle de la session</td></tr>
+<tr><td rowspan="2">Optimisation</td><td>Adapter la limite de contexte WorkBuddy Code au modèle réel de chaque session : lire les tailles de fenêtre depuis les journaux de l'IDE et agréger l'utilisation native la plus récente par session</td><td>Parité de capacités avec WorkBuddy ; la limite suit le modèle de la session</td></tr>
 <tr><td>Reconstruire les paquets corrigés 0.90.1 avec des hachages synchronisés et faire passer le code du skill à 0.90.6</td><td>La version du projet reste 0.90.1 comme l'amont, tandis que la version interne du skill correspond à la livraison</td></tr>
 <tr><td rowspan="14">Correction</td><td>Rétablir l'initialisation de l'état de settings en amont et supprimer l'erreur <code>state is not defined</code> au premier lancement de 0.90.0/0.90.1</td><td>La page de réglages et l'interface frontale fonctionnent à nouveau</td></tr>
 <tr><td>Masquer la fenêtre du processus enfant de déchiffrement des cookies pour que PowerShell ne s'ouvre plus en boucle</td><td>Les rafraîchissements en arrière-plan et les redémarrages du gardien ne perturbent plus le bureau</td></tr>
-<tr><td>Ne lire que l'enregistrement d'utilisation native le plus récent par session afin de ne pas prendre un ancien texte d'utilisation imbriqué pour la valeur courante</td><td>L'occupation du contexte affichée correspond au texte d'origine de CodeBuddy</td></tr>
+<tr><td>Ne lire que l'enregistrement d'utilisation native le plus récent par session afin de ne pas prendre un ancien texte d'utilisation imbriqué pour la valeur courante</td><td>L'occupation du contexte affichée correspond au texte d'origine de WorkBuddy Code</td></tr>
 <tr><td>Prendre en charge le processus bureau WorkBuddy renommé (<code>WorkBuddy-app.exe</code>) ainsi que les anciens noms WorkBuddy et CodeBuddy CN dans l'analyse des identifiants</td><td>Les crédits proviennent à nouveau de la véritable API au lieu d'afficher seulement la consommation locale</td></tr>
 <tr><td>Réessayer une fois l'API GitHub puis basculer sur la page releases/latest au lieu de signaler une déconnexion dès un timeout passager</td><td>Les micro-coupures réseau ne produisent plus un faux message « impossible de se connecter » ; les vrais états hors ligne et non publié restent fidèles</td></tr>
 <tr><td>Ajouter la source de mise à jour du serveur propre : lire en priorité la version depuis la page de téléchargement officielle, puis basculer sur GitHub si le serveur est injoignable</td><td>Les deux sources permettent de détecter une nouvelle version et les accès nationaux ne dépendent plus de GitHub</td></tr>
 <tr><td>Unifier la page de code UTF-8 et les retours CRLF dans les cinq .bat pour supprimer le texte illisible, détecter les droits administrateur au démarrage et demander l’élévation, avec cette exigence documentée</td><td>Les échecs de tâche planifiée affichent une raison lisible et des consignes claires en cas de droits insuffisants</td></tr>
 <tr><td>Écrire le lanceur de maintien en vie en UTF-16LE avec BOM afin que WSH ne décode plus les chemins chinois en ANSI, évitant l’erreur 80070002 (node.exe introuvable)</td><td>La tâche planifiée démarre correctement le processus même sous un répertoire au nom chinois</td></tr>
-<tr><td>Additionner les appels modèle de chaque tour depuis rawUsage.credit de CodeBuddy au lieu du seul appel le plus élevé par étape ; l’original_credit du quota gratuit reste à 0 comme dans le détail officiel</td><td>Une session de 21,9 M jetons passe de 36,20 à 578,15 crédits, conformément au détail officiel de CodeBuddy</td></tr>
-<tr><td>Reconnaître également les messages utilisateur de CodeBuddy écrits après la balise de fermeture system-reminder, au lieu des seules balises user_query, afin de restaurer l’aperçu du dernier message et la catégorisation des messages utilisateur</td><td>Les cartes de session CodeBuddy affichent à nouveau la dernière question réelle</td></tr>
+<tr><td>Additionner les appels modèle de chaque tour depuis rawUsage.credit de WorkBuddy Code au lieu du seul appel le plus élevé par étape ; l’original_credit du quota gratuit reste à 0 comme dans le détail officiel</td><td>Une session de 21,9 M jetons passe de 36,20 à 578,15 crédits, conformément au détail officiel de WorkBuddy Code</td></tr>
+<tr><td>Reconnaître également les messages utilisateur de WorkBuddy Code écrits après la balise de fermeture system-reminder, au lieu des seules balises user_query, afin de restaurer l’aperçu du dernier message et la catégorisation des messages utilisateur</td><td>Les cartes de session WorkBuddy Code affichent à nouveau la dernière question réelle</td></tr>
 <tr><td>Associer chaque spawn à une session enfant via l’heure de la première requête et partager cette correspondance avec les responsables, les liens parent-enfant et les statuts</td><td>Fin des « Non attribué », des liens fictifs et du 11/11 « En cours »</td></tr>
 <tr><td>Compter et afficher uniquement les éléments visibles dans les panneaux vides après filtrage, avec un délai de grâce de 8 secondes</td><td>Plus de « Chargement des détails de la flotte... » ni de compteur 0/11 contradictoire</td></tr>
 <tr><td>Afficher les titres parent et enfant dans le bouton de session supérieur et ajouter « Revenir à la session parente... »</td><td>Contexte clair et retour en un clic</td></tr>
@@ -43,9 +52,9 @@ Classé par date, du plus récent au plus ancien. Un tableau par date, les cellu
 <table>
 <tr><th>Type</th><th>Action</th><th>Résultat</th></tr>
 <tr><td rowspan="2">Ajout</td><td>Synchronisation contrôlée avec la version 0.90.0 en amont : section de contexte repliable, nombre de sous-agents, indicateurs d'étape et bouton Delta actif sur toute la ligne</td><td>Le panneau de session suit le comportement de la version 0.90.0 en amont, avec une adaptation minimale de l'hôte</td></tr>
-<tr><td>Lecture des entrées context-usage natives de CodeBuddy, y compris la part de jetons skills, pour l'occupation réelle et la répartition en cinq catégories</td><td>Les sessions CodeBuddy affichent leur usage enregistré et leur part de skills, au lieu d'une estimation de longueur de texte</td></tr>
+<tr><td>Lecture des entrées context-usage natives de WorkBuddy Code, y compris la part de jetons skills, pour l'occupation réelle et la répartition en cinq catégories</td><td>Les sessions WorkBuddy Code affichent leur usage enregistré et leur part de skills, au lieu d'une estimation de longueur de texte</td></tr>
 <tr><td>Optimisation</td><td>Unification de la version 0.90.0 dans les transformations de build, la documentation et les paquets publiés</td><td>La version locale reste alignée sur l'amont</td></tr>
-<tr><td>Corrigé</td><td>Remplacer dans les invites de mise à jour et les documents de limites les formulations obsolètes sur la prise en charge des compétences dans CodeBuddy par la possibilité de mettre à jour la compétence dans les deux produits</td><td>Le texte public correspond à ce que les deux produits prennent réellement en charge</td></tr>
+<tr><td>Corrigé</td><td>Remplacer dans les invites de mise à jour et les documents de limites les formulations obsolètes sur la prise en charge des compétences dans WorkBuddy Code par la possibilité de mettre à jour la compétence dans les deux produits</td><td>Le texte public correspond à ce que les deux produits prennent réellement en charge</td></tr>
 </table>
 
 ## 2026-11-30
@@ -146,7 +155,7 @@ Classé par date, du plus récent au plus ancien. Un tableau par date, les cellu
 <tr><td rowspan="6">Ajout</td><td>Paginateur unifié ajouté aux commandes, événements et fichiers, 50 éléments par page</td><td>Les longues listes peuvent être paginées, aucun vide sur les pages courtes</td></tr>
 <tr><td>Collecte incrémentale en arrière-plan avec reprise après interruption</td><td>Le tableau de bord écoute d'abord le port, puis collecte en arrière-plan ; plus d'attente prolongée de la page</td></tr>
 <tr><td>Lecture des avatars et pièces jointes multimédias : miniatures d'images, cartes de pièces jointes vidéo, routage multimédia local</td><td>Le contenu produit dans les sessions peut être prévisualisé directement</td></tr>
-<tr><td>Filtre par produit : les deux, WorkBuddy uniquement, CodeBuddy uniquement</td><td>Le produit est déterminé par l'emplacement de stockage réel de la session, sans devinette d'après le répertoire de travail</td></tr>
+<tr><td>Filtre par produit : les deux, WorkBuddy uniquement, WorkBuddy Code uniquement</td><td>Le produit est déterminé par l'emplacement de stockage réel de la session, sans devinette d'après le répertoire de travail</td></tr>
 <tr><td>Affichage de la progression de la collecte en haut de page, bouton d'actualisation rétabli lorsque le système est inactif</td><td>L'utilisateur voit s'il y a actualisation en cours ou si tout est synchronisé</td></tr>
 <tr><td>Coloration syntaxique des commandes, correction des valeurs de retour et des noms de modèles</td><td>Le dépliage d'une commande montre la sortie réelle, le code de sortie et la durée, plus de « unknown »</td></tr>
 <tr><td rowspan="2">Optimisation</td><td>Page de chargement locale générée pour éliminer le flash vide du premier écran</td><td>Progression affichée pendant le chargement, retrait automatique après montage</td></tr>
@@ -178,7 +187,7 @@ Classé par date, du plus récent au plus ancien. Un tableau par date, les cellu
 <table>
 <tr><th>Type</th><th>Action</th><th>Résultat</th></tr>
 <tr><td rowspan="2">Ajout</td><td>Forme du paquet portable définie : Node intégré, bouchon de données vide, trois points d'entrée par lots</td><td>Prêt à l'emploi après décompression, sans installation d'environnement par l'utilisateur</td></tr>
-<tr><td>Complétion des métadonnées de publication de la compétence, de l'icône et de la description de version</td><td>Installable comme compétence WorkBuddy / CodeBuddy</td></tr>
+<tr><td>Complétion des métadonnées de publication de la compétence, de l'icône et de la description de version</td><td>Installable comme compétence WorkBuddy / WorkBuddy Code</td></tr>
 <tr><td rowspan="2">Suppression</td><td>Suppression du réglage de fuseau horaire ajouté par la couche d'adaptation</td><td>Fonction absente de la version originale, remplacée par l'usage systématique du fuseau horaire local</td></tr>
 <tr><td>Arrêt de l'étude des plugins, suppression des répertoires de recherche et des listes de candidats associés</td><td>Seul ce tableau de bord sera perfectionné par la suite</td></tr>
 <tr><td rowspan="2">Optimisation</td><td>Personnalisation de la barre de défilement du thème</td><td>Plus de barre de défilement système épaisse et claire en thème sombre</td></tr>
@@ -188,7 +197,7 @@ Classé par date, du plus récent au plus ancien. Un tableau par date, les cellu
 <tr><td>Correction des trois interrupteurs d'entrée qui pouvaient être enregistrés sans effet</td><td>Visibilité synchronisée au niveau de l'hôte ; après masquage, retour automatique à une page visible</td></tr>
 <tr><td rowspan="3">Sécurité</td><td>Ajout d'un interrupteur de lecture automatique des identifiants</td><td>Une fois désactivé, aucun accès automatique aux identifiants</td></tr>
 <tr><td>Ajout de COMPLIANCE.md précisant les limites fonctionnelles, les frontières des données, les chemins des identifiants et la liste de veto absolu</td><td>Toute modification ultérieure passe d'abord le contrôle de conformité</td></tr>
-<tr><td>Suppression des termes absolus comme « meilleur » ou « ⭐ » dans la fiche d'information du plugin, attribution amont et icône d'origine conservées</td><td>S'agit d'une compétence WorkBuddy / CodeBuddy, plus de slogan promotionnel DSH</td></tr>
+<tr><td>Suppression des termes absolus comme « meilleur » ou « ⭐ » dans la fiche d'information du plugin, attribution amont et icône d'origine conservées</td><td>S'agit d'une compétence WorkBuddy / WorkBuddy Code, plus de slogan promotionnel DSH</td></tr>
 </table>
 
 ## 2026-11-22
@@ -216,7 +225,7 @@ Classé par date, du plus récent au plus ancien. Un tableau par date, les cellu
 <tr><td>Ouverture, arrêt et contrôle de santé en un clic ajoutés</td><td>Le tableau de bord peut être ouvert directement dans le navigateur local</td></tr>
 <tr><td>Suppression</td><td>Abandon de la solution de tableau de bord monofichier dessiné à la main</td><td>Les fichiers d'interface amont sont conservés tels quels, les données étant adaptées via la couche hôte</td></tr>
 <tr><td rowspan="2">Optimisation</td><td>Rétablissement des animations et de la barre de défilement par défaut de l'amont</td><td>Comportement d'interaction identique à la version originale</td></tr>
-<tr><td>Transformation du plugin dsh-context en tableau de bord du contexte local pour WorkBuddy / CodeBuddy</td><td>Squelette de l'interface amont conservé ; hôte, source de données, sémantique de coût et interactions système remplacés</td></tr>
+<tr><td>Transformation du plugin dsh-context en tableau de bord du contexte local pour WorkBuddy / WorkBuddy Code</td><td>Squelette de l'interface amont conservé ; hôte, source de données, sémantique de coût et interactions système remplacés</td></tr>
 <tr><td rowspan="3">Correction</td><td>Correction des titres de session anormaux, de la fusion de tous les sous-agents, de la perte des chemins à barres obliques inverses et de la troncature du nombre de requêtes</td><td>Plage par défaut étendue à 365 jours et 600 sessions, titres et chemins normaux</td></tr>
 <tr><td>Correction des changements de modèle affichés comme points d'interrogation, du panneau d'événements vide et des cartes de statistiques à zéro</td><td>Injections, changements, durées et statistiques d'outils restaurés depuis les enregistrements bruts</td></tr>
 <tr><td>Correction des détails d'étape vides et de l'impossibilité de revenir au mode du graphique de tendance</td><td>Contrat seq et interrupteur de vue d'ensemble par défaut corrigés</td></tr>

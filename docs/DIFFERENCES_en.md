@@ -11,21 +11,21 @@ Review date: 2026-12-05. The comparison targets the `upstream/` source snapshot 
 | Module | Original dsh-context | Adapted bdy-context | Impact on users |
 | --- | --- | --- | --- |
 | Runtime form | Plugin inside the DSH client, loaded with the host | Local Node service plus an independent web shell | You must start with `open` or `serve`; a static server only shows an empty shell |
-| Target environment | DeepSeek Harness client | WorkBuddy / CodeBuddy on Windows desktop | No support for macOS, Linux or pure browser deployment |
-| Data source | Session projections, events, usage and attachments exposed by the DSH host | Local WorkBuddy / CodeBuddy JSONL plus the WorkBuddy local database | The first run collects local data, then incremental refreshes occur while the service runs |
+| Target environment | DeepSeek Harness client | WorkBuddy / WorkBuddy Code on Windows desktop | No support for macOS, Linux or pure browser deployment |
+| Data source | Session projections, events, usage and attachments exposed by the DSH host | Local WorkBuddy / WorkBuddy Code JSONL plus the WorkBuddy local database | The first run collects local data, then incremental refreshes occur while the service runs |
 | Session root directories | Host provides session location | Program follows the product config directory, configured workspace, session database cwd, local history memory and explicit configuration | No relying on AI to guess directories, no full-disk search; old locations are still scanned after configuration changes |
 | Session attribution | Host provides session list and titles | Reads real titles and real cwd from transcripts; subagents are merged into the parent session | Subagents are not listed separately but are fully preserved in the timeline, statistics and fleet views |
 | Page shell | Host provides session selection, theme, language and settings dialog | Self-built `native-shell`, SessionMenu, back/forward navigation and full-page settings | The interface looks close to the original, but the operation entry points are provided by this project's shell |
 | Page entries | Context, fleet, trace and other entries provided by the host | Context, fleet, insights; the trace page is removed | No longer maintaining the obsolete trace entry |
 | Data refresh | Driven by host events | `/api/dsh-context/live` first provides a lightweight `tier=base` index, details are filled in the background, and the page polls every 10 seconds | Faster first paint, details filled in progressively |
-| Cost semantics | DeepSeek balance, model price estimation, currency symbols | WorkBuddy/CodeBuddy credits; balance via a read-only API, historical consumption via the local database | Output is credits, not currency; shows unavailable when the balance cannot be retrieved |
+| Cost semantics | DeepSeek balance, model price estimation, currency symbols | WorkBuddy/WorkBuddy Code credits; balance via a read-only API, historical consumption via the local database | Output is credits, not currency; shows unavailable when the balance cannot be retrieved |
 | Resource opening | Relies on host preview or link behavior | Directories to Explorer, text and code to Notepad, binary files to the system default program | Any extension can be opened, without the dead "Choose a program" dialog |
 | Pagination | Upstream mainly uses virtual windows and host scrolling, without this project's numeric paginator | Events, file activity, browser categories and command execution all have numeric pagination on both sides, 50 items per page | Long lists can be viewed page by page, with a fixed scrolling viewport height |
 | Card geometry | Upstream components' own height and scrolling strategy | `vh` fixed viewport, internal scrolling, same-row stretch, paginator pinned to the card bottom with 6px between list and paginator | No large blank space created for the paginator, and the list is not squeezed into a few rows |
 | Time display | Upstream default format and wording | Timestamps localized by browser language; active duration uses unbounded `H:MM:SS`, excluding idle time over 30 minutes | Cross-day and very long sessions no longer show hard-to-read `94d` or `2271:29:15` |
 | Token semantics | Upstream toolCalls slice | Split into two rows: toolResults and toolCalls | In agent-heavy sessions it is clearer how much is taken by results versus calls |
 | Context stacking | Upstream category semantics | Five categories — system prompt, tools and subagents, conversation messages, connectors and MCP, and skills — scaled by the largest remainder method | The stacked bar total matches the window total, and the categories better fit the current host |
-| Prompt injection | `promptPrefix` / `promptSuffix` injected into the DSH harness | WorkBuddy / CodeBuddy have no corresponding host interface, so the setting is removed | The related configuration does not appear and is not pretended to take effect |
+| Prompt injection | `promptPrefix` / `promptSuffix` injected into the DSH harness | WorkBuddy / WorkBuddy Code have no corresponding host interface, so the setting is removed | The related configuration does not appear and is not pretended to take effect |
 | Keep-alive | Exists with the DSH host process | Windows scheduled task `bdy-context-keepalive` plus a hidden guard process | The service is not attached to the process tree of any terminal or AI session; registration failures only print the reason |
 | Build method | Plugin source is essentially the runtime code | Vite aliases and transforms rewrite it into `dist/web` | Editing upstream source does not change the page; you must rebuild and sync the artifacts |
 | Distribution form | Upstream plugin distribution package | Public repository plus Release portable package; the repository ships Node 22 and slim Python 3.14 runtimes, and the portable package additionally ships a prebuilt bundle | Daily use requires no separate installation of Node, npm, Python or `node_modules` |
@@ -37,7 +37,7 @@ dsh-context relies on the DSH host to provide session selection, theme, language
 
 | Capability | bdy implementation location | Notes |
 | --- | --- | --- |
-| Top brand bar | `app/main.jsx` and `app/shell.css` | WorkBuddy icon, product name, WorkBuddy / CodeBuddy subtitle |
+| Top brand bar | `app/main.jsx` and `app/shell.css` | WorkBuddy icon, product name, WorkBuddy / WorkBuddy Code subtitle |
 | Three main entries | `app/main.jsx` | Switch between context, fleet and insights |
 | Session menu | `app/main.jsx` | Maintains its own row height and positioning |
 | Back/forward | `app/main.jsx` | Restores the navigation history originally provided by the host |
@@ -56,7 +56,7 @@ The parse cache lives at `~/.workbuddy/cache/bdy-context-analysis-v2`, appending
 
 | Data item | Original dsh | Adapted bdy |
 | --- | --- | --- |
-| Session content | DSH host projection | WorkBuddy / CodeBuddy transcript |
+| Session content | DSH host projection | WorkBuddy / WorkBuddy Code transcript |
 | Session location | Given by the host | Unified discovery from five local sources, with historical root directories recorded in `.bdy-roots.json` |
 | Request values | Host usage | Reconstructed transcript values and provider-reported values shown separately |
 | Timeline | Host events | Mapped after parsing local JSONL |
@@ -66,9 +66,9 @@ The parse cache lives at `~/.workbuddy/cache/bdy-context-analysis-v2`, appending
 
 The synchronous entry for root directory discovery is for the watcher, the asynchronous entry is for collection, and both share the normalization and deduplication in `bin/lib/transcript.mjs`. Do not write a copy in each place. Normal use requires no manual `collect` call inside an AI session: the first collection is triggered by `open`, and afterwards it is maintained by the service and keep-alive chain.
 
-- CodeBuddy credit basis: `bin/lib/transcript.mjs` sums `providerData.rawUsage.credit` across every model call in a turn; `original_credit` of free quota is recorded as 0 per the official usage detail; A 21.9M-token session is corrected from 36.20 to 578.15 credits, matching plans-usage; WorkBuddy still reads `session_usage.credit_json` directly, so both products use the same basis
+- WorkBuddy Code credit basis: `bin/lib/transcript.mjs` sums `providerData.rawUsage.credit` across every model call in a turn; `original_credit` of free quota is recorded as 0 per the official usage detail; A 21.9M-token session is corrected from 36.20 to 578.15 credits, matching plans-usage; WorkBuddy still reads `session_usage.credit_json` directly, so both products use the same basis
 
-- CodeBuddy last message: The same file recognizes the user text after the closing `system-reminder` tag and emits `lastUser`; Session cards show the last real question again
+- WorkBuddy Code last message: The same file recognizes the user text after the closing `system-reminder` tag and emits `lastUser`; Session cards show the last real question again
 
 - Process-name adaptation: `bin/lib/live-credits.py` scans `WorkBuddy-app.exe`, `WorkBuddy.exe` and `CodeBuddy CN`; Credits still come from the real API after the desktop process was renamed
 
@@ -138,7 +138,7 @@ The current snapshot has 217 upstream source files (including the controlled-upd
 
 - Update check: `bin/lib/update-check.mjs` reads the self-hosted source `cub3d-editor.cn/bdy-context/` first, falls back to GitHub releases/latest, retries on API timeout and degrades to the release page; Either source can reveal a new version; domestic access no longer depends on GitHub
 
-- Distribution entries: Portable package and skill package `bdy-context-skill-bootstrap-v0.90.6.zip` ship as two attachments with two download entries; Both packages can be downloaded from the repo home, GitHub Pages and the official site
+- Distribution entries: Portable package and skill package `bdy-context-skill-bootstrap-v0.99.0.zip` ship as two attachments with two download entries; Both packages can be downloaded from the repo home, GitHub Pages and the official site
 
 
 ## Known non-equivalences

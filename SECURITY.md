@@ -6,13 +6,13 @@
 
 ## 支持范围
 
-以 GitHub Releases 标记的最新版本为受支持版本，具体版本号见 `package.json` 或 Releases 页。更早的适配版本不再接收安全修复。本项目只适配 Windows 桌面上的 WorkBuddy / CodeBuddy。
+以 GitHub Releases 标记的最新版本为受支持版本，具体版本号见 `package.json` 或 Releases 页。更早的适配版本不再接收安全修复。本项目只适配 Windows 桌面上的 WorkBuddy / WorkBuddy Code。
 
 ## 读取范围
 
 bdy-context 是本地看板，解析和展示都发生在本机。它只读三类数据：
 
-1. WorkBuddy / CodeBuddy 在本机生成的 JSONL 会话文件，只读，不修改原文。扫描根目录由程序从产品配置和会话库解析，不猜目录、不全盘搜索；本机历史根目录记在 `.bdy-roots.json`，本机显式配置写在 `session-roots.txt`，两者都可能包含私人路径，已被 `.gitignore` 排除。
+1. WorkBuddy / WorkBuddy Code 在本机生成的 JSONL 会话文件，只读，不修改原文。扫描根目录由程序从产品配置和会话库解析，不猜目录、不全盘搜索；本机历史根目录记在 `.bdy-roots.json`，本机显式配置写在 `session-roots.txt`，两者都可能包含私人路径，已被 `.gitignore` 排除。
 2. `~/.workbuddy/workbuddy.db` 中 `session_usage` 表的积分消耗，只读打开。
 3. workbuddy.cn 官方积分接口中当前登录账号本人的余额，只读查询。
 

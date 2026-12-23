@@ -1,7 +1,7 @@
 # Wiki du Tableau de bord du contexte
 [简体中文](https://github.com/yushichadao/bdy-context/blob/main/README.md) · [English](https://github.com/yushichadao/bdy-context/blob/main/README_en.md) · [日本語](https://github.com/yushichadao/bdy-context/blob/main/README_ja.md) · [Español](https://github.com/yushichadao/bdy-context/blob/main/README_es.md) · [Français](https://github.com/yushichadao/bdy-context/blob/main/README_fr.md) · [Deutsch](https://github.com/yushichadao/bdy-context/blob/main/README_de.md) · [Русский](https://github.com/yushichadao/bdy-context/blob/main/README_ru.md) · [Português](https://github.com/yushichadao/bdy-context/blob/main/README_pt.md)
 
-Le Tableau de bord du contexte est un tableau de bord local pour WorkBuddy / CodeBuddy sur Windows, porté depuis le projet dsh-context de bowenliang123. Son nom public est « Tableau de bord du contexte » ; l'interface affiche la traduction correspondante en huit langues : 简体中文, English, 日本語, Español, Français, Deutsch, Русский, Português. Le nom de code bdy-context est un identifiant technique, conservé en anglais dans toutes les langues, utilisé comme nom de compétence, de répertoire et de commande. La version actuelle est v0.90.1 ; le numéro suit les publications amont de dsh-context. Ce projet n'est pas une version officielle de dsh-context et n'implique aucun soutien de l'amont.
+Le Tableau de bord du contexte est un tableau de bord local pour WorkBuddy / WorkBuddy Code sur Windows, porté depuis le projet dsh-context de bowenliang123. Son nom public est « Tableau de bord du contexte » ; l'interface affiche la traduction correspondante en huit langues : 简体中文, English, 日本語, Español, Français, Deutsch, Русский, Português. Le nom de code bdy-context est un identifiant technique, conservé en anglais dans toutes les langues, utilisé comme nom de compétence, de répertoire et de commande. La version actuelle est v0.99.0 ; le numéro suit les publications amont de dsh-context. Ce projet n'est pas une version officielle de dsh-context et n'implique aucun soutien de l'amont.
 
 ## Accès rapide
 
@@ -28,4 +28,4 @@ Il convertit les sessions JSONL générées localement par les deux outils en un
 
 ## Prise en charge
 
-Uniquement WorkBuddy / CodeBuddy sur le bureau Windows. macOS, Linux et un déploiement purement navigateur ne sont pas pris en charge ; un déploiement web ne dispose pas non plus de la capacité d'ouverture par les programmes système locaux.
+Uniquement WorkBuddy / WorkBuddy Code sur le bureau Windows. macOS, Linux et un déploiement purement navigateur ne sont pas pris en charge ; un déploiement web ne dispose pas non plus de la capacité d'ouverture par les programmes système locaux.

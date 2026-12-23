@@ -8,7 +8,7 @@
 
 [Assista à demonstração de operação real](https://cub3d-editor.cn/bdy-context/#demo)
 
-Um painel de contexto local para WorkBuddy / CodeBuddy no Windows. Ele converte as sessões JSONL geradas localmente por ambas as ferramentas em um painel legível, respondendo a três perguntas: o que o Agent está carregando, de onde vem esse conteúdo e como ele está sendo usado.
+Um painel de contexto local para WorkBuddy / WorkBuddy Code no Windows. Ele converte as sessões JSONL geradas localmente por ambas as ferramentas em um painel legível, respondendo a três perguntas: o que o Agent está carregando, de onde vem esse conteúdo e como ele está sendo usado.
 
 A interface está disponível em oito idiomas: chinês simplificado, inglês, japonês, espanhol, francês, alemão, russo e português. A análise das sessões é feita inteiramente no local, sem necessidade de conta, e o conteúdo das sessões não é enviado a servidores externos.
 
@@ -24,9 +24,9 @@ A interface está disponível em oito idiomas: chinês simplificado, inglês, ja
 | Eventos / Atividade de arquivos / Execução de comandos | Quais arquivos o Agent leu ou escreveu, quais comandos executou e quais foram os resultados. |
 | Formação e insights | Qual é a relação entre o Agent atual, o pai e os sub-Agents; como o contexto muda ao analisar várias sessões em conjunto. |
 
-No painel, é possível alternar entre WorkBuddy, CodeBuddy ou ambos. Os títulos e caminhos das sessões vêm dos registros locais, e os sub-Agents são preservados integralmente na linha do tempo, nas estatísticas e na formação.
+No painel, é possível alternar entre WorkBuddy, WorkBuddy Code ou ambos. Os títulos e caminhos das sessões vêm dos registros locais, e os sub-Agents são preservados integralmente na linha do tempo, nas estatísticas e na formação.
 
-O contexto atual prefere o uso real registrado pelo próprio WorkBuddy / CodeBuddy; nas sessões mais novas do CodeBuddy, os tokens de skills são contados em sua própria categoria.
+O contexto atual prefere o uso real registrado pelo próprio WorkBuddy / WorkBuddy Code; nas sessões mais novas do WorkBuddy Code, os tokens de skills são contados em sua própria categoria.
 
 ## Início rápido
 
@@ -34,9 +34,9 @@ O pacote portátil funciona imediatamente após a extração, sem necessidade de
 
 [Baixar o pacote portátil mais recente](https://github.com/yushichadao/bdy-context/releases/latest) (sempre aponta para a versão mais recente), ou consulte a [página de Releases](https://github.com/yushichadao/bdy-context/releases) para versões anteriores.
 
-[Baixar o pacote de skill (v0.90.6)](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.6.zip) (para a loja de skills ou um diretório local de skills; o pacote portátil é baixado e verificado no primeiro uso).
+[Baixar o pacote de skill (v0.99.0)](https://github.com/yushichadao/bdy-context/releases/download/v0.99.0/bdy-context-skill-bootstrap-v0.99.0.zip) (para a loja de skills ou um diretório local de skills; o pacote portátil é baixado e verificado no primeiro uso).
 
-1. Abrir pela IA: coloque o diretório na pasta `skills` do WorkBuddy / CodeBuddy e diga algo como "abrir o painel de contexto".
+1. Abrir pela IA: coloque o diretório na pasta `skills` do WorkBuddy / WorkBuddy Code e diga algo como "abrir o painel de contexto".
 2. Abrir manualmente: no Windows, dê dois cliques em `打开看板.bat`.
    > Permissões: os cinco arquivos `.bat` devem ser executados como administrador. Os scripts detectam o privilégio e solicitam elevação; confirme o aviso do UAC. Se recusar, a instalação e a tarefa agendada falham, mas o painel ainda pode ser aberto manualmente pela CLI.
 
@@ -51,7 +51,7 @@ Por padrão, são lidas as sessões dos últimos 365 dias, no máximo 600, e o i
 
 Os valores de prompt / output registrados nas sessões são exibidos como valores reais; os componentes são reconstruídos por estimativa local. As duas bases são identificadas separadamente e nunca misturadas.
 
-Os créditos têm duas partes: o consumo histórico vem do banco de dados local, atribuído por solicitação; o saldo da conta vem da interface oficial somente para leitura. Quando o saldo não pode ser obtido, a interface indica que está indisponível. Para desativar a leitura automática de credenciais, consulte [SECURITY_pt.md](./SECURITY_pt.md). Para o CodeBuddy, o consumo soma `rawUsage.credit` de todas as chamadas de modelo em cada turno e regista `original_credit` da cota gratuita como 0 conforme o detalhe oficial; uma sessão de 21,9 M de tokens passa de 36,20 para 578,15, simétrica com a base do WorkBuddy lida de `session_usage.credit_json`.
+Os créditos têm duas partes: o consumo histórico vem do banco de dados local, atribuído por solicitação; o saldo da conta vem da interface oficial somente para leitura. Quando o saldo não pode ser obtido, a interface indica que está indisponível. Para desativar a leitura automática de credenciais, consulte [SECURITY_pt.md](./SECURITY_pt.md). Para o WorkBuddy Code, o consumo soma `rawUsage.credit` de todas as chamadas de modelo em cada turno e regista `original_credit` da cota gratuita como 0 conforme o detalhe oficial; uma sessão de 21,9 M de tokens passa de 36,20 para 578,15, simétrica com a base do WorkBuddy lida de `session_usage.credit_json`.
 
 Arquivos e diretórios das sessões podem ser abertos com programas locais: diretórios no Explorador de Arquivos, texto e código no Bloco de Notas, e outros arquivos no programa padrão do sistema.
 

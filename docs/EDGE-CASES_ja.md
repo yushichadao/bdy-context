@@ -42,12 +42,12 @@
 | `stop` 後に残った監視が再びサービスを起動する | 監視が古い状態を読んだ | `stop` が `.bdy-stopped` を書き込み監視をそのラウンド静默に。次の `open` がフラグをクリア | `bin/cli.mjs`、`bin/guard.mjs` |
 | 任意のコンピューターで絶対的に常駐する | 外部の権限とポリシーが支配する | 明示的に非コミットとし、登録失敗時にありのまま出力することだけを約束 | SECURITY、README |
 | 更新バッジが永遠に点かない | アップストリーム クライアントには `/version` チェックと updatePill があるが、ポータブル パッケージのローカル サービスにはそのルートがなく、shim が `updateAvailable:false` をハードコードしていた | サーバー側に `/version` を追加し、Node 内蔵 https で releases latest を照会、1 時間キャッシュ。shim はサーバーに転送し、静的スナップショット モードでも実行可能な更新通知を表示 | `bin/lib/update-check.mjs`、`bin/cli.mjs`、`app/api-shim.js` |
-| バッジに `vv0.88.0` と表示される | アップストリームの updatePill が自ら `v` を補うため、インターフェースが `v` 付き tag を返すと二重接頭辞になる | サーバーは純粋な数字のバージョン番号を出力し、クライアントのデコード時に先頭の `v` をさらに 1 回剥がす。ネットワーク、キャッシュ、失敗時の格下げの 3 経路すべてで正規化 | `bin/lib/update-check.mjs`、`vite.config.mjs` |
-| GitHub に到達できない | 更新チェックが GitHub releases API に依存し、VM や内部ネットワークから接続できないことがある | サーバーが `failed=true` と `note` を返し、バッジが「更新チェック失敗」と表示して経路を提示：WorkBuddy または CodeBuddy の会話でスキルの更新を依頼できる。GitHub のリリースページを開いて手動ダウンロードも可能 | `bin/lib/update-check.mjs`、`vite.config.mjs`、`app/api-shim.js` |
+| バッジに `vv0.99.0` と表示される | アップストリームの updatePill が自ら `v` を補うため、インターフェースが `v` 付き tag を返すと二重接頭辞になる | サーバーは純粋な数字のバージョン番号を出力し、クライアントのデコード時に先頭の `v` をさらに 1 回剥がす。ネットワーク、キャッシュ、失敗時の格下げの 3 経路すべてで正規化 | `bin/lib/update-check.mjs`、`vite.config.mjs` |
+| GitHub に到達できない | 更新チェックが GitHub releases API に依存し、VM や内部ネットワークから接続できないことがある | サーバーが `failed=true` と `note` を返し、バッジが「更新チェック失敗」と表示して経路を提示：WorkBuddy または WorkBuddy Code の会話でスキルの更新を依頼できる。GitHub のリリースページを開いて手動ダウンロードも可能 | `bin/lib/update-check.mjs`、`vite.config.mjs`、`app/api-shim.js` |
 | 更新通知が通知だけでインストールしない | ポータブル パッケージ内にローカルのプラグイン マーケットがなく、自リポジトリがまだ releases を公開していない | チェックとバッジ リンクを `yushichadao/bdy-context` の releases latest に統一。未公開時は偽のバージョンを表示せず、ダウンロードもローカル ファイルの置換もしない | `bin/lib/update-check.mjs`、`vite.config.mjs` |
-| 自リポジトリにバージョンがないのに `v0.88.0` と表示される | 自リポジトリに切り替えた後、本機キャッシュにアップストリーム dsh-context の `latest=0.88.0` が残っていた。古いキャッシュはリポジトリ出所を記録せず、404 格下げ経路で再利用され続けた | キャッシュに `repo` フィールドを書き込み、読み取り時にリポジトリが一致しなければ無効化。404 未公開時はキャッシュを削除し、古い latest を再利用せず、`updateAvailable:false` かつ `failed:false` を返してバッジを非表示に | `bin/lib/update-check.mjs` |
+| 自リポジトリにバージョンがないのに `v0.99.0` と表示される | 自リポジトリに切り替えた後、本機キャッシュにアップストリーム dsh-context の `latest=0.99.0` が残っていた。古いキャッシュはリポジトリ出所を記録せず、404 格下げ経路で再利用され続けた | キャッシュに `repo` フィールドを書き込み、読み取り時にリポジトリが一致しなければ無効化。404 未公開時はキャッシュを削除し、古い latest を再利用せず、`updateAvailable:false` かつ `failed:false` を返してバッジを非表示に | `bin/lib/update-check.mjs` |
 | バッジをクリックしても GitHub に飛ばない | アップストリームの `openPluginSettings` が宿主の `openBundle` に命中し、`<a>` リンクを `preventDefault` していた | ビルド時にこのクリック傍受を削除し、バッジが GitHub のリリース ページを直接開く | `vite.config.mjs`、`app/main.jsx` |
-| 制御された更新のアップストリーム タイムラインが未同期 | アップストリーム 0.87.2/0.88.0 はホイール ズーム、常駐スクロール バー、タイムライン アニメーションの再再生を追加したが、本移植版はクリーンなアップストリームではなく、多数のビルド時書き換えと WorkBuddy クレジットのカスタマイズがあるため、パッケージ全体を上書きできない | `wheel.ts`、`timelineZoom.ts`、`overscroll.ts`、`tip.tsx`、2 つのタイムライン コンポーネント、`timelineChart.css` のみを取得。各言語は `timeline.overviewTip`/`zoomReset` だけをマージする。`overviewPanel.tsx`、残高コンポーネントと文言はローカルを維持し、2 出所のドロップダウンを避ける | `upstream/client/`、`dist/web/` |
+| 制御された更新のアップストリーム タイムラインが未同期 | アップストリーム 0.87.2/0.99.0 はホイール ズーム、常駐スクロール バー、タイムライン アニメーションの再再生を追加したが、本移植版はクリーンなアップストリームではなく、多数のビルド時書き換えと WorkBuddy クレジットのカスタマイズがあるため、パッケージ全体を上書きできない | `wheel.ts`、`timelineZoom.ts`、`overscroll.ts`、`tip.tsx`、2 つのタイムライン コンポーネント、`timelineChart.css` のみを取得。各言語は `timeline.overviewTip`/`zoomReset` だけをマージする。`overviewPanel.tsx`、残高コンポーネントと文言はローカルを維持し、2 出所のドロップダウンを避ける | `upstream/client/`、`dist/web/` |
 
 - 日本語・中国語パスのタスクが 80070002 を報告: VBS が BOM なし UTF-8 で書かれ、WSH が ANSI として解釈してパスを壊す; BOM 付き UTF-16LE で書き込む; `bin/lib/autostart.mjs`
 
@@ -109,7 +109,7 @@
 | Token の口径で結果と呼び出しの占有が見えない | アップストリームの toolCalls 区分 | toolResults と toolCalls の 2 行に分割 | `app/main.jsx` |
 | コンテキスト積み上げバーの合計がウィンドウ全体の量と一致しない | 分類のスケール方法が一貫しない | 5 類を最大剰余法でスケール | `app/main.jsx` |
 | 軌跡ページの入口が失効 | アップストリームが宿主機能に依存 | ページ全体を削除し、bundle に入口の残骸を残さない | `vite.config.mjs` |
-| プロンプト前後接尾辞の設定が効かない | WorkBuddy/CodeBuddy に対応する宿主インターフェースがない | 設定項目を 8 言語から削除し、ビルド時に該当キーを整理。アップストリーム ソースは変更しない | `app/main.jsx`、`vite.config.mjs` |
+| プロンプト前後接尾辞の設定が効かない | WorkBuddy/WorkBuddy Code に対応する宿主インターフェースがない | 設定項目を 8 言語から削除し、ビルド時に該当キーを整理。アップストリーム ソースは変更しない | `app/main.jsx`、`vite.config.mjs` |
 | カレンダー ポップアップがスクロールと共に漂う | portal が body にぶら下がっていた | トリガーの横に固定される inline panel に変更 | `app/main.jsx` |
 | `.md` などの拡張子をクリックしても反応しない | システムが隠れた「プログラムを選択」ダイアログを出す | 先頭 8KB を sniff し、純テキストは `notepad.exe` に渡す | `bin/cli.mjs` |
 | フォルダー ウィンドウが見えない | `windowsHide:true` が explorer まで隠していた | ディレクトリを開くときは隠しウィンドウ パラメーターを渡さない | `bin/cli.mjs` |
@@ -146,9 +146,9 @@
 | クレジットが通貨として扱われる | 単位の意味が異なる | クレジットであることを明記し、DeepSeek のモデル価格で bdy の費用数値を説明しない | README、DIFFERENCES |
 | トラブルシューティングで誤ったコマンドを打ち収集が走る | 未知のパラメーターが `all` 分岐に落ちていた | 読み取り専用の `status` を追加し、未知のパラメーターは即エラー終了として暗黙の収集を止めた | `bin/cli.mjs` |
 
-- CodeBuddy クレジットが低すぎる（36.20）: 各ターンで最大のモデル呼び出しのみを採用し、同ターンの再試行や追加呼び出しを漏らしていた; 全呼び出しの `rawUsage.credit` を合計; `bin/lib/transcript.mjs`
+- WorkBuddy Code クレジットが低すぎる（36.20）: 各ターンで最大のモデル呼び出しのみを採用し、同ターンの再試行や追加呼び出しを漏らしていた; 全呼び出しの `rawUsage.credit` を合計; `bin/lib/transcript.mjs`
 
-- CodeBuddy クレジットが高すぎる（724.32）: 無料枠の `original_credit` は割引前の参考値だが、公式サイトでは 0 と記録される; `original_credit` を 0 として記録し、実際の消費に含めない; `bin/lib/transcript.mjs`
+- WorkBuddy Code クレジットが高すぎる（724.32）: 無料枠の `original_credit` は割引前の参考値だが、公式サイトでは 0 と記録される; `original_credit` を 0 として記録し、実際の消費に含めない; `bin/lib/transcript.mjs`
 
 
 ## 七、コンプライアンス、署名、リリース
@@ -161,7 +161,7 @@
 | 隠蔽された常駐やシステム コンポーネントへの偽装 | コンプライアンスのレッドライン | タスク スケジューラのタスクは明示的に登録し、失敗時は理由を出力。`keepalive off` で完全削除可能 | `autostart.mjs`、COMPLIANCE |
 | アップストリーム ソースを変更して著作権を回避 | Apache-2.0 の署名義務 | `upstream/` をバイト単位で保持し、変更は宿主レイヤー、shims、ビルド時 transform に置く | NOTICE、UPSTREAM |
 | クジラ娘と Tencent buddy のイメージ | 前者はアップストリーム Apache-2.0 由来、後者の著作権は Tencent に帰属 | クジラ娘を保持して出所を明記し、buddy の美術素材は使用しない | COMPLIANCE、NOTICE |
-| 広告法の最上級表現と誇張した宣伝 | アップストリームの表現を流用すると失真する | WorkBuddy/CodeBuddy の実際の身分で記述し、アップストリームの推薦文言をコピーしない | README、COMPLIANCE |
+| 広告法の最上級表現と誇張した宣伝 | アップストリームの表現を流用すると失真する | WorkBuddy/WorkBuddy Code の実際の身分で記述し、アップストリームの推薦文言をコピーしない | README、COMPLIANCE |
 | 強い伝染性ライセンスのサードパーティ プラグイン | コンプライアンス リスク | 移植前に拒否チェックリストで審査し、通過したものだけを移植 | COMPLIANCE |
 | 実際のセッションやクレジット スナップショットが公開リポジトリに入る | 配布パッケージが誤って共有される可能性 | `.gitignore` で `app/data/` の実際データ、実行時ファイル、ディレクトリ設定を除外し、リリース前に 1 項ずつ確認 | `.gitignore`、PUBLISHING |
 | ポータブル パッケージとリポジトリの境界が曖昧 | ソースは小さく、ポータブル パッケージは完全に | リポジトリはソース、アップストリーム スナップショット、2 セットのランタイム、空のスタブを保持。ポータブル パッケージにはさらにビルド済み bundle を同梱 | README、PUBLISHING |

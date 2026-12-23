@@ -12,7 +12,7 @@ Dieser Text ist die einzige Prüfliste vor der Veröffentlichung und die maßgeb
 | Git | Lokales Repository initialisiert, mit fortlaufender Commit-Historie; Remote ist origin / https://github.com/yushichadao/bdy-context.git |
 | Branch | Lokal main, bei der Veröffentlichung `git push -u origin main` |
 | Version | Einzige Quelle ist `version` in `package.json`; Abzeichen in der Oberfläche und Dokumentation leiten sich daraus ab, im Fließtext wird nichts festgeschrieben |
-| Unterstützte Versionen | Windows + WorkBuddy / CodeBuddy, keine Plattformunabhängigkeit behauptet |
+| Unterstützte Versionen | Windows + WorkBuddy / WorkBuddy Code, keine Plattformunabhängigkeit behauptet |
 | Sitzungsdaten | `app/data/` verfolgt nur die leere Laufzeit-Hülle `sessions.js`, kein live-index, credits, details |
 | Build-Artefakte | `dist/web/assets/` nicht im Repository, erzeugt durch `npm run build`; das grüne Release muss das aktuelle Bundle enthalten |
 | Eingebaute Laufzeitumgebungen | `bin/runtime/node.exe` mit `NODE-LICENSE` sowie die verschlankte Python-Laufzeitumgebung unter `bin/runtime/python/` sind im Repository versioniert und werden auch mit dem Release geliefert |
@@ -40,7 +40,7 @@ PY
 
 Erwartete Ausgabe: `217 b4c651d49ba4843256549ebb8faba615c19c9eba5c8c44f5e04dee850643b1e2`.
 
-Die Projektversion bleibt bei 0.90.1, das Skill-Paket trägt 0.90.6. Release v0.90.1 enthält jetzt zwei Anhänge: das tragbare Paket `bdy-context-v0.90.1.zip` (SHA-256 `c45538b2f75867bbd3767994a27f58eadc8b8f4a5b25e5aae9eb87701a06f8a9`) und das Skill-Paket `bdy-context-skill-bootstrap-v0.90.6.zip` (SHA-256 `b527a12e2d397ddaf77ea220867633fad47d91158b0e12258246e42af5feaccc`). Beide Downloads stehen auf den beiden Landingpages, in allen acht READMEs und im Release-Text; der erwartete Hash im Installer ist auf das neue tragbare Paket aktualisiert. Die wesentlichen 12.5-Änderungen im Paket liegen in `bin/lib/transcript.mjs` (Credit-Basis, letzte Nachricht), `bin/lib/update-check.mjs` (zwei Quellen), `bin/lib/autostart.mjs` (VBS-Kodierung), `bin/lib/browser-cookie.mjs` (verstecktes Fenster), `bin/lib/live-credits.py` (Prozessnamen), `upstream/client/styles/stats.css` (Fragezeichen 1px) und `bin/cli.mjs` (`--full` Neuaufbau). Am selben Tag wurden außerdem Eltern-Kind-Zuordnung, Verantwortliche und Status der Fleet-Aufgaben, falsches Laden bei leeren Filtern, Kind-Sitzungstitel, verbleibende Upstream-Marke und doppelte Schaltflächen korrigiert und Karten an den Inhalt angepasst.
+Die Projektversion bleibt bei 0.99.0, das Skill-Paket trägt 0.99.0. Release v0.99.0 enthält jetzt zwei Anhänge: das tragbare Paket `bdy-context-v0.99.0.zip` (SHA-256 `da65c4e9769ab28582dc35cc2cfdc9fa070679a988f11276b9f923ae5e5f8e23`) und das Skill-Paket `bdy-context-skill-bootstrap-v0.99.0.zip` (SHA-256 `2416c4575e1d2335ae6a13069502fc3caec8e017028746488fef742f1d15d265`). Beide Downloads stehen auf den beiden Landingpages, in allen acht READMEs und im Release-Text; der erwartete Hash im Installer ist auf das neue tragbare Paket aktualisiert. Die wesentlichen 12.5-Änderungen im Paket liegen in `bin/lib/transcript.mjs` (Credit-Basis, letzte Nachricht), `bin/lib/update-check.mjs` (zwei Quellen), `bin/lib/autostart.mjs` (VBS-Kodierung), `bin/lib/browser-cookie.mjs` (verstecktes Fenster), `bin/lib/live-credits.py` (Prozessnamen), `upstream/client/styles/stats.css` (Fragezeichen 1px) und `bin/cli.mjs` (`--full` Neuaufbau). Am selben Tag wurden außerdem Eltern-Kind-Zuordnung, Verantwortliche und Status der Fleet-Aufgaben, falsches Laden bei leeren Filtern, Kind-Sitzungstitel, verbleibende Upstream-Marke und doppelte Schaltflächen korrigiert und Karten an den Inhalt angepasst. Am 23.12. wurde die Version mit Upstream v0.99.0 synchronisiert, WorkBuddy Code als öffentlicher Name übernommen und writeAtomic eine laufende Nummer für temporäre Dateinamen gegeben, um den rename-Race zu beseitigen; tragbares Paket und Skill-Paket sind beide 0.99.0, Landingpages und Installer-Hashes sind synchron.
 
 
 ## Grenze zwischen Repository und Release
@@ -101,7 +101,7 @@ Der Build schreibt nur nach `dist/web/` und verändert `upstream/` nicht. Änder
 ### Dokumentkonsistenz
 
 - [ ] Aussagen zu alten Einstiegspunkten, alten Listengrößen, alten Veröffentlichungsgrenzen und „Upstream-UI völlig unverändert“ wurden vollständig entfernt.
-- [ ] Die Dokumente stellen klar, dass nur Windows + WorkBuddy / CodeBuddy angepasst werden.
+- [ ] Die Dokumente stellen klar, dass nur Windows + WorkBuddy / WorkBuddy Code angepasst werden.
 - [ ] Die Dokumente stellen klar, dass beim ersten Lauf lokale Daten erfasst werden müssen.
 - [ ] Alle relativen Links in den zehn Dokumenten sind auflösbar.
 

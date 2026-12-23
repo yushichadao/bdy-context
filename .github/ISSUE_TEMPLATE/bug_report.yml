@@ -1,5 +1,5 @@
 name: 缺陷报告
-description: 反馈 bdy-context 在 WorkBuddy / CodeBuddy 上的问题
+description: 反馈 bdy-context 在 WorkBuddy / WorkBuddy Code 上的问题
 title: "[Bug] "
 labels: ["bug"]
 body:
@@ -14,7 +14,7 @@ body:
       description: 问题出现在哪个宿主？
       options:
         - WorkBuddy
-        - CodeBuddy
+        - WorkBuddy Code
         - 两者都有
     validations:
       required: true

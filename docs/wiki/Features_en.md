@@ -12,7 +12,7 @@
 
 ## Reading the details
 
-- The dashboard lets you switch between WorkBuddy, CodeBuddy, or both combined.
+- The dashboard lets you switch between WorkBuddy, WorkBuddy Code, or both combined.
 - Session titles and paths come from the real values in the transcript, with Windows backslashes kept intact.
 - Subagents are not listed as separate sessions, but are fully preserved in the timeline, statistics and fleet views.
 - Long lists show 50 items per page; the list window is fixed to the viewport height and scrolls internally, with the pager pinned to the bottom of the card.

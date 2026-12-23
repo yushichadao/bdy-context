@@ -7,7 +7,7 @@
 
 ## どの OS をサポートしていますか？
 
-Windows デスクトップ上の WorkBuddy / CodeBuddy のみです。macOS、Linux、純粋なブラウザー導入はサポートしません。
+Windows デスクトップ上の WorkBuddy / WorkBuddy Code のみです。macOS、Linux、純粋なブラウザー導入はサポートしません。
 
 ## データはアップロードされますか？
 

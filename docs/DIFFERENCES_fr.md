@@ -11,21 +11,21 @@ Date de relecture : 2026-12-05. La comparaison porte sur l'instantané des sourc
 | Module | Version d'origine de dsh-context | Version adaptée bdy-context | Impact sur l'utilisateur |
 | --- | --- | --- | --- |
 | Forme d'exécution | Plugin dans le client DSH, chargé avec l'hôte | Service Node local avec coquille web autonome | Il faut d'abord démarrer `open` ou `serve` ; un serveur statique ne montre qu'une coquille vide |
-| Environnement cible | Client DeepSeek Harness | WorkBuddy / CodeBuddy sur ordinateur de bureau Windows | Pas de prise en charge de macOS, Linux ou d'un déploiement purement navigateur |
-| Source des données | Projections de session, événements, usage et pièces jointes exposés par l'hôte DSH | JSONL locaux de WorkBuddy / CodeBuddy, plus la base de données locale WorkBuddy | La première exécution collecte les données locales, puis un rafraîchissement incrémental a lieu pendant le fonctionnement du service |
+| Environnement cible | Client DeepSeek Harness | WorkBuddy / WorkBuddy Code sur ordinateur de bureau Windows | Pas de prise en charge de macOS, Linux ou d'un déploiement purement navigateur |
+| Source des données | Projections de session, événements, usage et pièces jointes exposés par l'hôte DSH | JSONL locaux de WorkBuddy / WorkBuddy Code, plus la base de données locale WorkBuddy | La première exécution collecte les données locales, puis un rafraîchissement incrémental a lieu pendant le fonctionnement du service |
 | Racines des répertoires de session | Localisation des sessions fournie par l'hôte | Le programme suit le répertoire de configuration du produit, l'espace de travail configuré, le cwd de la base de sessions, la mémoire historique locale et la configuration explicite | Pas de devinage de répertoires par IA ni de recherche sur tout le disque ; les anciens emplacements restent analysables après modification de la configuration |
 | Appartenance des sessions | Liste et titres des sessions fournis par l'hôte | Vrais titres et vrai cwd lus dans les transcripts ; les sous-agents sont intégrés à la session parente | Les sous-agents ne sont pas listés séparément, mais sont entièrement conservés dans la chronologie, les statistiques et la flotte |
 | Coquille de page | Sélection de session, thème, langue et fenêtre de paramètres fournis par l'hôte | `native-shell` maison, SessionMenu, navigation avant/arrière, paramètres en pleine page | L'interface ressemble à l'originale, mais les points d'accès sont fournis par la coquille de ce projet |
 | Entrées de la page | Entrées Contexte, Flotte, Trajectoire, etc. fournies par l'hôte | Contexte, Flotte, Analyses ; page Trajectoire supprimée | L'entrée Trajectoire, devenue invalide, n'est plus maintenue |
 | Rafraîchissement des données | Piloté par les événements de l'hôte | `/api/dsh-context/live` fournit d'abord l'index léger `tier=base`, complète les détails en arrière-plan, interrogation toutes les 10 secondes | Affichage initial plus rapide, détails complétés progressivement |
-| Sémantique des coûts | Solde DeepSeek, estimation du prix des modèles, symboles monétaires | Crédits WorkBuddy/CodeBuddy ; solde via interface en lecture seule, consommation historique via base locale | La valeur affichée est en crédits, pas en monnaie ; solde indisponible s'il ne peut être obtenu |
+| Sémantique des coûts | Solde DeepSeek, estimation du prix des modèles, symboles monétaires | Crédits WorkBuddy/WorkBuddy Code ; solde via interface en lecture seule, consommation historique via base locale | La valeur affichée est en crédits, pas en monnaie ; solde indisponible s'il ne peut être obtenu |
 | Ouverture des ressources | Dépend de l'aperçu ou du comportement des liens de l'hôte | Répertoires vers l'Explorateur, texte et code vers le Bloc-notes, binaires vers le programme par défaut du système | Toute extension peut être ouverte, sans boîte « Choisir un programme » bloquante |
 | Pagination | Fenêtre virtuelle amont et défilement de l'hôte principalement, pas de paginateur numérique comme dans ce projet | Pagination numérique des deux côtés pour événements, activité des fichiers, catégories de l'explorateur et exécution de commandes, 50 éléments par page | Les longues listes peuvent être parcourues page par page, hauteur de la fenêtre de défilement fixe |
 | Géométrie des cartes | Hauteur propre et stratégie de défilement des composants amont | Fenêtre fixe en `vh`, défilement interne, étirement stretch sur la même ligne, paginateur collé au bas de la carte, 6px entre la liste et le paginateur | Pas de grand vide créé pour le paginateur, ni de liste réduite à quelques lignes |
 | Affichage de l'heure | Format et textes par défaut de l'amont | Horodatage localisé selon la langue du navigateur ; durée d'activité en `H:MM:SS` sans limite, inactivité au-delà de 30 minutes non comptée | Plus de `94d` ou `2271:29:15` illisibles pour les sessions sur plusieurs jours ou très longues |
 | Critère Token | Découpage toolCalls de l'amont | Séparé en deux lignes : toolResults et toolCalls | Dans les sessions à forte activité agent, on voit mieux la part des résultats et des appels |
 | Empilement du contexte | Catégorisation amont | Cinq catégories : prompt système, outils et sous-agents, messages de dialogue, connecteurs et MCP, compétences ; mise à l'échelle par la méthode du plus fort reste | Total de la barre empilée cohérent avec le total de la fenêtre, catégories plus proches de l'hôte actuel |
-| Injection de prompt | `promptPrefix` / `promptSuffix` injectés dans le harnais DSH | WorkBuddy / CodeBuddy n'ont pas d'interface hôte correspondante ; paramètre supprimé | Le réglage n'apparaît pas et ne prétend pas être actif |
+| Injection de prompt | `promptPrefix` / `promptSuffix` injectés dans le harnais DSH | WorkBuddy / WorkBuddy Code n'ont pas d'interface hôte correspondante ; paramètre supprimé | Le réglage n'apparaît pas et ne prétend pas être actif |
 | Maintien en vie | Lié au processus hôte DSH | Tâche planifiée Windows `bdy-context-keepalive` avec processus de surveillance masqué | Le service n'est pas rattaché à l'arbre de processus d'un terminal ou d'une session IA ; en cas d'échec d'enregistrement, seule la raison est affichée |
 | Mode de construction | Le code source du plugin est essentiellement le code d'exécution | Réécriture par alias et transforms Vite, puis écriture dans `dist/web` | Modifier les sources amont ne modifie pas la page : il faut reconstruire et synchroniser les artefacts |
 | Forme de distribution | Paquet de distribution du plugin amont | Dépôt public avec paquet portable Release ; le dépôt embarque Node 22 et le runtime Python 3.14 allégé, le paquet portable contient en plus le bundle préconstruit | Aucune installation supplémentaire de Node, npm, Python ou `node_modules` pour un usage courant |
@@ -37,7 +37,7 @@ dsh-context dépend de l'hôte DSH pour la sélection de session, le thème, la 
 
 | Capacité | Emplacement de l'implémentation bdy | Description |
 | --- | --- | --- |
-| Barre de marque supérieure | `app/main.jsx` et `app/shell.css` | Icône WorkBuddy, nom du produit, sous-titre WorkBuddy / CodeBuddy |
+| Barre de marque supérieure | `app/main.jsx` et `app/shell.css` | Icône WorkBuddy, nom du produit, sous-titre WorkBuddy / WorkBuddy Code |
 | Trois entrées principales | `app/main.jsx` | Bascule entre Contexte, Flotte et Analyses |
 | Menu des sessions | `app/main.jsx` | Hauteur de ligne et positionnement gérés maison |
 | Navigation avant/arrière | `app/main.jsx` | Rétablit l'historique de navigation initialement fourni par l'hôte |
@@ -56,7 +56,7 @@ Le cache d'analyse se trouve dans `~/.workbuddy/cache/bdy-context-analysis-v2` e
 
 | Donnée | Version dsh d'origine | Version adaptée bdy |
 | --- | --- | --- |
-| Corps de la session | Projection de l'hôte DSH | Transcript WorkBuddy / CodeBuddy |
+| Corps de la session | Projection de l'hôte DSH | Transcript WorkBuddy / WorkBuddy Code |
 | Localisation de la session | Fournie par l'hôte | Découverte unifiée de cinq sources locales, racines historiques consignées dans `.bdy-roots.json` |
 | Valeurs des requêtes | usage de l'hôte | Valeurs reconstruites du transcript et valeurs rapportées par le fournisseur affichées séparément |
 | Chronologie | Événements de l'hôte | Analyse des JSONL locaux puis mapping |
@@ -66,9 +66,9 @@ Le cache d'analyse se trouve dans `~/.workbuddy/cache/bdy-context-analysis-v2` e
 
 L'entrée synchrone de la découverte des racines sert le watcher et l'entrée asynchrone la collecte ; toutes deux partagent la normalisation et la déduplication de `bin/lib/transcript.mjs`. Ne dupliquez pas cette logique en deux endroits. En usage courant, il n'est pas nécessaire d'appeler `collect` manuellement dans une session IA : la première collecte est déclenchée par `open`, puis entretenue par le service et la chaîne de maintien en vie.
 
-- Base des crédits CodeBuddy: `bin/lib/transcript.mjs` additionne `providerData.rawUsage.credit` pour chaque appel de modèle d'un tour ; `original_credit` du quota gratuit est enregistré à 0 selon le détail officiel de consommation; Une session de 21,9 M de jetons passe de 36,20 à 578,15 crédits, conformément à plans-usage ; WorkBuddy lit toujours `session_usage.credit_json` directement, les deux produits utilisent donc la même base
+- Base des crédits WorkBuddy Code: `bin/lib/transcript.mjs` additionne `providerData.rawUsage.credit` pour chaque appel de modèle d'un tour ; `original_credit` du quota gratuit est enregistré à 0 selon le détail officiel de consommation; Une session de 21,9 M de jetons passe de 36,20 à 578,15 crédits, conformément à plans-usage ; WorkBuddy lit toujours `session_usage.credit_json` directement, les deux produits utilisent donc la même base
 
-- Dernier message CodeBuddy: Le même fichier reconnaît le texte utilisateur après la balise fermante `system-reminder` et produit `lastUser`; Les cartes de session affichent à nouveau la dernière vraie question
+- Dernier message WorkBuddy Code: Le même fichier reconnaît le texte utilisateur après la balise fermante `system-reminder` et produit `lastUser`; Les cartes de session affichent à nouveau la dernière vraie question
 
 - Adaptation des noms de processus: `bin/lib/live-credits.py` analyse `WorkBuddy-app.exe`, `WorkBuddy.exe` et `CodeBuddy CN`; Après le renommage du processus bureau, les crédits proviennent toujours de la vraie API
 
@@ -138,7 +138,7 @@ L'instantané actuel compte 217 fichiers source amont (y compris les fichiers d'
 
 - Vérification des mises à jour: `bin/lib/update-check.mjs` lit d'abord la source autohébergée `cub3d-editor.cn/bdy-context/`, replie sur GitHub releases/latest, réessaie en cas de délai API et dégrade vers la page des releases; L'une ou l'autre source suffit pour détecter une nouvelle version ; l'accès national ne dépend plus de GitHub
 
-- Entrées de téléchargement: Paquet portable et paquet de compétence `bdy-context-skill-bootstrap-v0.90.6.zip` en deux pièces jointes avec deux entrées de téléchargement; Les deux paquets sont téléchargeables depuis l'accueil du dépôt, GitHub Pages et le site officiel
+- Entrées de téléchargement: Paquet portable et paquet de compétence `bdy-context-skill-bootstrap-v0.99.0.zip` en deux pièces jointes avec deux entrées de téléchargement; Les deux paquets sont téléchargeables depuis l'accueil du dépôt, GitHub Pages et le site officiel
 
 
 ## Éléments connus non équivalents

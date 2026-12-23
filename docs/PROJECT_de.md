@@ -16,9 +16,9 @@ Dieser Text beschreibt Positionierung, Identität, Kernfunktionen, Grenzen und L
 | Repository | https://github.com/yushichadao/bdy-context |
 | Lizenz | Apache License 2.0, Copyright 2026 yushichadao |
 | Upstream | Das dsh-context-Projekt von bowenliang123, Apache-2.0 |
-| Unterstützte Versionen | WorkBuddy / CodeBuddy auf Windows-Desktops |
+| Unterstützte Versionen | WorkBuddy / WorkBuddy Code auf Windows-Desktops |
 
-Dieses Projekt ist ein eigenständig laufendes, lokales Kontext-Dashboard, das direkt die von WorkBuddy / CodeBuddy lokal erzeugten Sitzungsdateien liest. Das tragbare Paket enthält alle benötigten Laufzeitkomponenten und kann nach dem Entpacken geöffnet werden, ohne dass eine Entwicklungsumgebung separat installiert werden muss.
+Dieses Projekt ist ein eigenständig laufendes, lokales Kontext-Dashboard, das direkt die von WorkBuddy / WorkBuddy Code lokal erzeugten Sitzungsdateien liest. Das tragbare Paket enthält alle benötigten Laufzeitkomponenten und kann nach dem Entpacken geöffnet werden, ohne dass eine Entwicklungsumgebung separat installiert werden muss.
 
 Die Oberfläche stammt aus dem Open-Source-Projekt dsh-context; Herkunft und Nennung finden sich in [UPSTREAM_de.md](./UPSTREAM_de.md).
 
@@ -36,12 +36,12 @@ Tragbar und installationsfrei: Das Release-Paket enthält Node 22, eine verschla
 
 Betrieb: `open` erfasst mit einem Klick, startet den Dienst und öffnet den Browser; `stop` beendet den Dienst; `keepalive` verwaltet die Persistenz über Windows-Aufgaben. Befehle und Fehlerbehebung siehe [OPERATIONS_de.md](./OPERATIONS_de.md).
 
-Positionierung, Fähigkeitsgrenzen und Lizenzvermerk bleiben unverändert. Die 12.5-Änderungen korrigieren nur Implementierungen innerhalb bestehender Fähigkeiten: CodeBuddy-Credits summieren alle `rawUsage.credit`, `original_credit` des Free-Kontingents wird mit 0 erfasst, symmetrisch zu WorkBuddy direkter `session_usage.credit_json`-Lese; die Update-Prüfung erhält eine eigene Quelle; alle fünf `.bat` benötigen Administratorrechte und das Keepalive-Skript nutzt UTF-16LE. Projektversion bleibt 0.90.1, Skill-Paket 0.90.6. Siehe [DIFFERENCES.md](./DIFFERENCES_de.md) und [EDGE-CASES.md](./EDGE-CASES_de.md).
+Positionierung, Fähigkeitsgrenzen und Lizenzvermerk bleiben unverändert. Die 12.5-Änderungen korrigieren nur Implementierungen innerhalb bestehender Fähigkeiten: WorkBuddy Code-Credits summieren alle `rawUsage.credit`, `original_credit` des Free-Kontingents wird mit 0 erfasst, symmetrisch zu WorkBuddy direkter `session_usage.credit_json`-Lese; die Update-Prüfung erhält eine eigene Quelle; alle fünf `.bat` benötigen Administratorrechte und das Keepalive-Skript nutzt UTF-16LE. Projektversion bleibt 0.99.0, Skill-Paket 0.99.0. Siehe [DIFFERENCES.md](./DIFFERENCES_de.md) und [EDGE-CASES.md](./EDGE-CASES_de.md).
 
 
 ## Nutzungsgrenzen
 
-Das Dashboard ist für WorkBuddy / CodeBuddy auf Windows-Desktops gedacht. Beim ersten Öffnen müssen lokale Sitzungen gelesen werden; die Guthabenabfrage ist standardmäßig deaktiviert und greift erst nach Aktivierung auf den offiziellen schreibgeschützten API-Endpunkt zu. Die Persistenz über geplante Aufgaben hängt von den Berechtigungen des aktuellen Benutzers ab; bei Fehlschlagen der Registrierung gibt die Oberfläche einen Hinweis.
+Das Dashboard ist für WorkBuddy / WorkBuddy Code auf Windows-Desktops gedacht. Beim ersten Öffnen müssen lokale Sitzungen gelesen werden; die Guthabenabfrage ist standardmäßig deaktiviert und greift erst nach Aktivierung auf den offiziellen schreibgeschützten API-Endpunkt zu. Die Persistenz über geplante Aufgaben hängt von den Berechtigungen des aktuellen Benutzers ab; bei Fehlschlagen der Registrierung gibt die Oberfläche einen Hinweis.
 
 Weitere Grenzfälle und ihre Ursachen finden sich in [EDGE-CASES_de.md](./EDGE-CASES_de.md).
 
@@ -52,7 +52,7 @@ Weitere Grenzfälle und ihre Ursachen finden sich in [EDGE-CASES_de.md](./EDGE-C
 | `upstream/` | Snapshot des dsh-context-Quellcodes, unverändert bewahrt, nicht direkt bearbeiten; Baum-Hash siehe [PUBLISHING_de.md](./PUBLISHING_de.md) |
 | `shims/` | Minimale Ersatzmodule für private Upstream-Abhängigkeiten und Abbildung von Datenstrukturen |
 | `app/` | Host-Hülle, Dateninjektion, API-Antworten innerhalb der Seite und Design-Variablen |
-| `adapters/` | Jeweils native Skills und Befehle für WorkBuddy / CodeBuddy; `install` kopiert von hier SKILL.md und Befehlsdateien |
+| `adapters/` | Jeweils native Skills und Befehle für WorkBuddy / WorkBuddy Code; `install` kopiert von hier SKILL.md und Befehlsdateien |
 | `commands/` | Quellen der Befehlsvorlagen, unterschiedlich zu `adapters/codebuddy/commands/`; maßgeblich ist die Installation aus adapters |
 | `bin/` | Collector, CLI, Wächter, System-Öffnen; `bin/runtime/` enthält die eingebauten Node- und Python-Laufzeitumgebungen |
 | `dist/web/` | Statischer Einstieg; das Bundle wird vom Build erzeugt und mit dem Release geliefert |
@@ -70,4 +70,4 @@ Weitere Grenzfälle und ihre Ursachen finden sich in [EDGE-CASES_de.md](./EDGE-C
 - Node.js-22-Laufzeitumgebung: `bin/runtime/node.exe` wird mit Repository und Release geliefert, Lizenz siehe `bin/runtime/NODE-LICENSE`.
 - Verschlankte Python-3.14-Laufzeitumgebung: `bin/runtime/python/` wird mit Repository und Release geliefert und enthält nur die vom Credit-Assistenten benötigten Standardbibliotheks- und pywin32-Erweiterungsmodule; Lizenzen siehe `LICENSE.txt` und `site-packages/win32/License.txt` in jenem Verzeichnis.
 - Build-Zeit-Abhängigkeiten: React, Vite, Tailwind CSS, Shiki und andere werden nur bei Änderungen am Frontend und erneutem Build benötigt; `node_modules` wird nicht mit dem tragbaren Paket verteilt.
-- Icon-Materialien: Die Kennzeichen von WorkBuddy / CodeBuddy / Tencent Cloud sind Materialien zur lokalen Darstellung; das Upstream-Wal-Bild wird mit dem Upstream-Werk bewahrt und nicht als eigene Marke dieses Projekts ausgegeben. Beschränkungen zu Image und Texten siehe [COMPLIANCE_de.md](../COMPLIANCE_de.md).
+- Icon-Materialien: Die Kennzeichen von WorkBuddy / WorkBuddy Code / Tencent Cloud sind Materialien zur lokalen Darstellung; das Upstream-Wal-Bild wird mit dem Upstream-Werk bewahrt und nicht als eigene Marke dieses Projekts ausgegeben. Beschränkungen zu Image und Texten siehe [COMPLIANCE_de.md](../COMPLIANCE_de.md).

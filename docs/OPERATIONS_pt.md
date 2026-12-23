@@ -77,7 +77,7 @@ Todos esses arquivos são excluídos por `.gitignore` e não entram no repositó
 
 ## Coleta de dados
 
-O coletor processa sequencialmente as sessões WorkBuddy JSONL e CodeBuddy no mesmo processo e grava o resultado atomicamente em um arquivo temporário antes de renomeá-lo. Se a análise de um transcript falhar, ele é apenas ignorado, sem interromper a coleta geral.
+O coletor processa sequencialmente as sessões WorkBuddy JSONL e WorkBuddy Code no mesmo processo e grava o resultado atomicamente em um arquivo temporário antes de renomeá-lo. Se a análise de um transcript falhar, ele é apenas ignorado, sem interromper a coleta geral.
 
 A descoberta de diretórios-raiz está concentrada em `bin/lib/transcript.mjs`, com cinco tipos de origem compartilhando um único conjunto de normalização e deduplicação: diretório de configuração do produto, workspace configurado, cwd do banco de sessões, memória histórica local e configuração explícita do usuário. Variáveis de ambiente têm prioridade sobre os diretórios padrão; o banco de sessões é aberto somente para leitura e com número limitado de cwds, acrescentando apenas `.workbuddy/sessions`, `.codebuddy/sessions` e `.codebuddy/logs`, sem varredura do disco inteiro. A cada coleta, os diretórios-raiz resolvidos automaticamente são gravados em `.bdy-roots.json`, de modo que localizações antigas continuam sendo verificadas após mudanças de configuração. O produto não registra diretórios de cache antigos; se o usuário tiver alterado a configuração antes de instalar a habilidade e o produto não deixar rastro, o diretório antigo não pode ser recuperado automaticamente. A configuração explícita é gravada em `session-roots.txt`, um diretório por linha, com suporte a `~`; `BDY_CONTEXT_ROOTS` e `--roots` usam `path.delimiter` como separador. `open`, `serve`, `collect` e o guardião em segundo plano leem o mesmo conjunto de diretórios-raiz. Os arquivos de saída são localizados pelo caminho absoluto do transcript, sem configuração de diretório de saída.
 
@@ -122,7 +122,7 @@ A verificação de mesma pessoa é feita por conta, e não por máquina: as cont
 
 `WORKBUDDY_NO_AUTO_CREDENTIALS=1` desativa simultaneamente a leitura automática de tokens da memória do processo e de Cookies do navegador. O endereço da interface pode ser substituído por `WORKBUDDY_ENDPOINT`. Essas duas rotas automáticas de credenciais são implementações sensíveis das quais o usuário deve estar ciente; restrições e formas de desativação estão em [SECURITY_pt.md](../SECURITY_pt.md) e [COMPLIANCE_pt.md](../COMPLIANCE_pt.md).
 
-- Créditos e sessões: sessões do CodeBuddy somam o gasto real de `rawUsage.credit` com `original_credit` da cota gratuita registrado como 0; mensagens do usuário reconhecem o texto após a tag de fechamento `system-reminder` e restauram a prévia da última mensagem; `bin/lib/live-credits.py` examina `WorkBuddy-app.exe`, `WorkBuddy.exe` e `CodeBuddy CN`. Dados corrigidos são reproduzidos imediatamente com `collect --full`.
+- Créditos e sessões: sessões do WorkBuddy Code somam o gasto real de `rawUsage.credit` com `original_credit` da cota gratuita registrado como 0; mensagens do usuário reconhecem o texto após a tag de fechamento `system-reminder` e restauram a prévia da última mensagem; `bin/lib/live-credits.py` examina `WorkBuddy-app.exe`, `WorkBuddy.exe` e `CodeBuddy CN`. Dados corrigidos são reproduzidos imediatamente com `collect --full`.
 
 
 ## Solução de problemas

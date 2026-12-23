@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>上下文看板 · WorkBuddy / CodeBuddy 本地上下文洞察</title>
-<meta name="description" content="上下文看板（bdy-context）是 Windows 桌面上 WorkBuddy / CodeBuddy 的本地上下文洞察工具。绿色包解压即用，会话数据不出本机。" />
+<title>上下文看板 · WorkBuddy / WorkBuddy Code 本地上下文洞察</title>
+<meta name="description" content="上下文看板（bdy-context）是 Windows 桌面上 WorkBuddy / WorkBuddy Code 的本地上下文洞察工具。绿色包解压即用，会话数据不出本机。" />
 <meta name="theme-color" content="#0c0d11" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="上下文看板 · bdy-context" />
-<meta property="og:description" content="看清 WorkBuddy / CodeBuddy 此刻携带什么上下文、内容从哪里来、又是如何被使用。Windows 绿色包，解压即用。" />
+<meta property="og:description" content="看清 WorkBuddy / WorkBuddy Code 此刻携带什么上下文、内容从哪里来、又是如何被使用。Windows 绿色包，解压即用。" />
 <link rel="canonical" href="https://cub3d-editor.cn/bdy-context/" />
 <style>
   :root{
@@ -126,12 +126,12 @@
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="badge"><b>v0.90.1</b> · Windows 桌面 · 绿色包 · 数据仅存本机</div>
+    <div class="badge"><b>v0.99.0</b> · Windows 桌面 · 绿色包 · 数据仅存本机</div>
     <h1>看清你的上下文</h1>
-    <p class="lede">上下文看板（bdy-context）把 WorkBuddy 与 CodeBuddy 在本机生成的会话记录，转成一眼可读的面板：Agent 此刻携带什么、这些内容从哪里来、又是如何被使用。</p>
+    <p class="lede">上下文看板（bdy-context）把 WorkBuddy 与 WorkBuddy Code 在本机生成的会话记录，转成一眼可读的面板：Agent 此刻携带什么、这些内容从哪里来、又是如何被使用。</p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-v0.90.1.zip">下载绿色包（Windows）</a>
-      <a class="btn btn-primary" href="https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.6.zip">下载技能包（v0.90.6）</a>
+      <a class="btn btn-primary" href="https://github.com/yushichadao/bdy-context/releases/download/v0.99.0/bdy-context-v0.99.0.zip">下载绿色包（Windows）</a>
+      <a class="btn btn-primary" href="https://github.com/yushichadao/bdy-context/releases/download/v0.99.0/bdy-context-skill-bootstrap-v0.99.0.zip">下载技能包（v0.99.0）</a>
       <a class="btn btn-ghost" href="https://github.com/yushichadao/bdy-context">GitHub 仓库</a>
     </div>
     <p class="note">无需账号 · 解压即用 · 内置运行时，不需要另外安装 Node / Python / npm · 不改动原始会话文件</p>
@@ -184,7 +184,7 @@
     <h2>一条会话的旅程</h2>
     <p class="lede">不依赖插件系统，不转发到外部平台。读取、统计、展示都发生在你自己的设备上。</p>
     <div class="flow">
-      <div class="step"><span class="n">1</span><h3>本机落盘</h3><p>WorkBuddy / CodeBuddy 把会话记录写成 JSONL，文件一直留在原来的位置。</p></div>
+      <div class="step"><span class="n">1</span><h3>本机落盘</h3><p>WorkBuddy / WorkBuddy Code 把会话记录写成 JSONL，文件一直留在原来的位置。</p></div>
       <div class="step"><span class="n">2</span><h3>只读采集</h3><p>采集器按增量读取这些记录，生成快照与索引，不改动原始会话文件。</p></div>
       <div class="step"><span class="n">3</span><h3>本地投影</h3><p>上下文组成、Token 口径、时间线与编队关系在本地计算并分层呈现。</p></div>
       <div class="step"><span class="n">4</span><h3>面板呈现</h3><p>浏览器打开本地页面，按需加载详情，八种语言界面随时切换。</p></div>
@@ -199,7 +199,7 @@
     <h2>三步跑起来</h2>
     <div class="flow">
       <div class="step"><span class="n">1</span><h3>下载解压</h3><p>下载绿色包，解压到任意目录。内置运行时，无需另外安装 Node、Python 或 npm。</p></div>
-      <div class="step"><span class="n">2</span><h3>放进 skills 目录</h3><p>把目录放到 WorkBuddy / CodeBuddy 的 skills 下；Windows 也可直接双击 <code>打开看板.bat</code>。</p></div>
+      <div class="step"><span class="n">2</span><h3>放进 skills 目录</h3><p>把目录放到 WorkBuddy / WorkBuddy Code 的 skills 下；Windows 也可直接双击 <code>打开看板.bat</code>。</p></div>
       <div class="step"><span class="n">3</span><h3>自动打开面板</h3><p>服务启动后浏览器自动打开本地页面，首次运行生成会话快照，之后直接复用。</p></div>
     </div>
   </div>
@@ -211,14 +211,15 @@
     <h2>上下文看板 · Windows 绿色包与技能包</h2>
     <div class="box">
       <div>
-        <p class="lede">解压即用，不写入系统目录，不捆绑额外组件。当前版本 v0.90.1，约 56.9 MB。</p>
-        <div class="cta"><a class="btn btn-primary" href="https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-v0.90.1.zip">下载 bdy-context-v0.90.1.zip</a><a class="btn btn-ghost" href="https://github.com/yushichadao/bdy-context/releases">GitHub Releases</a></div>
+        <p class="lede">解压即用，不写入系统目录，不捆绑额外组件。当前版本 v0.99.0，约 56.9 MB。</p>
+        <div class="cta"><a class="btn btn-primary" href="https://github.com/yushichadao/bdy-context/releases/download/v0.99.0/bdy-context-v0.99.0.zip">下载 bdy-context-v0.99.0.zip</a>
+        <div class="hash">SHA-256 · da65c4e9769ab28582dc35cc2cfdc9fa070679a988f11276b9f923ae5e5f8e23</div><a class="btn btn-ghost" href="https://github.com/yushichadao/bdy-context/releases">GitHub Releases</a></div>
       </div>
       <div style="max-width:340px">
         <table>
           <tr><th>系统</th><td>Windows 桌面</td></tr>
-          <tr><th>宿主</th><td>WorkBuddy / CodeBuddy</td></tr>
-          <tr><th>版本</th><td>v0.90.1</td></tr>
+          <tr><th>宿主</th><td>WorkBuddy / WorkBuddy Code</td></tr>
+          <tr><th>版本</th><td>v0.99.0</td></tr>
           <tr><th>体积</th><td>56.9 MB</td></tr>
           <tr><th>许可</th><td>Apache-2.0</td></tr>
         </table>
@@ -228,15 +229,15 @@
     <div class="box skill-box">
       <div>
         <div class="eyebrow">技能包</div>
-        <h3>WorkBuddy / CodeBuddy 技能包 v0.90.6</h3>
-        <p class="lede">给技能市场或本地 skills 目录使用。包内只有安装器与入口脚本，首次使用时自动下载上面那份 v0.90.1 绿色包并校验；装好后无需 Node / npm / Python。</p>
-        <div class="cta"><a class="btn btn-primary" href="https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.6.zip">下载 bdy-context-skill-bootstrap-v0.90.6.zip</a></div>
-        <div class="hash">SHA-256 · b527a12e2d397ddaf77ea220867633fad47d91158b0e12258246e42af5feaccc</div>
+        <h3>WorkBuddy / WorkBuddy Code 技能包 v0.99.0</h3>
+        <p class="lede">给技能市场或本地 skills 目录使用。包内只有安装器与入口脚本，首次使用时自动下载上面那份 v0.99.0 绿色包并校验；装好后无需 Node / npm / Python。</p>
+        <div class="cta"><a class="btn btn-primary" href="https://github.com/yushichadao/bdy-context/releases/download/v0.99.0/bdy-context-skill-bootstrap-v0.99.0.zip">下载 bdy-context-skill-bootstrap-v0.99.0.zip</a></div>
+        <div class="hash">SHA-256 · 2416c4575e1d2335ae6a13069502fc3caec8e017028746488fef742f1d15d265</div>
       </div>
       <div style="max-width:340px">
         <table>
-          <tr><th>技能版本</th><td>0.90.6</td></tr>
-          <tr><th>宿主</th><td>WorkBuddy / CodeBuddy</td></tr>
+          <tr><th>技能版本</th><td>0.99.0</td></tr>
+          <tr><th>宿主</th><td>WorkBuddy / WorkBuddy Code</td></tr>
           <tr><th>体积</th><td>约 733 KB</td></tr>
           <tr><th>目录</th><td>两层，bdy-context/</td></tr>
           <tr><th>许可</th><td>Apache-2.0</td></tr>
@@ -266,7 +267,7 @@
     <h2>你可能想问</h2>
     <details><summary>需要登录或联网吗？</summary><p>不需要账号。看板读取本机已生成的会话记录，默认离线可用。账户余额是唯一需要联网的可选能力，取不到时界面会显示不可用，不影响其他功能。</p></details>
     <details><summary>会不会上传我的会话？</summary><p>不会。发布包内只有空桩数据；运行时只读本机 transcript 生成快照，不修改原始文件，也不上传会话正文。关闭凭证自动读取的方式见 SECURITY.md。</p></details>
-    <details><summary>支持哪些工作台？</summary><p>Windows 桌面上的 WorkBuddy 与 CodeBuddy，可单独查看或合看。它读取这两端在本机落盘的 JSONL 会话，不依赖插件系统。</p></details>
+    <details><summary>支持哪些工作台？</summary><p>Windows 桌面上的 WorkBuddy 与 WorkBuddy Code，可单独查看或合看。它读取这两端在本机落盘的 JSONL 会话，不依赖插件系统。</p></details>
     <details><summary>“估算”和“实际”有什么区别？</summary><p>会话里记录的 prompt / output 数值按实际值显示；组成项由本地启发式重建，标为估算。两种口径分别标注，不会混用或相互覆盖。</p></details>
     <details><summary>许可证怎么用？</summary><p>本项目采用 Apache-2.0 许可，允许自由使用、修改与分发。中文译本 LICENSE_zh.md 仅供参考；如有歧义，一律以英文原文为准。</p></details>
   </div>

@@ -4,7 +4,7 @@
 ## As duas bases de Token
 
 - Estimativa: localmente, cerca de 4 caracteres ≈ 1 token, mais uma sobrecarga fixa por mensagem e bloco de texto, reconstruindo a composição do contexto a partir do transcript.
-- Real: o uso de modelo já registrado em disco nas sessões do WorkBuddy / CodeBuddy, lido diretamente pelo painel, sem fazer requisições ao fornecedor.
+- Real: o uso de modelo já registrado em disco nas sessões do WorkBuddy / WorkBuddy Code, lido diretamente pelo painel, sem fazer requisições ao fornecedor.
 
 Ambos são exibidos separadamente e nunca misturados. O texto no rodapé não inclui a base informada pelo fornecedor.
 

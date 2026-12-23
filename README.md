@@ -8,7 +8,7 @@
 
 [观看真实操作演示](https://cub3d-editor.cn/bdy-context/#demo)
 
-Windows 桌面上 WorkBuddy / CodeBuddy 的本地上下文看板。它把两端在本机生成的 JSONL 会话转成可读面板，回答三个问题：Agent 正在携带什么，这些内容从哪里来，它们如何被使用。
+Windows 桌面上 WorkBuddy / WorkBuddy Code 的本地上下文看板。它把两端在本机生成的 JSONL 会话转成可读面板，回答三个问题：Agent 正在携带什么，这些内容从哪里来，它们如何被使用。
 
 界面提供简体中文、英语、日语、西班牙语、法语、德语、俄语与葡萄牙语八种语言。会话解析都在本机完成，无需账号，会话正文不上传外部服务器。
 
@@ -24,9 +24,9 @@ Windows 桌面上 WorkBuddy / CodeBuddy 的本地上下文看板。它把两端�
 | 事件 / 文件活动 / 命令执行 | Agent 读过写过哪些文件、执行过哪些命令、结果如何。 |
 | 编队与洞察 | 当前 Agent、父级和子 Agent 是什么关系；多个会话合起来看上下文怎么变化。 |
 
-看板内可切换 WorkBuddy、CodeBuddy 或两者合看。会话标题和路径取自本机记录，子 Agent 在时间线、统计和编队中完整保留。
+看板内可切换 WorkBuddy、WorkBuddy Code 或两者合看。会话标题和路径取自本机记录，子 Agent 在时间线、统计和编队中完整保留。
 
-当前上下文优先采用 WorkBuddy / CodeBuddy 自身记录的真实用量；CodeBuddy 新版会话记录中的 skills 技能 token 单独计入技能分类。
+当前上下文优先采用 WorkBuddy / WorkBuddy Code 自身记录的真实用量；WorkBuddy Code 新版会话记录中的 skills 技能 token 单独计入技能分类。
 
 ## 快速开始
 
@@ -34,9 +34,9 @@ Windows 桌面上 WorkBuddy / CodeBuddy 的本地上下文看板。它把两端�
 
 [下载最新绿色包](https://github.com/yushichadao/bdy-context/releases/latest)（始终指向最新版本），或从 [Releases 页面](https://github.com/yushichadao/bdy-context/releases) 查看历史版本。
 
-[下载技能包（v0.90.6）](https://github.com/yushichadao/bdy-context/releases/download/v0.90.1/bdy-context-skill-bootstrap-v0.90.6.zip)（给技能市场或本地 skills 目录使用，首次运行时自动下载并校验绿色包）。
+[下载技能包（v0.99.0）](https://github.com/yushichadao/bdy-context/releases/download/v0.99.0/bdy-context-skill-bootstrap-v0.99.0.zip)（给技能市场或本地 skills 目录使用，首次运行时自动下载并校验绿色包）。
 
-1. 让 AI 打开：把目录放到 WorkBuddy / CodeBuddy 的 skills 目录，说一句“打开上下文看板”。
+1. 让 AI 打开：把目录放到 WorkBuddy / WorkBuddy Code 的 skills 目录，说一句“打开上下文看板”。
 2. 手动打开：Windows 下双击 `打开看板.bat`。
    > 权限：五个 `.bat` 都必须右键“以管理员身份运行”。脚本会检测权限并自动申请提权，请在 UAC 弹窗中确认；拒绝提权会导致安装与保活失败，看板仍可通过命令行手动打开。
 
@@ -51,7 +51,7 @@ Windows 桌面上 WorkBuddy / CodeBuddy 的本地上下文看板。它把两端�
 
 会话里记录的 prompt / output 数值按实际值显示；组成项按本地估算重建，两种口径分别标注，不会混用。
 
-积分分两部分：历史消耗来自本机数据库，按请求归属；账户余额来自官方只读接口。取不到余额时界面显示不可用。CodeBuddy 的历史消耗按一轮内全部模型调用的 `rawUsage.credit` 汇总，free 额度的 `original_credit` 按官网明细记 0，一次 21.9M 令牌会话由 36.20 修正为 578.15，与 WorkBuddy 直接读取 `session_usage.credit_json` 的口径对称。关闭自动读取凭证的方式见 [SECURITY.md](./SECURITY.md)。
+积分分两部分：历史消耗来自本机数据库，按请求归属；账户余额来自官方只读接口。取不到余额时界面显示不可用。WorkBuddy Code 的历史消耗按一轮内全部模型调用的 `rawUsage.credit` 汇总，free 额度的 `original_credit` 按官网明细记 0，一次 21.9M 令牌会话由 36.20 修正为 578.15，与 WorkBuddy 直接读取 `session_usage.credit_json` 的口径对称。关闭自动读取凭证的方式见 [SECURITY.md](./SECURITY.md)。
 
 会话里的文件和目录可以用本机程序打开：目录用资源管理器，文本和代码用记事本，其他文件交给系统默认程序。
 

@@ -4,7 +4,7 @@
 ## Zwei Bezugsgrößen für Token
 
 - Schätzung: Lokal wird mit etwa 4 Zeichen ≈ 1 token plus festem Overhead für Nachrichten und Textblöcke die Zusammensetzung des Kontexts aus dem transcript rekonstruiert.
-- Tatsächlich: Der in WorkBuddy-/CodeBuddy-Sitzungen bereits gespeicherte Modellverbrauch, den das Dashboard direkt liest, ohne den Anbieter anzufragen.
+- Tatsächlich: Der in WorkBuddy-/WorkBuddy Code-Sitzungen bereits gespeicherte Modellverbrauch, den das Dashboard direkt liest, ohne den Anbieter anzufragen.
 
 Beide werden getrennt angezeigt und nicht vermischt. Die Fußzeile enthält keine vom Anbieter gemeldeten Bezugsgrößen.
 

@@ -7,7 +7,7 @@ No. It is a port of the dsh-context project, maintained by yushichadao. The vers
 
 ## Which systems are supported?
 
-Only WorkBuddy / CodeBuddy on the Windows desktop. macOS, Linux and browser-only deployments are not supported.
+Only WorkBuddy / WorkBuddy Code on the Windows desktop. macOS, Linux and browser-only deployments are not supported.
 
 ## Is data uploaded?
 

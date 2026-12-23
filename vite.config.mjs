@@ -97,7 +97,7 @@ function staleAssetCleanup() {
 }
 
 // Build-time only: the upstream in-session time columns render an absolute
-// wall clock (HH:mm:ss) via fmtTime(). WorkBuddy / CodeBuddy sessions commonly
+// wall clock (HH:mm:ss) via fmtTime(). WorkBuddy / WorkBuddy Code sessions commonly
 // span days, so a bare clock time is meaningless ("07:35:21" on day 3). Rebind
 // only the in-session components to a session-relative "active time" formatter
 // (offset from the session's first real event, e.g. "2:56" / "1:02:56").
@@ -380,40 +380,40 @@ function sidebarPreviewLabelTransform() {
 // Build-time only: the upstream footer still describes DeepSeek Harness's
 // built-in tokenMeter and provider-reported billing. In this shell "estimated"
 // is a local fixed-density reconstruction of context composition, and "actual"
-// is usage already recorded in WorkBuddy / CodeBuddy session files.
+// is usage already recorded in WorkBuddy / WorkBuddy Code session files.
 function tokenFooterTransform() {
   const FOOTERS = {
     Zh: [
       "  'footer': 'Token 数量统计：「估算」与 DeepSeek Harness 内置 tokenMeter 相同的固定密度启发式（约 4 字符 ≈ 1 token）；「实际」为供应商上报用量。',",
-      "  'footer': 'Token 数量统计：“估算”由本地按约 4 字符 ≈ 1 token 推算，含消息与文本块的固定开销，用来还原上下文组成；“实际”直接读取 WorkBuddy / CodeBuddy 会话中记录的模型用量，不向供应商请求。',",
+      "  'footer': 'Token 数量统计：“估算”由本地按约 4 字符 ≈ 1 token 推算，含消息与文本块的固定开销，用来还原上下文组成；“实际”直接读取 WorkBuddy / WorkBuddy Code 会话中记录的模型用量，不向供应商请求。',",
     ],
     En: [
       "  'footer': 'Token amount: “Estimated” uses the same fixed-density heuristic as DeepSeek Harness’s built-in tokenMeter (~4 chars ≈ 1 token); “Actual” is provider-reported usage.',",
-      "  'footer': 'Token counts: “Estimated” is computed locally at about 4 characters per token, plus fixed per-message and per-block overhead, to reconstruct context composition; “Actual” is read directly from usage recorded in WorkBuddy / CodeBuddy sessions, with no request to the provider.',",
+      "  'footer': 'Token counts: “Estimated” is computed locally at about 4 characters per token, plus fixed per-message and per-block overhead, to reconstruct context composition; “Actual” is read directly from usage recorded in WorkBuddy / WorkBuddy Code sessions, with no request to the provider.',",
     ],
     Ja: [
       "  'footer': 'Token 数の集計：「推定」は DeepSeek Harness 内蔵 tokenMeter と同じ固定密度ヒューリスティック（約 4 文字 ≈ 1 Token）を使用し、「実測」はプロバイダー報告の使用量です。',",
-      "  'footer': 'Token 数の集計：「推定」は約 4 文字 ≈ 1 Token としてローカルで算出し、メッセージとブロックの固定オーバーヘッドを含めます。「実測」は WorkBuddy / CodeBuddy のセッションに記録されたモデル使用量をそのまま読み取り、プロバイダーへは要求しません。',",
+      "  'footer': 'Token 数の集計：「推定」は約 4 文字 ≈ 1 Token としてローカルで算出し、メッセージとブロックの固定オーバーヘッドを含めます。「実測」は WorkBuddy / WorkBuddy Code のセッションに記録されたモデル使用量をそのまま読み取り、プロバイダーへは要求しません。',",
     ],
     Es: [
       "  'footer': 'Cantidad de tokens: «Estimado» usa la misma heurística de densidad fija que el tokenMeter integrado de DeepSeek Harness (~4 caracteres ≈ 1 token); «Real» es el uso informado por el proveedor.',",
-      "  'footer': 'Cantidad de tokens: «Estimado» se calcula localmente a razón de unos 4 caracteres ≈ 1 token, con una sobrecarga fija por mensaje y bloque, para reconstruir la composición del contexto; «Real» se lee directamente del uso registrado en las sesiones de WorkBuddy / CodeBuddy, sin consultar al proveedor.',",
+      "  'footer': 'Cantidad de tokens: «Estimado» se calcula localmente a razón de unos 4 caracteres ≈ 1 token, con una sobrecarga fija por mensaje y bloque, para reconstruir la composición del contexto; «Real» se lee directamente del uso registrado en las sesiones de WorkBuddy / WorkBuddy Code, sin consultar al proveedor.',",
     ],
     Fr: [
       "  'footer': 'Nombre de tokens : « Estimation » utilise la même heuristique de densité fixe que le tokenMeter intégré à DeepSeek Harness (environ 4 caractères ≈ 1 token) ; « Réel » correspond à l’utilisation signalée par le fournisseur.',",
-      "  'footer': 'Nombre de tokens : « Estimation » est calculé localement sur la base d’environ 4 caractères ≈ 1 jeton, avec un surcoût fixe par message et par bloc, pour reconstituer la composition du contexte ; « Réel » est lu directement dans l’utilisation enregistrée dans les sessions WorkBuddy / CodeBuddy, sans appel au fournisseur.',",
+      "  'footer': 'Nombre de tokens : « Estimation » est calculé localement sur la base d’environ 4 caractères ≈ 1 jeton, avec un surcoût fixe par message et par bloc, pour reconstituer la composition du contexte ; « Réel » est lu directement dans l’utilisation enregistrée dans les sessions WorkBuddy / WorkBuddy Code, sans appel au fournisseur.',",
     ],
     De: [
       "  'footer': 'Token-Menge: „Geschätzt“ verwendet dieselbe Heuristik mit fester Dichte wie der integrierte tokenMeter von DeepSeek Harness (~4 Zeichen ≈ 1 Token); „Tatsächlich“ ist die vom Anbieter gemeldete Nutzung.',",
-      "  'footer': 'Token-Menge: „Geschätzt“ wird lokal mit etwa 4 Zeichen ≈ 1 Token berechnet, zuzüglich fester Overheads pro Nachricht und Block, um die Kontextzusammensetzung zu rekonstruieren; „Tatsächlich“ wird direkt aus der in WorkBuddy / CodeBuddy-Sitzungen gespeicherten Nutzung gelesen, ohne Anfrage beim Anbieter.',",
+      "  'footer': 'Token-Menge: „Geschätzt“ wird lokal mit etwa 4 Zeichen ≈ 1 Token berechnet, zuzüglich fester Overheads pro Nachricht und Block, um die Kontextzusammensetzung zu rekonstruieren; „Tatsächlich“ wird direkt aus der in WorkBuddy / WorkBuddy Code-Sitzungen gespeicherten Nutzung gelesen, ohne Anfrage beim Anbieter.',",
     ],
     Ru: [
       "  'footer': 'Количество токенов: «Оценка» использует ту же эвристику фиксированной плотности, что и встроенный tokenMeter DeepSeek Harness (~4 символа ≈ 1 токен); «Фактически» — данные провайдера.',",
-      "  'footer': 'Количество токенов: «Оценка» вычисляется локально из расчёта примерно 4 символа ≈ 1 токен с фиксированными накладными расходами на сообщение и блок, чтобы восстановить состав контекста; «Фактически» читается напрямую из данных об использовании, записанных в сессиях WorkBuddy / CodeBuddy, без запроса к провайдеру.',",
+      "  'footer': 'Количество токенов: «Оценка» вычисляется локально из расчёта примерно 4 символа ≈ 1 токен с фиксированными накладными расходами на сообщение и блок, чтобы восстановить состав контекста; «Фактически» читается напрямую из данных об использовании, записанных в сессиях WorkBuddy / WorkBuddy Code, без запроса к провайдеру.',",
     ],
     Pt: [
       "  'footer': 'Quantidade de tokens: “Estimado” usa a mesma heurística de densidade fixa do tokenMeter integrado ao DeepSeek Harness (~4 caracteres ≈ 1 token); “Real” é o uso informado pelo provedor.',",
-      "  'footer': 'Quantidade de tokens: “Estimado” é calculado localmente a cerca de 4 caracteres ≈ 1 token, com overhead fixo por mensagem e por bloco, para reconstruir a composição do contexto; “Real” é lido diretamente do uso registrado nas sessões do WorkBuddy / CodeBuddy, sem consultar o provedor.',",
+      "  'footer': 'Quantidade de tokens: “Estimado” é calculado localmente a cerca de 4 caracteres ≈ 1 token, com overhead fixo por mensagem e por bloco, para reconstruir a composição do contexto; “Real” é lido diretamente do uso registrado nas sessões do WorkBuddy / WorkBuddy Code, sem consultar o provedor.',",
     ],
   }
   return {
@@ -434,7 +434,7 @@ function tokenFooterTransform() {
 // version route returns and points at a plugin marketplace this green package
 // does not have. Normalize the version everywhere and tell the real update
 // path: GitHub releases, or ask the agent to update the skill in either host.
-// WorkBuddy and CodeBuddy both support skills now.
+// WorkBuddy and WorkBuddy Code both support skills now.
 function updateNoticeTransform() {
   const VERSION_FILE = '/upstream/client/versionSource.ts'
   const PILL_FILE = '/upstream/client/components/updatePill.tsx'
@@ -451,7 +451,7 @@ function updateNoticeTransform() {
     '      void readVersion().then((entry) => {',
     '        if (!on || entry === null) return',
     '        const latest = entry.updateAvailable === true ? entry.latest ?? null : null',
-    "        const note = entry.failed === true ? entry.note ?? '更新检查失败：无法连接 GitHub；可在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能' : null",
+    "        const note = entry.failed === true ? entry.note ?? '更新检查失败：无法连接 GitHub；可在 WorkBuddy 或 WorkBuddy Code 对话中让我自行更新此技能' : null",
     '        setStatus({ latest, note })',
     '        if (note === null) return',
     '        attempts++',
@@ -526,7 +526,7 @@ function updateNoticeTransform() {
         const tipLine = "  'update.tip': '新版本 {version} 已发布，点击前往插件页更新',"
         if (!code.includes(tipLine)) throw new Error('native-update-notice-transform: i18nZh 锚点缺失')
         return code.replace(tipLine,
-          "  'update.tip': '新版本 {version} 已发布；点击可打开 GitHub 发布页，或在 WorkBuddy 或 CodeBuddy 对话中让我自行更新此技能',")
+          "  'update.tip': '新版本 {version} 已发布；点击可打开 GitHub 发布页，或在 WorkBuddy 或 WorkBuddy Code 对话中让我自行更新此技能',")
       }
       return null
     },
@@ -572,21 +572,21 @@ function workbuddyRecomTransform() {
 }
 
 // 仅构建期改写插件信息卡的副标题：上游的 DeepSeek Harness 营销文案
-// （“最佳 DSH 上下文插件”）在本 WorkBuddy / CodeBuddy 适配里不成立，
+// （“最佳 DSH 上下文插件”）在本 WorkBuddy / WorkBuddy Code 适配里不成立，
 // “最佳”也属于广告法极限词。中文副标题按用户要求恢复为项目早期的
-// “WorkBuddy / CodeBuddy 上下文洞察插件”，其余语种保持中性说明。
+// “WorkBuddy / WorkBuddy Code 上下文洞察插件”，其余语种保持中性说明。
 // 上游的 DeepSeek 鲸鱼形象按用户决定保留，不替换为腾讯或 WorkBuddy 图案；
 // upstream/ 下的文件从不在磁盘上被修改。
 function pluginCardIdentityTransform() {
   const hint = {
-    'i18nZh.ts': 'WorkBuddy / CodeBuddy 上下文洞察插件',
-    'i18nEn.ts': 'Context insights for WorkBuddy / CodeBuddy',
-    'i18nDe.ts': 'Kontext-Einblicke für WorkBuddy / CodeBuddy',
-    'i18nEs.ts': 'Análisis de contexto para WorkBuddy / CodeBuddy',
-    'i18nFr.ts': 'Analyse du contexte pour WorkBuddy / CodeBuddy',
-    'i18nJa.ts': 'WorkBuddy / CodeBuddy コンテキスト分析',
-    'i18nPt.ts': 'Análise de contexto para WorkBuddy / CodeBuddy',
-    'i18nRu.ts': 'Анализ контекста для WorkBuddy / CodeBuddy',
+    'i18nZh.ts': 'WorkBuddy / WorkBuddy Code 上下文洞察插件',
+    'i18nEn.ts': 'Context insights for WorkBuddy / WorkBuddy Code',
+    'i18nDe.ts': 'Kontext-Einblicke für WorkBuddy / WorkBuddy Code',
+    'i18nEs.ts': 'Análisis de contexto para WorkBuddy / WorkBuddy Code',
+    'i18nFr.ts': 'Analyse du contexte pour WorkBuddy / WorkBuddy Code',
+    'i18nJa.ts': 'WorkBuddy / WorkBuddy Code コンテキスト分析',
+    'i18nPt.ts': 'Análise de contexto para WorkBuddy / WorkBuddy Code',
+    'i18nRu.ts': 'Анализ контекста для WorkBuddy / WorkBuddy Code',
   }
   return {
     name: 'native-plugin-card-identity-transform',
@@ -624,7 +624,7 @@ function pluginCardProductNameTransform() {
 
 // 构建期移除设置页的「系统提示词前缀 / 后缀」整块设置项：上游会把
 // promptPrefix / promptSuffix 注入 DSH harness，但本看板没有 WorkBuddy /
-// CodeBuddy 宿主注入接口，留着输入框只会让用户以为修改已经生效。整块 Group
+// WorkBuddy Code 宿主注入接口，留着输入框只会让用户以为修改已经生效。整块 Group
 // 连同 8 个语种字典里的 5 个死 key 一起在构建期删除，upstream/ 下的源文件
 // 从不在磁盘上被修改；匹配失败直接报错，避免上游升级后静默失效。
 function promptSettingsRemovalTransform() {
@@ -834,7 +834,7 @@ function filePagerTransform() {
   }
 }
 
-// Build-time only: WorkBuddy/CodeBuddy sessions routinely run into the
+// Build-time only: WorkBuddy/WorkBuddy Code sessions routinely run into the
 // hundreds of steps, so upstream's 100-step auto-overview would force every
 // session into the "总览" trend chart on load. "总览" is a separate toggle from
 // the step/turn granularity buttons, so it looked like the chart was stuck.
@@ -1013,7 +1013,7 @@ function tokenSplitTransform() {
 }
 
 // Build-time only: adapt the "当前上下文" card's segment breakdown to the
-// five categories WorkBuddy / CodeBuddy itself shows in its "上下文用量"
+// five categories WorkBuddy / WorkBuddy Code itself shows in its "上下文用量"
 // popover — 系统提示词 / 工具及子智能体 / 对话消息 / 连接器及 MCP / 技能.
 // The app computes those from an in-memory `usageByCategory` that is never
 // persisted, so an exact read is impossible from an external process. Instead
@@ -1323,9 +1323,9 @@ function upstreamBrandTransform() {
       'fleet.role.teammate': '子会话',
       'fleet.tasks.ownerTip': '高亮该会话',
       'fleet.tasks.agentBox': '任务负责人',
-      'balance.title': 'WorkBuddy / CodeBuddy 积分余额',
-      'gate.title': '请更新 WorkBuddy 或 CodeBuddy 版本',
-      'gate.body': '上下文看板支持 WorkBuddy / CodeBuddy v{minimum} 或更新版本。',
+      'balance.title': 'WorkBuddy / WorkBuddy Code 积分余额',
+      'gate.title': '请更新 WorkBuddy 或 WorkBuddy Code 版本',
+      'gate.body': '上下文看板支持 WorkBuddy / WorkBuddy Code v{minimum} 或更新版本。',
       'stats.costTipDeepseek': 'Token 统计：“估算”由本地按约 4 字符 ≈ 1 token 推算；“实际”直接读取会话中记录的模型用量。',
       'timing.tpsTip': '输出速度（TPS）：累计解码输出 tokens ÷ 累计解码时长，与会话统计同口径。',
       'attach.imageTokensTip': '按本地图片尺寸换算（单图上限 {cap} tokens）估算的 token 消耗',
@@ -1337,9 +1337,9 @@ function upstreamBrandTransform() {
       'fleet.role.teammate': 'Subagent',
       'fleet.tasks.ownerTip': 'Highlight this session',
       'fleet.tasks.agentBox': 'Task owner',
-      'balance.title': 'WorkBuddy / CodeBuddy Credits',
-      'gate.title': 'Update WorkBuddy or CodeBuddy',
-      'gate.body': 'Context Board supports WorkBuddy / CodeBuddy v{minimum} or newer.',
+      'balance.title': 'WorkBuddy / WorkBuddy Code Credits',
+      'gate.title': 'Update WorkBuddy or WorkBuddy Code',
+      'gate.body': 'Context Board supports WorkBuddy / WorkBuddy Code v{minimum} or newer.',
       'stats.costTipDeepseek': 'Token counts: “Estimated” is computed locally at about 4 characters per token; “Actual” is read directly from usage recorded in sessions.',
       'timing.tpsTip': 'Output speed (TPS): summed decoded output tokens over summed decode time, using the same pairing as session stats.',
       'attach.imageTokensTip': 'Estimated token cost from local image-size conversion ({cap}-token cap per image)',
@@ -1351,9 +1351,9 @@ function upstreamBrandTransform() {
       'fleet.role.teammate': 'サブセッション',
       'fleet.tasks.ownerTip': 'このセッションを強調',
       'fleet.tasks.agentBox': 'タスク担当',
-      'balance.title': 'WorkBuddy / CodeBuddy 残高',
-      'gate.title': 'WorkBuddy または CodeBuddy を更新してください',
-      'gate.body': 'コンテキスト看板は WorkBuddy / CodeBuddy v{minimum} 以降をサポートします。',
+      'balance.title': 'WorkBuddy / WorkBuddy Code 残高',
+      'gate.title': 'WorkBuddy または WorkBuddy Code を更新してください',
+      'gate.body': 'コンテキスト看板は WorkBuddy / WorkBuddy Code v{minimum} 以降をサポートします。',
       'stats.costTipDeepseek': 'Token 集計：「推定」は約 4 文字 ≈ 1 Token としてローカルで算出し、「実測」はセッションに記録されたモデル使用量を読み取ります。',
       'timing.tpsTip': '出力速度（TPS）：累計デコード出力 Token ÷ 累計デコード時間。セッション統計と同じ基準です。',
       'attach.imageTokensTip': 'ローカルの画像サイズ換算（1 画像あたり上限 {cap} Token）による推定 Token 消費',
@@ -1365,9 +1365,9 @@ function upstreamBrandTransform() {
       'fleet.role.teammate': 'Subsesión',
       'fleet.tasks.ownerTip': 'Resaltar esta sesión',
       'fleet.tasks.agentBox': 'Responsable de la tarea',
-      'balance.title': 'Saldo de WorkBuddy / CodeBuddy',
-      'gate.title': 'Actualiza WorkBuddy o CodeBuddy',
-      'gate.body': 'Context Board admite WorkBuddy / CodeBuddy v{minimum} o posterior.',
+      'balance.title': 'Saldo de WorkBuddy / WorkBuddy Code',
+      'gate.title': 'Actualiza WorkBuddy o WorkBuddy Code',
+      'gate.body': 'Context Board admite WorkBuddy / WorkBuddy Code v{minimum} o posterior.',
       'stats.costTipDeepseek': 'Recuento de tokens: «Estimado» se calcula localmente a unos 4 caracteres ≈ 1 token; «Real» se lee del uso registrado en las sesiones.',
       'timing.tpsTip': 'Velocidad de salida (TPS): tokens de salida decodificados acumulados divididos por el tiempo de decodificación acumulado, con la misma correspondencia que las estadísticas de sesión.',
       'attach.imageTokensTip': 'Coste estimado en tokens según la conversión local de tamaño de imagen (límite de {cap} tokens por imagen)',
@@ -1379,9 +1379,9 @@ function upstreamBrandTransform() {
       'fleet.role.teammate': 'Sous-session',
       'fleet.tasks.ownerTip': 'Mettre cette session en évidence',
       'fleet.tasks.agentBox': 'Responsable de la tâche',
-      'balance.title': 'Solde WorkBuddy / CodeBuddy',
-      'gate.title': 'Mettez à jour WorkBuddy ou CodeBuddy',
-      'gate.body': 'Context Board prend en charge WorkBuddy / CodeBuddy v{minimum} ou une version ultérieure.',
+      'balance.title': 'Solde WorkBuddy / WorkBuddy Code',
+      'gate.title': 'Mettez à jour WorkBuddy ou WorkBuddy Code',
+      'gate.body': 'Context Board prend en charge WorkBuddy / WorkBuddy Code v{minimum} ou une version ultérieure.',
       'stats.costTipDeepseek': 'Comptage des tokens : « Estimation » est calculé localement à environ 4 caractères ≈ 1 jeton ; « Réel » est lu directement dans l’utilisation enregistrée dans les sessions.',
       'timing.tpsTip': 'Vitesse de sortie (TPS) : somme des tokens de sortie décodés divisée par la somme des temps de décodage, avec le même appariement que les statistiques de session.',
       'attach.imageTokensTip': 'Coût estimé en tokens selon la conversion locale de la taille de l’image (plafond de {cap} tokens par image)',
@@ -1393,9 +1393,9 @@ function upstreamBrandTransform() {
       'fleet.role.teammate': 'Untersitzung',
       'fleet.tasks.ownerTip': 'Diese Sitzung hervorheben',
       'fleet.tasks.agentBox': 'Aufgabenverantwortlicher',
-      'balance.title': 'WorkBuddy / CodeBuddy Guthaben',
-      'gate.title': 'WorkBuddy oder CodeBuddy aktualisieren',
-      'gate.body': 'Context Board unterstützt WorkBuddy / CodeBuddy v{minimum} oder neuer.',
+      'balance.title': 'WorkBuddy / WorkBuddy Code Guthaben',
+      'gate.title': 'WorkBuddy oder WorkBuddy Code aktualisieren',
+      'gate.body': 'Context Board unterstützt WorkBuddy / WorkBuddy Code v{minimum} oder neuer.',
       'stats.costTipDeepseek': 'Token-Zählung: „Geschätzt“ wird lokal mit etwa 4 Zeichen ≈ 1 Token berechnet; „Tatsächlich“ wird direkt aus der in Sitzungen gespeicherten Nutzung gelesen.',
       'timing.tpsTip': 'Ausgabegeschwindigkeit (TPS): summierte dekodierte Ausgabe-Tokens dividiert durch summierte Dekodierzeit, mit derselben Paarung wie in den Sitzungsstatistiken.',
       'attach.imageTokensTip': 'Geschätzte Token-Kosten durch lokale Bildgrößenumrechnung (max. {cap} Tokens pro Bild)',
@@ -1407,9 +1407,9 @@ function upstreamBrandTransform() {
       'fleet.role.teammate': 'Дочерняя сессия',
       'fleet.tasks.ownerTip': 'Выделить этот сеанс',
       'fleet.tasks.agentBox': 'Ответственный за задачу',
-      'balance.title': 'Баланс WorkBuddy / CodeBuddy',
-      'gate.title': 'Обновите WorkBuddy или CodeBuddy',
-      'gate.body': 'Context Board поддерживает WorkBuddy / CodeBuddy v{minimum} или новее.',
+      'balance.title': 'Баланс WorkBuddy / WorkBuddy Code',
+      'gate.title': 'Обновите WorkBuddy или WorkBuddy Code',
+      'gate.body': 'Context Board поддерживает WorkBuddy / WorkBuddy Code v{minimum} или новее.',
       'stats.costTipDeepseek': 'Подсчёт токенов: «Оценка» вычисляется локально из расчёта примерно 4 символа ≈ 1 токен; «Фактически» читается из данных об использовании, записанных в сессиях.',
       'timing.tpsTip': 'Скорость вывода (TPS): сумма декодированных выходных токенов, делённая на суммарное время декодирования, по той же схеме, что и в статистике сессий.',
       'attach.imageTokensTip': 'Оценка стоимости токенов по локальному пересчёту размера изображения (не более {cap} токенов на изображение)',
@@ -1421,9 +1421,9 @@ function upstreamBrandTransform() {
       'fleet.role.teammate': 'Subssessão',
       'fleet.tasks.ownerTip': 'Destacar esta sessão',
       'fleet.tasks.agentBox': 'Responsável pela tarefa',
-      'balance.title': 'Saldo WorkBuddy / CodeBuddy',
-      'gate.title': 'Atualize o WorkBuddy ou o CodeBuddy',
-      'gate.body': 'O Context Board é compatível com WorkBuddy / CodeBuddy v{minimum} ou mais recente.',
+      'balance.title': 'Saldo WorkBuddy / WorkBuddy Code',
+      'gate.title': 'Atualize o WorkBuddy ou o WorkBuddy Code',
+      'gate.body': 'O Context Board é compatível com WorkBuddy / WorkBuddy Code v{minimum} ou mais recente.',
       'stats.costTipDeepseek': 'Contagem de tokens: “Estimado” é calculado localmente a cerca de 4 caracteres ≈ 1 token; “Real” é lido diretamente do uso registrado nas sessões.',
       'timing.tpsTip': 'Velocidade de saída (TPS): total de tokens de saída decodificados dividido pelo tempo total de decodificação, com o mesmo emparelhamento das estatísticas de sessão.',
       'attach.imageTokensTip': 'Custo estimado de tokens pela conversão local de tamanho de imagem (limite de {cap} tokens por imagem)',
@@ -1468,7 +1468,7 @@ export default defineConfig({
       { find: '@deepseek-ai/cordis', replacement: shim('cordis.js') },
       { find: 'simple-icons', replacement: shim('simpleIcons.js') },
       // Credits boundary: upstream imports stay verbatim; only the resolved
-      // cost module is swapped so money renders as WorkBuddy / CodeBuddy credits.
+      // cost module is swapped so money renders as WorkBuddy / WorkBuddy Code credits.
       { find: /^\.\.\/cost$/, replacement: shim('cost.js') },
       { find: /^\.\/cost$/, replacement: shim('cost.js') },
       // Paging layer: upstream still filters/sorts the full dataset; only the

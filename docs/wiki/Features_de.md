@@ -12,7 +12,7 @@
 
 ## Details beim Lesen
 
-- Im Dashboard kann man zwischen WorkBuddy, CodeBuddy oder der gemeinsamen Ansicht wechseln.
+- Im Dashboard kann man zwischen WorkBuddy, WorkBuddy Code oder der gemeinsamen Ansicht wechseln.
 - Sitzungstitel und Pfade stammen aus den echten Werten des transcript, Windows-Backslashes bleiben vollständig erhalten.
 - Untergeordnete Agenten werden nicht als eigene Sitzungen geführt, bleiben aber in Zeitachse, Statistik und Flottenansicht vollständig erhalten.
 - Lange Listen haben 50 Einträge pro Seite; das Listenfenster ist an der Viewporthöhe fest und rollt intern, der Paginator liegt unten an der Karte.

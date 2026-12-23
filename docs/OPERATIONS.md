@@ -77,7 +77,7 @@ Windows 保活使用计划任务 `bdy-context-keepalive`。任务由 Task Schedu
 
 ## 数据采集
 
-采集器在同一进程内顺序跑 WorkBuddy JSONL 与 CodeBuddy 会话，结果原子写入临时文件后 rename。单条 transcript 解析失败只跳过，不中断整体采集。
+采集器在同一进程内顺序跑 WorkBuddy JSONL 与 WorkBuddy Code 会话，结果原子写入临时文件后 rename。单条 transcript 解析失败只跳过，不中断整体采集。
 
 根目录发现收敛在 `bin/lib/transcript.mjs`，五类来源共用一套规范化和去重：产品配置目录、配置里的工作空间、会话库 cwd、本机历史记忆、用户显式配置。环境变量优先于默认目录；会话库只读并限制 cwd 数量，只补入 `.workbuddy/sessions`、`.codebuddy/sessions`、`.codebuddy/logs`，不做全盘搜索。每次采集把自动解析出的根目录写入 `.bdy-roots.json`，改过配置后旧位置仍会被扫描。产品不记录旧缓存目录，若用户在安装技能前就改过配置且产品不留痕，旧目录无法自动恢复。显式配置写在 `session-roots.txt`，每行一个目录，支持 `~`；`BDY_CONTEXT_ROOTS` 与 `--roots` 按 `path.delimiter` 分隔。`open`、`serve`、`collect` 和后台巡检读同一套根目录。输出文件由 transcript 的绝对路径定位，不设输出目录配置。
 
@@ -122,7 +122,7 @@ Windows 保活使用计划任务 `bdy-context-keepalive`。任务由 Task Schedu
 
 `WORKBUDDY_NO_AUTO_CREDENTIALS=1` 同时关闭进程内存 token 与浏览器 Cookie 自动读取。接口地址可用 `WORKBUDDY_ENDPOINT` 覆盖。这两条自动凭证路径属于需要用户知情的敏感实现，约束与关闭方式见 [SECURITY.md](../SECURITY.md) 与 [COMPLIANCE.md](../COMPLIANCE.md)。
 
-- 积分与会话：CodeBuddy 会话按 `rawUsage.credit` 汇总实际扣费、free 额度 `original_credit` 记 0；用户消息识别 `system-reminder` 结束标签后的正文，恢复“最后消息”预览；`bin/lib/live-credits.py` 扫描 `WorkBuddy-app.exe`、`WorkBuddy.exe` 与 `CodeBuddy CN`。修复后数据可用 `collect --full` 强制重建详情缓存立即复现。
+- 积分与会话：WorkBuddy Code 会话按 `rawUsage.credit` 汇总实际扣费、free 额度 `original_credit` 记 0；用户消息识别 `system-reminder` 结束标签后的正文，恢复“最后消息”预览；`bin/lib/live-credits.py` 扫描 `WorkBuddy-app.exe`、`WorkBuddy.exe` 与 `CodeBuddy CN`。修复后数据可用 `collect --full` 强制重建详情缓存立即复现。
 
 
 ## 排错

@@ -5,7 +5,7 @@
 
 Le Tableau de bord du contexte est un outil local : analyse et affichage ont lieu sur la machine. Il ne lit que trois catégories de données :
 
-1. Les fichiers de session JSONL générés localement par WorkBuddy / CodeBuddy, en lecture seule, sans modification du contenu d'origine.
+1. Les fichiers de session JSONL générés localement par WorkBuddy / WorkBuddy Code, en lecture seule, sans modification du contenu d'origine.
 2. La consommation de crédits de la table `session_usage` dans `~/.workbuddy/workbuddy.db`, ouverte en lecture seule.
 3. Le solde du compte actuellement connecté via l'interface officielle des crédits de workbuddy.cn, en requête en lecture seule.
 

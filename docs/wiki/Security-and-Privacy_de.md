@@ -5,7 +5,7 @@
 
 Das Kontext-Dashboard ist ein lokales Dashboard; Parsing und Darstellung erfolgen vollständig auf dem lokalen Rechner. Es liest nur drei Arten von Daten:
 
-1. Von WorkBuddy / CodeBuddy lokal erzeugte JSONL-Sitzungsdateien – schreibgeschützt, Originalinhalte werden nicht verändert.
+1. Von WorkBuddy / WorkBuddy Code lokal erzeugte JSONL-Sitzungsdateien – schreibgeschützt, Originalinhalte werden nicht verändert.
 2. Den Credit-Verbrauch aus der Tabelle `session_usage` in `~/.workbuddy/workbuddy.db` – schreibgeschützt geöffnet.
 3. Das Guthaben des aktuell angemeldeten eigenen Kontos über den offiziellen Credit-Endpunkt von workbuddy.cn – schreibgeschützte Abfrage.
 

@@ -12,7 +12,7 @@ Este documento é a única lista de verificação antes do lançamento e a fonte
 | Git | Repositório local inicializado, com histórico contínuo de commits; remoto origin / https://github.com/yushichadao/bdy-context.git |
 | Branch | Uso local de main; no lançamento, `git push -u origin main` |
 | Versão | Única fonte: `version` em `package.json`; selo da interface e documentação derivam dele, sem números fixos no texto |
-| Escopo de suporte | Windows + WorkBuddy / CodeBuddy, sem alegação de multiplataforma |
+| Escopo de suporte | Windows + WorkBuddy / WorkBuddy Code, sem alegação de multiplataforma |
 | Dados de sessão | `app/data/` rastreia apenas o shell vazio `sessions.js`, sem live-index, credits ou details |
 | Produtos de build | `dist/web/assets/` não entra no repositório e é gerado por `npm run build`; o Release portátil deve incluir o bundle atual |
 | Runtimes internos | `bin/runtime/node.exe` e `NODE-LICENSE`, além do runtime Python reduzido em `bin/runtime/python/`, são rastreados no repositório e também fornecidos no Release |
@@ -40,7 +40,7 @@ PY
 
 A saída esperada é `217 b4c651d49ba4843256549ebb8faba615c19c9eba5c8c44f5e04dee850643b1e2`.
 
-A versão do projeto continua v0.90.1 e o pacote de skill é 0.90.6. A Release v0.90.1 agora traz dois anexos: o pacote portátil `bdy-context-v0.90.1.zip` (SHA-256 `c45538b2f75867bbd3767994a27f58eadc8b8f4a5b25e5aae9eb87701a06f8a9`) e o pacote de skill `bdy-context-skill-bootstrap-v0.90.6.zip` (SHA-256 `b527a12e2d397ddaf77ea220867633fad47d91158b0e12258246e42af5feaccc`). Ambos os downloads aparecem nas duas páginas de destino, nos oito README e no corpo da Release; o hash esperado do instalador está sincronizado com o novo pacote portátil. As alterações substanciais de 12.5 dentro do pacote estão em `bin/lib/transcript.mjs` (base de créditos, última mensagem), `bin/lib/update-check.mjs` (dupla fonte), `bin/lib/autostart.mjs` (codificação VBS), `bin/lib/browser-cookie.mjs` (janela oculta), `bin/lib/live-credits.py` (nomes de processo), `upstream/client/styles/stats.css` (interrogação 1px) e `bin/cli.mjs` (`--full` reconstrução forçada). No mesmo dia também foram corrigidos o mapeamento pai-filho, responsáveis e estados das tarefas da equipe, o carregamento falso com filtro vazio, os títulos de sessão filha, a marca residual e os botões duplicados, e os cartões foram ajustados ao conteúdo.
+A versão do projeto continua v0.99.0 e o pacote de skill é 0.99.0. A Release v0.99.0 agora traz dois anexos: o pacote portátil `bdy-context-v0.99.0.zip` (SHA-256 `da65c4e9769ab28582dc35cc2cfdc9fa070679a988f11276b9f923ae5e5f8e23`) e o pacote de skill `bdy-context-skill-bootstrap-v0.99.0.zip` (SHA-256 `2416c4575e1d2335ae6a13069502fc3caec8e017028746488fef742f1d15d265`). Ambos os downloads aparecem nas duas páginas de destino, nos oito README e no corpo da Release; o hash esperado do instalador está sincronizado com o novo pacote portátil. As alterações substanciais de 12.5 dentro do pacote estão em `bin/lib/transcript.mjs` (base de créditos, última mensagem), `bin/lib/update-check.mjs` (dupla fonte), `bin/lib/autostart.mjs` (codificação VBS), `bin/lib/browser-cookie.mjs` (janela oculta), `bin/lib/live-credits.py` (nomes de processo), `upstream/client/styles/stats.css` (interrogação 1px) e `bin/cli.mjs` (`--full` reconstrução forçada). No mesmo dia também foram corrigidos o mapeamento pai-filho, responsáveis e estados das tarefas da equipe, o carregamento falso com filtro vazio, os títulos de sessão filha, a marca residual e os botões duplicados, e os cartões foram ajustados ao conteúdo. Em 23.12 a versão foi sincronizada com v0.99.0 do upstream, WorkBuddy Code passou a ser o nome público e writeAtomic recebeu um número sequencial nos nomes temporários para eliminar a corrida de rename; os dois pacotes são 0.99.0, com hashes sincronizados nas páginas e no instalador.
 
 
 ## Limites entre repositório e Release
@@ -101,7 +101,7 @@ O build grava apenas em `dist/web/` e não modifica `upstream/`. Alterações no
 ### Consistência da documentação
 
 - [ ] Menções a entradas antigas, alturas de lista antigas, limites de lançamento antigos e afirmações como "a UI upstream não foi alterada" foram removidas.
-- [ ] Documentação deixa claro que há suporte apenas para Windows + WorkBuddy / CodeBuddy.
+- [ ] Documentação deixa claro que há suporte apenas para Windows + WorkBuddy / WorkBuddy Code.
 - [ ] Documentação deixa claro que a primeira execução precisa coletar dados locais.
 - [ ] Todos os links relativos nos dez documentos são válidos.
 

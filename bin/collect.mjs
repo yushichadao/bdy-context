@@ -49,8 +49,9 @@ function projectHostOf(session) {
 // The serve command periodically recollects while the HTTP server reads these
 // files. Write to a temp file first, then rename so a reader never sees a
 // half-written JSON document.
+let tmpSeq = 0
 async function writeAtomic(file, data) {
-  const tmp = file + '.tmp-' + process.pid
+  const tmp = file + '.tmp-' + process.pid + '-' + (++tmpSeq)
   await fs.writeFile(tmp, data, 'utf8')
   await fs.rename(tmp, file)
 }
@@ -821,13 +822,13 @@ async function main() {
         analyzed.sessionId = cb.cid
         analyzed.title = cb.title || (cb.cwd ? path.basename(cb.cwd) : cb.cid)
         analyzed.cwd = cb.cwd || ''
-        analyzed.project = cb.cwd ? path.basename(cb.cwd) : 'CodeBuddy'
+        analyzed.project = cb.cwd ? path.basename(cb.cwd) : 'WorkBuddy Code'
         analyzed.file = cb.dir
         analyzed.host = 'codebuddy'
         analyzed.source = 'local'
         analyzed.sourceLabel = dbContextUsage.has(cb.cid)
-          ? 'CodeBuddy IDE · 真实用量（IDE 日志）'
-          : 'CodeBuddy IDE · 估算 token'
+          ? 'WorkBuddy Code IDE · 真实用量（IDE 日志）'
+          : 'WorkBuddy Code IDE · 估算 token'
         analyzed.transport = 'local'
         analyzed.time = cb.updatedAt || cb.createdAt
         analyzed.createdAt = cb.createdAt
@@ -1050,7 +1051,10 @@ async function main() {
   // ignores the sidecars and rebuilds everything (authoritative calibration).
   const detailStep = Math.max(1, Math.ceil(sessions.length / 20))
   const WRITE_CONCURRENCY = 8
-  const pending = []
+  // Duplicate session ids (e.g. a sub-agent session merged into its parent)
+  // map to the same detail file. Keep one write per target file so a batch can
+  // never race two writes onto the same path, on Windows or POSIX.
+  const pendingByFile = new Map()
   for (let i = 0; i < sessions.length; i++) {
     const s = sessions[i]
     const name = encodeURIComponent(String(s.sessionId)) + '.json'
@@ -1061,11 +1065,12 @@ async function main() {
     for (const key of HEAVY_KEYS) detail[key] = s[key]
     const text = JSON.stringify(detail)
     const hash = crypto.createHash('sha1').update(text).digest('hex')
-    pending.push({ name, sidecarName, text, hash })
+    pendingByFile.set(name, { name, sidecarName, text, hash })
     if ((i + 1) % detailStep === 0 || i === sessions.length - 1) {
       progress('assemble', `${i + 1}/${sessions.length}`)
     }
   }
+  const pending = [...pendingByFile.values()]
   // Decide and write in bounded-parallel batches. Each task is independent, so
   // concurrency turns hundreds of small file writes into a few round trips.
   let changed = 0

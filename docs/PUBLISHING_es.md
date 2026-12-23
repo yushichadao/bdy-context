@@ -12,7 +12,7 @@ Este documento es la única lista de comprobación antes de publicar y la fuente
 | Git | Repositorio local inicializado, con un historial continuo de commits; el remoto es origin / https://github.com/yushichadao/bdy-context.git |
 | Rama | Localmente se usa main; para publicar, `git push -u origin main` |
 | Versión | La única fuente es el campo `version` de `package.json`; la insignia de la interfaz y los documentos derivan de él y no se fija ninguna cifra en el texto |
-| Alcance de soporte | Windows + WorkBuddy / CodeBuddy; no se afirma compatibilidad multiplataforma |
+| Alcance de soporte | Windows + WorkBuddy / WorkBuddy Code; no se afirma compatibilidad multiplataforma |
 | Datos de sesión | `app/data/` solo sigue el archivo `sessions.js`, carcasa vacía de ejecución; no hay live-index, credits ni details |
 | Productos de compilación | `dist/web/assets/` no se versiona y se genera con `npm run build`; el Release portable debe incluir el bundle actual |
 | Runtimes incluidos | `bin/runtime/node.exe` y `NODE-LICENSE`, además del runtime reducido de Python en `bin/runtime/python/`, están versionados en el repositorio y también se incluyen en el Release |
@@ -40,7 +40,7 @@ PY
 
 La salida esperada es `217 b4c651d49ba4843256549ebb8faba615c19c9eba5c8c44f5e04dee850643b1e2`.
 
-La versión del proyecto sigue siendo v0.90.1 y el paquete de skill es 0.90.6. Release v0.90.1 incluye ahora dos adjuntos: el paquete portable `bdy-context-v0.90.1.zip` (SHA-256 `c45538b2f75867bbd3767994a27f58eadc8b8f4a5b25e5aae9eb87701a06f8a9`) y el paquete de skill `bdy-context-skill-bootstrap-v0.90.6.zip` (SHA-256 `b527a12e2d397ddaf77ea220867633fad47d91158b0e12258246e42af5feaccc`). Ambas descargas aparecen en las dos páginas de destino, en los ocho README y en el cuerpo del Release; el hash esperado del instalador está sincronizado con el nuevo paquete portable. Los cambios sustanciales de 12.5 dentro del paquete están en `bin/lib/transcript.mjs` (base de créditos, último mensaje), `bin/lib/update-check.mjs` (doble fuente), `bin/lib/autostart.mjs` (codificación VBS), `bin/lib/browser-cookie.mjs` (ventana oculta), `bin/lib/live-credits.py` (nombres de proceso), `upstream/client/styles/stats.css` (interrogación 1px) y `bin/cli.mjs` (`--full` reconstrucción forzada). El mismo día también se corrigieron la asignación padre-hijo, responsables y estados de las tareas de equipo, la falsa carga con filtros vacíos, los títulos de sesión hija, la marca residual y los botones duplicados, y las tarjetas se ajustaron al contenido.
+La versión del proyecto sigue siendo v0.99.0 y el paquete de skill es 0.99.0. Release v0.99.0 incluye ahora dos adjuntos: el paquete portable `bdy-context-v0.99.0.zip` (SHA-256 `da65c4e9769ab28582dc35cc2cfdc9fa070679a988f11276b9f923ae5e5f8e23`) y el paquete de skill `bdy-context-skill-bootstrap-v0.99.0.zip` (SHA-256 `2416c4575e1d2335ae6a13069502fc3caec8e017028746488fef742f1d15d265`). Ambas descargas aparecen en las dos páginas de destino, en los ocho README y en el cuerpo del Release; el hash esperado del instalador está sincronizado con el nuevo paquete portable. Los cambios sustanciales de 12.5 dentro del paquete están en `bin/lib/transcript.mjs` (base de créditos, último mensaje), `bin/lib/update-check.mjs` (doble fuente), `bin/lib/autostart.mjs` (codificación VBS), `bin/lib/browser-cookie.mjs` (ventana oculta), `bin/lib/live-credits.py` (nombres de proceso), `upstream/client/styles/stats.css` (interrogación 1px) y `bin/cli.mjs` (`--full` reconstrucción forzada). El mismo día también se corrigieron la asignación padre-hijo, responsables y estados de las tareas de equipo, la falsa carga con filtros vacíos, los títulos de sesión hija, la marca residual y los botones duplicados, y las tarjetas se ajustaron al contenido. El 23.12 se sincronizó con v0.99.0 del upstream, se adoptó WorkBuddy Code como nombre público y se añadió un número secuencial a los nombres temporales de writeAtomic para eliminar la carrera de rename; el paquete portable y el de skill son 0.99.0, con hashes sincronizados en páginas e instalador.
 
 
 ## Límites entre el repositorio y el Release
@@ -101,7 +101,7 @@ La compilación solo escribe en `dist/web/` y no modifica `upstream/`. Los cambi
 ### Coherencia de los documentos
 
 - [ ] Se han eliminado las afirmaciones sobre entradas antiguas, la antigua altura de listas, los antiguos límites de publicación y «la interfaz upstream no se ha modificado en absoluto».
-- [ ] Los documentos indican claramente que solo se admite Windows + WorkBuddy / CodeBuddy.
+- [ ] Los documentos indican claramente que solo se admite Windows + WorkBuddy / WorkBuddy Code.
 - [ ] Los documentos indican claramente que la primera ejecución debe recoger datos locales.
 - [ ] Los diez documentos tienen todos sus enlaces relativos resueltos.
 
