@@ -10,7 +10,7 @@ Issues, correções de documentação e melhorias de código são bem-vindos. Ao
 - Não altere a licença upstream nem as atribuições em [NOTICE_pt.md](./NOTICE_pt.md), e não apresente a obra upstream de bowenliang123 como criação original deste projeto.
 - Antes de adicionar acesso a dados, verifique as linhas vermelhas negativas em [COMPLIANCE_pt.md](./COMPLIANCE_pt.md): não acessar dados de terceiros, não burlar licenças, não exportar dados privados e não incluir backdoors ou telemetria.
 - Antes de portar plug-ins de terceiros, passe pela lista de veto absoluto do documento de conformidade, preservando a licença e a atribuição originais. Licenças fortemente contagiosas exigem avaliação e isolamento separados.
-- Redija os textos de acordo com a identidade real do WorkBuddy / CodeBuddy, sem usar termos superlativos de publicidade e sem repetir alegações distorcidas do upstream.
+- Redija os textos de acordo com a identidade real do WorkBuddy / WorkBuddy Code, sem usar termos superlativos de publicidade e sem repetir alegações distorcidas do upstream.
 - Não execute a coleta dentro de sessões de IA. A coleta é responsabilidade da CLI e do guardião, evitando anexar o processamento local de sessões à árvore de processos da sessão.
 
 ## Desenvolvimento local

@@ -15,7 +15,7 @@ Copyright 2026 yushichadao
 docs/PUBLISHING_ja.md を参照してください。
 
 コンテキストダッシュボードは dsh-context プロジェクトの移植版で、yushichadao が保守し、Windows 上の
-WorkBuddy / CodeBuddy のローカル コンテキスト可視化に使用されます。移植対象は dsh-context プロジェクト自体であり、
+WorkBuddy / WorkBuddy Code のローカル コンテキスト可視化に使用されます。移植対象は dsh-context プロジェクト自体であり、
 特定のアップストリーム バージョンの完全なスナップショットではありません。対外製品名は「コンテキストダッシュボード」で、
 インターフェースには 8 言語で対応する翻訳が表示されます。バージョン番号はアップストリーム dsh-context のリリースに同期し、
 現在値は `package.json` を参照してください。「bdy-context」はコードネームであり、どの言語でも英語を保持し、
@@ -25,7 +25,7 @@ WorkBuddy / CodeBuddy のローカル コンテキスト可視化に使用され
 
 - 私有 UI とワークスペースのパスは、ビルド時に shims/ 配下の最小の替身で置き換えられます。upstream/ 内の
   import 文とソース ファイルは変更されません。
-- bin/collect.mjs が WorkBuddy / CodeBuddy の JSONL セッションをアップストリームの Timeline データ形式に
+- bin/collect.mjs が WorkBuddy / WorkBuddy Code の JSONL セッションをアップストリームの Timeline データ形式に
   マッピングします。セッション名、子 Agent の帰属、実際の cwd、コマンドとファイルの通し番号、クレジット消費は
   このレイヤーで適応されます。セッション ルート ディレクトリは bin/lib/transcript.mjs が一元的に検出し、
   製品が保存したディレクトリをたどり、本機の .bdy-roots.json で過去の位置を記憶します。
@@ -36,7 +36,7 @@ WorkBuddy / CodeBuddy のローカル コンテキスト可視化に使用され
   collect、ping、media、detail、open などのローカル ルートを提供します。空の結果は実際の状態を保持し、
   データを捏造しません。
 - app/host-vars.css に設計変数が内蔵され、単独実行に DeepSeek Harness は不要です。
-- adapters/ が WorkBuddy / CodeBuddy 用のネイティブ スキルとコマンドを提供します。
+- adapters/ が WorkBuddy / WorkBuddy Code 用のネイティブ スキルとコマンドを提供します。
 - bin/ が収集器、CLI、監視、Windows タスク スケジューラによる常駐を提供します。タスクは
   bin/lib/autostart.mjs が登録し、登録に失敗した場合は理由を出力します。手動で開くことには影響しません。
 - vite.config.mjs はビルド時に `package.json` からバージョン番号を読み取り、中国語の製品名を

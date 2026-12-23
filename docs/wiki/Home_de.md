@@ -25,6 +25,7 @@ Das Kontext-Dashboard ist ein lokales Kontext-Dashboard für WorkBuddy / WorkBud
 ## Was es tut
 
 Es wandelt die von beiden Seiten lokal erzeugten JSONL-Sitzungen in ein lesbares Panel um und beantwortet drei Fragen: Was trägt der Agent gerade mit sich, woher stammen diese Inhalte und wie werden sie verwendet. Parsing, Statistik und Darstellung erfolgen vollständig lokal; die einzige ausgehende Anfrage liest das Guthaben des aktuellen eigenen Kontos.
+- Am 23.12 wurde die Version mit Upstream v0.99.0 synchronisiert und WorkBuddy Code als öffentlicher Name übernommen; `writeAtomic` erhielt eine laufende Nummer für temporäre Dateinamen, wodurch der rename-ENOENT-Race bei parallelen Detail-Schreibvorgängen entfällt. Feste technische Schlüssel wie Verzeichnisse, Prozessnamen, Umgebungsvariablen und Logpfade bleiben kompatibel.
 
 ## Unterstützte Umgebungen
 

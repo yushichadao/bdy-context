@@ -6,13 +6,13 @@ This document is for users. It explains the read scope, sensitive implementation
 
 ## Supported scope
 
-The version marked as latest on GitHub Releases is the supported version; the specific version number can be found in `package.json` or on the Releases page. Older adapted versions no longer receive security fixes. This project only supports WorkBuddy / CodeBuddy on Windows desktop.
+The version marked as latest on GitHub Releases is the supported version; the specific version number can be found in `package.json` or on the Releases page. Older adapted versions no longer receive security fixes. This project only supports WorkBuddy / WorkBuddy Code on Windows desktop.
 
 ## Read scope
 
 bdy-context is a local dashboard; parsing and display both happen on your machine. It reads only three categories of data:
 
-1. JSONL session files generated locally by WorkBuddy / CodeBuddy, read-only, without modifying the originals. The scan root directories are resolved by the program from the product configuration and session database — no guessing directories and no full-disk search; local history root directories are recorded in `.bdy-roots.json` and explicit local configuration is written in `session-roots.txt`. Both may contain private paths and are excluded by `.gitignore`.
+1. JSONL session files generated locally by WorkBuddy / WorkBuddy Code, read-only, without modifying the originals. The scan root directories are resolved by the program from the product configuration and session database — no guessing directories and no full-disk search; local history root directories are recorded in `.bdy-roots.json` and explicit local configuration is written in `session-roots.txt`. Both may contain private paths and are excluded by `.gitignore`.
 2. Credit consumption from the `session_usage` table in `~/.workbuddy/workbuddy.db`, opened read-only.
 3. The balance of the currently logged-in account from the official workbuddy.cn credit API, queried read-only.
 

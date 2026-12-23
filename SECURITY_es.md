@@ -6,13 +6,13 @@ Este documento va dirigido a los usuarios y explica el alcance de lectura, las i
 
 ## Alcance de soporte
 
-La versión marcada como más reciente en GitHub Releases es la versión compatible; el número concreto está en `package.json` o en la página de Releases. Las versiones adaptadas anteriores dejan de recibir correcciones de seguridad. Este proyecto solo se adapta a WorkBuddy / CodeBuddy en el escritorio de Windows.
+La versión marcada como más reciente en GitHub Releases es la versión compatible; el número concreto está en `package.json` o en la página de Releases. Las versiones adaptadas anteriores dejan de recibir correcciones de seguridad. Este proyecto solo se adapta a WorkBuddy / WorkBuddy Code en el escritorio de Windows.
 
 ## Alcance de lectura
 
 bdy-context es un panel local: el análisis y la visualización ocurren en tu equipo. Solo lee tres tipos de datos:
 
-1. Los archivos de sesión JSONL que WorkBuddy / CodeBuddy generan en tu equipo; acceso de solo lectura, sin modificar el original. El programa resuelve los directorios raíz del escaneo a partir de la configuración del producto y de la base de datos de sesiones, sin adivinar directorios ni buscar en todo el disco. Los directorios raíz históricos locales se guardan en `.bdy-roots.json` y la configuración explícita local se escribe en `session-roots.txt`; ambos pueden contener rutas privadas y están excluidos por `.gitignore`.
+1. Los archivos de sesión JSONL que WorkBuddy / WorkBuddy Code generan en tu equipo; acceso de solo lectura, sin modificar el original. El programa resuelve los directorios raíz del escaneo a partir de la configuración del producto y de la base de datos de sesiones, sin adivinar directorios ni buscar en todo el disco. Los directorios raíz históricos locales se guardan en `.bdy-roots.json` y la configuración explícita local se escribe en `session-roots.txt`; ambos pueden contener rutas privadas y están excluidos por `.gitignore`.
 2. El consumo de créditos de la tabla `session_usage` en `~/.workbuddy/workbuddy.db`, abierto en modo de solo lectura.
 3. El saldo de la propia cuenta que inició sesión, consultado en la interfaz oficial de créditos de workbuddy.cn en modo de solo lectura.
 

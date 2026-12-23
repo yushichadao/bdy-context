@@ -16,7 +16,7 @@ direct edits to upstream files. `upstream/` currently has 217 source files (incl
 docs/PUBLISHING_en.md for the tree hash and verification method.
 
 Context Dashboard is a port of the dsh-context project, maintained by yushichadao, for local context visualization on
-WorkBuddy / CodeBuddy on Windows. The porting target is the dsh-context project itself, not
+WorkBuddy / WorkBuddy Code on Windows. The porting target is the dsh-context project itself, not
 a complete snapshot of any single upstream version; the public product name is "Context Dashboard", the interface displays the corresponding
 translation in eight languages, the version number is synchronized with upstream dsh-context releases, and the current value follows `package.json`; "bdy-context"
 is the codename, kept in English in all languages, used as the internal skill name, directory name and command name.
@@ -24,11 +24,11 @@ is the codename, kept in English in all languages, used as the internal skill na
 Changes in this adapted version:
 
 - Private UI and workspace path packages are replaced at build time with minimal substitutes under `shims/`; import statements and source files in `upstream/` are left unchanged.
-- `bin/collect.mjs` maps WorkBuddy / CodeBuddy JSONL sessions to the upstream Timeline data format; session names, subagent attribution, real cwd, command and file sequence numbers, and credit consumption are all adapted at this layer. Session root directories are discovered uniformly by `bin/lib/transcript.mjs`, following the directories saved by the product and remembering historical locations in the local `.bdy-roots.json`.
+- `bin/collect.mjs` maps WorkBuddy / WorkBuddy Code JSONL sessions to the upstream Timeline data format; session names, subagent attribution, real cwd, command and file sequence numbers, and credit consumption are all adapted at this layer. Session root directories are discovered uniformly by `bin/lib/transcript.mjs`, following the directories saved by the product and remembering historical locations in the local `.bdy-roots.json`.
 - `app/main.jsx` and `app/shell.css` provide an independent host shell that mounts the upstream ContextView, FleetView and OverviewPanel; the trace page has been removed. Pagination, fixed viewports, card alignment, system file opening and settings page layout differences are handled by the host layer.
 - `app/api-shim.js` answers upstream HTTP routes in-page, and `bin/cli.mjs` additionally provides local routes such as live, collect, ping, media, detail and open; empty results preserve the true state and no data is fabricated.
 - `app/host-vars.css` embeds design variables so that standalone operation does not require DeepSeek Harness.
-- `adapters/` provides native skills and commands for WorkBuddy / CodeBuddy.
+- `adapters/` provides native skills and commands for WorkBuddy / WorkBuddy Code.
 - `bin/` provides the collector, CLI, guard and Windows scheduled-task keep-alive; the scheduled task is registered by `bin/lib/autostart.mjs`, and registration failures print the reason without affecting manual opening.
 - `vite.config.mjs` reads the version number from `package.json` at build time, aligning the Chinese product name to "Context Dashboard + current version", using corresponding translations in other interface languages, and keeping the codename bdy-context in English in all languages; it also points the time display,
   time zone, wording, paginator and plugin info card project links to yushichadao/bdy-context,

@@ -6,13 +6,13 @@ Este documento se destina aos usuários e explica o escopo de leitura, as implem
 
 ## Escopo de suporte
 
-A versão suportada é a mais recente marcada no GitHub Releases; o número exato está em `package.json` ou na página de Releases. Versões adaptadas mais antigas não recebem mais correções de segurança. Este projeto se adapta apenas ao WorkBuddy / CodeBuddy em desktop Windows.
+A versão suportada é a mais recente marcada no GitHub Releases; o número exato está em `package.json` ou na página de Releases. Versões adaptadas mais antigas não recebem mais correções de segurança. Este projeto se adapta apenas ao WorkBuddy / WorkBuddy Code em desktop Windows.
 
 ## Escopo de leitura
 
 O bdy-context é um painel local: a análise e a exibição ocorrem inteiramente no computador. Ele lê apenas três tipos de dados:
 
-1. Arquivos de sessão JSONL gerados localmente pelo WorkBuddy / CodeBuddy, somente para leitura, sem modificar o original. Os diretórios-raiz da varredura são resolvidos pelo programa a partir da configuração do produto e do banco de sessões, sem adivinhar diretórios nem varrer o disco inteiro; os diretórios-raiz históricos locais são registrados em `.bdy-roots.json` e a configuração explícita local em `session-roots.txt`. Ambos podem conter caminhos privados e foram excluídos por `.gitignore`.
+1. Arquivos de sessão JSONL gerados localmente pelo WorkBuddy / WorkBuddy Code, somente para leitura, sem modificar o original. Os diretórios-raiz da varredura são resolvidos pelo programa a partir da configuração do produto e do banco de sessões, sem adivinhar diretórios nem varrer o disco inteiro; os diretórios-raiz históricos locais são registrados em `.bdy-roots.json` e a configuração explícita local em `session-roots.txt`. Ambos podem conter caminhos privados e foram excluídos por `.gitignore`.
 2. O consumo de créditos da tabela `session_usage` em `~/.workbuddy/workbuddy.db`, aberto somente para leitura.
 3. O saldo da conta atualmente conectada na interface oficial de créditos de workbuddy.cn, consultado somente para leitura.
 

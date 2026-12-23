@@ -21,7 +21,7 @@ Ein Plugin darf niemals:
 
 bdy-context liest nur drei Arten von Daten, alle schreibgeschützt und alle bleiben auf dem lokalen Rechner:
 
-1. Lokale Sitzungsprotokolle: von WorkBuddy / CodeBuddy erzeugte JSONL-Dateien. Die Stammverzeichnisse werden aus Produktkonfiguration, Sitzungsdatenbank und lokalen Verlaufsaufzeichnungen ermittelt; es findet keine Suche auf der gesamten Festplatte statt.
+1. Lokale Sitzungsprotokolle: von WorkBuddy / WorkBuddy Code erzeugte JSONL-Dateien. Die Stammverzeichnisse werden aus Produktkonfiguration, Sitzungsdatenbank und lokalen Verlaufsaufzeichnungen ermittelt; es findet keine Suche auf der gesamten Festplatte statt.
 2. Lokale Verbrauchsdatenbank: die Tabelle `session_usage` von `~/.workbuddy/workbuddy.db`, aus der nur der Credit-Verbrauch entnommen wird.
 3. Credit-Guthaben: die offizielle API von workbuddy.cn, die nur das Guthaben des aktuell angemeldeten Kontos abfragt, ohne Schreiboperationen.
 
@@ -46,7 +46,7 @@ Priorität der Zugangsdaten, Prüfung der Kontenidentität und Regeln zur Wieder
 - Keinen fremden Code stehlen. Bei der Portierung von Drittanbieter-Plugins muss die Lizenz geprüft werden; stark infektiöse Lizenzen sind einzeln zu bewerten und zu isolieren.
 - Keine großflächige Nutzung unter Verstoß gegen die Nutzungsbedingungen von Plattformen, keine Ausnutzung von Schwachstellen und keine Umgehung von Risikokontrollen.
 - Keine Netzwerk-, Upload-, Residenz- oder Berechtigungsausweitungsfunktionen ohne Wissen des Benutzers hinzufügen. Neuer Datenzugriff muss zuerst die Funktionsrichtlinien passieren. Die Persistenz über geplante Aufgaben wird bei `install` und `keepalive on` explizit registriert; bei Fehlschlagen ist der Grund auszugeben.
-- Texte entsprechend der tatsächlichen Identität von WorkBuddy / CodeBuddy formulieren, ohne Superlative wie „best“, „stärkste“, „erste“ oder „top“.
+- Texte entsprechend der tatsächlichen Identität von WorkBuddy / WorkBuddy Code formulieren, ohne Superlative wie „best“, „stärkste“, „erste“ oder „top“.
 
 ## Veto bei der Portierung von Drittanbieter-Plugins
 
@@ -66,7 +66,7 @@ Bestandene Plugins müssen zusätzlich erfüllen: Daten bleiben auf dem lokalen 
 
 - Das Upstream-Wal-Bild wird beibehalten und nicht ersetzt. Es stammt aus dem Apache-2.0-Upstream-Projekt und wird zusammen mit der Nennung des ursprünglichen Autors und dem Lizenztext bewahrt; es wird nicht als eigene Marke oder eigene Schöpfung dieses Projekts ausgegeben. Dies ist eine ausdrückliche Entscheidung des Benutzers, um sinnlose Umbauten zu vermeiden.
 - Urheber- und Markenrechte am Tencent-buddy-Bild liegen bei Tencent. Ohne schriftliche Genehmigung dürfen dessen Grafikmaterialien nicht kopiert, nachgezeichnet oder verteilt werden. Dieses Projekt verwendet kein buddy-Bild, sondern nur das originale Wal-Bild und Textkennzeichen.
-- Plugin-Infokarten, Einstellungsseite, README und Dashboard-Texte entsprechen durchgehend der tatsächlichen Identität von WorkBuddy / CodeBuddy, übernehmen keine verzerrte Upstream-Werbung und verwenden keine Superlative nach Werberecht. Die Felder `name`, `display_name`, `description`, `description_zh` und `description_en` im Plugin-Frontmatter werden bei gewöhnlichen Änderungen nicht angepasst.
+- Plugin-Infokarten, Einstellungsseite, README und Dashboard-Texte entsprechen durchgehend der tatsächlichen Identität von WorkBuddy / WorkBuddy Code, übernehmen keine verzerrte Upstream-Werbung und verwenden keine Superlative nach Werberecht. Die Felder `name`, `display_name`, `description`, `description_zh` und `description_en` im Plugin-Frontmatter werden bei gewöhnlichen Änderungen nicht angepasst.
 
 ## Aktuelle Schlussfolgerung
 

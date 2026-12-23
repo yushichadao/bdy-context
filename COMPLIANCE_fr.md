@@ -21,7 +21,7 @@ Le plugin ne doit jamais :
 
 bdy-context ne lit que trois catégories de données, toutes en lecture seule et toutes confinées à la machine locale :
 
-1. Journaux de session locaux : fichiers JSONL générés par WorkBuddy / CodeBuddy. Les racines sont résolues à partir de la configuration du produit, de la base de sessions et de l'historique local ; aucune recherche sur tout le disque n'est effectuée.
+1. Journaux de session locaux : fichiers JSONL générés par WorkBuddy / WorkBuddy Code. Les racines sont résolues à partir de la configuration du produit, de la base de sessions et de l'historique local ; aucune recherche sur tout le disque n'est effectuée.
 2. Base locale de consommation historique : table `session_usage` de `~/.workbuddy/workbuddy.db`, dont seuls les crédits consommés sont extraits.
 3. Solde de crédits : interface officielle de workbuddy.cn, qui n'interroge que le solde du compte actuellement connecté, sans aucune opération d'écriture.
 
@@ -46,7 +46,7 @@ La priorité des identifiants, la vérification d'identité et les règles de r�
 - Ne pas voler le code d'autrui. Le portage d'un plugin tiers impose de vérifier sa licence ; les protocoles à forte contagiosité doivent être évalués séparément et isolés.
 - Ne pas enfreindre les conditions de service des plateformes pour un usage abusif à grande échelle, ne pas exploiter de vulnérabilités, ne pas contourner les mécanismes de lutte contre la fraude.
 - Ne pas ajouter de connexion réseau, d'envoi de données, de résidence ou d'élévation de privilèges à l'insu de l'utilisateur. Tout nouvel accès aux données doit d'abord passer les lignes rouges fonctionnelles. Le maintien en vie par tâche planifiée est enregistré explicitement lors de `install` et `keepalive on` ; un échec d'enregistrement doit afficher la raison.
-- Formuler les textes selon l'identité réelle de WorkBuddy / CodeBuddy, sans utiliser de termes superlatifs tels que « meilleur », « plus puissant », « premier » ou « haut de gamme ».
+- Formuler les textes selon l'identité réelle de WorkBuddy / WorkBuddy Code, sans utiliser de termes superlatifs tels que « meilleur », « plus puissant », « premier » ou « haut de gamme ».
 
 ## Veto pour le portage de plugins tiers
 
@@ -66,7 +66,7 @@ Un plugin ayant passé la revue doit en outre satisfaire aux conditions suivante
 
 - Conserver le personnage de baleine de l'amont sans le remplacer. Il provient du projet amont sous Apache-2.0 et est conservé avec l'attribution et la licence de l'auteur d'origine ; il n'est pas revendiqué comme marque ou personnage original de ce projet. Il s'agit d'une décision explicite de l'utilisateur, destinée à éviter des modifications sans intérêt.
 - Les droits d'auteur et les marques de l'image buddy de Tencent appartiennent à Tencent. Aucun de ses éléments graphiques ne peut être copié, reproduit ou diffusé sans autorisation écrite. Ce projet n'utilise pas l'image buddy : il emploie uniquement le personnage de baleine d'origine et un repère textuel.
-- Les fiches d'information du plugin, la page de paramètres, le README et les textes du tableau de bord sont tous formulés selon l'identité réelle de WorkBuddy / CodeBuddy, sans reprendre la promotion trompeuse de l'amont ni utiliser de termes superlatifs interdits par la loi publicitaire. Les champs d'affichage `name`, `display_name`, `description`, `description_zh` et `description_en` du frontmatter ne sont pas modifiés lors de changements ordinaires.
+- Les fiches d'information du plugin, la page de paramètres, le README et les textes du tableau de bord sont tous formulés selon l'identité réelle de WorkBuddy / WorkBuddy Code, sans reprendre la promotion trompeuse de l'amont ni utiliser de termes superlatifs interdits par la loi publicitaire. Les champs d'affichage `name`, `display_name`, `description`, `description_zh` et `description_en` du frontmatter ne sont pas modifiés lors de changements ordinaires.
 
 ## Conclusion actuelle
 

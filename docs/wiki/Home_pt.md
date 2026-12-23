@@ -25,6 +25,7 @@ O Painel de Contexto é um painel de contexto local para WorkBuddy / WorkBuddy C
 ## O que ele faz
 
 Ele converte as sessões JSONL geradas localmente pelas duas ferramentas em um painel legível, respondendo a três perguntas: o que o Agent está carregando, de onde vem esse conteúdo e como ele está sendo usado. A análise, as estatísticas e a exibição acontecem todas no local; a única requisição de saída é a leitura do saldo da própria conta conectada.
+- Em 23.12 a versão foi sincronizada com v0.99.0 do upstream e WorkBuddy Code passou a ser o nome público; números sequenciais nos nomes temporários de `writeAtomic` eliminaram a corrida rename ENOENT nas gravações concorrentes de detalhes. As chaves técnicas fixas (pastas, processos, variáveis de ambiente e caminhos de log) permanecem compatíveis.
 
 ## Escopo de suporte
 

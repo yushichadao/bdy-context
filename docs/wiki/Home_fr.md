@@ -25,6 +25,7 @@ Le Tableau de bord du contexte est un tableau de bord local pour WorkBuddy / Wor
 ## Que fait-il
 
 Il convertit les sessions JSONL générées localement par les deux outils en un panneau lisible, qui répond à trois questions : que transporte actuellement l'Agent, d'où vient ce contenu et comment est-il utilisé. L'analyse, les statistiques et l'affichage ont tous lieu sur la machine ; la seule requête sortante concerne la lecture du solde du compte courant de l'utilisateur.
+- Le 23.12, la version a été alignée sur v0.99.0 de l’amont et WorkBuddy Code est devenu le nom public ; un numéro séquentiel dans les noms temporaires de `writeAtomic` a supprimé la course rename ENOENT lors des écritures de détails concurrentes. Les clés techniques fixes (dossiers, processus, variables d’environnement et chemins de journaux) restent compatibles.
 
 ## Prise en charge
 

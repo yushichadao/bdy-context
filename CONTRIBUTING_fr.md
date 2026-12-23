@@ -10,7 +10,7 @@ Les signalements de problèmes, les corrections de documentation et les amélior
 - Ne réécrivez pas la licence amont ni l'attribution dans [NOTICE_fr.md](./NOTICE_fr.md), et ne présentez pas le travail amont de bowenliang123 comme une création originale de ce projet.
 - Avant d'ajouter un accès aux données, vérifiez les lignes rouges négatives de [COMPLIANCE_fr.md](./COMPLIANCE_fr.md) : pas d'accès aux données d'autrui, pas de contournement des licences, pas de fuite de données privées, pas de télémétrie cachée.
 - Avant de porter un plugin tiers, passez d'abord la liste de veto de la documentation de conformité ; conservez sa licence et son attribution. Les licences à forte contagiosité doivent être évaluées séparément et isolées.
-- Formulez les textes selon l'identité réelle de WorkBuddy / CodeBuddy, n'utilisez pas de termes superlatifs interdits par la loi publicitaire et ne reprenez pas la promotion trompeuse de l'amont.
+- Formulez les textes selon l'identité réelle de WorkBuddy / WorkBuddy Code, n'utilisez pas de termes superlatifs interdits par la loi publicitaire et ne reprenez pas la promotion trompeuse de l'amont.
 - N'exécutez pas la collecte dans les sessions IA. La collecte relève du CLI et du processus de surveillance ; évitez de rattacher le traitement des sessions locales à l'arbre de processus de la session.
 
 ## Développement local

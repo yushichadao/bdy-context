@@ -32,7 +32,7 @@ dsh-context は DeepSeek Harness クライアント内部で動作し、宿主�
 - アップストリームの私有パッケージ境界は、`vite.config.mjs` の alias が `shims/` 配下の最小替身を指すことで実現しています。その他のインターフェースと文言の差異はビルド時 transform によって `dist/web` に注入され、`upstream/` には書き戻しません。
 - プラグイン情報カード、設定ページの hero、[NOTICE_ja.md](../NOTICE_ja.md) には原作者の署名、アップストリーム リポジトリのリンク、ライセンスの説明が保持されています。frontmatter の表示フィールドは通常の変更に伴って調整しません。
 
-上流の身元、Apache-2.0 署名、`upstream/` をバイト単位で保持する原則は変わりません。12.5 では新たな上流ファイルを制御同期していません。変更はすべてローカル層です：`bin/lib/transcript.mjs` のクレジットと最後のメッセージ、`bin/lib/update-check.mjs` の 2 ソース、`bin/lib/autostart.mjs` の VBS エンコーディング、`bin/lib/browser-cookie.mjs` のウィンドウ非表示、`bin/lib/live-credits.py` のプロセス名、`upstream/client/styles/stats.css` の疑問符 1px、`bin/cli.mjs` の強制再構築。`upstream/` 内で変更されたのは `stats.css` の UI 微調整のみで、新しい上流バージョンは導入していません。ツリー ハッシュと検証は [PUBLISHING.md](./PUBLISHING_ja.md) を参照。
+上流の身元、Apache-2.0 署名、`upstream/` をバイト単位で保持する原則は変わりません。12.5 では新たな上流ファイルを制御同期していません。変更はすべてローカル層です：`bin/lib/transcript.mjs` のクレジットと最後のメッセージ、`bin/lib/update-check.mjs` の 2 ソース、`bin/lib/autostart.mjs` の VBS エンコーディング、`bin/lib/browser-cookie.mjs` のウィンドウ非表示、`bin/lib/live-credits.py` のプロセス名、`upstream/client/styles/stats.css` の疑問符 1px、`bin/cli.mjs` の強制再構築。`upstream/` 内で変更されたのは `stats.css` の UI 微調整のみで、新しい上流バージョンは導入していません。ツリー ハッシュと検証は [PUBLISHING.md](./PUBLISHING_ja.md) を参照。 12.23 にバージョン番号をアップストリーム v0.99.0 へ同期しましたが、`upstream/` へ新しい上流ファイルを制御同期したわけではありません。変更はすべてローカル層です：対外名を WorkBuddy Code に統一（ディレクトリ・プロセス名・環境変数・ログパスなどの固定技術キーは互換性を維持）、`bin/collect.mjs` の `writeAtomic` 一時ファイル名へ連番を追加して詳細書き込み先を重複排除し、並列書き込みによるスナップショット中断を解消しました。
 
 
 ## ライセンスと署名義務

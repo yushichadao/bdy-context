@@ -21,7 +21,7 @@ El plugin nunca debe:
 
 bdy-context solo lee tres tipos de datos, todos en modo de solo lectura y ninguno sale del equipo:
 
-1. Registros de sesión locales: archivos JSONL generados por WorkBuddy / CodeBuddy. Los directorios raíz se resuelven a partir de la configuración del producto, de la base de datos de sesiones y de los registros históricos locales; no se realiza una búsqueda en todo el disco.
+1. Registros de sesión locales: archivos JSONL generados por WorkBuddy / WorkBuddy Code. Los directorios raíz se resuelven a partir de la configuración del producto, de la base de datos de sesiones y de los registros históricos locales; no se realiza una búsqueda en todo el disco.
 2. Base de datos local de consumo histórico: la tabla `session_usage` de `~/.workbuddy/workbuddy.db`, de la que solo se toma el consumo de créditos.
 3. Saldo de créditos: la interfaz oficial de workbuddy.cn; solo se consulta el saldo de la propia cuenta que ha iniciado sesión y no se realizan operaciones de escritura.
 
@@ -46,7 +46,7 @@ La prioridad de las credenciales, la verificación de identidad y las reglas de 
 - No apropiarse de código ajeno. La portación de plugins de terceros debe revisar claramente su licencia; las licencias fuertemente contagiosas requieren evaluación y aislamiento por separado.
 - No infringir los términos de servicio de las plataformas para hacer un uso abusivo a gran escala, ni explotar vulnerabilidades ni evadir el control de riesgos.
 - No añadir comportamientos de red, carga, residencia o elevación de permisos sin que el usuario lo sepa. Todo nuevo acceso a datos debe pasar primero por las líneas rojas funcionales. El mantenimiento activo mediante tarea programada se registra explícitamente en `install` y `keepalive on`, y un fallo de registro debe imprimir el motivo.
-- Redactar los textos según la identidad real de WorkBuddy / CodeBuddy; no usar términos superlativos como «el mejor», «el más fuerte», «el primero» ni «de primer nivel».
+- Redactar los textos según la identidad real de WorkBuddy / WorkBuddy Code; no usar términos superlativos como «el mejor», «el más fuerte», «el primero» ni «de primer nivel».
 
 ## Veto absoluto a la portación de plugins de terceros
 
@@ -66,7 +66,7 @@ Los plugins que superen la revisión deben cumplir además: los datos no salen d
 
 - Conservar la imagen de la chica ballena del upstream, sin sustituirla. Proviene del proyecto upstream Apache-2.0 y se mantiene junto con la atribución y la licencia originales del autor; no se declara como marca propia ni como imagen original de este proyecto. Es una decisión explícita del usuario para reducir adaptaciones sin sentido.
 - Los derechos de autor y de marca de la imagen buddy de Tencent pertenecen a Tencent. Sin autorización por escrito no se puede copiar, calcar ni distribuir su material artístico. Este proyecto no usa la imagen buddy, solo la chica ballena original y las etiquetas de texto.
-- Las tarjetas de información del plugin, la página de ajustes, el README y los textos del panel se redactan siempre según la identidad real de WorkBuddy / CodeBuddy, sin reproducir la publicidad distorsionada del upstream ni usar términos superlativos de la ley publicitaria. Los campos de presentación del frontmatter del plugin —`name`, `display_name`, `description`, `description_zh` y `description_en`— no se modifican en cambios ordinarios.
+- Las tarjetas de información del plugin, la página de ajustes, el README y los textos del panel se redactan siempre según la identidad real de WorkBuddy / WorkBuddy Code, sin reproducir la publicidad distorsionada del upstream ni usar términos superlativos de la ley publicitaria. Los campos de presentación del frontmatter del plugin —`name`, `display_name`, `description`, `description_zh` y `description_en`— no se modifican en cambios ordinarios.
 
 ## Conclusión actual
 

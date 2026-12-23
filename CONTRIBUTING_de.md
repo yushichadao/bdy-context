@@ -10,7 +10,7 @@ Issues, Dokumentkorrekturen und Code-Verbesserungen sind willkommen. Durch die M
 - Die Upstream-Lizenz oder die Nennungen in [NOTICE_de.md](./NOTICE_de.md) nicht umschreiben und das Upstream-Werk von bowenliang123 nicht als eigenständige Schöpfung dieses Projekts ausgeben.
 - Vor dem Hinzufügen von Datenzugriff zuerst die Ausschluss-Regeln in [COMPLIANCE_de.md](./COMPLIANCE_de.md) prüfen: keine Zugriffe auf Daten anderer, kein Umgehen von Lizenzen, keine Weitergabe privater Daten, keine Hintertür-Telemetrie.
 - Vor der Portierung von Drittanbieter-Plugins zuerst die Veto-Liste im Compliance-Dokument durchgehen, deren Lizenz und Nennung bewahren. Stark infektiöse Lizenzen müssen einzeln bewertet und isoliert werden.
-- Texte entsprechend der tatsächlichen Identität von WorkBuddy / CodeBuddy formulieren, keine Superlative nach Werberecht verwenden und keine verzerrte Upstream-Werbung übernehmen.
+- Texte entsprechend der tatsächlichen Identität von WorkBuddy / WorkBuddy Code formulieren, keine Superlative nach Werberecht verwenden und keine verzerrte Upstream-Werbung übernehmen.
 - Die Erfassung nicht innerhalb einer KI-Sitzung ausführen. Die Erfassung ist Aufgabe der CLI und des Wächters; vermeiden Sie es, die lokale Sitzungsverarbeitung an den Prozessbaum der Sitzung zu hängen.
 
 ## Lokale Entwicklung

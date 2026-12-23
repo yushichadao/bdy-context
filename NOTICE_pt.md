@@ -16,7 +16,7 @@ edições diretas nos arquivos upstream. `upstream/` atualmente tem 217 arquivos
 docs/PUBLISHING_pt.md para o hash da árvore e o método de verificação.
 
 O Painel de Contexto é uma portação do projeto dsh-context, mantida por yushichadao, para visualização local de contexto no
-WorkBuddy / CodeBuddy no Windows. O alvo da portação é o projeto dsh-context em si, não
+WorkBuddy / WorkBuddy Code no Windows. O alvo da portação é o projeto dsh-context em si, não
 um snapshot completo de qualquer versão upstream específica; o nome público do produto é "Painel de Contexto", a interface exibe a tradução
 correspondente em oito idiomas, o número da versão é sincronizado com os lançamentos do dsh-context upstream e o valor atual segue `package.json`; "bdy-context"
 é o codinome, mantido em inglês em todos os idiomas, usado como nome interno da habilidade, nome de diretório e nome de comando.
@@ -24,11 +24,11 @@ correspondente em oito idiomas, o número da versão é sincronizado com os lan�
 Alterações nesta versão adaptada:
 
 - Pacotes privados de UI e de caminhos de workspace são substituídos em tempo de construção por substitutos mínimos em `shims/`; as instruções de import e os arquivos de código-fonte em `upstream/` não são alterados.
-- `bin/collect.mjs` mapeia as sessões JSONL do WorkBuddy / CodeBuddy para o formato de dados Timeline do upstream; nomes de sessão, atribuição de sub-Agents, cwd real, números sequenciais de comandos e arquivos e consumo de créditos são adaptados nesta camada. Os diretórios-raiz de sessão são descobertos uniformemente por `bin/lib/transcript.mjs`, seguindo os diretórios salvos pelo produto e lembrando localizações históricas no `.bdy-roots.json` local.
+- `bin/collect.mjs` mapeia as sessões JSONL do WorkBuddy / WorkBuddy Code para o formato de dados Timeline do upstream; nomes de sessão, atribuição de sub-Agents, cwd real, números sequenciais de comandos e arquivos e consumo de créditos são adaptados nesta camada. Os diretórios-raiz de sessão são descobertos uniformemente por `bin/lib/transcript.mjs`, seguindo os diretórios salvos pelo produto e lembrando localizações históricas no `.bdy-roots.json` local.
 - `app/main.jsx` e `app/shell.css` fornecem um shell de host independente que monta o ContextView, FleetView e OverviewPanel do upstream; a página de trilha foi removida. Diferenças de paginação, viewports fixos, alinhamento de cartões, abertura de arquivos pelo sistema e layout da página de configurações são complementadas pela camada de host.
 - `app/api-shim.js` responde às rotas HTTP do upstream dentro da página, e `bin/cli.mjs` fornece adicionalmente rotas locais como live, collect, ping, media, detail e open; resultados vazios preservam o estado real e nenhum dado é fabricado.
 - `app/host-vars.css` incorpora variáveis de design, de modo que a operação independente não exige DeepSeek Harness.
-- `adapters/` fornece habilidades e comandos nativos para WorkBuddy / CodeBuddy.
+- `adapters/` fornece habilidades e comandos nativos para WorkBuddy / WorkBuddy Code.
 - `bin/` fornece o coletor, a CLI, o guardião e a manutenção ativa por tarefa agendada do Windows; a tarefa agendada é registrada por `bin/lib/autostart.mjs`, e falhas de registro imprimem o motivo sem afetar a abertura manual.
 - `vite.config.mjs` lê o número da versão de `package.json` em tempo de construção, alinhando o nome do produto em chinês a "Painel de Contexto + versão atual", usando as traduções correspondentes nos outros idiomas da interface e mantendo o codinome bdy-context em inglês em todos os idiomas; também aponta a exibição de hora,
   fuso horário, redação, paginador e links de projeto do cartão de informações do plug-in para yushichadao/bdy-context,

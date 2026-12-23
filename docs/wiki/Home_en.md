@@ -25,6 +25,7 @@ Context Dashboard is a local context dashboard for WorkBuddy / WorkBuddy Code on
 ## What it does
 
 It converts the JSONL sessions that the two tools generate on your machine into a readable panel, answering three questions: what the Agent is currently carrying, where that content came from, and how it is being used. Parsing, statistics and display all happen on your machine; the only outbound request is to read the current account's own balance.
+- On 12.23 the version synced to upstream v0.99.0 and WorkBuddy Code became the public name; incrementing sequence numbers in `writeAtomic` temp names removed the rename ENOENT race on concurrent detail writes. Fixed technical keys such as folders, process names, env vars and log paths remain compatible.
 
 ## Support scope
 

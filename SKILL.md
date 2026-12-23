@@ -1,15 +1,15 @@
 ---
 name: bdy-context
-version: 0.90.1
+version: 0.99.0
 display_name: 上下文看板
 display_name_en: Context Dashboard
-description: dsh-context 项目移植版的 WorkBuddy / CodeBuddy 上下文看板。把两端任意目录下的 JSONL 会话转成上游 Context 面板：上下文统计、Token 环形图、当前上下文堆叠条、上下文趋势、上下文浏览器、文件活动、命令执行、编队与洞察。看板内可切换显示两者 / 仅 WorkBuddy / 仅 CodeBuddy。用户提到上下文洞察、Token 花在哪里、上下文趋势、bdy-context、上下文看板、/bdy-context 时使用。
-description_zh: "上下文看板（bdy-context）。把 WorkBuddy 与 CodeBuddy 的 JSONL 会话转成 dsh-context 移植版面板：上下文统计、Token 环形图、当前占用堆叠条、趋势、上下文浏览器、文件与命令活动、编队与洞察。绿色免安装：自带 Node 运行时、采集器和预构建看板，无需 Node/npm/Python，首次打开自动采集，数据不出本机；运行环境缺失时安装脚本自动下载。积分走官方接口，按当前登录用户跨机独立读取，未登录时降级。子代理不单列项目，消息保留在父项目。产品名“上下文看板”，界面八语；bdy-context 保留为技能名与命令名。原作者 bowenliang123（Apache-2.0），署名见插件设置与 NOTICE.md。用户提到上下文洞察、Token 花在哪里、上下文趋势、bdy-context、打开看板时使用。"
-description_en: "Context dashboard (bdy-context): converts local WorkBuddy and CodeBuddy JSONL sessions into a dashboard ported from dsh-context - context stats, token ring, current-context bar, trends, browser, file and command activity, fleet and insights. Portable edition: bundles Node, collector and prebuilt UI; no Node/npm/Python needed; first open auto-collects local data; nothing leaves the machine; missing runtime is installed automatically by the setup script. Credits come from the official API per logged-in user, isolated across machines, with logged-out fallback. Subagents stay in the parent project. Product name is Context Dashboard; bdy-context remains the skill and command name. Original author: bowenliang123 (Apache-2.0), credited in plugin settings and NOTICE.md. Use for context insights, token usage, trends, activity, bdy-context, or opening the dashboard."
+description: dsh-context 项目移植版的 WorkBuddy / WorkBuddy Code 上下文看板。把两端任意目录下的 JSONL 会话转成上游 Context 面板：上下文统计、Token 环形图、当前上下文堆叠条、上下文趋势、上下文浏览器、文件活动、命令执行、编队与洞察。看板内可切换显示两者 / 仅 WorkBuddy / 仅 WorkBuddy Code。用户提到上下文洞察、Token 花在哪里、上下文趋势、bdy-context、上下文看板、/bdy-context 时使用。
+description_zh: "上下文看板（bdy-context）。把 WorkBuddy 与 WorkBuddy Code 的 JSONL 会话转成 dsh-context 移植版面板：上下文统计、Token 环形图、当前占用堆叠条、趋势、上下文浏览器、文件与命令活动、编队与洞察。绿色免安装：自带 Node 运行时、采集器和预构建看板，无需 Node/npm/Python，首次打开自动采集，数据不出本机；运行环境缺失时安装脚本自动下载。积分走官方接口，按当前登录用户跨机独立读取，未登录时降级。子代理不单列项目，消息保留在父项目。产品名“上下文看板”，界面八语；bdy-context 保留为技能名与命令名。原作者 bowenliang123（Apache-2.0），署名见插件设置与 NOTICE.md。用户提到上下文洞察、Token 花在哪里、上下文趋势、bdy-context、打开看板时使用。"
+description_en: "Context dashboard (bdy-context): converts local WorkBuddy and WorkBuddy Code JSONL sessions into a dashboard ported from dsh-context - context stats, token ring, current-context bar, trends, browser, file and command activity, fleet and insights. Portable edition: bundles Node, collector and prebuilt UI; no Node/npm/Python needed; first open auto-collects local data; nothing leaves the machine; missing runtime is installed automatically by the setup script. Credits come from the official API per logged-in user, isolated across machines, with logged-out fallback. Subagents stay in the parent project. Product name is Context Dashboard; bdy-context remains the skill and command name. Original author: bowenliang123 (Apache-2.0), credited in plugin settings and NOTICE.md. Use for context insights, token usage, trends, activity, bdy-context, or opening the dashboard."
 agent_created: true
 ---
 
-# 上下文（WorkBuddy / CodeBuddy 通用版，绿色开箱版）
+# 上下文（WorkBuddy / WorkBuddy Code 通用版，绿色开箱版）
 
 对外产品名是“上下文”，是 dsh-context 项目移植版，原作者 bowenliang123（Apache-2.0），由 yushichadao 维护。`bdy-context` 只作为内部技能名和命令名保留。上游文件在 `upstream/` 中保持原样，界面差异由构建期 transform、宿主外壳和数据源适配实现。原作者信息在插件设置弹窗与 NOTICE.md 中可见。
 
@@ -126,7 +126,7 @@ Windows 用户也可以直接双击技能根目录的 `打开看板.bat`；它�
 ## 绿色与边界
 
 - 零依赖：运行环境由上面的安装脚本一次性补齐内置 `bin/runtime/node.exe`（Node 22，许可证见 `bin/runtime/NODE-LICENSE`）与 Python 运行时；采集器只用 Node 内置模块，看板 `dist/web/` 已预构建。补齐后对方机器不需要 Node/npm/Python。
-- 首次采集：随包数据是空桩；第一次 `open` 会自动采集对方本机的 WorkBuddy / CodeBuddy 会话与积分，写入技能目录后即时显示，不上传。
+- 首次采集：随包数据是空桩；第一次 `open` 会自动采集对方本机的 WorkBuddy / WorkBuddy Code 会话与积分，写入技能目录后即时显示，不上传。
 - 可移植：所有路径相对技能自身计算，不依赖当前工作目录。整个目录复制到任意位置都能跑。
 - 服务以 detached 后台进程运行，`open` 会立即返回；状态写在技能根目录的 `.bdy-server.json`，`stop` 用于清理。
 - 上游 UI 与 CSS 不允许改动；需要调整时改 `app/shell.css` 或 `app/host-vars.css`，不要动 `upstream/`。

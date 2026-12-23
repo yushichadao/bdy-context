@@ -6,13 +6,13 @@ Dieser Text richtet sich an Anwender und erklärt den Lesebereich, sensible Impl
 
 ## Unterstützte Versionen
 
-Als unterstützt gilt die auf GitHub Releases als neueste markierte Version; die genaue Versionsnummer steht in `package.json` oder auf der Releases-Seite. Ältere angepasste Versionen erhalten keine Sicherheitskorrekturen mehr. Dieses Projekt ist ausschließlich für WorkBuddy / CodeBuddy auf Windows-Desktops angepasst.
+Als unterstützt gilt die auf GitHub Releases als neueste markierte Version; die genaue Versionsnummer steht in `package.json` oder auf der Releases-Seite. Ältere angepasste Versionen erhalten keine Sicherheitskorrekturen mehr. Dieses Projekt ist ausschließlich für WorkBuddy / WorkBuddy Code auf Windows-Desktops angepasst.
 
 ## Lesebereich
 
 bdy-context ist ein lokales Dashboard; Analyse und Darstellung erfolgen vollständig auf dem lokalen Rechner. Es liest nur drei Arten von Daten:
 
-1. Die von WorkBuddy / CodeBuddy lokal erzeugten JSONL-Sitzungsdateien, schreibgeschützt, ohne Änderung des Originals. Die Stammverzeichnisse für den Scan werden vom Programm aus der Produktkonfiguration und der Sitzungsdatenbank ermittelt; es wird nicht geraten und nicht die gesamte Festplatte durchsucht. Die lokalen historischen Stammverzeichnisse sind in `.bdy-roots.json` gespeichert, die explizite lokale Konfiguration in `session-roots.txt`; beide können private Pfade enthalten und sind über `.gitignore` ausgeschlossen.
+1. Die von WorkBuddy / WorkBuddy Code lokal erzeugten JSONL-Sitzungsdateien, schreibgeschützt, ohne Änderung des Originals. Die Stammverzeichnisse für den Scan werden vom Programm aus der Produktkonfiguration und der Sitzungsdatenbank ermittelt; es wird nicht geraten und nicht die gesamte Festplatte durchsucht. Die lokalen historischen Stammverzeichnisse sind in `.bdy-roots.json` gespeichert, die explizite lokale Konfiguration in `session-roots.txt`; beide können private Pfade enthalten und sind über `.gitignore` ausgeschlossen.
 2. Den Credit-Verbrauch der Tabelle `session_usage` in `~/.workbuddy/workbuddy.db`, schreibgeschützt geöffnet.
 3. Das Guthaben des aktuell angemeldeten Kontos selbst aus der offiziellen Credit-API von workbuddy.cn, schreibgeschützt abgefragt.
 

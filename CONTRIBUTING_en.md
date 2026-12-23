@@ -10,7 +10,7 @@ Issues, documentation corrections and code improvements are welcome. By particip
 - Do not rewrite the upstream license or the attribution in [NOTICE_en.md](./NOTICE_en.md), and do not claim bowenliang123's upstream work as original to this project.
 - Before adding data access, check the negative red lines in [COMPLIANCE_en.md](./COMPLIANCE_en.md): no accessing others' data, no cracking authorization, no leaking private data, no backdoor telemetry.
 - Before porting a third-party plugin, go through the veto checklist in the compliance document and preserve its license and attribution. Strongly copyleft licenses require separate evaluation and isolation.
-- Describe wording according to the true identity of WorkBuddy / CodeBuddy; do not use advertising-law superlatives, and do not carry over misleading upstream promotion.
+- Describe wording according to the true identity of WorkBuddy / WorkBuddy Code; do not use advertising-law superlatives, and do not carry over misleading upstream promotion.
 - Do not run collection on behalf of the user inside an AI session. Collection is the responsibility of the CLI and the guard process; avoid attaching local session processing to the session process tree.
 
 ## Local development

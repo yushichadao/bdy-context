@@ -25,6 +25,7 @@ El Panel de Contexto es un panel de contexto local para WorkBuddy / WorkBuddy Co
 ## Qué hace
 
 Convierte las sesiones JSONL que ambas herramientas generan en el equipo en un panel legible y responde a tres preguntas: qué está llevando actualmente el Agent, de dónde provienen esos contenidos y cómo se están utilizando. El análisis, las estadísticas y la visualización ocurren íntegramente en el equipo; la única solicitud saliente es la lectura del saldo de la cuenta actual del usuario.
+- El 23.12 la versión se sincronizó con v0.99.0 del upstream y WorkBuddy Code pasó a ser el nombre público; los números secuenciales en los nombres temporales de `writeAtomic` eliminaron la carrera rename ENOENT al escribir detalles en paralelo. Las claves técnicas fijas (carpetas, procesos, variables de entorno y rutas de registro) siguen siendo compatibles.
 
 ## Compatibilidad
 

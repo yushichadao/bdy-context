@@ -32,7 +32,7 @@ dsh-context 运行在 DeepSeek Harness 客户端内部，以插件形式挂载�
 - 上游私有包边界由 `vite.config.mjs` 的 alias 指到 `shims/` 下的最小替身；其余界面与文案差异由构建期 transform 注入 `dist/web`，不写回 `upstream/`。
 - 插件信息卡、设置页 hero 与 [NOTICE.md](../NOTICE.md) 保留原作者署名、上游仓库链接和许可证说明；frontmatter 里的展示字段不随普通改动调整。
 
-上游身份、Apache-2.0 署名与 `upstream/` 逐字节保留的原则不变。12.5 没有受控同步新的上游文件，改动都在本地层：`bin/lib/transcript.mjs` 的积分与最后消息、`bin/lib/update-check.mjs` 的双更新源、`bin/lib/autostart.mjs` 的 VBS 编码、`bin/lib/browser-cookie.mjs` 的窗口隐藏、`bin/lib/live-credits.py` 的进程名、`upstream/client/styles/stats.css` 的问号 1px 与 `bin/cli.mjs` 的强制重建。`upstream/` 中只有 `stats.css` 这一处界面微调，未引入新上游版本；树哈希与升级核验口径见 [PUBLISHING.md](./PUBLISHING.md)。
+上游身份、Apache-2.0 署名与 `upstream/` 逐字节保留的原则不变。12.5 没有受控同步新的上游文件，改动都在本地层：`bin/lib/transcript.mjs` 的积分与最后消息、`bin/lib/update-check.mjs` 的双更新源、`bin/lib/autostart.mjs` 的 VBS 编码、`bin/lib/browser-cookie.mjs` 的窗口隐藏、`bin/lib/live-credits.py` 的进程名、`upstream/client/styles/stats.css` 的问号 1px 与 `bin/cli.mjs` 的强制重建。`upstream/` 中只有 `stats.css` 这一处界面微调，未引入新上游版本；树哈希与升级核验口径见 [PUBLISHING.md](./PUBLISHING.md)。 12.23 版本号随上游 v0.99.0 同步，但 `upstream/` 仍未受控同步新的上游文件；本次改动都在本地层：对外名称统一为 WorkBuddy Code（目录、进程名、环境变量与日志路径等固定技术键值保持兼容），采集器 `bin/collect.mjs` 的 `writeAtomic` 临时文件名加自增序号并对重复详情目标去重，消除并发写详情导致的快照中断。
 
 
 ## 许可与署名义务

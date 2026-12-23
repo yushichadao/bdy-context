@@ -21,7 +21,7 @@ O plug-in nunca deve:
 
 O bdy-context lê apenas três tipos de dados, todos somente para leitura e todos sem sair do computador local:
 
-1. Logs de sessão locais: arquivos JSONL gerados pelo WorkBuddy / CodeBuddy. Os diretórios-raiz são resolvidos a partir da configuração do produto, do banco de sessões e dos registros históricos locais, sem varredura do disco inteiro.
+1. Logs de sessão locais: arquivos JSONL gerados pelo WorkBuddy / WorkBuddy Code. Os diretórios-raiz são resolvidos a partir da configuração do produto, do banco de sessões e dos registros históricos locais, sem varredura do disco inteiro.
 2. Banco de consumo histórico local: tabela `session_usage` de `~/.workbuddy/workbuddy.db`, extraindo apenas o consumo de créditos.
 3. Saldo de créditos: interface oficial de workbuddy.cn, consultando apenas o saldo da própria conta atualmente conectada, sem operações de escrita.
 
@@ -46,7 +46,7 @@ A prioridade das credenciais, a verificação de identidade e as regras de reuti
 - Não plagiar código de terceiros. A portação de plug-ins de terceiros exige examinar a licença, e licenças fortemente contagiosas devem ser avaliadas e isoladas separadamente.
 - Não violar os termos de serviço da plataforma para abuso em escala, não explorar vulnerabilidades e não contornar controles de risco.
 - Não adicionar comportamentos de conexão, upload, permanência ou elevação de permissão sem o conhecimento do usuário. Novo acesso a dados deve primeiro passar pelas linhas vermelhas funcionais. A manutenção ativa por tarefa agendada é registrada explicitamente em `install` e `keepalive on`, e falhas de registro devem imprimir o motivo.
-- Redija os textos de acordo com a identidade real do WorkBuddy / CodeBuddy, sem usar termos superlativos como "melhor", "mais forte", "primeiro" ou "de primeira linha".
+- Redija os textos de acordo com a identidade real do WorkBuddy / WorkBuddy Code, sem usar termos superlativos como "melhor", "mais forte", "primeiro" ou "de primeira linha".
 
 ## Veto absoluto na portação de plug-ins de terceiros
 
@@ -66,7 +66,7 @@ Plug-ins aprovados na análise também devem atender a: dados não saem do compu
 
 - Preservar a imagem da baleia-garota do upstream, sem substituí-la. Ela vem do projeto upstream Apache-2.0 e é mantida junto com a atribuição e o texto da licença do autor original, sem ser apresentada como marca ou criação original deste projeto. Esta é uma decisão explícita do usuário, com o objetivo de reduzir modificações sem sentido.
 - Os direitos autorais e de marca da imagem buddy da Tencent pertencem à Tencent. Sem autorização por escrito, seus materiais artísticos não podem ser copiados, reproduzidos ou distribuídos. Este projeto não usa a imagem buddy, apenas a baleia-garota original e identificações textuais.
-- Cartões de informações do plug-in, página de configurações, README e textos do painel devem sempre seguir a identidade real do WorkBuddy / CodeBuddy, sem repetir alegações distorcidas do upstream e sem usar termos superlativos de publicidade. Os campos `name`, `display_name`, `description`, `description_zh` e `description_en` no frontmatter do plug-in não são alterados em modificações comuns.
+- Cartões de informações do plug-in, página de configurações, README e textos do painel devem sempre seguir a identidade real do WorkBuddy / WorkBuddy Code, sem repetir alegações distorcidas do upstream e sem usar termos superlativos de publicidade. Os campos `name`, `display_name`, `description`, `description_zh` e `description_en` no frontmatter do plug-in não são alterados em modificações comuns.
 
 ## Conclusão atual
 

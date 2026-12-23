@@ -6,13 +6,13 @@ Ce document s'adresse aux utilisateurs : il décrit le périmètre de lecture, l
 
 ## Périmètre pris en charge
 
-La version prise en charge est la dernière version marquée sur GitHub Releases ; le numéro exact figure dans `package.json` ou sur la page Releases. Les versions adaptées plus anciennes ne reçoivent plus de correctifs de sécurité. Ce projet ne s'adapte qu'à WorkBuddy / CodeBuddy sur ordinateur de bureau Windows.
+La version prise en charge est la dernière version marquée sur GitHub Releases ; le numéro exact figure dans `package.json` ou sur la page Releases. Les versions adaptées plus anciennes ne reçoivent plus de correctifs de sécurité. Ce projet ne s'adapte qu'à WorkBuddy / WorkBuddy Code sur ordinateur de bureau Windows.
 
 ## Périmètre de lecture
 
 bdy-context est un tableau de bord local : l'analyse et l'affichage ont lieu sur la machine. Il ne lit que trois catégories de données :
 
-1. Les fichiers de session JSONL générés localement par WorkBuddy / CodeBuddy, en lecture seule, sans modification du contenu d'origine. Les racines d'analyse sont résolues par le programme à partir de la configuration du produit et de la base de sessions ; aucun répertoire n'est deviné et aucune recherche sur tout le disque n'est effectuée. Les racines historiques locales sont consignées dans `.bdy-roots.json` et la configuration explicite locale dans `session-roots.txt` ; ces deux fichiers peuvent contenir des chemins privés et sont exclus par `.gitignore`.
+1. Les fichiers de session JSONL générés localement par WorkBuddy / WorkBuddy Code, en lecture seule, sans modification du contenu d'origine. Les racines d'analyse sont résolues par le programme à partir de la configuration du produit et de la base de sessions ; aucun répertoire n'est deviné et aucune recherche sur tout le disque n'est effectuée. Les racines historiques locales sont consignées dans `.bdy-roots.json` et la configuration explicite locale dans `session-roots.txt` ; ces deux fichiers peuvent contenir des chemins privés et sont exclus par `.gitignore`.
 2. La consommation de crédits de la table `session_usage` dans `~/.workbuddy/workbuddy.db`, ouverte en lecture seule.
 3. Le solde du compte actuellement connecté auprès de l'interface officielle des crédits de workbuddy.cn, interrogé en lecture seule.
 
